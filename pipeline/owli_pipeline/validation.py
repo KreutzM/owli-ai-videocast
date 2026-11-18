@@ -1,0 +1,47 @@
+"""Validate manifest structure, timelines and source assets."""
+
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+from jsonschema import Draft202012Validator
+
+ROOT = Path(__file__).resolve().parents[2]
+SCHEMA_PATH = ROOT / "schemas" / "episode.schema.json"
+
+
+def load_episode(path: Path) -> dict:
+    """Read and validate a versioned editorial manifest."""
+    data = json.loads(path.read_text(encoding="utf-8"))
+    schema = json.loads(SCHEMA_PATH.read_text(encoding="utf-8"))
+    errors = sorted(Draft202012Validator(schema).iter_errors(data), key=str)
+    if errors:
+        raise ValueError("Invalid episode schema: " + "; ".join(error.message for error in errors))
+
+    duration = data["durationMs"]
+    seen: set[str] = set()
+    for scene in data["scenes"]:
+        if scene["id"] in seen:
+            raise ValueError("Duplicate scene id: " + scene["id"])
+        seen.add(scene["id"])
+        if scene["endMs"] > duration:
+            raise ValueError("Scene exceeds episode duration: " + scene["id"])
+    for caption in data.get("captions", []):
+        if caption["endMs"] > duration:
+            raise ValueError("Caption exceeds episode duration")
+    return data
+
+
+def resolve_asset(relative: str) -> Path:
+    """Limit source files to explicit safe project subtrees."""
+    clean = relative.replace("\\", "/")
+    if clean.startswith("/") or ".." in Path(clean).parts:
+        raise ValueError("Unsafe source path: " + relative)
+    candidate = (ROOT / clean).resolve()
+    approved_roots = [(ROOT / "assets" / "approved").resolve(), (ROOT / "data" / "audio").resolve()]
+    if not any(candidate.is_relative_to(folder) for folder in approved_roots):
+        raise ValueError("Assets must live in assets/approved/ or data/audio/: " + relative)
+    if not candidate.is_file():
+        raise FileNotFoundError(candidate)
+    return candidate
