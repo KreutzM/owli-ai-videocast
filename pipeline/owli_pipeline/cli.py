@@ -9,6 +9,7 @@ import subprocess
 import sys
 from pathlib import Path
 
+from .alignment import align, audio_duration, group_captions
 from .validation import ROOT, load_episode, resolve_asset
 
 
@@ -39,6 +40,9 @@ def prepare(path: Path) -> Path:
 
     if data.get("audio"):
         src = resolve_asset(data["audio"])
+        measured = audio_duration(src)
+        if abs(measured - data["durationMs"]) > 33:
+            raise ValueError(f"Audio duration {measured} ms differs from manifest by over one frame")
         dst = public / ("audio" + src.suffix.lower())
         shutil.copy2(src, dst)
         staged["audio"] = "generated/" + slug + "/" + dst.name
@@ -61,6 +65,8 @@ def transcribe(audio: Path, language: str, model: str) -> Path:
     """Call a separately installed WhisperX binary in CPU/INT8 mode."""
     if not audio.is_file():
         raise FileNotFoundError(audio)
+    if len(language) != 2 or not language.isascii() or not language.isalpha() or not language.islower():
+        raise ValueError("Use a two-letter lowercase language code")
     target = ROOT / "data" / "alignment" / (audio.stem + "-" + language)
     target.mkdir(parents=True, exist_ok=True)
     cmd = [
@@ -84,17 +90,36 @@ def main() -> None:
     transcribe_cmd.add_argument("audio", type=Path)
     transcribe_cmd.add_argument("--language", default="de")
     transcribe_cmd.add_argument("--model", default="small")
+    align_cmd = commands.add_parser("align", help="Align corrected WhisperX JSON segments")
+    align_cmd.add_argument("audio", type=Path)
+    align_cmd.add_argument("corrected", type=Path)
+    align_cmd.add_argument("--language", required=True)
+    align_cmd.add_argument("--python", type=Path, default=ROOT / ".venv-whisperx/bin/python")
+    cues_cmd = commands.add_parser("captions", help="Write caption candidates and SRT beside words")
+    cues_cmd.add_argument("words", type=Path)
+    probe_cmd = commands.add_parser("duration", help="Print audio duration in milliseconds")
+    probe_cmd.add_argument("audio", type=Path)
     arguments = parser.parse_args()
 
     try:
-        if arguments.command == "validate":
+        if arguments.command == "duration":
+            print(audio_duration(arguments.audio))
+        elif arguments.command == "align":
+            print(align(arguments.audio, arguments.corrected, arguments.language, arguments.python))
+        elif arguments.command == "captions":
+            cues = group_captions(json.loads(arguments.words.read_text()))
+            output = arguments.words.with_suffix(".captions.json")
+            output.write_text(json.dumps(cues, ensure_ascii=False, indent=2) + "\n")
+            write_srt(cues, output.with_suffix(".srt"))
+            print(output)
+        elif arguments.command == "validate":
             episode = load_episode(arguments.episode)
             print("Valid:", episode["id"], episode["language"])
         elif arguments.command == "prepare":
             print("Render props:", prepare(arguments.episode))
         elif arguments.command == "transcribe":
             print("WhisperX JSON:", transcribe(arguments.audio, arguments.language, arguments.model))
-    except (ValueError, FileNotFoundError, json.JSONDecodeError, subprocess.CalledProcessError) as exc:
+    except (ValueError, KeyError, TypeError, OSError, subprocess.CalledProcessError) as exc:
         print("Error:", exc, file=sys.stderr)
         raise SystemExit(1) from exc
 

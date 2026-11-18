@@ -6,15 +6,16 @@ Git LFS und ffmpeg installieren (Ubuntu apt). Für die Entwicklung Node.js 22, P
 
 ~~~bash
 git lfs install
-uv sync --group dev
-cd video && npm install && npm run typecheck && cd ..
+uv sync --locked --group dev
+npm --prefix video ci
+npm --prefix video run typecheck
 ~~~
 
 WhisperX separat installieren, um seine schweren PyTorch-Abhängigkeiten vom schlanken CLI zu trennen:
 
 ~~~bash
 uv venv .venv-whisperx --python 3.12
-uv pip install --python .venv-whisperx/bin/python whisperx
+uv pip install --python .venv-whisperx/bin/python --torch-backend cpu whisperx
 ~~~
 
 Bei Aufruf der CLI muss das Programm whisperx im PATH liegen, beispielsweise:
@@ -28,7 +29,17 @@ Beim ersten Start werden ASR- und Alignmentmodelle heruntergeladen. Für den Ryz
 ## 2. Transkript und wissenschaftliche Freigabe
 
 WhisperX erzeugt data/alignment/episode-de/episode.json mit Zeitmarken.
-Vor Weiterverarbeitung wissenschaftliche Eigennamen, Abkürzungen, Formeln und Zahlen mit Originalaudio vergleichen. In einem zweiten Entwicklungsschritt wird ein expliziter Forced-Alignment-Befehl für korrigierte Transkripte ergänzt. Die aktuell enthaltene CLI transkribiert und aligniert im WhisperX-Standardablauf.
+Vor Weiterverarbeitung wissenschaftliche Eigennamen, Abkürzungen, Formeln und Zahlen mit Originalaudio vergleichen.
+
+Eine Arbeitskopie des WhisperX-JSON in demselben Verzeichnis als corrected.json speichern. In segments die Texte korrigieren und die zugehörigen Start-/Endzeiten in Sekunden am Audio prüfen. Alte Wortzeitmarken werden beim Alignment neu berechnet.
+
+~~~bash
+uv run owli duration data/audio/episode.mp3
+uv run owli align data/audio/episode.mp3 data/alignment/episode-de/corrected.json --language de
+uv run owli captions data/alignment/episode-de/corrected.words.json
+~~~
+
+Die Befehle erzeugen corrected.words.json mit ganzzahligen Millisekunden, corrected.words.captions.json und eine SRT daneben. Nach Text- und Timingfreigabe die Liste aus der Caption-Datei in das Feld captions des Episodenmanifests übernehmen. Längere Pausen trennen Untertitel. Fachwörter, ausgeschriebene Zahlen, Eigennamen und überlappende Sprecher benötigen Hörkontrolle. Bei fehlenden Wortzeiten das Segment korrigieren und erneut alignieren. Die Sprachauswahl steuert das Alignmentmodell. INT8 gilt für die ASR, das Alignment läuft separat auf der CPU.
 
 ## 3. Storyboard
 
@@ -44,7 +55,16 @@ Bildgenerierung durch Codex nach Freigabe des Storyboards. Bilder und ihre Herku
 uv run owli validate episodes/example/de/episode.json
 uv run owli prepare episodes/example/de/episode.json
 cd video
-npm run render -- --props=../data/manifests/example-de.json
+npx --no-install remotion render src/index.ts OwliPodcast ../data/renders/vorschau.mp4 --props=../data/manifests/example-de.json --frames=0-59 --concurrency=2
 ~~~
 
-Bei großen Videos zuerst wenige Sekunden als Test rendern; Bildqualität und SRT manuell prüfen. Original-Audiodateien nie überschreiben. Der Upload nach YouTube erfolgt in der Startphase ausdrücklich manuell.
+Bildqualität, Untertitel und Ton in der Vorschau prüfen. Nach Freigabe des finalen Exports im Verzeichnis video mit `npm run render -- --props=../data/manifests/example-de.json` vollständig rendern.
+
+
+## Technischer Test ohne Podcast
+
+Im Repository-Stamm `uv run --locked python scripts/render_smoke.py` ausführen. Der Test erzeugt einen 1,5-sekündigen Testton mit Stille, rendert 45 Bilder und prüft im MP4 Bildgröße, Bildrate, Codecs sowie Beginn und Ende von Ton und Untertitel. Für ein vorhandenes Chromium den Pfad in REMOTION_BROWSER_EXECUTABLE setzen.
+
+## Backup und Wiederherstellung
+
+Originalaudio und die lokalen redaktionellen Zwischenstände unter data/ separat auf ein zweites Medium sichern. Bei der Übergabe SHA-256-Prüfsumme festhalten und nach dem Rückkopieren vergleichen. Zum Wiederherstellen den freigegebenen Git-Commit in einem eigenen Arbeitsverzeichnis auschecken, Git-LFS-Dateien mit `git lfs pull` holen, gesicherte Medien an ihre relativen Pfade kopieren und die gesperrten Abhängigkeiten installieren. Anschließend prepare und den kurzen Vorschau-Render erneut ausführen.

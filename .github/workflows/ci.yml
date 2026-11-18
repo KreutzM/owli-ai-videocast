@@ -35,3 +35,22 @@ jobs:
           node-version: "22"
       - run: npm ci --no-audit --no-fund
       - run: npm run typecheck
+
+  smoke:
+    name: Verify rendered audio and caption timing
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - run: sudo apt-get update && sudo apt-get install -y ffmpeg
+      - run: uv sync --locked --group dev
+      - run: npm --prefix video ci --no-audit --no-fund
+      - run: uv run --locked python scripts/render_smoke.py
+        env:
+          REMOTION_BROWSER_EXECUTABLE: /usr/bin/google-chrome
