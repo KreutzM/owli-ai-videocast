@@ -19,7 +19,7 @@ const fullScreen: React.CSSProperties = {
   fontFamily: "Inter, DejaVu Sans, Arial, sans-serif",
 };
 
-const SceneContent: React.FC<{scene: Scene}> = ({scene}) => {
+const SceneContent: React.FC<{scene: Scene; editorial: boolean}> = ({scene, editorial}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const remainingMs = scene.endMs - scene.startMs - frame * 1000 / fps;
@@ -28,6 +28,32 @@ const SceneContent: React.FC<{scene: Scene}> = ({scene}) => {
   const scale = scene.motion === "slow-zoom"
     ? interpolate(frame, [0, Math.max(1, Math.ceil((scene.endMs - scene.startMs) * fps / 1000))], [1, 1.07], {extrapolateRight: "clamp"})
     : 1;
+
+  if (editorial && scene.asset) {
+    if (scene.type === "diagram") {
+      return (
+        <AbsoluteFill style={{...fullScreen, background: "#f0e8d9", color: "#203a40", padding: "60px 90px 54px"}}>
+          <h1 style={{fontSize: 66, lineHeight: 1.12, margin: 0}}>{scene.heading}</h1>
+          <Img src={staticFile(scene.asset)} style={{flex: 1, width: "100%", minHeight: 0, objectFit: "contain"}} />
+          <div style={{borderTop: "3px solid #97aaa0", paddingTop: 22, fontSize: 40, lineHeight: 1.22, minHeight: 100}}>
+            {scene.subheading}
+          </div>
+        </AbsoluteFill>
+      );
+    }
+    if (scene.type === "image") {
+      return (
+        <AbsoluteFill style={{...fullScreen, overflow: "hidden"}}>
+          <Img src={staticFile(scene.asset)} style={{width: "100%", height: "100%", objectFit: "cover", transform: `scale(${scale})`}} />
+          {scene.illustration && <div style={{position: "absolute", right: 60, top: 42, background: "#203a40", padding: "10px 20px", fontSize: 30}}>KI-Illustration</div>}
+          <div style={{position: "absolute", bottom: 0, width: "100%", boxSizing: "border-box", padding: "115px 90px 54px", background: "linear-gradient(transparent, rgba(8,23,30,.95) 72%)"}}>
+            <h1 style={{fontSize: 74, margin: "0 0 12px"}}>{scene.heading}</h1>
+            <div style={{fontSize: 38}}>{scene.subheading}</div>
+          </div>
+        </AbsoluteFill>
+      );
+    }
+  }
 
   if (scene.type === "image" && scene.illustration && scene.asset) {
     return (
@@ -74,7 +100,7 @@ export const PodcastVideo: React.FC<VideoManifest> = (props) => {
   const {fps} = useVideoConfig();
   const frame = useCurrentFrame();
   const nowMs = frame * 1000 / fps;
-  const caption = props.captions?.find((c) => c.startMs <= nowMs && nowMs < c.endMs);
+  const caption = props.burnCaptions !== false && props.captions?.find((c) => c.startMs <= nowMs && nowMs < c.endMs);
 
   return (
     <AbsoluteFill style={fullScreen}>
@@ -85,7 +111,7 @@ export const PodcastVideo: React.FC<VideoManifest> = (props) => {
         if (until <= from) return null;
         return (
           <Sequence key={scene.id} from={from} durationInFrames={until - from}>
-            <SceneContent scene={scene} />
+            <SceneContent scene={scene} editorial={props.presentation === "editorial"} />
           </Sequence>
         );
       })}

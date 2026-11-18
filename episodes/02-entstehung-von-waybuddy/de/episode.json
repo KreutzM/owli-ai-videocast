@@ -8,241 +8,668 @@
   "alignmentSha256": "94feed10267067bb0e72980eee61836c69e51fece5cd4fc6a4d14267a168475f",
   "scenes": [
     {
-      "id": "baustelle",
-      "type": "image",
+      "id": "szene-01",
       "startMs": 0,
-      "endMs": 10298,
-      "asset": "assets/approved/waybuddy/baustelle-v1.png",
       "heading": "Wie WayBuddy entstand",
+      "subheading": "Orientierung auf dem Gehweg",
+      "type": "image",
       "illustration": true,
-      "motion": "slow-zoom"
+      "motion": "slow-zoom",
+      "asset": "assets/approved/waybuddy/baustelle-v1.png",
+      "endMs": 18184
     },
     {
-      "id": "intro",
-      "type": "title",
-      "startMs": 10298,
-      "heading": "Wie WayBuddy entstand",
-      "subheading": "Kann eine Handykamera bei der Orientierung auf Gehwegen helfen?",
+      "id": "szene-02",
+      "startMs": 18184,
+      "heading": "Wo verläuft der Gehweg?",
+      "subheading": "Eine Assistenz für Fußwege braucht den Blick auf den Boden, den Bordstein und den Raum davor.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/route.svg",
       "endMs": 33776
     },
     {
-      "id": "forschung",
-      "type": "title",
+      "id": "szene-03",
       "startMs": 33776,
-      "heading": "Vom Gehweg zum Forschungsprototyp",
-      "subheading": "Eine Bachelorarbeit zur visuellen Assistenz",
+      "heading": "Eine Forschungsfrage aus dem Alltag",
+      "subheading": "Wie lassen sich Trainingsdaten für die visuelle Assistenz gewinnen?",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/research.svg",
+      "endMs": 52100
+    },
+    {
+      "id": "szene-04",
+      "startMs": 52100,
+      "heading": "Vom Straßenbild zur beschrifteten Fläche",
+      "subheading": "Das Modell soll im Kamerabild erkennen, welche Bereiche zum Gehweg gehören.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/labels.svg",
+      "endMs": 69500
+    },
+    {
+      "id": "szene-05",
+      "startMs": 69500,
+      "heading": "Von der Forschung zum Smartphone",
+      "subheading": "Das Tragekonzept des Prototyps",
+      "type": "image",
+      "illustration": true,
+      "motion": "slow-zoom",
+      "asset": "assets/approved/waybuddy/tragekonzept-v1.png",
+      "endMs": 82800
+    },
+    {
+      "id": "szene-06",
+      "startMs": 82800,
+      "heading": "Was die Kamera lernen muss",
+      "subheading": "Der spätere Einsatz bestimmt, welche Bilder im Training gebraucht werden.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/datagap.svg",
       "endMs": 94352
     },
     {
-      "id": "alltag-illustration",
-      "type": "image",
+      "id": "szene-07",
       "startMs": 94352,
-      "endMs": 104352,
-      "asset": "assets/approved/waybuddy/gehweg-v1.png",
-      "heading": "Hindernisse im Alltag",
-      "motion": "slow-zoom",
-      "illustration": true
-    },
-    {
-      "id": "alltag",
-      "type": "diagram",
-      "startMs": 104352,
-      "heading": "Hindernisse auf dem Gehweg",
-      "subheading": "Hindernisse können in unterschiedlichen Höhen liegen.",
-      "asset": "assets/approved/waybuddy/hindernisse.svg",
-      "endMs": 180420
-    },
-    {
-      "id": "blickwinkel",
+      "heading": "Ein Gehweg kann sich verändern",
+      "subheading": "Abgestellte Gegenstände und tief hängende Äste",
       "type": "image",
-      "startMs": 180420,
-      "endMs": 193000,
-      "asset": "assets/approved/waybuddy/blickwinkel-v1.png",
-      "heading": "Fahrbahn und Gehweg",
       "illustration": true,
-      "motion": "slow-zoom"
+      "motion": "slow-zoom",
+      "asset": "assets/approved/waybuddy/gehweg-v1.png",
+      "endMs": 110000
     },
     {
-      "id": "perspektive",
+      "id": "szene-08",
+      "startMs": 110000,
+      "heading": "Was der Langstock ertastet",
+      "subheading": "An der Spitze wird ein Höhenwechsel unmittelbar spürbar.",
       "type": "diagram",
-      "startMs": 193000,
-      "heading": "Dieselbe Bordsteinkante, zwei Perspektiven",
-      "subheading": "Die Kameraposition bestimmt, welche Details im Bild sichtbar sind.",
-      "asset": "assets/approved/waybuddy/perspektiven.svg",
-      "endMs": 284582
+      "asset": "assets/approved/waybuddy/v2/stockspitze.svg",
+      "endMs": 124000
     },
     {
-      "id": "pixel-0",
+      "id": "szene-09",
+      "startMs": 124000,
+      "heading": "Hindernisse in Kopfhöhe",
+      "subheading": "Ein Ast kann über einer gut begehbaren Bodenfläche liegen.",
       "type": "diagram",
-      "startMs": 284582,
-      "heading": "Welche Pixel gehören zum Gehweg?",
-      "subheading": "Semantische Segmentierung ordnet jedem Pixel eine Klasse zu.",
-      "asset": "assets/approved/waybuddy/pixel-0.svg",
+      "asset": "assets/approved/waybuddy/v2/ast.svg",
+      "endMs": 138000
+    },
+    {
+      "id": "szene-10",
+      "startMs": 138000,
+      "heading": "Orientierung im Alltag",
+      "subheading": "Auch ein Führhund kann bei der Orientierung unterstützen. Ausbildung und Zugang spielen eine Rolle.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/route.svg",
+      "endMs": 155000
+    },
+    {
+      "id": "szene-11",
+      "startMs": 155000,
+      "heading": "Die Umgebung erfassen",
+      "subheading": "Die Arbeit untersucht, welche Information eine Kamera liefern kann.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/camera.svg",
+      "endMs": 170000
+    },
+    {
+      "id": "szene-12",
+      "startMs": 170000,
+      "heading": "Was ein Assistenzsystem zum Lernen braucht",
+      "subheading": "Mit jedem Trainingsbild wird eine Zuordnung zwischen Bildinhalt und Klasse benötigt.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/data-scale.svg",
+      "endMs": 183000
+    },
+    {
+      "id": "szene-13",
+      "startMs": 183000,
+      "heading": "Wer sieht welche Details?",
+      "subheading": "Fahrbahn und Fußweg aus unterschiedlichen Blickwinkeln",
+      "type": "image",
+      "illustration": true,
+      "motion": "slow-zoom",
+      "asset": "assets/approved/waybuddy/blickwinkel-v1.png",
+      "endMs": 201000
+    },
+    {
+      "id": "szene-14",
+      "startMs": 201000,
+      "heading": "Was vom Fahrzeug aus leicht untergeht",
+      "subheading": "Ein kleines Hindernis am Rand kann für den Fußweg entscheidend sein.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/tiny.svg",
+      "endMs": 220000
+    },
+    {
+      "id": "szene-15",
+      "startMs": 220000,
+      "heading": "Wo endet die vorhergesagte Gehwegfläche?",
+      "subheading": "Für die Auswertung zählt, wie gut die Vorhersage die tatsächliche Fläche trifft.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/mask.svg",
+      "endMs": 238000
+    },
+    {
+      "id": "szene-16",
+      "startMs": 238000,
+      "heading": "Treffen sich Vorhersage und Referenz?",
+      "subheading": "Eine Überdeckung beschreibt die Maskenqualität. Sie ist keine Sicherheitsgarantie.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/intersection.svg",
+      "endMs": 253000
+    },
+    {
+      "id": "szene-17",
+      "startMs": 253000,
+      "heading": "Aufnahmen aus Fußgängerhöhe",
+      "subheading": "Ein spezialisierter Datensatz zeigt die Umgebung aus dem späteren Blickwinkel.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/street.svg",
+      "endMs": 267000
+    },
+    {
+      "id": "szene-18",
+      "startMs": 267000,
+      "heading": "Ein Gehweg bei anderem Wetter",
+      "subheading": "Trainingsbilder müssen Unterschiede in Licht, Sicht und Umgebung abdecken.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/weather.svg",
+      "endMs": 282000
+    },
+    {
+      "id": "szene-19",
+      "startMs": 282000,
+      "heading": "Wie kommen die Klassen ins Bild?",
+      "subheading": "Von Hand jede Fläche zu markieren kostet Zeit.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/annotation.svg",
+      "endMs": 299000
+    },
+    {
+      "id": "szene-20",
+      "startMs": 299000,
+      "heading": "Vom Bild zur Karte",
+      "subheading": "Dieselbe Straßenszene bleibt für die nächsten Schritte im Bild.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/street.svg",
+      "endMs": 311937
+    },
+    {
+      "id": "szene-21",
+      "startMs": 311937,
+      "heading": "Vom Bild zur Karte",
+      "subheading": "Ein Raster macht die Ebene einzelner Pixel sichtbar.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/grid.svg",
       "endMs": 318281
     },
     {
-      "id": "pixel-1",
-      "type": "diagram",
+      "id": "szene-22",
       "startMs": 318281,
-      "heading": "Welche Pixel gehören zum Gehweg?",
-      "subheading": "Semantische Segmentierung ordnet jedem Pixel eine Klasse zu.",
-      "asset": "assets/approved/waybuddy/pixel-1.svg",
-      "endMs": 320000
+      "heading": "Vom Bild zur Karte",
+      "subheading": "Die Schraffur markiert zusammenhängende Gehwegpixel.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/mask.svg",
+      "endMs": 321500
     },
     {
-      "id": "pixel-2",
+      "id": "szene-23",
+      "startMs": 321500,
+      "heading": "Vom Bild zur Karte",
+      "subheading": "Die zweite Farbe kennzeichnet ein Hindernis auf dem Gehweg.",
       "type": "diagram",
-      "startMs": 320000,
-      "heading": "Welche Pixel gehören zum Gehweg?",
-      "subheading": "Semantische Segmentierung ordnet jedem Pixel eine Klasse zu.",
-      "asset": "assets/approved/waybuddy/pixel-2.svg",
-      "endMs": 323500
+      "asset": "assets/approved/waybuddy/v2/classes.svg",
+      "endMs": 335000
     },
     {
-      "id": "segmente",
+      "id": "szene-24",
+      "startMs": 335000,
+      "heading": "Viele Bilder, viele Einzelentscheidungen",
+      "subheading": "Bei einer neuen Szene müssen die Konturen erneut festgelegt werden.",
       "type": "diagram",
-      "startMs": 323500,
-      "heading": "Welche Pixel gehören zum Gehweg?",
-      "subheading": "Semantische Segmentierung ordnet jedem Pixel eine Klasse zu.",
-      "asset": "assets/approved/waybuddy/pixel.svg",
-      "endMs": 349477
+      "asset": "assets/approved/waybuddy/v2/annotation.svg",
+      "endMs": 350000
     },
     {
-      "id": "modelle",
+      "id": "szene-25",
+      "startMs": 350000,
+      "heading": "Vortrainierte Modelle als Ausgangspunkt",
+      "subheading": "Ein Grundmodell hat bereits an vielen Beispielen Bildmerkmale gelernt.",
       "type": "diagram",
-      "startMs": 349477,
-      "heading": "Wie entsteht eine Trainingsmaske?",
-      "subheading": "Schema einer Annotation am Beispiel eines Fahrrads",
-      "asset": "assets/approved/waybuddy/objekt.svg",
-      "endMs": 431236
+      "asset": "assets/approved/waybuddy/v2/foundation.svg",
+      "endMs": 367000
     },
     {
-      "id": "rechteck",
+      "id": "szene-26",
+      "startMs": 367000,
+      "heading": "Eine neue Aufgabe für vorhandenes Wissen",
+      "subheading": "Die Arbeit nutzt große Modelle, um Bilder für eine spezielle Aufgabe zu beschriften.",
       "type": "diagram",
-      "startMs": 431236,
-      "heading": "Grounding DINO lokalisiert das Fahrrad",
-      "subheading": "Der Suchbegriff „Fahrrad“ führt zu einem umschließenden Rechteck.",
-      "asset": "assets/approved/waybuddy/box.svg",
-      "endMs": 447073
+      "asset": "assets/approved/waybuddy/v2/data-scale.svg",
+      "endMs": 380000
     },
     {
-      "id": "maske",
+      "id": "szene-27",
+      "startMs": 380000,
+      "heading": "SAM zeichnet eine Maske",
+      "subheading": "Ein Hinweis im Bild hilft dem Modell, eine Fläche einzugrenzen.",
       "type": "diagram",
-      "startMs": 447073,
-      "heading": "SAM bestimmt die Kontur",
-      "subheading": "Das Rechteck dient als Hinweis für die Objektmaske.",
-      "asset": "assets/approved/waybuddy/maske.svg",
-      "endMs": 532404
+      "asset": "assets/approved/waybuddy/v2/mask.svg",
+      "endMs": 394000
     },
     {
-      "id": "training",
+      "id": "szene-28",
+      "startMs": 394000,
+      "heading": "Ein Rahmen als Hinweis",
+      "subheading": "Der Rahmen bezeichnet den Suchbereich für die Kontur.",
       "type": "diagram",
-      "startMs": 532404,
-      "heading": "Vom Trainingsbild zum mobilen Modell",
-      "subheading": "Eine trainierte Erkennung lässt sich auf neue Kamerabilder anwenden.",
-      "asset": "assets/approved/waybuddy/training.svg",
-      "endMs": 597783
+      "asset": "assets/approved/waybuddy/v2/box.svg",
+      "endMs": 406000
     },
     {
-      "id": "schnitt",
+      "id": "szene-29",
+      "startMs": 406000,
+      "heading": "Grounding DINO sucht nach einem Begriff",
+      "subheading": "Gesucht wird hier der Gehweg in der gesamten Straßenszene.",
       "type": "diagram",
-      "startMs": 597783,
-      "heading": "Wie gut passt die Maske?",
-      "subheading": "Schnittfläche = Fläche, die beide Masken gemeinsam haben",
-      "asset": "assets/approved/waybuddy/schnitt.svg",
+      "asset": "assets/approved/waybuddy/v2/context.svg",
+      "endMs": 419715
+    },
+    {
+      "id": "szene-30",
+      "startMs": 419715,
+      "heading": "Zwei Modelle teilen sich die Arbeit",
+      "subheading": "Das eine findet den Bereich zum Textbegriff. Das andere zeichnet die Maske.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/dino-sam.svg",
+      "endMs": 432097
+    },
+    {
+      "id": "szene-31",
+      "startMs": 432097,
+      "heading": "Schritt 1 · Den Gehweg finden",
+      "subheading": "Grounding DINO liefert einen umschließenden Rahmen.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/box.svg",
+      "endMs": 447854
+    },
+    {
+      "id": "szene-32",
+      "startMs": 447854,
+      "heading": "Schritt 2 · Die Kontur verfeinern",
+      "subheading": "SAM erhält den Rahmen als Hinweis auf die gesuchte Fläche.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/mask.svg",
+      "endMs": 461000
+    },
+    {
+      "id": "szene-33",
+      "startMs": 461000,
+      "heading": "Was beim Zuschneiden verloren geht",
+      "subheading": "Ein isolierter Bildausschnitt enthält weniger Hinweise auf seine Umgebung.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/bin-crop.svg",
+      "endMs": 480000
+    },
+    {
+      "id": "szene-34",
+      "startMs": 480000,
+      "heading": "Die Umgebung hilft beim Zuordnen",
+      "subheading": "Im Gesamtbild sind Gehweg, Bordstein und Bebauung gemeinsam sichtbar.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/context.svg",
+      "endMs": 495000
+    },
+    {
+      "id": "szene-35",
+      "startMs": 495000,
+      "heading": "Wenn die Maske über den Bordstein läuft",
+      "subheading": "Zwei gezeichnete Beispiele verdeutlichen, warum Vorschläge geprüft werden.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/audit.svg",
+      "endMs": 510000
+    },
+    {
+      "id": "szene-36",
+      "startMs": 510000,
+      "heading": "Eine Person sichtet die Vorschläge",
+      "subheading": "Fehlerhafte Masken werden vor dem Training ausgesondert.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/review.svg",
+      "endMs": 528000
+    },
+    {
+      "id": "szene-37",
+      "startMs": 528000,
+      "heading": "Welche Bilder dürfen ins Training?",
+      "subheading": "Geprüfte Paare aus Straßenbild und Klassenmaske bilden den Trainingsbestand.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/training-set.svg",
+      "endMs": 548332
+    },
+    {
+      "id": "szene-38",
+      "startMs": 548332,
+      "heading": "Welche Arbeit übernimmt das Telefon?",
+      "subheading": "Für die Nutzung unterwegs verlagert sich die Aufgabe von der Datenerstellung zur Erkennung.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/phone-detail.svg",
+      "endMs": 561251
+    },
+    {
+      "id": "szene-39",
+      "startMs": 561251,
+      "heading": "Rechenzeit auf dem Gerät",
+      "subheading": "Ein großes Modell benötigt auf dem Smartphone wertvolle Zeit und Energie.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/inference.svg",
+      "endMs": 572159
+    },
+    {
+      "id": "szene-40",
+      "startMs": 572159,
+      "heading": "Ein kleineres Modell für unterwegs",
+      "subheading": "Die vorbereiteten Daten dienen zum Training spezialisierter Modelle.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/mobile.svg",
+      "endMs": 586449
+    },
+    {
+      "id": "szene-41",
+      "startMs": 586449,
+      "heading": "Vier Modelle im Vergleich",
+      "subheading": "Die Arbeit betrachtet U-Net, Fast-SCNN, DeepLabV3+ und BiSeNet V2.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/tradeoff.svg",
+      "endMs": 603749
+    },
+    {
+      "id": "szene-42",
+      "startMs": 603749,
+      "heading": "Wie gut passen die Masken?",
+      "subheading": "Die schraffierte Schnittfläche gehört zur Referenz und zur Vorhersage.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/intersection.svg",
       "endMs": 615883
     },
     {
-      "id": "vereinigung",
-      "type": "diagram",
+      "id": "szene-43",
       "startMs": 615883,
       "heading": "Intersection over Union",
-      "subheading": "IoU = Schnittfläche / Vereinigungsfläche",
-      "asset": "assets/approved/waybuddy/vereinigung.svg",
-      "endMs": 663817
+      "subheading": "IoU = Schnittfläche / Vereinigungsfläche.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/union.svg",
+      "endMs": 625979
     },
     {
-      "id": "vergleich-1",
+      "id": "szene-44",
+      "startMs": 625979,
+      "heading": "Aus einem Bild werden Varianten",
+      "subheading": "Dieselbe Szene ist zweimal zu sehen. Rechts wurde nur die Helligkeit verändert.",
       "type": "diagram",
-      "startMs": 663817,
-      "heading": "Drei Fragen an den Modellvergleich",
-      "subheading": "Welche Daten helfen bei welcher Aufgabe?",
-      "asset": "assets/approved/waybuddy/vergleich-1.svg",
+      "asset": "assets/approved/waybuddy/v2/augmentation.svg",
+      "endMs": 645703
+    },
+    {
+      "id": "szene-45",
+      "startMs": 645703,
+      "heading": "Synthetische Trainingsbilder",
+      "subheading": "Eine Bildszene lässt sich gezielt für bestimmte Bedingungen entwerfen.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/synthesis.svg",
+      "endMs": 655711
+    },
+    {
+      "id": "szene-46",
+      "startMs": 655711,
+      "heading": "Seltene Bedingungen ergänzen",
+      "subheading": "Am gleichen Straßenabschnitt lässt sich der Einfluss von Wetter erklären.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/weather.svg",
+      "endMs": 665000
+    },
+    {
+      "id": "szene-47",
+      "startMs": 665000,
+      "heading": "Automatisch erzeugte Masken im Vergleich",
+      "subheading": "Die Arbeit vergleicht Trainingsbestände mit unterschiedlich erstellten Annotationen.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/training-set.svg",
+      "endMs": 685000
+    },
+    {
+      "id": "szene-48",
+      "startMs": 685000,
+      "heading": "Welche Annotationen kommen zusammen?",
+      "subheading": "Im Gespräch wird ein erweiterter Bestand mit zusätzlichen, manuell markierten Bildern beschrieben.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/review.svg",
+      "endMs": 703633
+    },
+    {
+      "id": "szene-49",
+      "startMs": 703633,
+      "heading": "Qualität über mehrere Klassen",
+      "subheading": "DeepLabV3+ wird im Podcast für seine Ergebnisse bei mehreren Klassen hervorgehoben.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/multiclass.svg",
       "endMs": 724589
     },
     {
-      "id": "vergleich-2",
-      "type": "diagram",
+      "id": "szene-50",
       "startMs": 724589,
-      "heading": "Drei Fragen an den Modellvergleich",
-      "subheading": "Welche Daten helfen bei welcher Aufgabe?",
-      "asset": "assets/approved/waybuddy/vergleich-2.svg",
-      "endMs": 727650
+      "heading": "Wie schnell läuft die Erkennung?",
+      "subheading": "Im besprochenen Versuch war BiSeNet V2 tendenziell schneller.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/speed.svg",
+      "endMs": 736097
     },
     {
-      "id": "vergleich",
+      "id": "szene-51",
+      "startMs": 736097,
+      "heading": "Wann helfen zusätzliche Varianten?",
+      "subheading": "Der Nutzen der Augmentation unterschied sich zwischen den getesteten Modellen.",
       "type": "diagram",
-      "startMs": 727650,
-      "heading": "Drei Fragen an den Modellvergleich",
-      "subheading": "Welche Daten helfen bei welcher Aufgabe?",
-      "asset": "assets/approved/waybuddy/vergleich.svg",
+      "asset": "assets/approved/waybuddy/v2/augmentation.svg",
+      "endMs": 749000
+    },
+    {
+      "id": "szene-52",
+      "startMs": 749000,
+      "heading": "Variation gezielt einsetzen",
+      "subheading": "Die Kombination mehrerer Verfahren brachte im Versuch teils schlechtere Ergebnisse.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/weather.svg",
       "endMs": 770461
     },
     {
-      "id": "prototyp-illustration",
-      "type": "image",
+      "id": "szene-53",
       "startMs": 770461,
-      "endMs": 782425,
-      "asset": "assets/approved/waybuddy/tragekonzept-v1.png",
-      "heading": "Das Tragekonzept",
+      "heading": "WayBuddy im Alltag",
+      "subheading": "Konzept eines am Körper getragenen Smartphones",
+      "type": "image",
+      "illustration": true,
       "motion": "slow-zoom",
-      "illustration": true
+      "asset": "assets/approved/waybuddy/tragekonzept-v1.png",
+      "endMs": 782425
     },
     {
-      "id": "prototyp",
-      "type": "diagram",
+      "id": "szene-54",
       "startMs": 782425,
-      "heading": "Wie WayBuddy Rückmeldung gibt",
-      "subheading": "Funktionsschema des Forschungsprototyps",
-      "asset": "assets/approved/waybuddy/rueckmeldung.svg",
+      "heading": "Die Analyse läuft auf dem Gerät",
+      "subheading": "Die Kamerabilder werden lokal ausgewertet.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/phone-detail.svg",
+      "endMs": 794000
+    },
+    {
+      "id": "szene-55",
+      "startMs": 794000,
+      "heading": "Die Hände bleiben frei",
+      "subheading": "Der Brustgurt hält die Kamera in Gehrichtung.",
+      "type": "image",
+      "illustration": true,
+      "motion": "slow-zoom",
+      "asset": "assets/approved/waybuddy/tragekonzept-v1.png",
+      "endMs": 808000
+    },
+    {
+      "id": "szene-56",
+      "startMs": 808000,
+      "heading": "Was die Kamera erkennen soll",
+      "subheading": "Das mobile Modell unterscheidet Gehweg und Hindernisse im Bild.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/classes.svg",
+      "endMs": 820000
+    },
+    {
+      "id": "szene-57",
+      "startMs": 820000,
+      "heading": "Richtung hören",
+      "subheading": "Der linke oder rechte Kanal übermittelt die Richtung des Korrekturhinweises.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/stereo-detail.svg",
+      "endMs": 832000
+    },
+    {
+      "id": "szene-58",
+      "startMs": 832000,
+      "heading": "Wie dringend ist die Korrektur?",
+      "subheading": "Im Konzept signalisiert die Lautstärke das Ausmaß der Abweichung.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/feedback-detail.svg",
+      "endMs": 846000
+    },
+    {
+      "id": "szene-59",
+      "startMs": 846000,
+      "heading": "Bilder im Trainingsmodus sammeln",
+      "subheading": "Die App kann Bilder und erkannte Masken lokal ablegen.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/local.svg",
+      "endMs": 861000
+    },
+    {
+      "id": "szene-60",
+      "startMs": 861000,
+      "heading": "Eine Szene und ihre Vorhersage",
+      "subheading": "Solche Bildpaare können für die weitere Entwicklung ausgewertet werden.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/labels.svg",
       "endMs": 876337
     },
     {
-      "id": "bedienung",
-      "type": "diagram",
+      "id": "szene-61",
       "startMs": 876337,
-      "heading": "Vom Kamerabild zum hörbaren Signal",
-      "subheading": "Zur Bedienbarkeit gehören auch Screenreader und eine kontrastreiche Oberfläche.",
-      "asset": "assets/approved/waybuddy/reaktion.svg",
-      "endMs": 950660
+      "heading": "Eine Oberfläche für den Screenreader",
+      "subheading": "Sprachausgabe und Kontraste sind Teil des Bedienkonzepts.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/access.svg",
+      "endMs": 891000
     },
     {
-      "id": "ausblick-beginn",
-      "type": "title",
-      "startMs": 950660,
-      "heading": "Was vor einem Alltagseinsatz offen ist",
-      "subheading": "Wie zuverlässig ist die Wegführung? Was passiert bei Fehlern? Wie erleben Menschen die Rückmeldung?",
-      "endMs": 984643,
-      "fadeOutMs": 650
+      "id": "szene-62",
+      "startMs": 891000,
+      "heading": "Wie lange braucht ein Kamerabild?",
+      "subheading": "Die Verarbeitungsgeschwindigkeit hängt vom eingesetzten Modell ab.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/inference.svg",
+      "endMs": 907000
     },
     {
-      "id": "testplanung",
-      "type": "image",
+      "id": "szene-63",
+      "startMs": 907000,
+      "heading": "Vom Kamerabild zum hörbaren Hinweis",
+      "subheading": "Bildverarbeitung und Rückmeldung haben unterschiedliche Taktungen.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/timing.svg",
+      "endMs": 923000
+    },
+    {
+      "id": "szene-64",
+      "startMs": 923000,
+      "heading": "Vom Textbegriff zum Trainingsmaterial",
+      "subheading": "Die Forschungsarbeit verbindet Objektsuche und Maskenerzeugung.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/dino-sam.svg",
+      "endMs": 938000
+    },
+    {
+      "id": "szene-65",
+      "startMs": 938000,
+      "heading": "Vom Datensatz zum Prototyp",
+      "subheading": "Ein spezialisiertes Modell bringt die Erkennung auf das Smartphone.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/phone-detail.svg",
+      "endMs": 951000
+    },
+    {
+      "id": "szene-66",
+      "startMs": 951000,
+      "heading": "Wie robust ist die Wegführung?",
+      "subheading": "Auch bei brauchbaren Masken bleibt die Berechnung eines geeigneten Wegs eine eigene Aufgabe.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/route.svg",
+      "endMs": 969000
+    },
+    {
+      "id": "szene-67",
+      "startMs": 969000,
+      "heading": "Wenn ein Hinweis in die falsche Richtung führt",
+      "subheading": "Die Abzweigung zur Fahrbahn zeigt ein mögliches Fehlerszenario.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/route-risk.svg",
+      "endMs": 984643
+    },
+    {
+      "id": "szene-68",
       "startMs": 984643,
-      "endMs": 997000,
-      "asset": "assets/approved/waybuddy/testplanung-v1.png",
-      "heading": "Ausblick · Geplanter Nutzertest",
+      "heading": "Ein geplanter Test mit Nutzenden",
+      "subheading": "Wie verständlich sind die Hinweise auf einem echten Weg?",
+      "type": "image",
       "illustration": true,
-      "motion": "slow-zoom"
+      "motion": "slow-zoom",
+      "asset": "assets/approved/waybuddy/testplanung-v1.png",
+      "endMs": 1003000
     },
     {
-      "id": "ausblick",
-      "type": "title",
-      "startMs": 997000,
-      "heading": "Was vor einem Alltagseinsatz offen ist",
-      "subheading": "Wie zuverlässig ist die Wegführung? Was passiert bei Fehlern? Wie erleben Menschen die Rückmeldung?",
-      "endMs": 1057123,
-      "fadeOutMs": 650
+      "id": "szene-69",
+      "startMs": 1003000,
+      "heading": "Was weitere Sensoren beitragen könnten",
+      "subheading": "Zusätzliche Tiefeninformation ist eine im Gespräch genannte Forschungsrichtung.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/sensor.svg",
+      "endMs": 1016000
+    },
+    {
+      "id": "szene-70",
+      "startMs": 1016000,
+      "heading": "Mehr Vielfalt in den Daten",
+      "subheading": "Weitere Orte, Jahreszeiten und Wetterbedingungen erweitern die Fragestellung.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/weather.svg",
+      "endMs": 1030000
+    },
+    {
+      "id": "szene-71",
+      "startMs": 1030000,
+      "heading": "Könnte man eine Richtung auch fühlen?",
+      "subheading": "Haptische Signale sind hier ein Ausblick auf mögliche Rückmeldungen.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/pressure.svg",
+      "endMs": 1044000
+    },
+    {
+      "id": "szene-72",
+      "startMs": 1044000,
+      "heading": "Wer kann die Assistenz im Alltag nutzen?",
+      "subheading": "Kosten und Bedienbarkeit entscheiden mit über den Zugang.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/budget.svg",
+      "endMs": 1057123
     }
-  ]
+  ],
+  "burnCaptions": false,
+  "presentation": "editorial"
 }

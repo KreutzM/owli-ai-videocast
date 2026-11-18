@@ -22,4 +22,6 @@ export type VideoManifest = {
   audio?: string | null;
   scenes: Scene[];
   captions?: Caption[];
+  burnCaptions?: boolean;
+  presentation?: "editorial";
 };

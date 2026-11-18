@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 580">
+<rect x="0" y="0" width="1440" height="580" rx="18" fill="#f0e8d9"/>
+<g transform="translate(30 0) scale(1.0)"><path d="M1330 480l-30 -452h-48l-8 151 -410 32 -187 -51 -101 10 268 88 439 -14 1 236Z" fill="#775d45" stroke="none" stroke-width="1" stroke-linejoin="round" stroke-linecap="round"/><circle cx="826" cy="140" r="91" fill="#91a982"/><circle cx="655" cy="122" r="77" fill="#839e76"/><circle cx="531" cy="155" r="49" fill="#9db180"/><path d="M80 486h1260" fill="none" stroke="#233944" stroke-width="8" stroke-linejoin="round" stroke-linecap="round"/><path d="M300 470V225h156" fill="none" stroke="#17776e" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"/><text x="305" y="525" text-anchor="middle" font-family="DejaVu Sans,sans-serif" font-size="32" font-weight="600" fill="#233944">Hindernis oberhalb der Tastfläche</text></g>
+</svg>
