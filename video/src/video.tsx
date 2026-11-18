@@ -1,0 +1,80 @@
+import React from "react";
+import {Audio} from "@remotion/media";
+import {
+  AbsoluteFill, Img, Sequence, interpolate,
+  staticFile, useCurrentFrame, useVideoConfig
+} from "remotion";
+import type {Scene, VideoManifest} from "./types";
+
+const COLORS = {
+  background: "#071728",
+  accent: "#68DCE5",
+  light: "#F5FAFF",
+  muted: "#A5B7C7",
+};
+
+const fullScreen: React.CSSProperties = {
+  background: COLORS.background,
+  color: COLORS.light,
+  fontFamily: "Inter, DejaVu Sans, Arial, sans-serif",
+};
+
+const SceneContent: React.FC<{scene: Scene}> = ({scene}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const opacity = interpolate(frame, [0, 10, 20], [0, 0.8, 1], {extrapolateRight: "clamp"});
+  const scale = scene.motion === "slow-zoom"
+    ? interpolate(frame, [0, Math.max(1, Math.ceil((scene.endMs - scene.startMs) * fps / 1000))], [1, 1.07], {extrapolateRight: "clamp"})
+    : 1;
+
+  return (
+    <AbsoluteFill style={{...fullScreen, justifyContent: "center", alignItems: "center", overflow: "hidden"}}>
+      {scene.type === "image" && scene.asset && (
+        <Img
+          src={staticFile(scene.asset)}
+          style={{position: "absolute", width: "100%", height: "100%", objectFit: "cover", transform: "scale(" + scale + ")", opacity: 0.64}}
+        />
+      )}
+      {scene.type === "diagram" && (
+        <div style={{position: "absolute", inset: 170, border: "2px solid " + COLORS.accent, borderRadius: 40, opacity: 0.22}} />
+      )}
+      <div style={{zIndex: 2, opacity, width: "78%", textAlign: "center", background: "rgba(7,23,40,0.52)", padding: 42, borderRadius: 20}}>
+        <div style={{fontSize: 72, lineHeight: 1.14, fontWeight: 750, letterSpacing: -1.5}}>{scene.heading}</div>
+        {scene.subheading && <div style={{marginTop: 36, fontSize: 38, color: COLORS.accent}}>{scene.subheading}</div>}
+      </div>
+      <div style={{position: "absolute", bottom: 42, left: 72, letterSpacing: 4, fontSize: 24, color: COLORS.muted}}>OWLI-AI</div>
+    </AbsoluteFill>
+  );
+};
+
+export const PodcastVideo: React.FC<VideoManifest> = (props) => {
+  const {fps} = useVideoConfig();
+  const frame = useCurrentFrame();
+  const nowMs = Math.round(frame * 1000 / fps);
+  const caption = props.captions?.find((c) => c.startMs <= nowMs && nowMs < c.endMs);
+
+  return (
+    <AbsoluteFill style={fullScreen}>
+      {props.audio && <Audio src={staticFile(props.audio)} />}
+      {props.scenes.map((scene) => {
+        const from = Math.round(scene.startMs * fps / 1000);
+        const until = Math.round(scene.endMs * fps / 1000);
+        return (
+          <Sequence key={scene.id} from={from} durationInFrames={Math.max(1, until - from)}>
+            <SceneContent scene={scene} />
+          </Sequence>
+        );
+      })}
+      {caption && (
+        <div style={{
+          position: "absolute", bottom: 106, left: 200, width: 1520,
+          textAlign: "center", zIndex: 10, padding: "16px 28px",
+          color: "#FFFFFF", background: "rgba(0,0,0,0.76)",
+          fontSize: 48, lineHeight: 1.35, borderRadius: 16
+        }}>
+          {caption.text}
+        </div>
+      )}
+    </AbsoluteFill>
+  );
+};
