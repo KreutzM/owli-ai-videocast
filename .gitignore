@@ -1,0 +1,38 @@
+# Python
+.venv/
+.venv-whisperx/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+*.egg-info/
+dist/
+build/
+
+# Node / Remotion
+node_modules/
+video/node_modules/
+video/out/
+video/dist/
+video/public/generated/
+*.tsbuildinfo
+
+# Runtime outputs: never push audio, intermediate alignment or videos
+data/*
+!data/.gitkeep
+*.mp4
+*.mov
+*.mkv
+*.srt
+*.wav
+*.mp3
+*.flac
+
+# Environment and tools
+.env
+.env.*
+!.env.example
+.codex/
+.DS_Store
+.idea/
+.vscode/

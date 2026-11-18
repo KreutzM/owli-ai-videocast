@@ -1,0 +1,11 @@
+# Approved illustration binaries are stored via Git LFS (not as regular Git blobs).
+assets/approved/**/*.png filter=lfs diff=lfs merge=lfs -text
+assets/approved/**/*.jpg filter=lfs diff=lfs merge=lfs -text
+assets/approved/**/*.jpeg filter=lfs diff=lfs merge=lfs -text
+assets/approved/**/*.webp filter=lfs diff=lfs merge=lfs -text
+assets/approved/**/*.psd filter=lfs diff=lfs merge=lfs -text
+assets/approved/*.png filter=lfs diff=lfs merge=lfs -text
+assets/approved/*.jpg filter=lfs diff=lfs merge=lfs -text
+assets/approved/*.jpeg filter=lfs diff=lfs merge=lfs -text
+assets/approved/*.webp filter=lfs diff=lfs merge=lfs -text
+assets/approved/*.psd filter=lfs diff=lfs merge=lfs -text

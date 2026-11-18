@@ -1,0 +1,23 @@
+export type Scene = {
+  id: string;
+  type: "title" | "image" | "diagram";
+  startMs: number;
+  endMs: number;
+  heading: string;
+  subheading?: string;
+  asset?: string;
+  motion?: "static" | "slow-zoom" | "pan-left";
+};
+
+export type Caption = {startMs: number; endMs: number; text: string};
+
+export type VideoManifest = {
+  version: 1;
+  id: string;
+  language: string;
+  title: string;
+  durationMs: number;
+  audio?: string | null;
+  scenes: Scene[];
+  captions?: Caption[];
+};

@@ -1,0 +1,103 @@
+"""CLI for validation, staging media and subtitles."""
+
+from __future__ import annotations
+
+import argparse
+import json
+import shutil
+import subprocess
+import sys
+from pathlib import Path
+
+from .validation import ROOT, load_episode, resolve_asset
+
+
+def _srt_time(milliseconds: int) -> str:
+    hours, rest = divmod(milliseconds, 3_600_000)
+    minutes, rest = divmod(rest, 60_000)
+    seconds, ms = divmod(rest, 1000)
+    return f"{hours:02}:{minutes:02}:{seconds:02},{ms:03}"
+
+
+def write_srt(captions: list[dict], output: Path) -> None:
+    output.parent.mkdir(parents=True, exist_ok=True)
+    content = "".join(
+        f"{number}\n{_srt_time(item['startMs'])} --> {_srt_time(item['endMs'])}\n"
+        f"{item['text'].strip()}\n\n"
+        for number, item in enumerate(captions, 1)
+    )
+    output.write_text(content, encoding="utf-8")
+
+
+def prepare(path: Path) -> Path:
+    """Stage assets for Remotion without mutating the tracked storyboard."""
+    data = load_episode(path)
+    slug = data["id"] + "-" + data["language"]
+    public = ROOT / "video" / "public" / "generated" / slug
+    public.mkdir(parents=True, exist_ok=True)
+    staged = json.loads(json.dumps(data))
+
+    if data.get("audio"):
+        src = resolve_asset(data["audio"])
+        dst = public / ("audio" + src.suffix.lower())
+        shutil.copy2(src, dst)
+        staged["audio"] = "generated/" + slug + "/" + dst.name
+
+    for scene in staged["scenes"]:
+        if scene["type"] == "image":
+            src = resolve_asset(scene["asset"])
+            dst = public / (scene["id"] + src.suffix.lower())
+            shutil.copy2(src, dst)
+            scene["asset"] = "generated/" + slug + "/" + dst.name
+
+    manifest = ROOT / "data" / "manifests" / (slug + ".json")
+    manifest.parent.mkdir(parents=True, exist_ok=True)
+    manifest.write_text(json.dumps(staged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
+    write_srt(data.get("captions", []), ROOT / "data" / "captions" / (slug + ".srt"))
+    return manifest
+
+
+def transcribe(audio: Path, language: str, model: str) -> Path:
+    """Call a separately installed WhisperX binary in CPU/INT8 mode."""
+    if not audio.is_file():
+        raise FileNotFoundError(audio)
+    target = ROOT / "data" / "alignment" / (audio.stem + "-" + language)
+    target.mkdir(parents=True, exist_ok=True)
+    cmd = [
+        "whisperx", str(audio.resolve()), "--language", language, "--model", model,
+        "--device", "cpu", "--compute_type", "int8",
+        "--output_format", "json", "--output_dir", str(target),
+        "--batch_size", "2",
+    ]
+    subprocess.run(cmd, check=True)
+    return target / (audio.stem + ".json")
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(prog="owli", description="Owli-AI Videocast tools")
+    commands = parser.add_subparsers(dest="command", required=True)
+    validate_cmd = commands.add_parser("validate", help="Validate an episode JSON")
+    validate_cmd.add_argument("episode", type=Path)
+    prepare_cmd = commands.add_parser("prepare", help="Stage media, captions and render props")
+    prepare_cmd.add_argument("episode", type=Path)
+    transcribe_cmd = commands.add_parser("transcribe", help="Run optional WhisperX on CPU")
+    transcribe_cmd.add_argument("audio", type=Path)
+    transcribe_cmd.add_argument("--language", default="de")
+    transcribe_cmd.add_argument("--model", default="small")
+    arguments = parser.parse_args()
+
+    try:
+        if arguments.command == "validate":
+            episode = load_episode(arguments.episode)
+            print("Valid:", episode["id"], episode["language"])
+        elif arguments.command == "prepare":
+            print("Render props:", prepare(arguments.episode))
+        elif arguments.command == "transcribe":
+            print("WhisperX JSON:", transcribe(arguments.audio, arguments.language, arguments.model))
+    except (ValueError, FileNotFoundError, json.JSONDecodeError, subprocess.CalledProcessError) as exc:
+        print("Error:", exc, file=sys.stderr)
+        raise SystemExit(1) from exc
+
+
+if __name__ == "__main__":
+    main()
