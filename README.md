@@ -26,6 +26,10 @@ npm run typecheck
 npm run dev
 ~~~
 
+**Bei einem Headless-Ubuntu-Server:** Remotion Studio per SSH-Tunnel öffnen (lokal im Terminal: ssh -L 3000:127.0.0.1:3000 USER@SERVER; anschließend http://localhost:3000 im Browser). Studio nicht ungeschützt ins öffentliche Internet stellen.
+
+Optional kannst du die aktuellen offiziellen Remotion-Skills für Codex installieren: npx -y skills@latest add remotion-dev/skills -g -y.
+
 Remotion Studio zeigt die Demokomposition **OwliPodcast**. Das Rendern der vorbereiteten Episode erfolgt im Verzeichnis video:
 
 ~~~bash
