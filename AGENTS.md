@@ -20,7 +20,9 @@
 - TypeScript/React/Remotion for all layouts, motion and MP4 rendering.
 - Pin Remotion and related packages to the same exact release.
 - CPU/INT8 for WhisperX by default. Align corrected transcripts rather than assuming ASR is perfect.
-- Run uv run pytest and npm run typecheck (inside video/) before changes are considered complete.
+- From the repository root, install the locked environments with `uv sync --locked --group dev` and `npm --prefix video ci`.
+- Match CI locally with `uv run --locked pytest`, `uv run --locked ruff check pipeline tests`, and `npm --prefix video run typecheck`.
+- When changing dependencies, update the corresponding lockfile and include it in the same PR.
 - Render a short low-cost test before any full-length render.
 
 ## Visuals and science

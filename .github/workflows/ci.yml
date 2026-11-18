@@ -17,9 +17,9 @@ jobs:
       - uses: astral-sh/setup-uv@v6
         with:
           python-version: "3.12"
-      - run: uv sync --group dev
-      - run: uv run pytest -q
-      - run: uv run ruff check pipeline tests
+      - run: uv sync --locked --group dev
+      - run: uv run --locked pytest -q
+      - run: uv run --locked ruff check pipeline tests
 
   video:
     name: Remotion TypeScript check
@@ -33,5 +33,5 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: "22"
-      - run: npm install --no-audit --no-fund
+      - run: npm ci --no-audit --no-fund
       - run: npm run typecheck

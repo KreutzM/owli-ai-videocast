@@ -17,11 +17,11 @@ Reproduzierbare, wissenschaftlich sorgfältige Videos aus Owli-AI-Podcasts: Whis
 git clone https://github.com/KreutzM/owli-ai-videocast.git
 cd owli-ai-videocast
 git lfs install
-uv sync --group dev
+uv sync --locked --group dev
 uv run owli validate episodes/example/de/episode.json
 uv run owli prepare episodes/example/de/episode.json
 cd video
-npm install
+npm ci
 npm run typecheck
 npm run dev
 ~~~
