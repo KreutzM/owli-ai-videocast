@@ -15,7 +15,7 @@ WhisperX separat installieren, um seine schweren PyTorch-Abhängigkeiten vom sch
 
 ~~~bash
 uv venv .venv-whisperx --python 3.12
-uv pip install --python .venv-whisperx/bin/python --torch-backend cpu whisperx
+uv pip install --python .venv-whisperx/bin/python --torch-backend cpu whisperx==3.8.6
 ~~~
 
 Bei Aufruf der CLI muss das Programm whisperx im PATH liegen, beispielsweise:
@@ -25,6 +25,13 @@ PATH="$PWD/.venv-whisperx/bin:$PATH" uv run owli transcribe data/audio/episode.m
 ~~~
 
 Beim ersten Start werden ASR- und Alignmentmodelle heruntergeladen. Für den Ryzen 5600G ist die CPU/INT8-Verarbeitung bewusst langsam, aber ohne NVIDIA-Karte möglich. Optionales Diarization-Setup nur bei Bedarf.
+
+Auf dem vorbereiteten Arbeitsplatz liegen die Modelle unter data/models/. Für die lokale Transkription aus dem Repository-Stamm:
+
+~~~bash
+export TORCH_HOME="$PWD/data/models/torch"
+PATH="$PWD/.venv-whisperx/bin:$PATH" uv run owli transcribe data/audio/episode.mp3 --language de --model "$PWD/data/models/faster-whisper-small"
+~~~
 
 ## 2. Transkript und wissenschaftliche Freigabe
 
