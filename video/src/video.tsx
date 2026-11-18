@@ -22,13 +22,25 @@ const fullScreen: React.CSSProperties = {
 const SceneContent: React.FC<{scene: Scene}> = ({scene}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
+  const remainingMs = scene.endMs - scene.startMs - frame * 1000 / fps;
+  const fadeOut = scene.fadeOutMs ? Math.max(0, Math.min(1, remainingMs / scene.fadeOutMs)) : 1;
   const opacity = interpolate(frame, [0, 10, 20], [0, 0.8, 1], {extrapolateRight: "clamp"});
   const scale = scene.motion === "slow-zoom"
     ? interpolate(frame, [0, Math.max(1, Math.ceil((scene.endMs - scene.startMs) * fps / 1000))], [1, 1.07], {extrapolateRight: "clamp"})
     : 1;
 
+  if (scene.type === "diagram" && scene.asset) {
+    return (
+      <AbsoluteFill style={{...fullScreen, padding: "70px 120px", opacity: opacity * fadeOut}}>
+        <h1 style={{fontSize: 60, margin: "0 0 15px"}}>{scene.heading}</h1>
+        <Img src={staticFile(scene.asset)} style={{width: "100%", height: 570, objectFit: "contain"}} />
+        <div style={{fontSize: 36, textAlign: "center", color: COLORS.accent}}>{scene.subheading}</div>
+      </AbsoluteFill>
+    );
+  }
+
   return (
-    <AbsoluteFill style={{...fullScreen, justifyContent: "center", alignItems: "center", overflow: "hidden"}}>
+    <AbsoluteFill style={{...fullScreen, opacity: fadeOut, justifyContent: "center", alignItems: "center", overflow: "hidden"}}>
       {scene.type === "image" && scene.asset && (
         <Img
           src={staticFile(scene.asset)}

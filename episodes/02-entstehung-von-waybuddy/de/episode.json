@@ -1,0 +1,144 @@
+{
+  "version": 1,
+  "id": "02-entstehung-von-waybuddy",
+  "language": "de",
+  "title": "Wie WayBuddy entstand",
+  "durationMs": 1057123,
+  "audio": "data/audio/02-entstehung-von-waybuddy.mp3",
+  "alignmentSha256": "94feed10267067bb0e72980eee61836c69e51fece5cd4fc6a4d14267a168475f",
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "title",
+      "startMs": 0,
+      "heading": "Wie WayBuddy entstand",
+      "subheading": "Kann eine Handykamera bei der Orientierung auf Gehwegen helfen?",
+      "endMs": 33776
+    },
+    {
+      "id": "forschung",
+      "type": "title",
+      "startMs": 33776,
+      "heading": "Vom Gehweg zum Forschungsprototyp",
+      "subheading": "Eine Bachelorarbeit zur visuellen Assistenz",
+      "endMs": 94352
+    },
+    {
+      "id": "alltag",
+      "type": "diagram",
+      "startMs": 94352,
+      "heading": "Hindernisse auf dem Gehweg",
+      "subheading": "Hindernisse können in unterschiedlichen Höhen liegen.",
+      "asset": "assets/approved/waybuddy/hindernisse.svg",
+      "endMs": 180420
+    },
+    {
+      "id": "perspektive",
+      "type": "diagram",
+      "startMs": 180420,
+      "heading": "Dieselbe Bordsteinkante, zwei Perspektiven",
+      "subheading": "Die Kameraposition bestimmt, welche Details im Bild sichtbar sind.",
+      "asset": "assets/approved/waybuddy/perspektiven.svg",
+      "endMs": 284582
+    },
+    {
+      "id": "segmente",
+      "type": "diagram",
+      "startMs": 284582,
+      "heading": "Welche Pixel gehören zum Gehweg?",
+      "subheading": "Semantische Segmentierung ordnet jedem Pixel eine Klasse zu.",
+      "asset": "assets/approved/waybuddy/pixel.svg",
+      "endMs": 349477
+    },
+    {
+      "id": "modelle",
+      "type": "diagram",
+      "startMs": 349477,
+      "heading": "Wie entsteht eine Trainingsmaske?",
+      "subheading": "Schema einer Annotation am Beispiel eines Fahrrads",
+      "asset": "assets/approved/waybuddy/objekt.svg",
+      "endMs": 431236
+    },
+    {
+      "id": "rechteck",
+      "type": "diagram",
+      "startMs": 431236,
+      "heading": "Grounding DINO lokalisiert das Fahrrad",
+      "subheading": "Der Suchbegriff „Fahrrad“ führt zu einem umschließenden Rechteck.",
+      "asset": "assets/approved/waybuddy/box.svg",
+      "endMs": 447073
+    },
+    {
+      "id": "maske",
+      "type": "diagram",
+      "startMs": 447073,
+      "heading": "SAM bestimmt die Kontur",
+      "subheading": "Das Rechteck dient als Hinweis für die Objektmaske.",
+      "asset": "assets/approved/waybuddy/maske.svg",
+      "endMs": 532404
+    },
+    {
+      "id": "training",
+      "type": "diagram",
+      "startMs": 532404,
+      "heading": "Vom Trainingsbild zum mobilen Modell",
+      "subheading": "Eine trainierte Erkennung lässt sich auf neue Kamerabilder anwenden.",
+      "asset": "assets/approved/waybuddy/training.svg",
+      "endMs": 597783
+    },
+    {
+      "id": "schnitt",
+      "type": "diagram",
+      "startMs": 597783,
+      "heading": "Wie gut passt die Maske?",
+      "subheading": "Schnittfläche = Fläche, die beide Masken gemeinsam haben",
+      "asset": "assets/approved/waybuddy/schnitt.svg",
+      "endMs": 615883
+    },
+    {
+      "id": "vereinigung",
+      "type": "diagram",
+      "startMs": 615883,
+      "heading": "Intersection over Union",
+      "subheading": "IoU = Schnittfläche / Vereinigungsfläche",
+      "asset": "assets/approved/waybuddy/vereinigung.svg",
+      "endMs": 663817
+    },
+    {
+      "id": "vergleich",
+      "type": "diagram",
+      "startMs": 663817,
+      "heading": "Drei Fragen an den Modellvergleich",
+      "subheading": "Welche Daten helfen bei welcher Aufgabe?",
+      "asset": "assets/approved/waybuddy/vergleich.svg",
+      "endMs": 770461
+    },
+    {
+      "id": "prototyp",
+      "type": "diagram",
+      "startMs": 770461,
+      "heading": "Wie WayBuddy Rückmeldung gibt",
+      "subheading": "Funktionsschema des Forschungsprototyps",
+      "asset": "assets/approved/waybuddy/rueckmeldung.svg",
+      "endMs": 876337
+    },
+    {
+      "id": "bedienung",
+      "type": "diagram",
+      "startMs": 876337,
+      "heading": "Vom Kamerabild zum hörbaren Signal",
+      "subheading": "Zur Bedienbarkeit gehören auch Screenreader und eine kontrastreiche Oberfläche.",
+      "asset": "assets/approved/waybuddy/reaktion.svg",
+      "endMs": 950660
+    },
+    {
+      "id": "ausblick",
+      "type": "title",
+      "startMs": 950660,
+      "heading": "Was vor einem Alltagseinsatz offen ist",
+      "subheading": "Wie zuverlässig ist die Wegführung? Was passiert bei Fehlern? Wie erleben Menschen die Rückmeldung?",
+      "endMs": 1057123,
+      "fadeOutMs": 650
+    }
+  ]
+}
