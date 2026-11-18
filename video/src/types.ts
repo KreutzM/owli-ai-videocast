@@ -6,6 +6,7 @@ export type Scene = {
   heading: string;
   subheading?: string;
   asset?: string;
+  illustration?: boolean;
   fadeOutMs?: number;
   motion?: "static" | "slow-zoom" | "pan-left";
 };

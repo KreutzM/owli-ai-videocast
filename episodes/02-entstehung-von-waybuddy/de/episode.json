@@ -8,9 +8,19 @@
   "alignmentSha256": "94feed10267067bb0e72980eee61836c69e51fece5cd4fc6a4d14267a168475f",
   "scenes": [
     {
+      "id": "baustelle",
+      "type": "image",
+      "startMs": 0,
+      "endMs": 10298,
+      "asset": "assets/approved/waybuddy/baustelle-v1.png",
+      "heading": "Wie WayBuddy entstand",
+      "illustration": true,
+      "motion": "slow-zoom"
+    },
+    {
       "id": "intro",
       "type": "title",
-      "startMs": 0,
+      "startMs": 10298,
       "heading": "Wie WayBuddy entstand",
       "subheading": "Kann eine Handykamera bei der Orientierung auf Gehwegen helfen?",
       "endMs": 33776
@@ -24,27 +34,74 @@
       "endMs": 94352
     },
     {
+      "id": "alltag-illustration",
+      "type": "image",
+      "startMs": 94352,
+      "endMs": 104352,
+      "asset": "assets/approved/waybuddy/gehweg-v1.png",
+      "heading": "Hindernisse im Alltag",
+      "motion": "slow-zoom",
+      "illustration": true
+    },
+    {
       "id": "alltag",
       "type": "diagram",
-      "startMs": 94352,
+      "startMs": 104352,
       "heading": "Hindernisse auf dem Gehweg",
       "subheading": "Hindernisse können in unterschiedlichen Höhen liegen.",
       "asset": "assets/approved/waybuddy/hindernisse.svg",
       "endMs": 180420
     },
     {
+      "id": "blickwinkel",
+      "type": "image",
+      "startMs": 180420,
+      "endMs": 193000,
+      "asset": "assets/approved/waybuddy/blickwinkel-v1.png",
+      "heading": "Fahrbahn und Gehweg",
+      "illustration": true,
+      "motion": "slow-zoom"
+    },
+    {
       "id": "perspektive",
       "type": "diagram",
-      "startMs": 180420,
+      "startMs": 193000,
       "heading": "Dieselbe Bordsteinkante, zwei Perspektiven",
       "subheading": "Die Kameraposition bestimmt, welche Details im Bild sichtbar sind.",
       "asset": "assets/approved/waybuddy/perspektiven.svg",
       "endMs": 284582
     },
     {
-      "id": "segmente",
+      "id": "pixel-0",
       "type": "diagram",
       "startMs": 284582,
+      "heading": "Welche Pixel gehören zum Gehweg?",
+      "subheading": "Semantische Segmentierung ordnet jedem Pixel eine Klasse zu.",
+      "asset": "assets/approved/waybuddy/pixel-0.svg",
+      "endMs": 318281
+    },
+    {
+      "id": "pixel-1",
+      "type": "diagram",
+      "startMs": 318281,
+      "heading": "Welche Pixel gehören zum Gehweg?",
+      "subheading": "Semantische Segmentierung ordnet jedem Pixel eine Klasse zu.",
+      "asset": "assets/approved/waybuddy/pixel-1.svg",
+      "endMs": 320000
+    },
+    {
+      "id": "pixel-2",
+      "type": "diagram",
+      "startMs": 320000,
+      "heading": "Welche Pixel gehören zum Gehweg?",
+      "subheading": "Semantische Segmentierung ordnet jedem Pixel eine Klasse zu.",
+      "asset": "assets/approved/waybuddy/pixel-2.svg",
+      "endMs": 323500
+    },
+    {
+      "id": "segmente",
+      "type": "diagram",
+      "startMs": 323500,
       "heading": "Welche Pixel gehören zum Gehweg?",
       "subheading": "Semantische Segmentierung ordnet jedem Pixel eine Klasse zu.",
       "asset": "assets/approved/waybuddy/pixel.svg",
@@ -105,18 +162,46 @@
       "endMs": 663817
     },
     {
-      "id": "vergleich",
+      "id": "vergleich-1",
       "type": "diagram",
       "startMs": 663817,
+      "heading": "Drei Fragen an den Modellvergleich",
+      "subheading": "Welche Daten helfen bei welcher Aufgabe?",
+      "asset": "assets/approved/waybuddy/vergleich-1.svg",
+      "endMs": 724589
+    },
+    {
+      "id": "vergleich-2",
+      "type": "diagram",
+      "startMs": 724589,
+      "heading": "Drei Fragen an den Modellvergleich",
+      "subheading": "Welche Daten helfen bei welcher Aufgabe?",
+      "asset": "assets/approved/waybuddy/vergleich-2.svg",
+      "endMs": 727650
+    },
+    {
+      "id": "vergleich",
+      "type": "diagram",
+      "startMs": 727650,
       "heading": "Drei Fragen an den Modellvergleich",
       "subheading": "Welche Daten helfen bei welcher Aufgabe?",
       "asset": "assets/approved/waybuddy/vergleich.svg",
       "endMs": 770461
     },
     {
+      "id": "prototyp-illustration",
+      "type": "image",
+      "startMs": 770461,
+      "endMs": 782425,
+      "asset": "assets/approved/waybuddy/tragekonzept-v1.png",
+      "heading": "Das Tragekonzept",
+      "motion": "slow-zoom",
+      "illustration": true
+    },
+    {
       "id": "prototyp",
       "type": "diagram",
-      "startMs": 770461,
+      "startMs": 782425,
       "heading": "Wie WayBuddy Rückmeldung gibt",
       "subheading": "Funktionsschema des Forschungsprototyps",
       "asset": "assets/approved/waybuddy/rueckmeldung.svg",
@@ -132,9 +217,28 @@
       "endMs": 950660
     },
     {
-      "id": "ausblick",
+      "id": "ausblick-beginn",
       "type": "title",
       "startMs": 950660,
+      "heading": "Was vor einem Alltagseinsatz offen ist",
+      "subheading": "Wie zuverlässig ist die Wegführung? Was passiert bei Fehlern? Wie erleben Menschen die Rückmeldung?",
+      "endMs": 984643,
+      "fadeOutMs": 650
+    },
+    {
+      "id": "testplanung",
+      "type": "image",
+      "startMs": 984643,
+      "endMs": 997000,
+      "asset": "assets/approved/waybuddy/testplanung-v1.png",
+      "heading": "Ausblick · Geplanter Nutzertest",
+      "illustration": true,
+      "motion": "slow-zoom"
+    },
+    {
+      "id": "ausblick",
+      "type": "title",
+      "startMs": 997000,
       "heading": "Was vor einem Alltagseinsatz offen ist",
       "subheading": "Wie zuverlässig ist die Wegführung? Was passiert bei Fehlern? Wie erleben Menschen die Rückmeldung?",
       "endMs": 1057123,

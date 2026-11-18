@@ -29,6 +29,17 @@ const SceneContent: React.FC<{scene: Scene}> = ({scene}) => {
     ? interpolate(frame, [0, Math.max(1, Math.ceil((scene.endMs - scene.startMs) * fps / 1000))], [1, 1.07], {extrapolateRight: "clamp"})
     : 1;
 
+  if (scene.type === "image" && scene.illustration && scene.asset) {
+    return (
+      <AbsoluteFill style={{...fullScreen, overflow: "hidden", opacity: opacity * fadeOut}}>
+        <Img src={staticFile(scene.asset)} style={{width: "100%", height: "100%", objectFit: "cover", transform: `scale(${scale})`}} />
+        <div style={{position: "absolute", top: 42, left: 56, background: "#071728eb", color: "#fff", padding: "12px 20px", fontSize: 32}}>
+          {scene.heading} · KI-Illustration
+        </div>
+      </AbsoluteFill>
+    );
+  }
+
   if (scene.type === "diagram" && scene.asset) {
     return (
       <AbsoluteFill style={{...fullScreen, padding: "70px 120px", opacity: opacity * fadeOut}}>

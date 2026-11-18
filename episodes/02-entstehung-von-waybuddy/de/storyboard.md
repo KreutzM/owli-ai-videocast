@@ -23,6 +23,12 @@ Die Diagramme sind redaktionell erstellte SVG-Schemata auf Basis der freigegeben
 
 Audioquelle: KreutzM/owli-ai-landing, public/podcasts/de/02-entstehung-von-waybuddy.mp3, Git-Blob 9c004ffd85e7c71f34730367a99557c2646f8b58.
 
+## Freigegebene Illustrationen und Einblendungen
+
+Die fünf KI-Illustrationen führen in die Baustellenszene, die Hindernisse im Alltag, den Perspektivwechsel, das Tragekonzept und die Planung eines möglichen Nutzertests ein. Die letzte Illustration setzt bei 16:24,643 mit der Frage nach den nächsten Schritten ein. Die Kennzeichnung erscheint im Bild. Prompt und Bildfreigabe stehen im bildprotokoll.md.
+
+Das Pixelraster zeigt die Klassen schrittweise. Beim Modellvergleich kommen die Themen Laufzeit und Trainingsdaten bei ihren Stichworten hinzu.
+
 ## Vorschau prüfen
 
 Im Repository-Stamm das freigegebene Episodenmanifest vorbereiten:
