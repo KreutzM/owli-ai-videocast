@@ -25,9 +25,13 @@ def load_episode(path: Path) -> dict:
         if scene["id"] in seen:
             raise ValueError("Duplicate scene id: " + scene["id"])
         seen.add(scene["id"])
+        if scene["endMs"] <= scene["startMs"]:
+            raise ValueError("Scene has non-positive duration: " + scene["id"])
         if scene["endMs"] > duration:
             raise ValueError("Scene exceeds episode duration: " + scene["id"])
     for caption in data.get("captions", []):
+        if caption["endMs"] <= caption["startMs"]:
+            raise ValueError("Caption has non-positive duration")
         if caption["endMs"] > duration:
             raise ValueError("Caption exceeds episode duration")
     return data
