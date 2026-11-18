@@ -34,7 +34,7 @@ def test_srt_format(tmp_path):
 
 def test_negative_scene_duration_is_invalid(tmp_path):
     episode = load_episode(ROOT / "episodes/example/de/episode.json")
-    episode["scenes"][0]["endMs"] = episode["scenes"][0]["startMs"]
+    episode["scenes"][1]["endMs"] = episode["scenes"][1]["startMs"]
     path = tmp_path / "invalid-scene.json"
     path.write_text(json.dumps(episode), encoding="utf-8")
     with pytest.raises(ValueError, match="non-positive"):
