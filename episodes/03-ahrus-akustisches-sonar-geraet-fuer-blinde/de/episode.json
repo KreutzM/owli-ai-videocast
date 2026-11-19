@@ -2014,8 +2014,8 @@
       "type": "diagram",
       "startMs": 343341,
       "heading": "Die individuelle Filterwirkung des Außenohrs",
-      "subheading": "Head-Related Transfer Function (HRTF)",
-      "asset": "assets/approved/ahrus/Hören.svg",
+      "subheading": "Schematische Filterkurven · Head-Related Transfer Function (HRTF)",
+      "asset": "assets/approved/ahrus/ohrfilter.svg",
       "endMs": 367325
     },
     {
@@ -2195,8 +2195,8 @@
       "type": "diagram",
       "startMs": 686852,
       "heading": "Ein Synthesizer für unterschiedliche Signale",
-      "subheading": "",
-      "asset": "assets/approved/ahrus/Chirp.svg",
+      "subheading": "Signalformen über die Zeit · schematisch",
+      "asset": "assets/approved/ahrus/signale.svg",
       "endMs": 716972
     },
     {
@@ -2421,8 +2421,8 @@
       "type": "diagram",
       "startMs": 1111204,
       "heading": "Breite und Oberflächengrenzen",
-      "subheading": "",
-      "asset": "assets/approved/ahrus/Studie.svg",
+      "subheading": "Erste Evaluation · Breite schätzen und Oberflächen unterscheiden",
+      "asset": "assets/approved/ahrus/Gruppe.svg",
       "endMs": 1115506
     },
     {
@@ -2574,8 +2574,8 @@
       "type": "diagram",
       "startMs": 1372068,
       "heading": "Ergänzung zum Langstock",
-      "subheading": "",
-      "asset": "assets/approved/ahrus/Tragen.svg",
+      "subheading": "Zwei Erkundungsbereiche · schematische Seitenansicht",
+      "asset": "assets/approved/ahrus/langstock.svg",
       "endMs": 1387848
     },
     {
