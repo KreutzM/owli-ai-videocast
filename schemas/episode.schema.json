@@ -92,6 +92,13 @@
               "slow-zoom",
               "pan-left"
             ]
+          },
+          "fadeOutMs": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "illustration": {
+            "type": "boolean"
           }
         },
         "allOf": [
@@ -148,6 +155,30 @@
           }
         }
       }
+    },
+    "alignmentSha256": {
+      "type": "string",
+      "pattern": "^[0-9a-f]{64}$",
+      "description": "Digest of reviewed data/alignment/{id}-{language}/{id}.json used to build captions."
+    },
+    "burnCaptions": {
+      "type": "boolean",
+      "default": true
+    },
+    "presentation": {
+      "enum": [
+        "editorial"
+      ]
     }
-  }
+  },
+  "allOf": [
+    {
+      "not": {
+        "required": [
+          "alignmentSha256",
+          "captions"
+        ]
+      }
+    }
+  ]
 }

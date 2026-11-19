@@ -3,13 +3,14 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import shutil
 import subprocess
 import sys
 from pathlib import Path
 
-from .alignment import align, audio_duration, group_captions
+from .alignment import align, audio_duration, group_captions, words_from_segments
 from .validation import ROOT, load_episode, resolve_asset
 
 
@@ -38,6 +39,22 @@ def prepare(path: Path) -> Path:
     public.mkdir(parents=True, exist_ok=True)
     staged = json.loads(json.dumps(data))
 
+    if "alignmentSha256" in staged:
+        alignment = ROOT / "data/alignment" / slug / (data["id"] + ".json")
+        raw = alignment.read_bytes()
+        if hashlib.sha256(raw).hexdigest() != staged.pop("alignmentSha256"):
+            raise ValueError("Alignment differs from reviewed transcript: " + str(alignment))
+        segments = json.loads(raw)["segments"]
+        captions = []
+        for segment in segments:
+            words = words_from_segments([segment], [segment], data["durationMs"])
+            if captions and words and words[0]["startMs"] < captions[-1]["endMs"]:
+                raise ValueError("Overlapping caption segments in reviewed alignment")
+            captions.extend(group_captions(words))
+        if not captions:
+            raise ValueError("Reviewed alignment contains no captions")
+        staged["captions"] = captions
+
     if data.get("audio"):
         src = resolve_asset(data["audio"])
         measured = audio_duration(src)
@@ -48,7 +65,7 @@ def prepare(path: Path) -> Path:
         staged["audio"] = "generated/" + slug + "/" + dst.name
 
     for scene in staged["scenes"]:
-        if scene["type"] == "image":
+        if scene["type"] in {"image", "diagram"} and scene.get("asset"):
             src = resolve_asset(scene["asset"])
             dst = public / (scene["id"] + src.suffix.lower())
             shutil.copy2(src, dst)
@@ -57,7 +74,7 @@ def prepare(path: Path) -> Path:
     manifest = ROOT / "data" / "manifests" / (slug + ".json")
     manifest.parent.mkdir(parents=True, exist_ok=True)
     manifest.write_text(json.dumps(staged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    write_srt(data.get("captions", []), ROOT / "data" / "captions" / (slug + ".srt"))
+    write_srt(staged.get("captions", []), ROOT / "data" / "captions" / (slug + ".srt"))
     return manifest
 
 
