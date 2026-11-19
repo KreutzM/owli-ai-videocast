@@ -52,6 +52,8 @@ Die Befehle erzeugen corrected.words.json mit ganzzahligen Millisekunden, correc
 
 Neue Episode durch Kopie von episodes/example/de/episode.json anlegen, id und Sprachkürzel festlegen, durationMs aus der Audiodauer bestimmen und Szenen definieren. Alle Zeitmarken in Millisekunden. Kein Szenenende nach durationMs. Optional captions als Abschnitte hinzufügen. Wissenschaftlich präzise Diagramme als echte Remotion-Komponenten vorsehen.
 
+Weitere Bildfassungen derselben Episode liegen unter `episodes/<id>/<sprache>/varianten/<variant>/`. Ihr Manifest ergänzt das Feld `variant`, etwa `zweitfassung`. Die Fassungen teilen sich die Audioquelle und das geprüfte Alignment. Für Varianten verwendet `owli prepare` den Namen `<id>-<sprache>.<variant>` für Render-Manifest, SRT und Medienordner. Die Erstfassung verwendet weiterhin `<id>-<sprache>`. Beim Rendern jeder Fassung einen eigenen MP4-Ausgabepfad angeben.
+
 ## 4. Bildfreigabe und SRT
 
 Bildgenerierung durch Codex nach Freigabe des Storyboards. Bilder und ihre Herkunft prüfen, freigegebene Dateien nach assets/approved/ legen; korrekte Szene.asset-Pfade in JSON angeben. Git LFS verwaltet diese Bilddateien. Untertitel im JSON als captions übernehmen. owli prepare schreibt eine SRT nach data/captions/.

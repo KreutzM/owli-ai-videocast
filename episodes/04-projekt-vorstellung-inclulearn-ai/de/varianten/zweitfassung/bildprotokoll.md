@@ -1,6 +1,6 @@
 # Bildprotokoll zur Zweitfassung
 
-**Storyboard und Motive am 19.11.2026 freigegeben.** Alle 43 Einstellungen sind neu für diese Fassung gezeichnete SVG-Tafeln. Die Quelldateien in [assets/approved/inclulearn-zweitfassung](../../../assets/approved/inclulearn-zweitfassung/) enthalten die sichtbaren Texte, Formen und Verbindungen. Im [Storyboard](storyboard.md) ist jede Tafel mit ihrem Einsatz im Originalton verknüpft. Die Grafiken entstanden als Vektorcode ohne Bildgenerator oder externe Bildvorlagen.
+**Storyboard und Motive am 19.11.2026 freigegeben.** Alle 43 Einstellungen sind neu für diese Fassung gezeichnete SVG-Tafeln. Die Quelldateien in [assets/approved/inclulearn-zweitfassung](../../../../../assets/approved/inclulearn-zweitfassung/) enthalten die sichtbaren Texte, Formen und Verbindungen. Im [Storyboard](storyboard.md) ist jede Tafel mit ihrem Einsatz im Originalton verknüpft. Die Grafiken entstanden als Vektorcode ohne Bildgenerator oder externe Bildvorlagen.
 
 R1 mit 100 Ω zwischen A und B ist ein redaktionelles Lehrbeispiel. Die Reliefskizze veranschaulicht eine Ausgabeform. Ihre taktile Nutzbarkeit müsste an einem realen Modell geprüft werden. Beim Schwingkreis zeigt das Bild ausdrücklich einen Ausschnitt mit R und L. Der Kondensator wird im Begleittext genannt.
 
@@ -35,6 +35,7 @@ Im ersten Testbild berührten zugeschaltete Untertitel die Bildunterschrift. Die
 | Lokale Datei | SHA-256 |
 |---|---|
 | `data/renders/inclulearn-zweitfassung/IncluLearn-AI.mp4` | `27e723389a265c92784cc861cf04c146eb68e2e6bdcf73978e5f90e33321371d` |
+| `data/renders/inclulearn-zweitfassung/IncluLearn-AI-ohne-Untertitel.mp4` | `de3d79bd73b95cde6595e9fc5577fa04021ecd985d605181fbd109ec102b3fa4` |
 | `data/renders/inclulearn-zweitfassung/IncluLearn-AI.de.srt` | `13e59fbf219a8955cc00c78b0c08b39af22cd5da6482c6a55cf411e94343ddd9` |
 
 Die MP4 enthält 30.478 Frames bei 1920 × 1080 und 30 fps (H.264). Der Originalton liegt als durchgehende AAC-Spur vor. Die Bildlaufzeit beträgt 16:55,933. Sie liegt durch die Rundung auf volle Frames 5 ms über der Laufzeit des Manifests.
