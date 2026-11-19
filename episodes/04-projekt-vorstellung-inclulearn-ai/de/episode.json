@@ -7,6 +7,7 @@
   "audio": "data/audio/04-projekt-vorstellung-inclulearn-ai.mp3",
   "alignmentSha256": "4385ca1f03649d492f788ff0a02ec9ef57d7e088c54332fee644d3876b478293",
   "burnCaptions": false,
+  "reserveSubtitleSpace": true,
   "presentation": "editorial",
   "scenes": [
     {
