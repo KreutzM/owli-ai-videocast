@@ -2,6 +2,8 @@
 
 [Zeitcodiertes Storyboard](storyboard.md). Die Vorschaubilder zeigen Originalmaterial, eine KI-Illustration und eigene Vektorentwürfe für Remotion. Die finale Gestaltung verwendet ruhige Überblendungen, kontrastreiche Direktbeschriftungen und kurze Quellenzeilen.
 
+Die Motive und das Storyboard im Stand 9d16435 wurden am 19. November 2026 im Chat freigegeben. Für den Vorschauton gilt die Transkriptfreigabe zum Stand 3921742.
+
 ## Alltagsszene
 
 ![Offener Durchgang links, nahe Wand rechts](motive/Flur.jpg)
@@ -111,3 +113,9 @@ Redaktionelle Eigenzeichnungen nach den Abschnitten 3–8 der Publikation. Die S
 ### Studie
 
 ![Studie](motive/Studie.svg)
+
+## Bearbeitungen für die Vorschau
+
+Aus Abb. 3 wurde die Gesamtansicht ohne die im Quellbild mitgeführte Papierlegende ausgeschnitten. Im separaten Detail ist das runde Array mit einer elliptischen Maske freigestellt. Die Beschriftungen stehen außerhalb des Bildes. Die Flurszene nutzt das freigegebene Original in voller Auflösung mit sichtbarer KI-Kennzeichnung.
+
+Die Studiengrafiken wurden in SVG gesetzt. Die Ergebniszeile und die Personenmarkierungen erscheinen erst beim gesprochenen Ergebnis. Der hohle vierte Kreis bei der Entfernungseinordnung kennzeichnet die Person, der die Aufgabe Schwierigkeiten bereitete.

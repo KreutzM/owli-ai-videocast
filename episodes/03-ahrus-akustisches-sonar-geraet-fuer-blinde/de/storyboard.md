@@ -1,6 +1,6 @@
 # AHRUS – Storyboard zur Bildfreigabe
 
-Text und Timing wurden im Chat freigegeben (Transkriptstand 3921742). Die Bildfreigabe steht aus. Die Intervalle schließen lückenlos aneinander an. Stichwörter innerhalb eines Abschnitts lösen die beschriebenen Detailwechsel aus.
+Text und Timing wurden im Chat freigegeben (Transkriptstand 3921742). Die Bildfreigabe für den Stand 9d16435 wurde im Chat erteilt. Die Intervalle schließen lückenlos aneinander an. Stichwörter innerhalb eines Abschnitts lösen die beschriebenen Detailwechsel aus.
 
 [Motivgalerie mit Quellen und Bearbeitungen](bildprotokoll.md)
 
