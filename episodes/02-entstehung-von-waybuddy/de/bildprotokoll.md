@@ -1,6 +1,6 @@
 # Bildentwürfe für die WayBuddy-Folge
 
-Alle fünf Illustrationen sind für die Folge freigegeben. Die Entwürfe entstanden mit der integrierten Codex-Bildgenerierung am 18.11.2026. Bei Verwendung im Video „KI-Illustration“ einblenden.
+Alle sechs Illustrationen sind für die Folge freigegeben. Die Entwürfe entstanden mit der integrierten Codex-Bildgenerierung am 18.11.2026. Bei Verwendung im Video „KI-Illustration“ einblenden.
 
 ## Hindernisse im Alltag · 01:34,352
 
@@ -34,8 +34,9 @@ Freigegebene KI-Illustration aus der integrierten Codex-Bildgenerierung, 18.11.2
 Freigegebene KI-Illustration aus der integrierten Codex-Bildgenerierung, 18.11.2026. Quelle ist der entsprechende Abschnitt der deutschen Folge. Datei `assets/approved/waybuddy/testplanung-v1.png`.
 
 > Single wide 16:9 German science podcast editorial illustration. Calm hand-painted gouache on matte paper, simplified believable shapes. Muted teal, midnight navy, ochre, warm ivory, soft overcast daylight. Bottom quarter visually quiet for subtitles. No text, logos, typography, watermark, data graphics or interface. A respectful conceptual scene of planning a FUTURE accessibility user study, indoors. A blind adult participant with folded white cane at their side and a woman researcher sit together as peers, discussing a possible test route on a simple tactile street map at a table. No testing devices, measurements, writing, charts, medical costumes, or branding. Quiet composition; hands plausible and relaxed.
-## Zusätzlicher Bildentwurf · Blindenführhund
 
-Fotorealistische KI-Illustration aus der integrierten Codex-Bildgenerierung am 19.11.2026. Quelle ist die Passage der deutschen Aufnahme von 02:15,192 bis 02:33,836. Der Entwurf zeigt das Gespann mit erkennbarem Führgeschirr. Status: zur Sichtfreigabe vorgelegt. Lokale Datei `data/image-review/waybuddy/fuehrhund-v1.png`. Die lokale Schnittvorschau enthält die Bildwechsel vor und nach der Passage.
+## Freigegebene Illustration · Blindenführhund
+
+Fotorealistische KI-Illustration aus der integrierten Codex-Bildgenerierung am 19.11.2026. Quelle ist die Passage der deutschen Aufnahme von 02:15,192 bis 02:33,836. Der Entwurf zeigt das Gespann mit erkennbarem Führgeschirr. Am 19.11.2026 für die Folge freigegeben. Datei `assets/approved/waybuddy/fuehrhund-v1.png`. Die lokale Schnittvorschau enthält die Bildwechsel vor und nach der Passage.
 
 > Photorealistic editorial photograph, wide horizontal 16:9, eye-level three-quarter side view in soft daylight on a quiet German city sidewalk. Focus on a fully visible working yellow Labrador guide dog walking calmly half a pace ahead on the adult blind handler's left side. Clearly legible proper guide harness around shoulders and chest, rigid U-shaped guide handle runs from harness back into handler's relaxed left hand. Natural proportions, correct paws and hand, pedestrian and dog walking together in the same direction, open sidewalk, normal clothing. No bicycle, branding, lettering, costume, invented technology or traffic drama. Dog and harness unobscured center frame, leave lower edge quiet for video title. Respectful, candid visual tone. Fictional scene.

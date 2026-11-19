@@ -1,8 +1,8 @@
-# Wie WayBuddy entstand · Storyboard der zweiten Fassung
+# Wie WayBuddy entstand · Storyboard der dritten Fassung
 
 17:37 Minuten · Deutsche Originalaufnahme · Bildschirmgrafiken und Illustrationen, separate Untertiteldatei.
 
-Die Erzählung folgt einer Gehwegfläche vom Kamerabild über die Maske bis zur akustischen Rückmeldung. Die fünf freigegebenen KI-Illustrationen verorten die Technik im Alltag. Farbflächen und Schraffuren in den gezeichneten Schemata erklären die Schritte. Alle Zeitpunkte beziehen sich auf das Originalaudio.
+Die Erzählung folgt einer Gehwegfläche vom Kamerabild über die Maske bis zur akustischen Rückmeldung. Die sechs freigegebenen KI-Illustrationen verorten die Technik im Alltag. Farbflächen und Schraffuren in den gezeichneten Schemata erklären die Schritte. Alle Zeitpunkte beziehen sich auf das Originalaudio.
 
 | Beginn | Einstellung | Aussage |
 |---|---|---|
@@ -10,13 +10,13 @@ Die Erzählung folgt einer Gehwegfläche vom Kamerabild über die Maske bis zur 
 | 00:18,184 | Wo verläuft der Gehweg? | Eine Assistenz für Fußwege braucht den Blick auf den Boden, den Bordstein und den Raum davor. |
 | 00:33,776 | Eine Forschungsfrage aus dem Alltag | Wie lassen sich Trainingsdaten für die visuelle Assistenz gewinnen? |
 | 00:52,100 | Vom Straßenbild zur beschrifteten Fläche | Das Modell soll im Kamerabild erkennen, welche Bereiche zum Gehweg gehören. |
-| 01:09,500 | Von der Forschung zum Smartphone | Das Tragekonzept des Prototyps |
+| 01:09,500 | Welche Bilder braucht die Assistenz? | Der Blick aus Fußgängerhöhe zeigt, welche Details für die Orientierung wichtig sind. |
 | 01:22,800 | Was die Kamera lernen muss | Der spätere Einsatz bestimmt, welche Bilder im Training gebraucht werden. |
 | 01:34,352 | Ein Gehweg kann sich verändern | Abgestellte Gegenstände und tief hängende Äste |
 | 01:50,000 | Was der Langstock ertastet | An der Spitze wird ein Höhenwechsel unmittelbar spürbar. |
 | 02:04,000 | Hindernisse in Kopfhöhe | Ein Ast kann über einer gut begehbaren Bodenfläche liegen. |
-| 02:18,000 | Orientierung im Alltag | Auch ein Führhund kann bei der Orientierung unterstützen. Ausbildung und Zugang spielen eine Rolle. |
-| 02:35,000 | Die Umgebung erfassen | Die Arbeit untersucht, welche Information eine Kamera liefern kann. |
+| 02:15,192 | Unterwegs mit einem Blindenführhund | Orientierung im Alltag |
+| 02:33,836 | Die Umgebung erfassen | Die Arbeit untersucht, welche Information eine Kamera liefern kann. |
 | 02:50,000 | Was ein Assistenzsystem zum Lernen braucht | Mit jedem Trainingsbild wird eine Zuordnung zwischen Bildinhalt und Klasse benötigt. |
 | 03:03,000 | Wer sieht welche Details? | Fahrbahn und Fußweg aus unterschiedlichen Blickwinkeln |
 | 03:21,000 | Was vom Fahrzeug aus leicht untergeht | Ein kleines Hindernis am Rand kann für den Fußweg entscheidend sein. |
@@ -25,6 +25,7 @@ Die Erzählung folgt einer Gehwegfläche vom Kamerabild über die Maske bis zur 
 | 04:13,000 | Aufnahmen aus Fußgängerhöhe | Ein spezialisierter Datensatz zeigt die Umgebung aus dem späteren Blickwinkel. |
 | 04:27,000 | Ein Gehweg bei anderem Wetter | Trainingsbilder müssen Unterschiede in Licht, Sicht und Umgebung abdecken. |
 | 04:42,000 | Wie kommen die Klassen ins Bild? | Von Hand jede Fläche zu markieren kostet Zeit. |
+| 04:53,363 | Vom Straßenbild zum Maskenvorschlag | Die Trainingsbilder sollen weitgehend automatisch beschriftet werden. |
 | 04:59,000 | Vom Bild zur Karte | Dieselbe Straßenszene bleibt für die nächsten Schritte im Bild. |
 | 05:11,937 | Vom Bild zur Karte | Ein Raster macht die Ebene einzelner Pixel sichtbar. |
 | 05:18,281 | Vom Bild zur Karte | Die Schraffur markiert zusammenhängende Gehwegpixel. |
@@ -52,8 +53,8 @@ Die Erzählung folgt einer Gehwegfläche vom Kamerabild über die Maske bis zur 
 | 10:25,979 | Aus einem Bild werden Varianten | Dieselbe Szene ist zweimal zu sehen. Rechts wurde nur die Helligkeit verändert. |
 | 10:45,703 | Synthetische Trainingsbilder | Eine Bildszene lässt sich gezielt für bestimmte Bedingungen entwerfen. |
 | 10:55,711 | Seltene Bedingungen ergänzen | Am gleichen Straßenabschnitt lässt sich der Einfluss von Wetter erklären. |
-| 11:05,000 | Automatisch erzeugte Masken im Vergleich | Die Arbeit vergleicht Trainingsbestände mit unterschiedlich erstellten Annotationen. |
-| 11:25,000 | Welche Annotationen kommen zusammen? | Im Gespräch wird ein erweiterter Bestand mit zusätzlichen, manuell markierten Bildern beschrieben. |
+| 11:05,000 | Zwei Trainingsbestände im Vergleich | Im berichteten Versuch erzielten Modelle mit beiden Beständen ähnlich gute Ergebnisse. |
+| 11:25,540 | Was der erweiterte Bestand enthält | Zusätzlich fließen manuelle Annotationen und Beispiele aus dem Sidewalk Semantic Dataset ein. |
 | 11:43,633 | Qualität über mehrere Klassen | DeepLabV3+ wird im Podcast für seine Ergebnisse bei mehreren Klassen hervorgehoben. |
 | 12:04,589 | Wie schnell läuft die Erkennung? | Im besprochenen Versuch war BiSeNet V2 tendenziell schneller. |
 | 12:16,097 | Wann helfen zusätzliche Varianten? | Der Nutzen der Augmentation unterschied sich zwischen den getesteten Modellen. |
@@ -74,8 +75,9 @@ Die Erzählung folgt einer Gehwegfläche vom Kamerabild über die Maske bis zur 
 | 15:51,000 | Wie robust ist die Wegführung? | Auch bei brauchbaren Masken bleibt die Berechnung eines geeigneten Wegs eine eigene Aufgabe. |
 | 16:09,000 | Wenn ein Hinweis in die falsche Richtung führt | Die Abzweigung zur Fahrbahn zeigt ein mögliches Fehlerszenario. |
 | 16:24,643 | Ein geplanter Test mit Nutzenden | Wie verständlich sind die Hinweise auf einem echten Weg? |
-| 16:43,000 | Was weitere Sensoren beitragen könnten | Zusätzliche Tiefeninformation ist eine im Gespräch genannte Forschungsrichtung. |
-| 16:56,000 | Mehr Vielfalt in den Daten | Weitere Orte, Jahreszeiten und Wetterbedingungen erweitern die Fragestellung. |
+| 16:47,392 | Mehr Vielfalt in den Trainingsdaten | Weitere Städte, Jahreszeiten und Wetterbedingungen erweitern die Bildsammlung. |
+| 16:52,455 | Was weitere Sensoren beitragen könnten | Zusätzliche Tiefeninformation ist eine im Gespräch genannte Forschungsrichtung. |
+| 16:56,897 | Welche Szenen fehlen im Training? | Als weitere Forschungsrichtung nennt die Folge verbesserte synthetische Trainingsbilder. |
 | 17:10,000 | Könnte man eine Richtung auch fühlen? | Haptische Signale sind hier ein Ausblick auf mögliche Rückmeldungen. |
 | 17:24,000 | Wer kann die Assistenz im Alltag nutzen? | Kosten und Bedienbarkeit entscheiden mit über den Zugang. |
 

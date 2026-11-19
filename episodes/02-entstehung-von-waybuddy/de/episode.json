@@ -48,12 +48,10 @@
     {
       "id": "szene-05",
       "startMs": 69500,
-      "heading": "Von der Forschung zum Smartphone",
-      "subheading": "Das Tragekonzept des Prototyps",
-      "type": "image",
-      "illustration": true,
-      "motion": "slow-zoom",
-      "asset": "assets/approved/waybuddy/tragekonzept-v1.png",
+      "heading": "Welche Bilder braucht die Assistenz?",
+      "subheading": "Der Blick aus Fußgängerhöhe zeigt, welche Details für die Orientierung wichtig sind.",
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/street.svg",
       "endMs": 82800
     },
     {
@@ -92,20 +90,21 @@
       "subheading": "Ein Ast kann über einer gut begehbaren Bodenfläche liegen.",
       "type": "diagram",
       "asset": "assets/approved/waybuddy/v2/ast.svg",
-      "endMs": 138000
+      "endMs": 135192
     },
     {
       "id": "szene-10",
-      "startMs": 138000,
-      "heading": "Orientierung im Alltag",
-      "subheading": "Auch ein Führhund kann bei der Orientierung unterstützen. Ausbildung und Zugang spielen eine Rolle.",
-      "type": "diagram",
-      "asset": "assets/approved/waybuddy/v2/route.svg",
-      "endMs": 155000
+      "startMs": 135192,
+      "heading": "Unterwegs mit einem Blindenführhund",
+      "subheading": "Orientierung im Alltag",
+      "type": "image",
+      "asset": "assets/approved/waybuddy/fuehrhund-v1.png",
+      "endMs": 153836,
+      "illustration": true
     },
     {
       "id": "szene-11",
-      "startMs": 155000,
+      "startMs": 153836,
       "heading": "Die Umgebung erfassen",
       "subheading": "Die Arbeit untersucht, welche Information eine Kamera liefern kann.",
       "type": "diagram",
@@ -184,6 +183,15 @@
       "subheading": "Von Hand jede Fläche zu markieren kostet Zeit.",
       "type": "diagram",
       "asset": "assets/approved/waybuddy/v2/annotation.svg",
+      "endMs": 293363
+    },
+    {
+      "id": "automatische-beschriftung",
+      "startMs": 293363,
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/labels.svg",
+      "heading": "Vom Straßenbild zum Maskenvorschlag",
+      "subheading": "Die Trainingsbilder sollen weitgehend automatisch beschriftet werden.",
       "endMs": 299000
     },
     {
@@ -432,19 +440,19 @@
     {
       "id": "szene-47",
       "startMs": 665000,
-      "heading": "Automatisch erzeugte Masken im Vergleich",
-      "subheading": "Die Arbeit vergleicht Trainingsbestände mit unterschiedlich erstellten Annotationen.",
+      "heading": "Zwei Trainingsbestände im Vergleich",
+      "subheading": "Im berichteten Versuch erzielten Modelle mit beiden Beständen ähnlich gute Ergebnisse.",
       "type": "diagram",
-      "asset": "assets/approved/waybuddy/v2/training-set.svg",
-      "endMs": 685000
+      "asset": "assets/approved/waybuddy/v2/datensatzvergleich.svg",
+      "endMs": 685540
     },
     {
       "id": "szene-48",
-      "startMs": 685000,
-      "heading": "Welche Annotationen kommen zusammen?",
-      "subheading": "Im Gespräch wird ein erweiterter Bestand mit zusätzlichen, manuell markierten Bildern beschrieben.",
+      "startMs": 685540,
+      "heading": "Was der erweiterte Bestand enthält",
+      "subheading": "Zusätzlich fließen manuelle Annotationen und Beispiele aus dem Sidewalk Semantic Dataset ein.",
       "type": "diagram",
-      "asset": "assets/approved/waybuddy/v2/review.svg",
+      "asset": "assets/approved/waybuddy/v2/datensatzvergleich.svg",
       "endMs": 703633
     },
     {
@@ -631,24 +639,33 @@
       "illustration": true,
       "motion": "slow-zoom",
       "asset": "assets/approved/waybuddy/testplanung-v1.png",
-      "endMs": 1003000
+      "endMs": 1007392
+    },
+    {
+      "id": "ausblick-datenvielfalt",
+      "startMs": 1007392,
+      "type": "diagram",
+      "asset": "assets/approved/waybuddy/v2/weather.svg",
+      "heading": "Mehr Vielfalt in den Trainingsdaten",
+      "subheading": "Weitere Städte, Jahreszeiten und Wetterbedingungen erweitern die Bildsammlung.",
+      "endMs": 1012455
     },
     {
       "id": "szene-69",
-      "startMs": 1003000,
+      "startMs": 1012455,
       "heading": "Was weitere Sensoren beitragen könnten",
       "subheading": "Zusätzliche Tiefeninformation ist eine im Gespräch genannte Forschungsrichtung.",
       "type": "diagram",
       "asset": "assets/approved/waybuddy/v2/sensor.svg",
-      "endMs": 1016000
+      "endMs": 1016897
     },
     {
       "id": "szene-70",
-      "startMs": 1016000,
-      "heading": "Mehr Vielfalt in den Daten",
-      "subheading": "Weitere Orte, Jahreszeiten und Wetterbedingungen erweitern die Fragestellung.",
+      "startMs": 1016897,
+      "heading": "Welche Szenen fehlen im Training?",
+      "subheading": "Als weitere Forschungsrichtung nennt die Folge verbesserte synthetische Trainingsbilder.",
       "type": "diagram",
-      "asset": "assets/approved/waybuddy/v2/weather.svg",
+      "asset": "assets/approved/waybuddy/v2/synthesis.svg",
       "endMs": 1030000
     },
     {
