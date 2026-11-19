@@ -50,17 +50,18 @@ const SceneContent: React.FC<{scene: Scene}> = ({scene}) => {
 export const PodcastVideo: React.FC<VideoManifest> = (props) => {
   const {fps} = useVideoConfig();
   const frame = useCurrentFrame();
-  const nowMs = Math.round(frame * 1000 / fps);
+  const nowMs = frame * 1000 / fps;
   const caption = props.captions?.find((c) => c.startMs <= nowMs && nowMs < c.endMs);
 
   return (
     <AbsoluteFill style={fullScreen}>
       {props.audio && <Audio src={staticFile(props.audio)} />}
       {props.scenes.map((scene) => {
-        const from = Math.round(scene.startMs * fps / 1000);
-        const until = Math.round(scene.endMs * fps / 1000);
+        const from = Math.ceil(scene.startMs * fps / 1000);
+        const until = Math.ceil(scene.endMs * fps / 1000);
+        if (until <= from) return null;
         return (
-          <Sequence key={scene.id} from={from} durationInFrames={Math.max(1, until - from)}>
+          <Sequence key={scene.id} from={from} durationInFrames={until - from}>
             <SceneContent scene={scene} />
           </Sequence>
         );
