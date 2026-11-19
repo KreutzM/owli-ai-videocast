@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 620" role="img" aria-labelledby="title desc">
+  <title id="title">Widerstand und Spule in Reihe</title>
+  <desc id="desc">Der offene Ausschnitt zeigt R und L in einer gemeinsamen Reihe.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#086561"/>
+    </marker>
+  </defs>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <rect x="170" y="58" width="1320" height="494" rx="26" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <line x1="270" y1="195" x2="455" y2="195" stroke="#203a40" stroke-width="7" stroke-linecap="round"/>
+    <rect x="455" y="167" width="196" height="56" rx="5" fill="#dcece6" stroke="#086561" stroke-width="7"/>
+    <line x1="651" y1="195" x2="786" y2="195" stroke="#203a40" stroke-width="7" stroke-linecap="round"/>
+    <path d="M786 195 a28 28 0 0 1 56 0 a28 28 0 0 1 56 0 a28 28 0 0 1 56 0 a28 28 0 0 1 56 0" fill="none" stroke="#086561" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="1010" y1="195" x2="1350" y2="195" stroke="#203a40" stroke-width="7" stroke-linecap="round"/>
+    <text x="554" y="128" font-size="42" font-weight="670" fill="#203a40" text-anchor="middle">R · Widerstand</text><text x="910" y="128" font-size="42" font-weight="670" fill="#203a40" text-anchor="middle">L · Spule</text><circle cx="270" cy="195" r="12" fill="#fffaf0" stroke="#203a40" stroke-width="6"/>
+    <circle cx="1350" cy="195" r="12" fill="#fffaf0" stroke="#203a40" stroke-width="6"/>
+    <line x1="270" y1="283" x2="1350" y2="283" stroke="#b4c8c1" stroke-width="3" stroke-linecap="round" stroke-dasharray="12 13"/>
+    <text x="830" y="370" font-size="55" font-weight="700" fill="#203a40" text-anchor="middle">Schaltungsausschnitt</text><text x="830" y="434" font-size="36" font-weight="500" fill="#4b6468" text-anchor="middle">Offene Enden des Ausschnitts</text>
+  </g>
+</svg>

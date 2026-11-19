@@ -1,0 +1,44 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 620" role="img" aria-labelledby="title desc">
+  <title id="title">Die Bandbreite der MINT-Lehre</title>
+  <desc id="desc">Schaltpläne, UML-Modelle und Strukturformeln haben unterschiedliche Regeln.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#086561"/>
+    </marker>
+  </defs>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <rect x="40" y="92" width="493" height="420" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <rect x="584" y="92" width="493" height="420" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <rect x="1128" y="92" width="493" height="420" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <text x="286" y="172" font-size="43" font-weight="700" fill="#203a40" text-anchor="middle">Schaltplan</text><text x="830" y="172" font-size="43" font-weight="700" fill="#203a40" text-anchor="middle">UML-Modell</text><text x="1374" y="172" font-size="43" font-weight="700" fill="#203a40" text-anchor="middle">Strukturformel</text><g transform="translate(69 203) scale(0.73)"><line x1="54" y1="114" x2="187" y2="114" stroke="#203a40" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="54" cy="114" r="10" fill="#fffaf0" stroke="#203a40" stroke-width="5"/>
+    <rect x="187" y="90" width="142" height="48" rx="5" fill="#fffaf0" stroke="#203a40" stroke-width="7"/>
+    <line x1="329" y1="114" x2="450" y2="114" stroke="#203a40" stroke-width="7" stroke-linecap="round"/>
+    <line x1="450" y1="114" x2="580" y2="114" stroke="#203a40" stroke-width="7" stroke-linecap="round"/>
+    <circle cx="580" cy="114" r="10" fill="#fffaf0" stroke="#203a40" stroke-width="5"/>
+    <circle cx="450" cy="114" r="9" fill="#203a40" stroke="none" stroke-width="3"/>
+    <line x1="450" y1="114" x2="450" y2="194" stroke="#203a40" stroke-width="7" stroke-linecap="round"/>
+    <line x1="407" y1="195" x2="493" y2="195" stroke="#203a40" stroke-width="7" stroke-linecap="round"/>
+    <line x1="407" y1="220" x2="493" y2="220" stroke="#203a40" stroke-width="7" stroke-linecap="round"/>
+    <line x1="450" y1="221" x2="450" y2="276" stroke="#203a40" stroke-width="7" stroke-linecap="round"/>
+    <line x1="418" y1="276" x2="482" y2="276" stroke="#203a40" stroke-width="6" stroke-linecap="round"/>
+    <line x1="428" y1="291" x2="472" y2="291" stroke="#203a40" stroke-width="5" stroke-linecap="round"/>
+    <line x1="439" y1="304" x2="461" y2="304" stroke="#203a40" stroke-width="4" stroke-linecap="round"/>
+    <text x="54" y="173" font-size="30" font-weight="650" fill="#203a40" text-anchor="start">Eingang</text><text x="580" y="75" font-size="30" font-weight="650" fill="#203a40" text-anchor="end">Ausgang</text><text x="257" y="72" font-size="37" font-weight="750" fill="#203a40" text-anchor="middle">R1</text><text x="510" y="220" font-size="34" font-weight="750" fill="#203a40" text-anchor="start">C1</text><text x="450" y="351" font-size="30" font-weight="650" fill="#4b6468" text-anchor="middle">Masse</text></g>
+    <g transform="translate(614 233) scale(0.67)"><line x1="184" y1="172" x2="232" y2="172" stroke="#086561" stroke-width="5" stroke-linecap="round"/>
+    <line x1="400" y1="172" x2="448" y2="172" stroke="#086561" stroke-width="5" stroke-linecap="round"/>
+    <rect x="16" y="123" width="168" height="98" rx="7" fill="#dcece6" stroke="#b4c8c1" stroke-width="4"/>
+    <line x1="16" y1="187" x2="184" y2="187" stroke="#b4c8c1" stroke-width="3" stroke-linecap="round"/>
+    <text x="100" y="165" font-size="23" font-weight="700" fill="#203a40" text-anchor="middle">Studierende</text><rect x="232" y="123" width="168" height="98" rx="7" fill="#dcece6" stroke="#b4c8c1" stroke-width="4"/>
+    <line x1="232" y1="187" x2="400" y2="187" stroke="#b4c8c1" stroke-width="3" stroke-linecap="round"/>
+    <text x="316" y="165" font-size="23" font-weight="700" fill="#203a40" text-anchor="middle">Kurs</text><rect x="448" y="123" width="168" height="98" rx="7" fill="#dcece6" stroke="#b4c8c1" stroke-width="4"/>
+    <line x1="448" y1="187" x2="616" y2="187" stroke="#b4c8c1" stroke-width="3" stroke-linecap="round"/>
+    <text x="532" y="165" font-size="23" font-weight="700" fill="#203a40" text-anchor="middle">Lehrmaterial</text><text x="208" y="108" font-size="25" font-weight="600" fill="#086561" text-anchor="middle">belegt</text><text x="424" y="260" font-size="25" font-weight="600" fill="#086561" text-anchor="middle">nutzt</text></g>
+    <g transform="translate(1169 236) scale(0.68)"><line x1="143" y1="231" x2="287" y2="130" stroke="#086561" stroke-width="8" stroke-linecap="round"/>
+    <line x1="320" y1="130" x2="466" y2="231" stroke="#086561" stroke-width="8" stroke-linecap="round"/>
+    <circle cx="305" cy="123" r="57" fill="#dcece6" stroke="#086561" stroke-width="5"/>
+    <text x="305" y="143" font-size="57" font-weight="750" fill="#203a40" text-anchor="middle">O</text><circle cx="126" cy="244" r="45" fill="#fffaf0" stroke="#203a40" stroke-width="5"/>
+    <text x="126" y="262" font-size="45" font-weight="700" fill="#203a40" text-anchor="middle">H</text><circle cx="482" cy="244" r="45" fill="#fffaf0" stroke="#203a40" stroke-width="5"/>
+    <text x="482" y="262" font-size="45" font-weight="700" fill="#203a40" text-anchor="middle">H</text></g>
+  </g>
+</svg>

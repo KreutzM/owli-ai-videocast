@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 620" role="img" aria-labelledby="title desc">
+  <title id="title">IncluLearn.AI</title>
+  <desc id="desc">Forschungsvorhaben der Technischen Hochschule Mittelhessen.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#086561"/>
+    </marker>
+  </defs>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <rect x="44.0" y="105" width="455" height="382" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <g transform="translate(223.5 149) scale(1)"><path d="M9 18 H87 V78 H9 Z M15 66 L35 44 L50 58 L66 37 L84 55" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="33" cy="34" r="6" fill="#086561" stroke="none" stroke-width="3"/>
+    </g>
+    <text x="271.5" y="310" font-size="42" font-weight="700" fill="#203a40" text-anchor="middle">MINT-Lehrgrafik</text><text x="271.5" y="375" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">Schaltbild oder</text><text x="271.5" y="423" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">Diagramm</text><line x1="512.0" y1="300" x2="588.5" y2="300" stroke="#086561" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <rect x="602.5" y="105" width="455" height="382" rx="24" fill="#dcece6" stroke="#086561" stroke-width="3"/>
+    <g transform="translate(782.0 149) scale(1)"><path d="M26 25 L71 43 L42 76 L26 25" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="26" cy="25" r="10" fill="#fffaf0" stroke="#086561" stroke-width="6"/>
+    <circle cx="71" cy="43" r="10" fill="#fffaf0" stroke="#086561" stroke-width="6"/>
+    <circle cx="42" cy="76" r="10" fill="#fffaf0" stroke="#086561" stroke-width="6"/>
+    </g>
+    <text x="830.0" y="310" font-size="40" font-weight="700" fill="#203a40" text-anchor="middle">Fachliche Struktur</text><text x="830.0" y="375" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">Bauteile und</text><text x="830.0" y="423" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">Beziehungen</text><line x1="1070.5" y1="300" x2="1147.0" y2="300" stroke="#086561" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <rect x="1161.0" y="105" width="455" height="382" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <g transform="translate(1340.5 149) scale(1)"><path d="M10 36 L48 17 L86 36 L48 55 Z M13 50 L48 68 L83 50 M13 65 L48 83 L83 65" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="1388.5" y="310" font-size="42" font-weight="700" fill="#203a40" text-anchor="middle">Ausgabeformen</text><text x="1388.5" y="375" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">Text, Audio</text><text x="1388.5" y="423" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">und taktil</text>
+  </g>
+</svg>
