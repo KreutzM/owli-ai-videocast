@@ -23,5 +23,6 @@ export type VideoManifest = {
   scenes: Scene[];
   captions?: Caption[];
   burnCaptions?: boolean;
+  reserveSubtitleSpace?: boolean;
   presentation?: "editorial";
 };

@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450" role="img">
+<title>Wer bringt welche Erfahrung ein?</title>
+<desc>An der THM treffen Forschung zu KI und Erfahrung mit zugänglichen Lernmaterialien zusammen.</desc>
+<rect x="0" y="0" width="1200" height="450" rx="3" fill="#dbe7df"/>
+<g transform="translate(335 190)" stroke="#143744" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse rx="146" ry="124" fill="#eff3e9" stroke="none"/>
+<path d="M-65 -43L44 -13L-31 55 M44 -13L82 56"/><circle cx="-65" cy="-43" r="15" fill="#ffefcc"/><circle cx="44" cy="-13" r="15" fill="#ffefcc"/><circle cx="-31" cy="55" r="15" fill="#ffefcc"/><circle cx="82" cy="56" r="15" fill="#ffefcc"/>
+</g>
+<text x="335" y="369" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">ITI · Informatik</text>
+<g transform="translate(865 190)" stroke="#143744" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse rx="146" ry="124" fill="#eff3e9" stroke="none"/>
+<path d="M-102 28L-23 -51L105 -12L25 69Z M-102 28V40L25 81L105 0V-12 M25 69V81 M-58 25L-34 2L-5 11L23 -16L63 -4"/><circle cx="-58" cy="25" r="5" fill="#ffefcc"/><circle cx="63" cy="-4" r="5" fill="#ffefcc"/>
+</g>
+<text x="865" y="369" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">BliZ · Didaktik</text>
+</svg>

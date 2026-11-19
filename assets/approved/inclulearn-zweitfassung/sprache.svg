@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450" role="img">
+<title>Eine Sprache für grafisches Wissen</title>
+<desc>Ein Strukturmodell soll die Beziehung zwischen Elementen ausdrücken.</desc>
+<rect x="0" y="0" width="1200" height="450" rx="3" fill="#dbe7df"/>
+<g transform="translate(335 190)" stroke="#143744" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse rx="146" ry="124" fill="#eff3e9" stroke="none"/>
+<path d="M-68 0H68"/><circle cx="-70" cy="0" r="11" fill="#ffefcc"/><circle cx="70" cy="0" r="11" fill="#ffefcc"/><text x="-70" y="-25" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="35" fill="#143744" stroke="none">A</text><text x="70" y="-25" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="35" fill="#143744" stroke="none">B</text>
+</g>
+<text x="335" y="369" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">Verbindung</text>
+<g transform="translate(865 190)" stroke="#143744" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse rx="146" ry="124" fill="#eff3e9" stroke="none"/>
+<path d="M-65 -43L44 -13L-31 55 M44 -13L82 56"/><circle cx="-65" cy="-43" r="15" fill="#ffefcc"/><circle cx="44" cy="-13" r="15" fill="#ffefcc"/><circle cx="-31" cy="55" r="15" fill="#ffefcc"/><circle cx="82" cy="56" r="15" fill="#ffefcc"/>
+</g>
+<text x="865" y="369" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">Beziehung</text>
+</svg>

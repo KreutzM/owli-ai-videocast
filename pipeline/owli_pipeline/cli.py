@@ -34,13 +34,15 @@ def write_srt(captions: list[dict], output: Path) -> None:
 def prepare(path: Path) -> Path:
     """Stage assets for Remotion without mutating the tracked storyboard."""
     data = load_episode(path)
-    slug = data["id"] + "-" + data["language"]
+    episode_slug = data["id"] + "-" + data["language"]
+    staged = json.loads(json.dumps(data))
+    variant = staged.pop("variant", None)
+    slug = f"{episode_slug}.{variant}" if variant else episode_slug
     public = ROOT / "video" / "public" / "generated" / slug
     public.mkdir(parents=True, exist_ok=True)
-    staged = json.loads(json.dumps(data))
 
     if "alignmentSha256" in staged:
-        alignment = ROOT / "data/alignment" / slug / (data["id"] + ".json")
+        alignment = ROOT / "data/alignment" / episode_slug / (data["id"] + ".json")
         raw = alignment.read_bytes()
         if hashlib.sha256(raw).hexdigest() != staged.pop("alignmentSha256"):
             raise ValueError("Alignment differs from reviewed transcript: " + str(alignment))

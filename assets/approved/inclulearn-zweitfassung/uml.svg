@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450" role="img">
+<title>Eine UML-Beziehung Schritt für Schritt</title>
+<desc>Im Beispiel gehört ein Kurs zu einem Modul. Die Erklärung macht die Verbindung lesbar.</desc>
+<rect x="0" y="0" width="1200" height="450" rx="3" fill="#dbe7df"/>
+<g transform="translate(600 190)" stroke="#143744" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse rx="250" ry="124" fill="#eff3e9" stroke="none"/>
+<rect x="-238" y="-46" width="155" height="92" rx="3" fill="#fffaf0"/><rect x="83" y="-46" width="155" height="92" rx="3" fill="#fffaf0"/><path d="M-83 0H83"/><text x="-161" y="11" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="34" fill="#143744" stroke="none">Modul</text><text x="161" y="11" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="34" fill="#143744" stroke="none">Kurs</text>
+</g>
+<text x="600" y="369" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">Modul und Kurs</text>
+</svg>

@@ -111,7 +111,9 @@ export const PodcastVideo: React.FC<VideoManifest> = (props) => {
         if (until <= from) return null;
         return (
           <Sequence key={scene.id} from={from} durationInFrames={until - from}>
-            <SceneContent scene={scene} editorial={props.presentation === "editorial"} />
+            <AbsoluteFill style={{height: props.reserveSubtitleSpace ? "84%" : "100%"}}>
+              <SceneContent scene={scene} editorial={props.presentation === "editorial"} />
+            </AbsoluteFill>
           </Sequence>
         );
       })}

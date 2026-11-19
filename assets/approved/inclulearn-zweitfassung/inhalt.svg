@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450" role="img">
+<title>Wo steckt der Lerninhalt?</title>
+<desc>Ein Kurvenverlauf, eine Verbindung oder eine Formel kann die Aufgabe selbst enthalten.</desc>
+<rect x="0" y="0" width="1200" height="450" rx="3" fill="#dbe7df"/>
+<g transform="translate(200 190)" stroke="#143744" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse rx="146" ry="124" fill="#eff3e9" stroke="none"/>
+<path d="M-86 -65V62H102 M-73 41L-33 9L2 18L48 -43L88 -31"/><circle cx="-73" cy="41" r="5" fill="#ffefcc"/><circle cx="-33" cy="9" r="5" fill="#ffefcc"/><circle cx="2" cy="18" r="5" fill="#ffefcc"/><circle cx="48" cy="-43" r="5" fill="#ffefcc"/><circle cx="88" cy="-31" r="5" fill="#ffefcc"/>
+</g>
+<text x="200" y="369" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">Verlauf</text>
+<g transform="translate(600 190)" stroke="#143744" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse rx="146" ry="124" fill="#eff3e9" stroke="none"/>
+<path d="M-98 0H-48 M48 0H98"/><rect x="-48" y="-17" width="96" height="34" rx="3" fill="#ffd99c"/><circle cx="-106" cy="0" r="8" fill="#ffefcc"/><circle cx="106" cy="0" r="8" fill="#ffefcc"/><text x="-106" y="45" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#143744" stroke="none">A</text><text x="106" y="45" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#143744" stroke="none">B</text><text x="0" y="-34" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="29" fill="#143744" stroke="none">R1</text>
+</g>
+<text x="600" y="369" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">Verbindung</text>
+<g transform="translate(1000 190)" stroke="#143744" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse rx="146" ry="124" fill="#eff3e9" stroke="none"/>
+<text x="0" y="14" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="42" fill="#143744" stroke="none">R = U / I</text>
+</g>
+<text x="1000" y="369" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">Verhältnis</text>
+</svg>

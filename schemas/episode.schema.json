@@ -19,6 +19,11 @@
       "type": "string",
       "pattern": "^[a-z0-9][a-z0-9-]*$"
     },
+    "variant": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$",
+      "description": "Optional edition name used to separate prepared media, manifest and captions."
+    },
     "language": {
       "type": "string",
       "pattern": "^[a-z]{2}$"
@@ -164,6 +169,11 @@
     "burnCaptions": {
       "type": "boolean",
       "default": true
+    },
+    "reserveSubtitleSpace": {
+      "type": "boolean",
+      "default": false,
+      "description": "Reserve the bottom 16% of the picture for player-rendered subtitles."
     },
     "presentation": {
       "enum": [

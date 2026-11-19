@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450" role="img">
+<title>Ein Muster wiedererkennen</title>
+<desc>Beim Katzenbeispiel genügt ein Objektname als Antwort auf die Erkennungsfrage.</desc>
+<rect x="0" y="0" width="1200" height="450" rx="3" fill="#dbe7df"/>
+<g transform="translate(335 190)" stroke="#143744" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse rx="146" ry="124" fill="#eff3e9" stroke="none"/>
+<path d="M-66 -28L-69 -77L-25 -46Q0 -55 28 -46L70 -77L65 -24Q90 48 0 62Q-83 49 -66 -28Z M-8 13L0 20L8 13 M-37 13L-94 1 M-38 26L-95 31 M37 13L94 1 M38 26L95 31"/><circle cx="-27" cy="-9" r="4" fill="#ffefcc"/><circle cx="27" cy="-9" r="4" fill="#ffefcc"/>
+</g>
+<text x="335" y="369" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">Kontur</text>
+<path d="M576.0 190h48m-14 -14l14 14l-14 14" stroke="#926133" fill="none" stroke-width="5"/>
+<g transform="translate(865 190)" stroke="#143744" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse rx="146" ry="124" fill="#eff3e9" stroke="none"/>
+<text x="0" y="21" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="80" fill="#143744" stroke="none">Katze</text>
+</g>
+<text x="865" y="369" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">Katze</text>
+</svg>

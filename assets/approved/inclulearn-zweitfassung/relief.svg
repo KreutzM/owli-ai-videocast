@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450" role="img">
+<title>Eine Verbindung ertasten</title>
+<desc>Ein tastbares Modell soll den Verlauf auch mit den Fingern erschließbar machen.</desc>
+<rect x="0" y="0" width="1200" height="450" rx="3" fill="#dbe7df"/>
+<g transform="translate(335 190)" stroke="#143744" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse rx="146" ry="124" fill="#eff3e9" stroke="none"/>
+<path d="M-98 0H-48 M48 0H98"/><rect x="-48" y="-17" width="96" height="34" rx="3" fill="#ffd99c"/><circle cx="-106" cy="0" r="8" fill="#ffefcc"/><circle cx="106" cy="0" r="8" fill="#ffefcc"/><text x="-106" y="45" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#143744" stroke="none">A</text><text x="106" y="45" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#143744" stroke="none">B</text><text x="0" y="-34" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="29" fill="#143744" stroke="none">R1</text>
+</g>
+<text x="335" y="369" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">Schaltzeichen</text>
+<path d="M576.0 190h48m-14 -14l14 14l-14 14" stroke="#926133" fill="none" stroke-width="5"/>
+<g transform="translate(865 190)" stroke="#143744" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse rx="146" ry="124" fill="#eff3e9" stroke="none"/>
+<path d="M-102 28L-23 -51L105 -12L25 69Z M-102 28V40L25 81L105 0V-12 M25 69V81 M-58 25L-34 2L-5 11L23 -16L63 -4"/><circle cx="-58" cy="25" r="5" fill="#ffefcc"/><circle cx="63" cy="-4" r="5" fill="#ffefcc"/>
+</g>
+<text x="865" y="369" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">Reliefentwurf</text>
+</svg>

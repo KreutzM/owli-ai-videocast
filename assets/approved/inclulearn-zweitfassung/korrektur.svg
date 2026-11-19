@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450" role="img">
+<title>Wer prüft den Entwurf?</title>
+<desc>Die KI schlägt eine Umsetzung vor. Die Lehrkraft prüft die Zuordnung am Ausgangsbild.</desc>
+<rect x="0" y="0" width="1200" height="450" rx="3" fill="#dbe7df"/>
+<g transform="translate(200 190)" stroke="#143744" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse rx="146" ry="124" fill="#eff3e9" stroke="none"/>
+<rect x="-108" y="-72" width="216" height="144" rx="3" fill="#fffaf0"/><path d="M-85 -44H46 M-85 -20H-32 M-85 0H-39 M-85 20H-40 M-13 32V-20 M-12 30L12 7L34 17L69 -26"/>
+</g>
+<text x="200" y="369" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">Vorlage</text>
+<path d="M376.0 190h48m-14 -14l14 14l-14 14" stroke="#926133" fill="none" stroke-width="5"/>
+<g transform="translate(600 190)" stroke="#143744" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse rx="146" ry="124" fill="#eff3e9" stroke="none"/>
+<rect x="-78" y="-86" width="156" height="172" rx="3" fill="#fffaf0"/><text x="0" y="-30" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">R1</text><path d="M-52 -13H52"/><text x="0" y="25" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="27" fill="#143744" stroke="none">100 Ω</text><text x="0" y="59" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="23" fill="#143744" stroke="none">A · B</text>
+</g>
+<text x="600" y="369" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">Entwurf</text>
+<path d="M776.0 190h48m-14 -14l14 14l-14 14" stroke="#926133" fill="none" stroke-width="5"/>
+<g transform="translate(1000 190)" stroke="#143744" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse rx="146" ry="124" fill="#eff3e9" stroke="none"/>
+<rect x="-78" y="-86" width="156" height="172" rx="3" fill="#fffaf0"/><path d="M-46 0L-13 32L48 -39"/>
+</g>
+<text x="1000" y="369" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">Fachprüfung</text>
+</svg>
