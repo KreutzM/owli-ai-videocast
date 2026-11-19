@@ -1,0 +1,741 @@
+{
+  "version": 1,
+  "id": "04-projekt-vorstellung-inclulearn-ai",
+  "language": "de",
+  "title": "Projektvorstellung IncluLearn.AI",
+  "durationMs": 1015928,
+  "audio": "data/audio/04-projekt-vorstellung-inclulearn-ai.mp3",
+  "alignmentSha256": "4385ca1f03649d492f788ff0a02ec9ef57d7e088c54332fee644d3876b478293",
+  "burnCaptions": false,
+  "presentation": "editorial",
+  "scenes": [
+    {
+      "id": "hoersaal",
+      "type": "image",
+      "startMs": 0,
+      "endMs": 14301,
+      "heading": "Projektvorstellung IncluLearn.AI",
+      "asset": "assets/approved/inclulearn-ai/hoersaal-v1.png",
+      "motion": "static",
+      "illustration": true,
+      "subheading": "KI-Audiozusammenfassung"
+    },
+    {
+      "id": "grafik-fehlt",
+      "type": "diagram",
+      "startMs": 14301,
+      "endMs": 23426,
+      "heading": "Wenn die Grafik fehlt",
+      "subheading": "Ein Bildplatzhalter verrät nichts über den Zusammenhang in der Grafik.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/grafik-fehlt.svg"
+    },
+    {
+      "id": "visuelle-information",
+      "type": "diagram",
+      "startMs": 23426,
+      "endMs": 33710,
+      "heading": "Visuelle Informationen in der MINT-Lehre",
+      "subheading": "Fachliche Beziehungen können ausschließlich in der Grafik stehen.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/visuelle-information.svg"
+    },
+    {
+      "id": "skript-braillezeile",
+      "type": "image",
+      "startMs": 33710,
+      "endMs": 42254,
+      "heading": "Digitale Vorlesungsunterlagen",
+      "asset": "assets/approved/inclulearn-ai/skript-braillezeile-v1.png",
+      "motion": "static",
+      "illustration": true
+    },
+    {
+      "id": "screenreader",
+      "type": "diagram",
+      "startMs": 42254,
+      "endMs": 53019,
+      "heading": "Was der Screenreader vorfindet",
+      "subheading": "Der Screenreader kann auf die vorhandene Überschrift und den Absatz zugreifen.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/screenreader.svg"
+    },
+    {
+      "id": "barriere",
+      "type": "diagram",
+      "startMs": 53019,
+      "endMs": 66226,
+      "heading": "Die unsichtbare Barriere",
+      "subheading": "Illustratives Lehrbeispiel aus der Elektrotechnik.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/barriere.svg"
+    },
+    {
+      "id": "projektziel",
+      "type": "diagram",
+      "startMs": 66226,
+      "endMs": 80595,
+      "heading": "IncluLearn.AI",
+      "subheading": "Forschungsvorhaben der Technischen Hochschule Mittelhessen.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/projektziel.svg"
+    },
+    {
+      "id": "beziehung-verstehen",
+      "type": "diagram",
+      "startMs": 80595,
+      "endMs": 98702,
+      "heading": "Wie erschließt KI das Lehrbild?",
+      "subheading": "IncluLearn.AI untersucht, wie KI fachliche Beziehungen erschließen kann.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/beziehung-verstehen.svg"
+    },
+    {
+      "id": "lerninhalt",
+      "type": "diagram",
+      "startMs": 98702,
+      "endMs": 116087,
+      "heading": "Wo steckt der Lerninhalt?",
+      "subheading": "Ein Diagramm kann eine Abhängigkeit ausdrücken, die im Text fehlt.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/lerninhalt.svg"
+    },
+    {
+      "id": "struktur",
+      "type": "diagram",
+      "startMs": 116087,
+      "endMs": 123966,
+      "heading": "Struktur trägt die Information",
+      "subheading": "Achsen, Verläufe und mathematische Beziehungen gehören zum Lehrinhalt.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/struktur.svg"
+    },
+    {
+      "id": "spice",
+      "type": "diagram",
+      "startMs": 123966,
+      "endMs": 138030,
+      "heading": "Schaltplan im Simulationswerkzeug",
+      "subheading": "RC-Tiefpass als eigenes Lehrbeispiel in einem schematischen Simulationsfenster.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/spice.svg"
+    },
+    {
+      "id": "verben",
+      "type": "diagram",
+      "startMs": 138030,
+      "endMs": 149118,
+      "heading": "Was fehlt, wenn Verben fehlen?",
+      "subheading": "In der Analogie geht ohne das Verb die Aussage über den Vorgang verloren.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/verben.svg"
+    },
+    {
+      "id": "logischer-faden",
+      "type": "diagram",
+      "startMs": 149118,
+      "endMs": 163343,
+      "heading": "Der logische Faden reißt",
+      "subheading": "Eine fehlende Grafik kann das Verständnis späterer Lehrschritte unterbrechen.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/logischer-faden.svg"
+    },
+    {
+      "id": "ausgangsformate",
+      "type": "diagram",
+      "startMs": 163343,
+      "endMs": 178101,
+      "heading": "Lehrmaterial in verschiedenen Formen",
+      "subheading": "Der Ansatz soll vorhandene visuelle Lehrmedien erschließen.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/ausgangsformate.svg"
+    },
+    {
+      "id": "braillezeile-bedienen",
+      "type": "image",
+      "startMs": 178101,
+      "endMs": 192706,
+      "heading": "Lernen mit der Braillezeile",
+      "asset": "assets/approved/inclulearn-ai/braillezeile-bedienen-v1.png",
+      "motion": "static",
+      "illustration": true
+    },
+    {
+      "id": "single-source",
+      "type": "diagram",
+      "startMs": 192706,
+      "endMs": 207747,
+      "heading": "Eine gemeinsame Quelle",
+      "subheading": "Ein gemeinsames fachliches Modell bildet die Basis für die Ausgabeformen.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/single-source.svg"
+    },
+    {
+      "id": "semantische-analyse",
+      "type": "diagram",
+      "startMs": 207747,
+      "endMs": 221251,
+      "heading": "Die Grafik semantisch analysieren",
+      "subheading": "Die Analyse soll Bauteile und Anschlüsse im Schaltbild erfassen.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/semantische-analyse.svg"
+    },
+    {
+      "id": "leitung",
+      "type": "diagram",
+      "startMs": 221251,
+      "endMs": 226972,
+      "heading": "Die Linie ist eine Verbindung",
+      "subheading": "Die markierte Leitung verbindet R1 mit dem Ausgangsknoten.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/leitung.svg"
+    },
+    {
+      "id": "widerstand",
+      "type": "diagram",
+      "startMs": 226972,
+      "endMs": 236825,
+      "heading": "Ein Widerstand hat eine Funktion",
+      "subheading": "Das Schaltzeichen steht für ein Bauteil mit Eigenschaften wie seinem Widerstandswert.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/widerstand.svg"
+    },
+    {
+      "id": "strukturmodell",
+      "type": "diagram",
+      "startMs": 236825,
+      "endMs": 250373,
+      "heading": "Aus Bildmerkmalen wird Struktur",
+      "subheading": "R1 und C1 lassen sich über ihre Anschlüsse als Beziehungen beschreiben.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/strukturmodell.svg"
+    },
+    {
+      "id": "zentrale-datenbasis",
+      "type": "diagram",
+      "startMs": 250373,
+      "endMs": 260799,
+      "heading": "Single Source of Truth",
+      "subheading": "Die Datenbasis hält die fachliche Struktur unabhängig von der Darstellung fest.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/zentrale-datenbasis.svg"
+    },
+    {
+      "id": "transformation",
+      "type": "diagram",
+      "startMs": 260799,
+      "endMs": 277883,
+      "heading": "Aus einer Quelle entstehen drei Ausgaben",
+      "subheading": "Jedes Format geht von derselben geprüften Struktur aus.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/transformation.svg"
+    },
+    {
+      "id": "praktische-ausgaben",
+      "type": "diagram",
+      "startMs": 277883,
+      "endMs": 292313,
+      "heading": "Wie sieht das praktisch aus?",
+      "subheading": "Die Verbindung zwischen Eingang und Ausgang bleibt in jeder Ausgabe erhalten.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/praktische-ausgaben.svg"
+    },
+    {
+      "id": "strukturierter-text",
+      "type": "diagram",
+      "startMs": 292313,
+      "endMs": 300799,
+      "heading": "Strukturierter Text für Screenreader",
+      "subheading": "Die Reihenfolge der Aussagen ist auch ohne Schaltplan nachvollziehbar.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/strukturierter-text.svg"
+    },
+    {
+      "id": "audioerklaerung",
+      "type": "image",
+      "startMs": 300799,
+      "endMs": 310105,
+      "heading": "Audio erklärt den Aufbau",
+      "asset": "assets/approved/inclulearn-ai/audioerklaerung-v1.png",
+      "motion": "static",
+      "illustration": true,
+      "subheading": "Eine mögliche Ausgabeform"
+    },
+    {
+      "id": "druckvorlage",
+      "type": "image",
+      "startMs": 310105,
+      "endMs": 316511,
+      "heading": "Eine Vorlage für den 3D-Druck",
+      "asset": "assets/approved/inclulearn-ai/druckvorlage-v1.png",
+      "motion": "static",
+      "illustration": true,
+      "subheading": "Beispiel für eine Fertigungsvorlage"
+    },
+    {
+      "id": "tastvorlage",
+      "type": "image",
+      "startMs": 316511,
+      "endMs": 326560,
+      "heading": "Die Verbindung ertasten",
+      "asset": "assets/approved/inclulearn-ai/tastvorlage-v1.png",
+      "motion": "static",
+      "illustration": true
+    },
+    {
+      "id": "wahl-der-ausgabe",
+      "type": "diagram",
+      "startMs": 326560,
+      "endMs": 345029,
+      "heading": "Die Ausgabe passt zur Lernsituation",
+      "subheading": "Welche Darstellung hilfreich ist, hängt von der Aufgabe und der Lernsituation ab.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/wahl-der-ausgabe.svg"
+    },
+    {
+      "id": "vorlesungsmaterial",
+      "type": "image",
+      "startMs": 345029,
+      "endMs": 360803,
+      "heading": "Gewachsene Lehrmaterialien",
+      "asset": "assets/approved/inclulearn-ai/vorlesungsmaterial-v1.png",
+      "motion": "static",
+      "illustration": true
+    },
+    {
+      "id": "material-weiterverwenden",
+      "type": "diagram",
+      "startMs": 360803,
+      "endMs": 374832,
+      "heading": "Vorhandenes Material weiterverwenden",
+      "subheading": "Der KI-Entwurf geht vom vorhandenen Lehrmaterial aus.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/material-weiterverwenden.svg"
+    },
+    {
+      "id": "human-in-the-loop",
+      "type": "diagram",
+      "startMs": 374832,
+      "endMs": 388422,
+      "heading": "Menschliche Prüfung im Ablauf",
+      "subheading": "Die Lehrkraft oder eine Hilfskraft prüft die fachliche Zuordnung.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/human-in-the-loop.svg"
+    },
+    {
+      "id": "anschluss-korrigieren",
+      "type": "diagram",
+      "startMs": 388422,
+      "endMs": 401256,
+      "heading": "Wo die Lehrkraft eingreift",
+      "subheading": "Die fachliche Prüfung stellt die fehlende Verbindung im Beispiel wieder her.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/anschluss-korrigieren.svg"
+    },
+    {
+      "id": "rueckmeldung",
+      "type": "diagram",
+      "startMs": 401256,
+      "endMs": 419487,
+      "heading": "Rückmeldung und Weiterverwendung",
+      "subheading": "Korrekturen können in spätere Entwürfe einfließen.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/rueckmeldung.svg"
+    },
+    {
+      "id": "forschungsfragen",
+      "type": "diagram",
+      "startMs": 419487,
+      "endMs": 435657,
+      "heading": "Drei Forschungsfragen",
+      "subheading": "Das Projekt untersucht Erkennung, Transformation und Validierung.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/forschungsfragen.svg"
+    },
+    {
+      "id": "erkennen",
+      "type": "diagram",
+      "startMs": 435657,
+      "endMs": 452400,
+      "heading": "Erkennung und Repräsentation",
+      "subheading": "Eine elektrische Verbindung und eine chemische Bindung tragen unterschiedliche Bedeutungen.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/erkennen.svg"
+    },
+    {
+      "id": "reprasentation",
+      "type": "diagram",
+      "startMs": 452400,
+      "endMs": 469350,
+      "heading": "Wie beschreibt man grafisches Wissen?",
+      "subheading": "Ein ausdrückliches Modell benennt die dargestellten Elemente und Beziehungen.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/reprasentation.svg"
+    },
+    {
+      "id": "ausgaben-ableiten",
+      "type": "diagram",
+      "startMs": 469350,
+      "endMs": 482400,
+      "heading": "Transformation aus derselben Quelle",
+      "subheading": "Die Ausgaben verwenden gemeinsame Angaben zu R1 und C1.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/ausgaben-ableiten.svg"
+    },
+    {
+      "id": "konsistente-ausgaben",
+      "type": "diagram",
+      "startMs": 482400,
+      "endMs": 496410,
+      "heading": "Bleibt die Information konsistent?",
+      "subheading": "Text, Audio und Tastgrafik müssen dieselben Anschlüsse wiedergeben.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/konsistente-ausgaben.svg"
+    },
+    {
+      "id": "falscher-anschluss",
+      "type": "diagram",
+      "startMs": 496410,
+      "endMs": 504098,
+      "heading": "Beispiel für eine fehlerhafte Verbindung",
+      "subheading": "Eine falsche Leitung in der tastbaren Ausgabe verändert die fachliche Aussage.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/falscher-anschluss.svg"
+    },
+    {
+      "id": "pruefkriterien",
+      "type": "diagram",
+      "startMs": 504098,
+      "endMs": 522909,
+      "heading": "Wie prüft man die Qualität?",
+      "subheading": "Die Qualität muss fachlich und mit Blick auf die Nutzung geprüft werden.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/pruefkriterien.svg"
+    },
+    {
+      "id": "wcag",
+      "type": "diagram",
+      "startMs": 522909,
+      "endMs": 536512,
+      "heading": "WCAG und didaktischer Nutzen",
+      "subheading": "Web-Zugänglichkeit und didaktische Verständlichkeit beantworten verschiedene Fragen.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/wcag.svg"
+    },
+    {
+      "id": "mustererkennung",
+      "type": "diagram",
+      "startMs": 536512,
+      "endMs": 546075,
+      "heading": "Mustererkennung im Alltag",
+      "subheading": "Ein Modell kann ein bekanntes Muster in einem Foto wiedererkennen.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/mustererkennung.svg"
+    },
+    {
+      "id": "hauskatze",
+      "type": "image",
+      "startMs": 546075,
+      "endMs": 563037,
+      "heading": "Das Katzenfoto als Beispiel",
+      "asset": "assets/approved/inclulearn-ai/hauskatze-v1.png",
+      "motion": "static",
+      "illustration": true,
+      "subheading": "Bildklasse: Katze"
+    },
+    {
+      "id": "label-und-verbindung",
+      "type": "diagram",
+      "startMs": 563037,
+      "endMs": 572886,
+      "heading": "Was das Bildlabel offenlässt",
+      "subheading": "Ein Bildlabel und eine fachliche Aussage über Beziehungen sind verschiedene Aufgaben.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/label-und-verbindung.svg"
+    },
+    {
+      "id": "widerstand-und-spule",
+      "type": "diagram",
+      "startMs": 572886,
+      "endMs": 577370,
+      "heading": "Widerstand und Spule in Reihe",
+      "subheading": "Der offene Ausschnitt zeigt R und L in einer gemeinsamen Reihe.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/widerstand-und-spule.svg"
+    },
+    {
+      "id": "rlc-schwingkreis",
+      "type": "diagram",
+      "startMs": 577370,
+      "endMs": 583017,
+      "heading": "Beispiel eines RLC-Schwingkreises",
+      "subheading": "Ein RLC-Schwingkreis enthält auch einen Kondensator. Quelle: OpenStax, Kap. 14.6.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/rlc-schwingkreis.svg"
+    },
+    {
+      "id": "syntax-und-grammatik",
+      "type": "diagram",
+      "startMs": 583017,
+      "endMs": 595701,
+      "heading": "Die Grammatik eines Schaltplans",
+      "subheading": "Die Verbindungen zwischen Bauteilen bestimmen den fachlichen Zusammenhang.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/syntax-und-grammatik.svg"
+    },
+    {
+      "id": "chart4blind",
+      "type": "diagram",
+      "startMs": 595701,
+      "endMs": 608885,
+      "heading": "Chart4Blind",
+      "subheading": "Die Veröffentlichung beschreibt das Umwandeln von Liniendiagrammen. arXiv:2403.06693",
+      "asset": "assets/approved/inclulearn-ai/diagramme/chart4blind.svg"
+    },
+    {
+      "id": "mint-vielfalt",
+      "type": "diagram",
+      "startMs": 608885,
+      "endMs": 622970,
+      "heading": "Die Bandbreite der MINT-Lehre",
+      "subheading": "Schaltpläne, UML-Modelle und Strukturformeln haben unterschiedliche Regeln.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/mint-vielfalt.svg"
+    },
+    {
+      "id": "generischer-ansatz",
+      "type": "diagram",
+      "startMs": 622970,
+      "endMs": 637295,
+      "heading": "Was ein übergreifender Ansatz leisten soll",
+      "subheading": "Das Projektziel ist ein gemeinsamer Rahmen für verschiedene Grafikarten.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/generischer-ansatz.svg"
+    },
+    {
+      "id": "lehrworkflow",
+      "type": "diagram",
+      "startMs": 637295,
+      "endMs": 656855,
+      "heading": "Der Rahmen soll unterschiedliche Grafiken erfassen",
+      "subheading": "Der Forschungsansatz verbindet fachliche Analyse, Ausgabe und Erprobung in der Lehre.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/lehrworkflow.svg"
+    },
+    {
+      "id": "zusammenarbeit",
+      "type": "image",
+      "startMs": 656855,
+      "endMs": 670618,
+      "heading": "Zusammenarbeit an der THM",
+      "asset": "assets/approved/inclulearn-ai/zusammenarbeit-v2.png",
+      "motion": "static",
+      "illustration": true
+    },
+    {
+      "id": "iti",
+      "type": "diagram",
+      "startMs": 670618,
+      "endMs": 682382,
+      "heading": "Expertise in KI und maschinellem Lernen",
+      "subheading": "Das Institut für Technik & Informatik (ITI) bringt Expertise in KI und maschinellem Lernen ein.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/iti.svg"
+    },
+    {
+      "id": "bliz",
+      "type": "diagram",
+      "startMs": 682382,
+      "endMs": 698190,
+      "heading": "Zugängliche Lehrpraxis",
+      "subheading": "Das Zentrum für blinde und sehbehinderte Studierende (BliZ) bringt Lehr- und Nutzungspraxis ein.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/bliz.svg"
+    },
+    {
+      "id": "iti-und-bliz",
+      "type": "diagram",
+      "startMs": 698190,
+      "endMs": 707501,
+      "heading": "Zwei Perspektiven auf dasselbe Material",
+      "subheading": "ITI und BliZ verbinden technische Forschung und zugängliche Lehrpraxis.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/iti-und-bliz.svg"
+    },
+    {
+      "id": "bewilligte-laufzeit",
+      "type": "diagram",
+      "startMs": 707501,
+      "endMs": 719178,
+      "heading": "Bewilligte Projektlaufzeit",
+      "subheading": "Quelle: Owli-AI · Projektseite. Die Audiozusammenfassung beschreibt den Antrag.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/bewilligte-laufzeit.svg"
+    },
+    {
+      "id": "arbeitspakete",
+      "type": "diagram",
+      "startMs": 719178,
+      "endMs": 731408,
+      "heading": "Arbeitspakete aus dem Podcast",
+      "subheading": "Der Podcast skizziert fünf Arbeitspakete.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/arbeitspakete.svg"
+    },
+    {
+      "id": "anforderungen",
+      "type": "diagram",
+      "startMs": 731408,
+      "endMs": 739483,
+      "heading": "Phase 1 · Anforderungen und Testbestand",
+      "subheading": "Grafikarten und Bedürfnisse bilden die Grundlage für den geplanten Testdatensatz.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/anforderungen.svg"
+    },
+    {
+      "id": "semantik-und-formate",
+      "type": "diagram",
+      "startMs": 739483,
+      "endMs": 751819,
+      "heading": "Phasen 2 und 3 · Modelle und Ausgaben",
+      "subheading": "Die technischen Arbeitspakete trennen Extraktion der Semantik und Ableitung der Formate.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/semantik-und-formate.svg"
+    },
+    {
+      "id": "lernerprobung",
+      "type": "image",
+      "startMs": 751819,
+      "endMs": 761704,
+      "heading": "Phase 4 · Geplante Erprobung",
+      "asset": "assets/approved/inclulearn-ai/lernerprobung-v1.png",
+      "motion": "static",
+      "illustration": true
+    },
+    {
+      "id": "dokumentation-und-transfer",
+      "type": "diagram",
+      "startMs": 761704,
+      "endMs": 775213,
+      "heading": "Phase 5 · Ergebnisse dokumentieren",
+      "subheading": "Das Arbeitspaket sieht einen Prototyp, Dokumentation und wissenschaftliche Veröffentlichung vor.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/dokumentation-und-transfer.svg"
+    },
+    {
+      "id": "erprobung-thm",
+      "type": "diagram",
+      "startMs": 775213,
+      "endMs": 789185,
+      "heading": "Erprobung in der Hochschullehre",
+      "subheading": "Als Einsatzbeispiele nennt der Podcast Technische Informatik und Elektrotechnik.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/erprobung-thm.svg"
+    },
+    {
+      "id": "blista",
+      "type": "diagram",
+      "startMs": 789185,
+      "endMs": 805724,
+      "heading": "Kooperation mit der blista",
+      "subheading": "Die blista in Marburg begleitet das Vorhaben als assoziierter Partner.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/blista.svg"
+    },
+    {
+      "id": "mint-teilhabe",
+      "type": "image",
+      "startMs": 805724,
+      "endMs": 818394,
+      "heading": "Teilhabe an MINT-Bildung",
+      "asset": "assets/approved/inclulearn-ai/mint-teilhabe-v2.png",
+      "motion": "static",
+      "illustration": true
+    },
+    {
+      "id": "nutzen",
+      "type": "diagram",
+      "startMs": 818394,
+      "endMs": 835471,
+      "heading": "Nutzen für Bildungseinrichtungen",
+      "subheading": "Das Vorhaben soll Bildungseinrichtungen bei der zugänglichen Aufbereitung unterstützen.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/nutzen.svg"
+    },
+    {
+      "id": "nach-projektende",
+      "type": "diagram",
+      "startMs": 835471,
+      "endMs": 846938,
+      "heading": "Was bleibt nach Projektende?",
+      "subheading": "Bewilligte Laufzeit bis 30.09.2028. Das Projekt plant die Weiterverwendung seiner Ergebnisse.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/nach-projektende.svg"
+    },
+    {
+      "id": "offene-veroeffentlichung",
+      "type": "diagram",
+      "startMs": 846938,
+      "endMs": 857620,
+      "heading": "Offen bereitstellen",
+      "subheading": "Die Folge beschreibt eine beabsichtigte offene Veröffentlichung der Projektergebnisse.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/offene-veroeffentlichung.svg"
+    },
+    {
+      "id": "nachnutzung",
+      "type": "diagram",
+      "startMs": 857620,
+      "endMs": 865302,
+      "heading": "Weiterverwenden und anpassen",
+      "subheading": "Offene Ergebnisse sollen für andere Fachkontexte angepasst werden können.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/nachnutzung.svg"
+    },
+    {
+      "id": "materialpflege",
+      "type": "image",
+      "startMs": 865302,
+      "endMs": 876710,
+      "heading": "Pflege im Hochschulalltag",
+      "asset": "assets/approved/inclulearn-ai/materialpflege-v1.png",
+      "motion": "static",
+      "illustration": true
+    },
+    {
+      "id": "rueckblick",
+      "type": "diagram",
+      "startMs": 876710,
+      "endMs": 894845,
+      "heading": "Die Barriere steckt in der Grafik",
+      "subheading": "Die Grafik vermittelt fachliche Aussagen über Bauteile und Verbindungen.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/rueckblick.svg"
+    },
+    {
+      "id": "logik-speichern",
+      "type": "diagram",
+      "startMs": 894845,
+      "endMs": 907057,
+      "heading": "Die Logik hinter dem Schaltbild",
+      "subheading": "Die Konzeption speichert Anschlüsse und Beziehungen in einer gemeinsamen Struktur.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/logik-speichern.svg"
+    },
+    {
+      "id": "ein-inhalt-drei-zugaenge",
+      "type": "diagram",
+      "startMs": 907057,
+      "endMs": 922843,
+      "heading": "Ein Inhalt, drei Zugänge",
+      "subheading": "Text, Audio und Tastgrafik beruhen im Beispiel auf demselben RC-Tiefpass.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/ein-inhalt-drei-zugaenge.svg"
+    },
+    {
+      "id": "barrierefreiheit-im-erstellungsprozess",
+      "type": "diagram",
+      "startMs": 922843,
+      "endMs": 938552,
+      "heading": "Barrierefreiheit im Erstellungsprozess",
+      "subheading": "Die Folge beschreibt Barrierefreiheit als Teil des Erstellungsprozesses.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/barrierefreiheit-im-erstellungsprozess.svg"
+    },
+    {
+      "id": "projektvision",
+      "type": "diagram",
+      "startMs": 938552,
+      "endMs": 952441,
+      "heading": "Lehrmaterial mit zugänglichen Ausgaben",
+      "subheading": "Projektvision: Aus einer fachlich geprüften Struktur lassen sich weitere Ausgabeformen ableiten.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/projektvision.svg"
+    },
+    {
+      "id": "lerngruppe",
+      "type": "image",
+      "startMs": 952441,
+      "endMs": 966552,
+      "heading": "Wem helfen klare Erklärungen?",
+      "asset": "assets/approved/inclulearn-ai/lerngruppe-v1.png",
+      "motion": "static",
+      "illustration": true
+    },
+    {
+      "id": "struktur-erklaeren",
+      "type": "diagram",
+      "startMs": 966552,
+      "endMs": 981823,
+      "heading": "Die Struktur verständlich machen",
+      "subheading": "Eine fachliche Beziehung kann Schritt für Schritt beschrieben werden.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/struktur-erklaeren.svg"
+    },
+    {
+      "id": "uml-beispiel",
+      "type": "diagram",
+      "startMs": 981823,
+      "endMs": 996518,
+      "heading": "Wer versteht die Kästen und Pfeile?",
+      "subheading": "Ein vereinfachtes UML-Beispiel zeigt Beziehungen in einem Lehrkontext.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/uml-beispiel.svg"
+    },
+    {
+      "id": "schrittweise-erklaeren",
+      "type": "diagram",
+      "startMs": 996518,
+      "endMs": 1004166,
+      "heading": "Schritt für Schritt erklären",
+      "subheading": "Die Erklärung greift eine Beziehung aus dem UML-Modell auf und beschreibt sie in Worten.",
+      "asset": "assets/approved/inclulearn-ai/diagramme/schrittweise-erklaeren.svg"
+    },
+    {
+      "id": "abschluss",
+      "type": "diagram",
+      "startMs": 1004166,
+      "endMs": 1015928,
+      "heading": "Besser verständliche Lehre für alle?",
+      "subheading": "Projektwebsite · inclulearn.owli-ai.com",
+      "asset": "assets/approved/inclulearn-ai/diagramme/abschluss.svg"
+    }
+  ]
+}

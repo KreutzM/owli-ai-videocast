@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 620" role="img" aria-labelledby="title desc">
+  <title id="title">Kooperation mit der blista</title>
+  <desc id="desc">Die blista in Marburg begleitet das Vorhaben als assoziierter Partner.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#086561"/>
+    </marker>
+  </defs>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <rect x="44.0" y="105" width="640" height="382" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <g transform="translate(316.0 149) scale(1)"><path d="M9 80 H87 M17 80 V37 L48 17 L79 37 V80 M36 77 V56 H59 V77 M28 43 H32 M64 43 H69" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="364.0" y="310" font-size="42" font-weight="700" fill="#203a40" text-anchor="middle">Hochschule</text><text x="364.0" y="375" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">Erprobung in</text><text x="364.0" y="423" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">THM-Lehrveranstaltungen</text><rect x="976.0" y="105" width="640" height="382" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <g transform="translate(1248.0 149) scale(1)"><path d="M11 82 Q11 54 34 54 Q57 54 57 82 M60 59 Q83 59 85 81" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="34" cy="32" r="13" fill="#fffaf0" stroke="#086561" stroke-width="6"/>
+    <circle cx="67" cy="39" r="10" fill="#fffaf0" stroke="#086561" stroke-width="6"/>
+    </g>
+    <text x="1296.0" y="310" font-size="42" font-weight="700" fill="#203a40" text-anchor="middle">Schule</text><text x="1296.0" y="375" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">Schulischer Kontext</text><text x="1296.0" y="423" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">in Zusammenarbeit</text>
+  </g>
+</svg>

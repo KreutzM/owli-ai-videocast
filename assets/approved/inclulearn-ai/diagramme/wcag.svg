@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 620" role="img" aria-labelledby="title desc">
+  <title id="title">WCAG und didaktischer Nutzen</title>
+  <desc id="desc">Web-Zugänglichkeit und didaktische Verständlichkeit beantworten verschiedene Fragen.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#086561"/>
+    </marker>
+  </defs>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <rect x="38" y="40" width="728" height="524" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <rect x="894" y="40" width="728" height="524" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <text x="78" y="109" font-size="40" font-weight="700" fill="#203a40" text-anchor="start">WCAG</text><text x="934" y="109" font-size="40" font-weight="700" fill="#203a40" text-anchor="start">Didaktische Prüfung</text><g transform="translate(92 144) scale(1)"><g transform="translate(43 33) scale(1.7)"><path d="M18 49 L39 68 L77 27" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="42" y="251" font-size="42" font-weight="650" fill="#203a40" text-anchor="start">Web Content</text><text x="42" y="306" font-size="42" font-weight="650" fill="#203a40" text-anchor="start">Accessibility Guidelines</text></g>
+    <g transform="translate(948 144) scale(1)"><g transform="translate(47 31) scale(1.7)"><path d="M11 82 Q11 54 34 54 Q57 54 57 82 M60 59 Q83 59 85 81" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="34" cy="32" r="13" fill="#fffaf0" stroke="#086561" stroke-width="6"/>
+    <circle cx="67" cy="39" r="10" fill="#fffaf0" stroke="#086561" stroke-width="6"/>
+    </g>
+    <text x="42" y="251" font-size="42" font-weight="650" fill="#203a40" text-anchor="start">Versteht man den</text><text x="42" y="306" font-size="42" font-weight="650" fill="#203a40" text-anchor="start">Fachinhalt?</text></g>
+    <line x1="830" y1="140" x2="830" y2="465" stroke="#b4c8c1" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

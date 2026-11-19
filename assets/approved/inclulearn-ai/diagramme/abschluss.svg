@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 620" role="img" aria-labelledby="title desc">
+  <title id="title">Besser verständliche Lehre für alle?</title>
+  <desc id="desc">Projektwebsite · inclulearn.owli-ai.com</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#086561"/>
+    </marker>
+  </defs>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <rect x="44.0" y="105" width="455" height="382" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <g transform="translate(223.5 149) scale(1)"><path d="M23 13 H58 L75 30 V83 H23 Z M58 13 V30 H75 M34 43 H63 M34 55 H63 M34 67 H55" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="271.5" y="310" font-size="42" font-weight="700" fill="#203a40" text-anchor="middle">Text</text><text x="271.5" y="375" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">Lesen und</text><text x="271.5" y="423" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">nachschlagen</text><rect x="602.5" y="105" width="455" height="382" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <g transform="translate(782.0 149) scale(1)"><path d="M12 39 H26 L46 22 V74 L26 57 H12 Z M57 34 Q75 47 57 62 M67 23 Q94 47 67 73" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="830.0" y="310" font-size="42" font-weight="700" fill="#203a40" text-anchor="middle">Audio</text><text x="830.0" y="375" font-size="30" font-weight="500" fill="#4b6468" text-anchor="middle">Hören und</text><text x="830.0" y="423" font-size="30" font-weight="500" fill="#4b6468" text-anchor="middle">Zusammenhänge verfolgen</text><rect x="1161.0" y="105" width="455" height="382" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <g transform="translate(1340.5 149) scale(1)"><rect x="12" y="19" width="72" height="58" rx="12" fill="none" stroke="#086561" stroke-width="7"/>
+    <path d="M25 57 L49 37 L70 54" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="25" cy="57" r="6" fill="#086561" stroke="none" stroke-width="3"/>
+    <circle cx="49" cy="37" r="6" fill="#086561" stroke="none" stroke-width="3"/>
+    <circle cx="70" cy="54" r="6" fill="#086561" stroke="none" stroke-width="3"/>
+    </g>
+    <text x="1388.5" y="310" font-size="42" font-weight="700" fill="#203a40" text-anchor="middle">Tastgrafik</text><text x="1388.5" y="375" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">Beziehungen</text><text x="1388.5" y="423" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">ertasten</text><text x="830" y="553" font-size="49" font-weight="720" fill="#086561" text-anchor="middle">Ein Fachinhalt, mehrere Zugänge</text>
+  </g>
+</svg>

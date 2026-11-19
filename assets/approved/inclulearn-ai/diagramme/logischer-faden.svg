@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 620" role="img" aria-labelledby="title desc">
+  <title id="title">Der logische Faden reißt</title>
+  <desc id="desc">Eine fehlende Grafik kann das Verständnis späterer Lehrschritte unterbrechen.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#086561"/>
+    </marker>
+  </defs>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <rect x="44.0" y="105" width="455" height="382" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <g transform="translate(223.5 149) scale(1)"><path d="M23 13 H58 L75 30 V83 H23 Z M58 13 V30 H75 M34 43 H63 M34 55 H63 M34 67 H55" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="271.5" y="310" font-size="42" font-weight="700" fill="#203a40" text-anchor="middle">Einführung</text><text x="271.5" y="375" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">Bauteile kennen</text><line x1="512.0" y1="300" x2="588.5" y2="300" stroke="#086561" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <rect x="602.5" y="105" width="455" height="382" rx="24" fill="#dcece6" stroke="#086561" stroke-width="3"/>
+    <g transform="translate(782.0 149) scale(1)"><path d="M9 18 H87 V78 H9 Z M15 66 L35 44 L50 58 L66 37 L84 55" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="33" cy="34" r="6" fill="#086561" stroke="none" stroke-width="3"/>
+    </g>
+    <text x="830.0" y="310" font-size="42" font-weight="700" fill="#203a40" text-anchor="middle">Grafik fehlt</text><text x="830.0" y="375" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">Verbindung bleibt</text><text x="830.0" y="423" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">unzugänglich</text><line x1="1070.5" y1="300" x2="1147.0" y2="300" stroke="#086561" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <rect x="1161.0" y="105" width="455" height="382" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <g transform="translate(1340.5 149) scale(1)"><path d="M16 73 L49 40 Q44 22 61 15 L62 30 L74 34 L84 24 Q90 40 76 49 Q67 55 59 53 L29 84 Z" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="1388.5" y="310" font-size="42" font-weight="700" fill="#203a40" text-anchor="middle">Aufgabe</text><text x="1388.5" y="375" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">Zusammenhang</text><text x="1388.5" y="423" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">anwenden</text>
+  </g>
+</svg>

@@ -1,0 +1,25 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 620" role="img" aria-labelledby="title desc">
+  <title id="title">Menschliche Prüfung im Ablauf</title>
+  <desc id="desc">Die Lehrkraft oder eine Hilfskraft prüft die fachliche Zuordnung.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#086561"/>
+    </marker>
+  </defs>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <rect x="44.0" y="105" width="455" height="382" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <g transform="translate(223.5 149) scale(1)"><path d="M23 13 H58 L75 30 V83 H23 Z M58 13 V30 H75 M34 43 H63 M34 55 H63 M34 67 H55" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="271.5" y="310" font-size="42" font-weight="700" fill="#203a40" text-anchor="middle">KI-Entwurf</text><text x="271.5" y="375" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">Vorschlag zur</text><text x="271.5" y="423" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">Umwandlung</text><line x1="512.0" y1="300" x2="588.5" y2="300" stroke="#086561" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <rect x="602.5" y="105" width="455" height="382" rx="24" fill="#dcece6" stroke="#086561" stroke-width="3"/>
+    <g transform="translate(782.0 149) scale(1)"><path d="M11 82 Q11 54 34 54 Q57 54 57 82 M60 59 Q83 59 85 81" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="34" cy="32" r="13" fill="#fffaf0" stroke="#086561" stroke-width="6"/>
+    <circle cx="67" cy="39" r="10" fill="#fffaf0" stroke="#086561" stroke-width="6"/>
+    </g>
+    <text x="830.0" y="310" font-size="41" font-weight="700" fill="#203a40" text-anchor="middle">Fachliche Prüfung</text><text x="830.0" y="375" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">Inhalt vergleichen</text><text x="830.0" y="423" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">und korrigieren</text><line x1="1070.5" y1="300" x2="1147.0" y2="300" stroke="#086561" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <rect x="1161.0" y="105" width="455" height="382" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <g transform="translate(1340.5 149) scale(1)"><path d="M18 49 L39 68 L77 27" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="1388.5" y="310" font-size="41" font-weight="700" fill="#203a40" text-anchor="middle">Geprüfte Fassung</text><text x="1388.5" y="375" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">Grundlage für</text><text x="1388.5" y="423" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">weitere Ausgaben</text>
+  </g>
+</svg>
