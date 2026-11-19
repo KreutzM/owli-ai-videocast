@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450" role="img">
+<title>Zuerst die Aufgabe eingrenzen</title>
+<desc>Anforderungen und Beispiele aus der Praxis bilden die Grundlage für einen Testdatensatz.</desc>
+<rect x="0" y="0" width="1200" height="450" rx="3" fill="#dbe7df"/>
+<g transform="translate(200 190)" stroke="#143744" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse rx="146" ry="124" fill="#eff3e9" stroke="none"/>
+<rect x="-108" y="-72" width="216" height="144" rx="3" fill="#fffaf0"/><path d="M-85 -44H46 M-85 -20H-32 M-85 0H-39 M-85 20H-40 M-13 32V-20 M-12 30L12 7L34 17L69 -26"/>
+</g>
+<text x="200" y="369" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">Bildtypen</text>
+<g transform="translate(600 190)" stroke="#143744" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse rx="146" ry="124" fill="#eff3e9" stroke="none"/>
+<path d="M-85 -55H85V35H-23L-63 66V35H-85Z M-58 -21H52 M-58 4H19"/>
+</g>
+<text x="600" y="369" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">Anforderungen</text>
+<g transform="translate(1000 190)" stroke="#143744" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse rx="146" ry="124" fill="#eff3e9" stroke="none"/>
+<path d="M-95 51L-4 79L95 28 M-95 26L-4 54L95 3 M-95 0L-4 29L95 -22L5 -53Z M-54 -5L10 -32"/>
+</g>
+<text x="1000" y="369" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">Testfälle</text>
+</svg>

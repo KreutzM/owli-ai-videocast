@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450" role="img">
+<title>Woran erkennt man eine gute Ausgabe?</title>
+<desc>Zugänglichkeit und fachliche Richtigkeit lassen sich getrennt untersuchen.</desc>
+<rect x="0" y="0" width="1200" height="450" rx="3" fill="#dbe7df"/>
+<g transform="translate(200 190)" stroke="#143744" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse rx="146" ry="124" fill="#eff3e9" stroke="none"/>
+<rect x="-78" y="-86" width="156" height="172" rx="3" fill="#fffaf0"/><path d="M-46 0L-13 32L48 -39"/>
+</g>
+<text x="200" y="369" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">Zugang</text>
+<g transform="translate(600 190)" stroke="#143744" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse rx="146" ry="124" fill="#eff3e9" stroke="none"/>
+<path d="M-68 0H68"/><circle cx="-70" cy="0" r="11" fill="#ffefcc"/><circle cx="70" cy="0" r="11" fill="#ffefcc"/><text x="-70" y="-25" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="35" fill="#143744" stroke="none">A</text><text x="70" y="-25" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="35" fill="#143744" stroke="none">B</text>
+</g>
+<text x="600" y="369" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">Verbindung</text>
+<g transform="translate(1000 190)" stroke="#143744" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse rx="146" ry="124" fill="#eff3e9" stroke="none"/>
+<path d="M0 -43Q-53 -76 -101 -51V57Q-49 37 0 65Q51 37 101 57V-51Q51 -76 0 -43V65"/>
+</g>
+<text x="1000" y="369" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">Lernaufgabe</text>
+</svg>

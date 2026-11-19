@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450" role="img">
+<title>Was Chart4Blind umwandelt</title>
+<desc>Die Veröffentlichung untersucht Liniendiagramme. Hier ist ein schematischer Verlauf dargestellt.</desc>
+<rect x="0" y="0" width="1200" height="450" rx="3" fill="#dbe7df"/>
+<g transform="translate(200 190)" stroke="#143744" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse rx="146" ry="124" fill="#eff3e9" stroke="none"/>
+<path d="M-86 -65V62H102 M-73 41L-33 9L2 18L48 -43L88 -31"/><circle cx="-73" cy="41" r="5" fill="#ffefcc"/><circle cx="-33" cy="9" r="5" fill="#ffefcc"/><circle cx="2" cy="18" r="5" fill="#ffefcc"/><circle cx="48" cy="-43" r="5" fill="#ffefcc"/><circle cx="88" cy="-31" r="5" fill="#ffefcc"/>
+</g>
+<text x="200" y="369" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">Liniendiagramm</text>
+<path d="M376.0 190h48m-14 -14l14 14l-14 14" stroke="#926133" fill="none" stroke-width="5"/>
+<g transform="translate(600 190)" stroke="#143744" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse rx="146" ry="124" fill="#eff3e9" stroke="none"/>
+<rect x="-78" y="-86" width="156" height="172" rx="3" fill="#fffaf0"/><path d="M-54 -28H45 M-54 -2H54 M-54 24H25 M-54 50H42"/>
+</g>
+<text x="600" y="369" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">Beschreibung</text>
+<g transform="translate(1000 190)" stroke="#143744" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse rx="146" ry="124" fill="#eff3e9" stroke="none"/>
+<path d="M-102 28L-23 -51L105 -12L25 69Z M-102 28V40L25 81L105 0V-12 M25 69V81 M-58 25L-34 2L-5 11L23 -16L63 -4"/><circle cx="-58" cy="25" r="5" fill="#ffefcc"/><circle cx="63" cy="-4" r="5" fill="#ffefcc"/>
+</g>
+<text x="1000" y="369" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">Tastgrafik</text>
+</svg>
