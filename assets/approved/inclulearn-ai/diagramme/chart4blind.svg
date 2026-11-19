@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 620" role="img" aria-labelledby="title desc">
+  <title id="title">Chart4Blind</title>
+  <desc id="desc">Die Veröffentlichung beschreibt das Umwandeln von Liniendiagrammen. arXiv:2403.06693</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#086561"/>
+    </marker>
+  </defs>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <rect x="38" y="40" width="728" height="524" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <rect x="894" y="40" width="728" height="524" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <text x="78" y="109" font-size="40" font-weight="700" fill="#203a40" text-anchor="start">Liniendiagramm · Beispiel</text><text x="934" y="109" font-size="40" font-weight="700" fill="#203a40" text-anchor="start">Dokumentierte Ausgaben</text><g transform="translate(92 144) scale(1)"><g transform="translate(29 48) scale(0.96)"><line x1="68" y1="25" x2="68" y2="275" stroke="#203a40" stroke-width="5" stroke-linecap="round"/>
+    <line x1="68" y1="275" x2="500" y2="275" stroke="#203a40" stroke-width="5" stroke-linecap="round"/>
+    <line x1="70" y1="214" x2="500" y2="214" stroke="#b4c8c1" stroke-width="2" stroke-linecap="round" stroke-dasharray="10 10"/>
+    <line x1="70" y1="153" x2="500" y2="153" stroke="#b4c8c1" stroke-width="2" stroke-linecap="round" stroke-dasharray="10 10"/>
+    <line x1="70" y1="92" x2="500" y2="92" stroke="#b4c8c1" stroke-width="2" stroke-linecap="round" stroke-dasharray="10 10"/>
+    <path d="M70 259 L155 207 L246 225 L341 111 L454 131" fill="none" stroke="#086561" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="70" cy="259" r="7" fill="#086561" stroke="none" stroke-width="3"/>
+    <circle cx="155" cy="207" r="7" fill="#086561" stroke="none" stroke-width="3"/>
+    <circle cx="246" cy="225" r="7" fill="#086561" stroke="none" stroke-width="3"/>
+    <circle cx="341" cy="111" r="7" fill="#086561" stroke="none" stroke-width="3"/>
+    <circle cx="454" cy="131" r="7" fill="#086561" stroke="none" stroke-width="3"/>
+    <text x="70" y="8" font-size="30" font-weight="600" fill="#4b6468" text-anchor="start">Signal</text><text x="497" y="323" font-size="31" font-weight="600" fill="#4b6468" text-anchor="end">Zeit</text></g>
+    </g><g transform="translate(948 144) scale(1)"><g transform="translate(38 62) scale(1.6)"><rect x="12" y="19" width="72" height="58" rx="12" fill="none" stroke="#086561" stroke-width="7"/>
+    <path d="M25 57 L49 37 L70 54" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="25" cy="57" r="6" fill="#086561" stroke="none" stroke-width="3"/>
+    <circle cx="49" cy="37" r="6" fill="#086561" stroke="none" stroke-width="3"/>
+    <circle cx="70" cy="54" r="6" fill="#086561" stroke="none" stroke-width="3"/>
+    </g>
+    <text x="37" y="272" font-size="45" font-weight="650" fill="#203a40" text-anchor="start">SVG, CSV und</text><text x="37" y="332" font-size="45" font-weight="650" fill="#203a40" text-anchor="start">Alternativtext</text></g>
+    <line x1="784" y1="302" x2="875" y2="302" stroke="#086561" stroke-width="6" stroke-linecap="round" marker-end="url(#arrow)"/>
+  </g>
+</svg>

@@ -1,0 +1,27 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 620" role="img" aria-labelledby="title desc">
+  <title id="title">Barrierefreiheit im Erstellungsprozess</title>
+  <desc id="desc">Die Folge beschreibt Barrierefreiheit als Teil des Erstellungsprozesses.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#086561"/>
+    </marker>
+  </defs>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <rect x="38" y="40" width="728" height="524" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <rect x="894" y="40" width="728" height="524" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <text x="78" y="109" font-size="40" font-weight="700" fill="#203a40" text-anchor="start">Nachträgliche Aufbereitung</text><text x="934" y="109" font-size="39" font-weight="700" fill="#203a40" text-anchor="start">Bei der Erstellung mitdenken</text><g transform="translate(92 144) scale(1)"><g transform="translate(67 36) scale(1.48)"><path d="M9 18 H87 V78 H9 Z M15 66 L35 44 L50 58 L66 37 L84 55" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="33" cy="34" r="6" fill="#086561" stroke="none" stroke-width="3"/>
+    </g>
+    <line x1="264" y1="113" x2="349" y2="113" stroke="#086561" stroke-width="6" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <g transform="translate(377 36) scale(1.48)"><path d="M16 73 L49 40 Q44 22 61 15 L62 30 L74 34 L84 24 Q90 40 76 49 Q67 55 59 53 L29 84 Z" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="36" y="311" font-size="38" font-weight="650" fill="#203a40" text-anchor="start">Grafik liegt schon vor.</text></g>
+    <g transform="translate(948 144) scale(1)"><g transform="translate(67 36) scale(1.48)"><path d="M23 13 H58 L75 30 V83 H23 Z M58 13 V30 H75 M34 43 H63 M34 55 H63 M34 67 H55" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <line x1="264" y1="113" x2="349" y2="113" stroke="#086561" stroke-width="6" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <g transform="translate(377 36) scale(1.48)"><path d="M10 36 L48 17 L86 36 L48 55 Z M13 50 L48 68 L83 50 M13 65 L48 83 L83 65" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="36" y="311" font-size="38" font-weight="650" fill="#203a40" text-anchor="start">Zugänge werden mitgeplant.</text></g>
+    <line x1="830" y1="140" x2="830" y2="465" stroke="#b4c8c1" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

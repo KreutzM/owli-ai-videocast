@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 620" role="img" aria-labelledby="title desc">
+  <title id="title">Strukturierter Text für Screenreader</title>
+  <desc id="desc">Die Reihenfolge der Aussagen ist auch ohne Schaltplan nachvollziehbar.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#086561"/>
+    </marker>
+  </defs>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <rect x="115" y="52" width="1430" height="500" rx="20" fill="#ffffff" stroke="#b4c8c1" stroke-width="3"/>
+    <text x="173" y="147" font-size="51" font-weight="750" fill="#203a40" text-anchor="start">RC-Tiefpass · Anschlüsse</text><line x1="173" y1="178" x2="1487" y2="178" stroke="#b4c8c1" stroke-width="3" stroke-linecap="round"/>
+    <circle cx="220" cy="275" r="40" fill="#dcece6" stroke="#086561" stroke-width="4"/>
+    <text x="220" y="292" font-size="41" font-weight="720" fill="#086561" text-anchor="middle">1</text><text x="295" y="292" font-size="52" font-weight="600" fill="#203a40" text-anchor="start">R1 verbindet Eingang und Ausgang.</text><circle cx="220" cy="407" r="40" fill="#dcece6" stroke="#086561" stroke-width="4"/>
+    <text x="220" y="424" font-size="41" font-weight="720" fill="#086561" text-anchor="middle">2</text><text x="295" y="424" font-size="52" font-weight="600" fill="#203a40" text-anchor="start">C1 verbindet Ausgang und Masse.</text>
+  </g>
+</svg>

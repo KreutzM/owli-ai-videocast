@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 620" role="img" aria-labelledby="title desc">
+  <title id="title">Eine gemeinsame Quelle</title>
+  <desc id="desc">Ein gemeinsames fachliches Modell bildet die Basis für die Ausgabeformen.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#086561"/>
+    </marker>
+  </defs>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <rect x="44.0" y="105" width="455" height="382" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <g transform="translate(223.5 149) scale(1)"><path d="M15 34 V14 H36 M61 14 H81 V34 M81 61 V81 H61 M36 81 H15 V61 M24 47 H72" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="271.5" y="310" font-size="42" font-weight="700" fill="#203a40" text-anchor="middle">Verstehen</text><text x="271.5" y="375" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">Inhalt der Grafik</text><text x="271.5" y="423" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">erschließen</text><line x1="512.0" y1="300" x2="588.5" y2="300" stroke="#086561" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <rect x="602.5" y="105" width="455" height="382" rx="24" fill="#dcece6" stroke="#086561" stroke-width="3"/>
+    <g transform="translate(782.0 149) scale(1)"><path d="M15 28 C15 14 81 14 81 28 V70 C81 86 15 86 15 70 Z M15 29 C15 45 81 45 81 29 M15 49 C15 65 81 65 81 49" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="830.0" y="310" font-size="39" font-weight="700" fill="#203a40" text-anchor="middle">Struktur speichern</text><text x="830.0" y="375" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">Fachliche Beziehungen</text><text x="830.0" y="423" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">im Modell halten</text><line x1="1070.5" y1="300" x2="1147.0" y2="300" stroke="#086561" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <rect x="1161.0" y="105" width="455" height="382" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <g transform="translate(1340.5 149) scale(1)"><path d="M10 36 L48 17 L86 36 L48 55 Z M13 50 L48 68 L83 50 M13 65 L48 83 L83 65" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="1388.5" y="310" font-size="39" font-weight="700" fill="#203a40" text-anchor="middle">Ausgaben ableiten</text><text x="1388.5" y="375" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">Mehrere Darstellungen</text><text x="1388.5" y="423" font-size="34" font-weight="500" fill="#4b6468" text-anchor="middle">aus dem Modell</text>
+  </g>
+</svg>

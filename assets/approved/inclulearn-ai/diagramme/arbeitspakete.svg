@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 620" role="img" aria-labelledby="title desc">
+  <title id="title">Arbeitspakete aus dem Podcast</title>
+  <desc id="desc">Der Podcast skizziert fünf Arbeitspakete.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#086561"/>
+    </marker>
+  </defs>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <rect x="44.0" y="105" width="286" height="382" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <g transform="translate(139.0 149) scale(1)"><path d="M23 13 H58 L75 30 V83 H23 Z M58 13 V30 H75 M34 43 H63 M34 55 H63 M34 67 H55" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="187.0" y="310" font-size="29" font-weight="700" fill="#203a40" text-anchor="middle">Anforderungen</text><text x="187.0" y="375" font-size="31" font-weight="500" fill="#4b6468" text-anchor="middle">Grafikarten</text><text x="187.0" y="423" font-size="31" font-weight="500" fill="#4b6468" text-anchor="middle">und Bedarf</text><line x1="343.0" y1="300" x2="351.5" y2="300" stroke="#086561" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <rect x="365.5" y="105" width="286" height="382" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <g transform="translate(460.5 149) scale(1)"><path d="M15 34 V14 H36 M61 14 H81 V34 M81 61 V81 H61 M36 81 H15 V61 M24 47 H72" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="508.5" y="310" font-size="34" font-weight="700" fill="#203a40" text-anchor="middle">Erkennung</text><text x="508.5" y="375" font-size="31" font-weight="500" fill="#4b6468" text-anchor="middle">Semantik</text><text x="508.5" y="423" font-size="31" font-weight="500" fill="#4b6468" text-anchor="middle">extrahieren</text><line x1="664.5" y1="300" x2="673.0" y2="300" stroke="#086561" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <rect x="687.0" y="105" width="286" height="382" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <g transform="translate(782.0 149) scale(1)"><path d="M10 36 L48 17 L86 36 L48 55 Z M13 50 L48 68 L83 50 M13 65 L48 83 L83 65" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="830.0" y="310" font-size="29" font-weight="700" fill="#203a40" text-anchor="middle">Transformation</text><text x="830.0" y="375" font-size="31" font-weight="500" fill="#4b6468" text-anchor="middle">Ausgaben</text><text x="830.0" y="423" font-size="31" font-weight="500" fill="#4b6468" text-anchor="middle">ableiten</text><line x1="986.0" y1="300" x2="994.5" y2="300" stroke="#086561" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <rect x="1008.5" y="105" width="286" height="382" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <g transform="translate(1103.5 149) scale(1)"><path d="M11 82 Q11 54 34 54 Q57 54 57 82 M60 59 Q83 59 85 81" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="34" cy="32" r="13" fill="#fffaf0" stroke="#086561" stroke-width="6"/>
+    <circle cx="67" cy="39" r="10" fill="#fffaf0" stroke="#086561" stroke-width="6"/>
+    </g>
+    <text x="1151.5" y="310" font-size="34" font-weight="700" fill="#203a40" text-anchor="middle">Evaluation</text><text x="1151.5" y="375" font-size="31" font-weight="500" fill="#4b6468" text-anchor="middle">Mit Lernenden</text><text x="1151.5" y="423" font-size="31" font-weight="500" fill="#4b6468" text-anchor="middle">erproben</text><line x1="1307.5" y1="300" x2="1316.0" y2="300" stroke="#086561" stroke-width="4" stroke-linecap="round" marker-end="url(#arrow)"/>
+    <rect x="1330.0" y="105" width="286" height="382" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <g transform="translate(1425.0 149) scale(1)"><path d="M26 13 H69 V79 H26 Z M38 33 H57 M38 49 H57 M38 65 H51" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <circle cx="26" cy="79" r="8" fill="#086561" stroke="none" stroke-width="3"/>
+    </g>
+    <text x="1473.0" y="310" font-size="28" font-weight="700" fill="#203a40" text-anchor="middle">Dokumentation</text><text x="1473.0" y="375" font-size="31" font-weight="500" fill="#4b6468" text-anchor="middle">Ergebnisse</text><text x="1473.0" y="423" font-size="31" font-weight="500" fill="#4b6468" text-anchor="middle">weitergeben</text>
+  </g>
+</svg>

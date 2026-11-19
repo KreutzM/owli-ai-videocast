@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 620" role="img" aria-labelledby="title desc">
+  <title id="title">Die Grammatik eines Schaltplans</title>
+  <desc id="desc">Die Verbindungen zwischen Bauteilen bestimmen den fachlichen Zusammenhang.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#086561"/>
+    </marker>
+  </defs>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <rect x="38" y="40" width="728" height="524" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <rect x="894" y="40" width="728" height="524" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <text x="78" y="109" font-size="40" font-weight="700" fill="#203a40" text-anchor="start">Benannte Bauteile</text><text x="934" y="109" font-size="40" font-weight="700" fill="#203a40" text-anchor="start">Topologie</text><g transform="translate(92 144) scale(1)"><g transform="translate(23 26) scale(1.35)"><path d="M23 13 H58 L75 30 V83 H23 Z M58 13 V30 H75 M34 43 H63 M34 55 H63 M34 67 H55" fill="none" stroke="#086561" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    </g>
+    <text x="23" y="229" font-size="37" font-weight="600" fill="#203a40" text-anchor="start">R · Widerstand</text><text x="23" y="283" font-size="37" font-weight="600" fill="#203a40" text-anchor="start">L · Spule</text><text x="23" y="337" font-size="37" font-weight="600" fill="#203a40" text-anchor="start">C · Kondensator</text></g>
+    <g transform="translate(948 144) scale(1)"><g transform="translate(-61 17) scale(0.45)"><rect x="170" y="58" width="1320" height="494" rx="26" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <line x1="270" y1="195" x2="455" y2="195" stroke="#203a40" stroke-width="7" stroke-linecap="round"/>
+    <rect x="455" y="167" width="196" height="56" rx="5" fill="#dcece6" stroke="#086561" stroke-width="7"/>
+    <line x1="651" y1="195" x2="786" y2="195" stroke="#203a40" stroke-width="7" stroke-linecap="round"/>
+    <path d="M786 195 a28 28 0 0 1 56 0 a28 28 0 0 1 56 0 a28 28 0 0 1 56 0 a28 28 0 0 1 56 0" fill="none" stroke="#086561" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="1010" y1="195" x2="1350" y2="195" stroke="#203a40" stroke-width="7" stroke-linecap="round"/>
+    <text x="554" y="128" font-size="42" font-weight="670" fill="#203a40" text-anchor="middle">R · Widerstand</text><text x="910" y="128" font-size="42" font-weight="670" fill="#203a40" text-anchor="middle">L · Spule</text><path d="M270 195 V406 H801 M1350 195 V406 H859" fill="none" stroke="#203a40" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>
+    <line x1="801" y1="366" x2="801" y2="447" stroke="#086561" stroke-width="8" stroke-linecap="round"/>
+    <line x1="859" y1="366" x2="859" y2="447" stroke="#086561" stroke-width="8" stroke-linecap="round"/>
+    <text x="830" y="505" font-size="43" font-weight="700" fill="#086561" text-anchor="middle">C · Kondensator</text></g>
+    <text x="322" y="352" font-size="34" font-weight="650" fill="#086561" text-anchor="middle">Geschlossener Serienkreis</text></g>
+    <line x1="830" y1="140" x2="830" y2="465" stroke="#b4c8c1" stroke-width="3" stroke-linecap="round"/>
+  </g>
+</svg>

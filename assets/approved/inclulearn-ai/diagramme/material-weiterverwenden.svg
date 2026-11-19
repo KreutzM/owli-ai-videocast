@@ -1,0 +1,33 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1660 620" role="img" aria-labelledby="title desc">
+  <title id="title">Vorhandenes Material weiterverwenden</title>
+  <desc id="desc">Der KI-Entwurf geht vom vorhandenen Lehrmaterial aus.</desc>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="3" markerHeight="3" orient="auto-start-reverse">
+      <path d="M 0 0 L 10 5 L 0 10 z" fill="#086561"/>
+    </marker>
+  </defs>
+  <g font-family="DejaVu Sans, Arial, sans-serif">
+    <rect x="38" y="40" width="728" height="524" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <rect x="894" y="40" width="728" height="524" rx="24" fill="#fffaf0" stroke="#b4c8c1" stroke-width="3"/>
+    <text x="78" y="109" font-size="40" font-weight="700" fill="#203a40" text-anchor="start">Vorhandenes Übungsblatt</text><text x="934" y="109" font-size="40" font-weight="700" fill="#203a40" text-anchor="start">Entwurf einer Beschreibung</text><g transform="translate(92 144) scale(1)"><rect x="24" y="16" width="530" height="326" rx="13" fill="#ffffff" stroke="#b4c8c1" stroke-width="3"/>
+    <rect x="46" y="36" width="486" height="24" rx="4" fill="#dcece6" stroke="none" stroke-width="3"/>
+    <circle cx="62" cy="110" r="6" fill="#086561" stroke="none" stroke-width="3"/>
+    <line x1="88" y1="110" x2="347.2" y2="110" stroke="#b4c8c1" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="62" cy="157" r="6" fill="#086561" stroke="none" stroke-width="3"/>
+    <line x1="88" y1="157" x2="433.6" y2="157" stroke="#b4c8c1" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="62" cy="204" r="6" fill="#086561" stroke="none" stroke-width="3"/>
+    <line x1="88" y1="204" x2="325.6" y2="204" stroke="#b4c8c1" stroke-width="9" stroke-linecap="round"/>
+    <circle cx="62" cy="251" r="6" fill="#086561" stroke="none" stroke-width="3"/>
+    <line x1="88" y1="251" x2="420.64" y2="251" stroke="#b4c8c1" stroke-width="9" stroke-linecap="round"/>
+    </g>
+    <g transform="translate(948 144) scale(1)"><rect x="24" y="16" width="530" height="326" rx="13" fill="#ffffff" stroke="#b4c8c1" stroke-width="3"/>
+    <rect x="46" y="36" width="486" height="24" rx="4" fill="#dcece6" stroke="none" stroke-width="3"/>
+    <line x1="58" y1="102" x2="473.8" y2="102" stroke="#b4c8c1" stroke-width="10" stroke-linecap="round"/>
+    <line x1="58" y1="141" x2="390.64" y2="141" stroke="#b4c8c1" stroke-width="10" stroke-linecap="round"/>
+    <line x1="58" y1="180" x2="464.56" y2="180" stroke="#b4c8c1" stroke-width="10" stroke-linecap="round"/>
+    <line x1="58" y1="219" x2="344.44" y2="219" stroke="#b4c8c1" stroke-width="10" stroke-linecap="round"/>
+    <line x1="58" y1="258" x2="413.74" y2="258" stroke="#b4c8c1" stroke-width="10" stroke-linecap="round"/>
+    </g>
+    <line x1="784" y1="302" x2="875" y2="302" stroke="#086561" stroke-width="6" stroke-linecap="round" marker-end="url(#arrow)"/>
+  </g>
+</svg>
