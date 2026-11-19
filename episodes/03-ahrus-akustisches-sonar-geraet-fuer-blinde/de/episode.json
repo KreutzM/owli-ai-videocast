@@ -1,0 +1,2611 @@
+{
+  "version": 1,
+  "id": "03-ahrus-akustisches-sonar-geraet-fuer-blinde",
+  "language": "de",
+  "title": "AHRUS – Akustisches Sonargerät für Blinde",
+  "durationMs": 1454890,
+  "burnCaptions": false,
+  "presentation": "editorial",
+  "audio": "data/audio/03-ahrus-akustisches-sonar-geraet-fuer-blinde.mp3",
+  "captions": [
+    {
+      "startMs": 151,
+      "endMs": 3535,
+      "text": "Herzlich willkommen zu unserer heutigen Erkundung. Stellen Sie sich"
+    },
+    {
+      "startMs": 3555,
+      "endMs": 8541,
+      "text": "einmal vor, Sie könnten Ihre Umgebung sehen, aber nicht"
+    },
+    {
+      "startMs": 8561,
+      "endMs": 13186,
+      "text": "mit den Augen, sondern mit den Ohren. Genau diese faszinierende"
+    },
+    {
+      "startMs": 13246,
+      "endMs": 17451,
+      "text": "Fähigkeit, die Echoortung, nutzen manche Menschen mit Sehbehinderung."
+    },
+    {
+      "startMs": 18152,
+      "endMs": 21816,
+      "text": "Heute schauen wir uns das genauer an, wie das funktioniert. Genau. Und"
+    },
+    {
+      "startMs": 21836,
+      "endMs": 26442,
+      "text": "wir tauchen ein in eine wirklich spannende neue Technologie namens"
+    },
+    {
+      "startMs": 26502,
+      "endMs": 30987,
+      "text": "AHRUS. Die wurde in einem Forschungspapier der Technischen Hochschule"
+    },
+    {
+      "startMs": 31007,
+      "endMs": 35226,
+      "text": "Mittelhessen vorgestellt. Richtig. Unsere Mission für Sie heute zu"
+    },
+    {
+      "startMs": 35266,
+      "endMs": 38887,
+      "text": "verstehen, wie aus Schallwellen ein räumliches Bild im Kopf entstehen"
+    },
+    {
+      "startMs": 38927,
+      "endMs": 43388,
+      "text": "kann und welche neuen Türen die Technik da vielleicht aufstößt. Ein"
+    },
+    {
+      "startMs": 43428,
+      "endMs": 46730,
+      "text": "bisschen wie bei Fledermäusen stelle ich mir vor, aber bei Menschen"
+    },
+    {
+      "startMs": 46750,
+      "endMs": 50571,
+      "text": "sicher viel schwieriger. Das ist es definitiv. Aber es ist eine wirklich"
+    },
+    {
+      "startMs": 50591,
+      "endMs": 54332,
+      "text": "bemerkenswerte Fähigkeit des menschlichen Gehirns. Blinde Menschen"
+    },
+    {
+      "startMs": 54392,
+      "endMs": 59134,
+      "text": "erzeugen oft bewusst Geräusche. Meist prägnante Zungenklicks."
+    },
+    {
+      "startMs": 60032,
+      "endMs": 63775,
+      "text": "Ah, diese Klicks ja. Genau. Und deren Echos, die von Objekten"
+    },
+    {
+      "startMs": 63795,
+      "endMs": 67798,
+      "text": "zurückgeworfen werden, die fängt das Gehör auf. Und das Erstaunliche"
+    },
+    {
+      "startMs": 67838,
+      "endMs": 72761,
+      "text": "ist, das Gehirn, insbesondere der visuelle Cortex, der übernimmt bei"
+    },
+    {
+      "startMs": 72781,
+      "endMs": 77544,
+      "text": "Blindheit ja oft neue Aufgaben, der kann aus diesen Echos eine"
+    },
+    {
+      "startMs": 77584,
+      "endMs": 81906,
+      "text": "Art mentale Karte der Umgebung erstellen. Okay, wow. Das müssen wir"
+    },
+    {
+      "startMs": 81926,
+      "endMs": 84808,
+      "text": "jetzt aber mal Schicht für Schicht auspacken. Wie muss man sich das denn"
+    },
+    {
+      "startMs": 84848,
+      "endMs": 87931,
+      "text": "im Alltag vorstellen? Gibt es da verschiedene Arten? Oder wie"
+    },
+    {
+      "startMs": 87951,
+      "endMs": 92315,
+      "text": "funktioniert das? Ja, also, man kann grob unterscheiden. Es gibt passive"
+    },
+    {
+      "startMs": 92355,
+      "endMs": 96399,
+      "text": "Methoden und aktive. Passiv. Wie meinen Sie das? Na ja, bei den"
+    },
+    {
+      "startMs": 96439,
+      "endMs": 99742,
+      "text": "Passiven, da interpretiert das Gehirn einfach die ganz normalen"
+    },
+    {
+      "startMs": 99762,
+      "endMs": 104026,
+      "text": "Umgebungsgeräusche. Also Schritte auf verschiedenen Böden, das Echo vom"
+    },
+    {
+      "startMs": 104066,
+      "endMs": 108345,
+      "text": "weißen Stock, Verkehrslärm, solche Dinge. Verstehe, das gibt dann aber"
+    },
+    {
+      "startMs": 108365,
+      "endMs": 112872,
+      "text": "wahrscheinlich kein sehr scharfes Bild, oder? Nein. Eher ein diffuses"
+    },
+    {
+      "startMs": 112912,
+      "endMs": 117338,
+      "text": "Bild. Genau. Aber es kann schon helfen, um Wände zu erkennen,"
+    },
+    {
+      "startMs": 117378,
+      "endMs": 120403,
+      "text": "Durchgänge, vielleicht auch größere Hindernisse wie Autos."
+    },
+    {
+      "startMs": 121276,
+      "endMs": 125478,
+      "text": "Okay. Und die aktiven Methoden? Das sind dann die berühmten"
+    },
+    {
+      "startMs": 125518,
+      "endMs": 130041,
+      "text": "Zungenklicks, nehme ich an? Ganz genau. Das wird oft als Flash-Sonar"
+    },
+    {
+      "startMs": 130081,
+      "endMs": 134003,
+      "text": "bezeichnet. Hier erzeugt man eben aktiv ein Signal, meistens diese"
+    },
+    {
+      "startMs": 134023,
+      "endMs": 138525,
+      "text": "Klicks. Daniel Kish, der ist ja ein bekannter Pionier auf dem"
+    },
+    {
+      "startMs": 138545,
+      "endMs": 142467,
+      "text": "Gebiet, der beschreibt den idealen Klick als kurz,"
+    },
+    {
+      "startMs": 142487,
+      "endMs": 147449,
+      "text": "breitbandig und gerade laut genug. Gerade laut"
+    },
+    {
+      "startMs": 147489,
+      "endMs": 151650,
+      "text": "genug? Ja, also nicht zu laut, damit man nicht unnötig auffällt, aber"
+    },
+    {
+      "startMs": 151690,
+      "endMs": 155191,
+      "text": "stark genug, damit ein klares Echo zurückkommt. Und damit scannt man"
+    },
+    {
+      "startMs": 155231,
+      "endMs": 159873,
+      "text": "dann die Umgebung ab? Richtig. Durch systematisches Scannen, Kopfdrehen,"
+    },
+    {
+      "startMs": 159893,
+      "endMs": 163194,
+      "text": "vielleicht den Klick auch mal ein bisschen verändern, so entsteht dann"
+    },
+    {
+      "startMs": 163214,
+      "endMs": 166254,
+      "text": "ein detaillierteres räumliches Bild. Und das funktioniert"
+    },
+    {
+      "startMs": 166294,
+      "endMs": 169998,
+      "text": "erstaunlicherweise sogar in lauter Umgebung. Die Ergebnisse sind ja"
+    },
+    {
+      "startMs": 170038,
+      "endMs": 173901,
+      "text": "teilweise wirklich unglaublich. Man liest von Leuten, die damit"
+    },
+    {
+      "startMs": 173941,
+      "endMs": 178105,
+      "text": "Objektgrößen erkennen, Raumformen, sogar Materialeigenschaften"
+    },
+    {
+      "startMs": 178145,
+      "endMs": 182268,
+      "text": "unterscheiden können. Das stimmt. Einige sollen ja sogar Fahrrad fahren"
+    },
+    {
+      "startMs": 182288,
+      "endMs": 187213,
+      "text": "können oder Ski. Das ist ja kaum vorstellbar. Aber"
+    },
+    {
+      "startMs": 187253,
+      "endMs": 189615,
+      "text": "irgendwo müssen doch auch die Grenzen sein, oder? Das kann ja nicht"
+    },
+    {
+      "startMs": 189655,
+      "endMs": 193238,
+      "text": "perfekt sein. Absolut, die Grenzen sind da und die liegen vor allem in"
+    },
+    {
+      "startMs": 193258,
+      "endMs": 194218,
+      "text": "der Physik des Schalls."
+    },
+    {
+      "startMs": 195003,
+      "endMs": 198444,
+      "text": "Das menschliche Gehör arbeitet ja mit Schallwellen im hörbaren Bereich."
+    },
+    {
+      "startMs": 198765,
+      "endMs": 203106,
+      "text": "Okay. Und deren Wellenlängen sind relativ groß. Wir reden da, je nach"
+    },
+    {
+      "startMs": 203146,
+      "endMs": 206908,
+      "text": "Frequenz vom Klick, so typischerweise zwischen achtzig und achthundert"
+    },
+    {
+      "startMs": 206928,
+      "endMs": 211730,
+      "text": "Millimeter. Achtzig Zentimeter, das ist ja riesig. Ja, verglichen mit"
+    },
+    {
+      "startMs": 211770,
+      "endMs": 216592,
+      "text": "Lichtwellen ist das enorm. Und das führt zu einem Phänomen, das nennt"
+    },
+    {
+      "startMs": 216632,
+      "endMs": 217512,
+      "text": "sich Beugung."
+    },
+    {
+      "startMs": 218615,
+      "endMs": 222520,
+      "text": "Beugung, okay. Das heißt, der Schall biegt sich um kleinere Objekte"
+    },
+    {
+      "startMs": 222560,
+      "endMs": 226204,
+      "text": "herum, also so dünne Pfosten oder Zaundrähte, statt von ihnen"
+    },
+    {
+      "startMs": 226244,
+      "endMs": 230128,
+      "text": "reflektiert zu werden. Die bleiben dann quasi unsichtbar für den Klick."
+    },
+    {
+      "startMs": 230188,
+      "endMs": 234813,
+      "text": "Ah, verstehe, die werden einfach umflossen. Und es gibt noch ein"
+    },
+    {
+      "startMs": 234853,
+      "endMs": 239198,
+      "text": "Problem, richtig, dieses Stealth-Phänomen habe ich gelesen."
+    },
+    {
+      "startMs": 239555,
+      "endMs": 244259,
+      "text": "Ja, genau, das ist die zweite große Hürde. Glatte Oberflächen, die"
+    },
+    {
+      "startMs": 244279,
+      "endMs": 248102,
+      "text": "wirken für Schallwellen wie Spiegel. Okay. Und wenn jetzt eine glatte"
+    },
+    {
+      "startMs": 248142,
+      "endMs": 252166,
+      "text": "Wand nicht genau senkrecht zu Ihnen steht, also schräg, dann wird der"
+    },
+    {
+      "startMs": 252206,
+      "endMs": 256029,
+      "text": "Schall wie Licht von einem schrägen Spiegel einfach wegreflektiert. Der"
+    },
+    {
+      "startMs": 256069,
+      "endMs": 259457,
+      "text": "kommt nicht zurück zu den Ohren. Und dann höre ich nichts, obwohl da"
+    },
+    {
+      "startMs": 259477,
+      "endMs": 263758,
+      "text": "eine Wand ist. Ultraschall nutzen? Exakt. Ultraschall hat viel kürzere"
+    },
+    {
+      "startMs": 263778,
+      "endMs": 267499,
+      "text": "Wellenlängen. Wir reden da bei Fledermäusen von Millimetern oder sogar"
+    },
+    {
+      "startMs": 267539,
+      "endMs": 271120,
+      "text": "noch weniger. Okay. Und diese kurzen Wellen werden eben auch von"
+    },
+    {
+      "startMs": 271160,
+      "endMs": 275261,
+      "text": "kleineren Objekten besser reflektiert und weniger stark gebeugt. Und"
+    },
+    {
+      "startMs": 275301,
+      "endMs": 279102,
+      "text": "ganz wichtig, selbst leicht raue Oberflächen streuen den Ultraschall in"
+    },
+    {
+      "startMs": 279122,
+      "endMs": 283003,
+      "text": "viele Richtungen. Ah. Das heißt auch schräg stehende Flächen werfen dann"
+    },
+    {
+      "startMs": 283063,
+      "endMs": 287468,
+      "text": "Echos zurück. Das klingt doch eigentlich ideal. Warum gibt es dann nicht"
+    },
+    {
+      "startMs": 287508,
+      "endMs": 292332,
+      "text": "längst weitverbreitete Ultraschallgeräte für Menschen? Man müsste doch"
+    },
+    {
+      "startMs": 292352,
+      "endMs": 296116,
+      "text": "nur einen Ultraschallsender und Empfänger bauen, oder? Klingt doch"
+    },
+    {
+      "startMs": 296136,
+      "endMs": 300279,
+      "text": "einfach. Tja, wenn es so einfach wäre. Die eigentliche Hürde ist nicht"
+    },
+    {
+      "startMs": 300319,
+      "endMs": 304443,
+      "text": "unbedingt die Sensorik, sondern die unglaublich komplexe Art, wie unser"
+    },
+    {
+      "startMs": 304463,
+      "endMs": 306205,
+      "text": "Gehirn Schall räumlich interpretiert."
+    },
+    {
+      "startMs": 307105,
+      "endMs": 311767,
+      "text": "Okay. Ein einfaches technisches System, sagen wir mit zwei Mikrofonen,"
+    },
+    {
+      "startMs": 311787,
+      "endMs": 315169,
+      "text": "das könnte zwar leicht den Zeitunterschied messen, wann ein Echo an"
+    },
+    {
+      "startMs": 315209,
+      "endMs": 319370,
+      "text": "welchem Ohr ankommt, daraus kann man dann die Richtung links rechts,"
+    },
+    {
+      "startMs": 319410,
+      "endMs": 324332,
+      "text": "also den Azimut, gut ableiten. Aber unser natürliches Hören"
+    },
+    {
+      "startMs": 324372,
+      "endMs": 328209,
+      "text": "ist viel, viel raffinierter. Wie meinen Sie das genau? Was macht das"
+    },
+    {
+      "startMs": 328249,
+      "endMs": 332070,
+      "text": "Gehirn dann noch? Naja, ob ein Geräusch von vorne kommt oder von hinten,"
+    },
+    {
+      "startMs": 332090,
+      "endMs": 335111,
+      "text": "von oben oder unten, das erkennen wir durch ganz subtile"
+    },
+    {
+      "startMs": 335131,
+      "endMs": 338692,
+      "text": "Klangveränderungen. Die entstehen durch die Form unserer Ohrmuscheln,"
+    },
+    {
+      "startMs": 338712,
+      "endMs": 342973,
+      "text": "der Pinna, aber auch durch den Kopf und den Oberkörper. Ah, ja, stimmt."
+    },
+    {
+      "startMs": 343341,
+      "endMs": 346725,
+      "text": "Diese Filterwirkung ist extrem individuell, wie ein akustischer"
+    },
+    {
+      "startMs": 346765,
+      "endMs": 350468,
+      "text": "Fingerabdruck sozusagen. Man nennt das die Head-Related Transfer"
+    },
+    {
+      "startMs": 350488,
+      "endMs": 354552,
+      "text": "Function, kurz HRTF. Und diese"
+    },
+    {
+      "startMs": 354572,
+      "endMs": 359357,
+      "text": "HRTF digital exakt nachzubilden und dann über Kopfhörer wiederzugeben,"
+    },
+    {
+      "startMs": 359377,
+      "endMs": 363101,
+      "text": "das ist extrem schwierig. Das führt oft zu Verwechslungen, gerade"
+    },
+    {
+      "startMs": 363121,
+      "endMs": 366184,
+      "text": "zwischen vorne und hinten. Und die Systeme fühlen sich oft sehr"
+    },
+    {
+      "startMs": 366224,
+      "endMs": 370706,
+      "text": "unnatürlich an. Okay, das ist ein wichtiger Punkt. Aber genau hier wird"
+    },
+    {
+      "startMs": 370746,
+      "endMs": 374427,
+      "text": "es jetzt wirklich interessant. Denn die Forscher von der TH"
+    },
+    {
+      "startMs": 374447,
+      "endMs": 378968,
+      "text": "Mittelhessen, die scheinen genau da einen anderen Weg gefunden zu haben."
+    },
+    {
+      "startMs": 378988,
+      "endMs": 383510,
+      "text": "Mit diesem AHRUS. Audible High Resolution Ultrasonic"
+    },
+    {
+      "startMs": 383570,
+      "endMs": 387051,
+      "text": "Sonar. Also ein hörbarer, hochauflösender"
+    },
+    {
+      "startMs": 387091,
+      "endMs": 390872,
+      "text": "Ultraschallsonar. Moment mal, wie kann Ultraschall denn hörbar sein,"
+    },
+    {
+      "startMs": 390892,
+      "endMs": 394653,
+      "text": "wenn Sie gerade sagten, das Ohr kann das nicht verarbeiten und Kopfhörer"
+    },
+    {
+      "startMs": 394673,
+      "endMs": 398515,
+      "text": "sind schwierig. Ja, das ist der Kern der Sache. Und er basiert auf einem"
+    },
+    {
+      "startMs": 398556,
+      "endMs": 402279,
+      "text": "ziemlich cleveren, physikalischen Trick. Das Ganze nennt sich"
+    },
+    {
+      "startMs": 402319,
+      "endMs": 406082,
+      "text": "nichtlineare Akustik. Und umgesetzt wird es durch sogenannte"
+    },
+    {
+      "startMs": 406122,
+      "endMs": 411006,
+      "text": "parametrische Lautsprecher. Parametrische Lautsprecher. Nichtlineare"
+    },
+    {
+      "startMs": 411046,
+      "endMs": 415950,
+      "text": "Akustik? Okay, das klingt jetzt sehr technisch. Ist es auch. Aber"
+    },
+    {
+      "startMs": 415990,
+      "endMs": 420814,
+      "text": "vereinfacht gesagt, das AHRUS-Gerät erzeugt einen extrem stark"
+    },
+    {
+      "startMs": 420834,
+      "endMs": 424895,
+      "text": "gebündelten, hochintensiven Ultraschallstrahl. Okay, sehr stark. Ja?"
+    },
+    {
+      "startMs": 425855,
+      "endMs": 429777,
+      "text": "Und dieser Strahl wird in seiner Amplitude, also seiner Stärke, mit"
+    },
+    {
+      "startMs": 429797,
+      "endMs": 434059,
+      "text": "einem hörbaren Signal moduliert. Also zum Beispiel einem Klick oder"
+    },
+    {
+      "startMs": 434079,
+      "endMs": 439041,
+      "text": "einem Rauschen. Mhm. …mehr brav linear, wie wir es gewohnt sind, sondern"
+    },
+    {
+      "startMs": 439061,
+      "endMs": 443763,
+      "text": "sie wird zu einem nichtlinearen Medium. Nicht linear? Was, was"
+    },
+    {
+      "startMs": 443803,
+      "endMs": 448517,
+      "text": "heißt das? Das bedeutet, die Luft selbst fängt an neue Frequenzen zu"
+    },
+    {
+      "startMs": 448577,
+      "endMs": 452560,
+      "text": "erzeugen. Und in diesem speziellen Fall demoduliert sich der"
+    },
+    {
+      "startMs": 452600,
+      "endMs": 456844,
+      "text": "Ultraschallstrahl auf seinem Weg durch die Luft quasi selbst. Die Luft"
+    },
+    {
+      "startMs": 456884,
+      "endMs": 461449,
+      "text": "macht das. Genau. Es entsteht ein hörbares Signal. Das aber, und das ist"
+    },
+    {
+      "startMs": 461489,
+      "endMs": 465232,
+      "text": "wirklich der Clou, die physikalischen Eigenschaften vom ursprünglichen"
+    },
+    {
+      "startMs": 465292,
+      "endMs": 468956,
+      "text": "Ultraschallstrahl behält. Vor allem seine extrem starke Bündelung."
+    },
+    {
+      "startMs": 469568,
+      "endMs": 472430,
+      "text": "Moment, lassen Sie mich das verstehen. Ich richte diesen"
+    },
+    {
+      "startMs": 472491,
+      "endMs": 476754,
+      "text": "Ultraschallstrahl auf ein Objekt, sagen wir eine Wand. Ja? Der"
+    },
+    {
+      "startMs": 476794,
+      "endMs": 480917,
+      "text": "Ultraschall wird reflektiert und auf dem Rückweg zu meinem Ohr wandelt"
+    },
+    {
+      "startMs": 480937,
+      "endMs": 484840,
+      "text": "sich dieser reflektierte Ultraschall in der Luft, kurz bevor er bei mir"
+    },
+    {
+      "startMs": 484860,
+      "endMs": 489764,
+      "text": "ankommt, in hörbaren Schall um? Exakt, das ist die Idee dahinter. Es"
+    },
+    {
+      "startMs": 489804,
+      "endMs": 493727,
+      "text": "klingt für Sie dann so, als würde der hörbare Ton, also der Klick oder"
+    },
+    {
+      "startMs": 493747,
+      "endMs": 498746,
+      "text": "das Rauschen, direkt von der Wand selbst ausgesendet werden. Wow! Und"
+    },
+    {
+      "startMs": 498766,
+      "endMs": 502567,
+      "text": "das ist der entscheidende psychologische und auch praktische Unterschied"
+    },
+    {
+      "startMs": 502587,
+      "endMs": 506728,
+      "text": "zu anderen elektronischen Hilfsmitteln. Die messen ja meist Ultraschall,"
+    },
+    {
+      "startMs": 506748,
+      "endMs": 510630,
+      "text": "verarbeiten die Daten digital und geben das Ergebnis dann irgendwie aus"
+    },
+    {
+      "startMs": 510670,
+      "endMs": 514331,
+      "text": "als Töne über Kopfhörer, als Vibration, vielleicht sogar als"
+    },
+    {
+      "startMs": 514351,
+      "endMs": 518492,
+      "text": "Sprachansage. Denken Sie an frühere Systeme wie The People Sonar oder"
+    },
+    {
+      "startMs": 518532,
+      "endMs": 519612,
+      "text": "den GuideCane-Roboter."
+    },
+    {
+      "startMs": 520352,
+      "endMs": 524956,
+      "text": "AHRUS überspringt also diese ganze digitale Interpretation und"
+    },
+    {
+      "startMs": 524976,
+      "endMs": 529740,
+      "text": "Übersetzung, es gibt die Info direkt ans Ohr. Richtig, genau das ist der"
+    },
+    {
+      "startMs": 529780,
+      "endMs": 534324,
+      "text": "Punkt. Es liefert die Rohinformation das Echo in einer hörbaren Form"
+    },
+    {
+      "startMs": 534364,
+      "endMs": 538607,
+      "text": "direkt an die Ohren. Und das Gehirn kann dann seine erstaunliche, ja"
+    },
+    {
+      "startMs": 538647,
+      "endMs": 542471,
+      "text": "angeborene Fähigkeit zur räumlichen Schallinterpretation nutzen. Aber"
+    },
+    {
+      "startMs": 542511,
+      "endMs": 546492,
+      "text": "man muss es trotzdem lernen, oder? Natürlich, klar. Man muss lernen,"
+    },
+    {
+      "startMs": 546512,
+      "endMs": 550793,
+      "text": "diese neuartigen AHRUS-Signale zu deuten. Ähnlich wie man als Kind"
+    },
+    {
+      "startMs": 550833,
+      "endMs": 554154,
+      "text": "lernen musste, was das Klappern von Geschirr oder das Geräusch eines"
+    },
+    {
+      "startMs": 554194,
+      "endMs": 558234,
+      "text": "Autos bedeutet. Aber die grundlegende Verarbeitungsleistung im Gehirn,"
+    },
+    {
+      "startMs": 558255,
+      "endMs": 559035,
+      "text": "die ist vorhanden."
+    },
+    {
+      "startMs": 559755,
+      "endMs": 563756,
+      "text": "Okay, AHRUS also. Das klingt nach einer wirklich cleveren"
+    },
+    {
+      "startMs": 563796,
+      "endMs": 567797,
+      "text": "Idee. Wie muss man sich denn so ein Gerät jetzt vorstellen? Was steckt"
+    },
+    {
+      "startMs": 567817,
+      "endMs": 571550,
+      "text": "da technisch drin? Ist das riesig? Naja, der vorgestellte Prototyp ist"
+    },
+    {
+      "startMs": 571570,
+      "endMs": 575733,
+      "text": "schon beachtlich, aber nicht riesig. Er nutzt ein Array, also eine"
+    },
+    {
+      "startMs": 575793,
+      "endMs": 580516,
+      "text": "Anordnung von neunzehn einzelnen Piezo-Ultraschallsendern. Neunzehn"
+    },
+    {
+      "startMs": 580556,
+      "endMs": 584959,
+      "text": "Stück. Ja. Und zusammen erzeugen die einen sehr hohen Schalldruck, bis"
+    },
+    {
+      "startMs": 584999,
+      "endMs": 589042,
+      "text": "zu hundertfünfunddreißig Dezibel steht im Paper. Aber eben im"
+    },
+    {
+      "startMs": 589082,
+      "endMs": 593858,
+      "text": "Ultraschallbereich bei vierzig Kilohertz. Vierzig Kilohertz. Okay, das"
+    },
+    {
+      "startMs": 593918,
+      "endMs": 597822,
+      "text": "ist weit weg vom Hören. Genau. Und das entspricht einer sehr kurzen"
+    },
+    {
+      "startMs": 597842,
+      "endMs": 601546,
+      "text": "Wellenlänge von nur acht Millimetern. Hundertfünfunddreißig Dezibel."
+    },
+    {
+      "startMs": 601566,
+      "endMs": 605291,
+      "text": "Moment, das klingt aber erst mal ohrenbetäubend und vielleicht sogar"
+    },
+    {
+      "startMs": 605331,
+      "endMs": 609475,
+      "text": "gefährlich. Das klingt so, ja. Aber die Forscher betonen, dass es"
+    },
+    {
+      "startMs": 609515,
+      "endMs": 610336,
+      "text": "ungefährlich ist."
+    },
+    {
+      "startMs": 611157,
+      "endMs": 614198,
+      "text": "Erstens durch die extreme Bündelung, man kann es sich fast wie einen"
+    },
+    {
+      "startMs": 614258,
+      "endMs": 616179,
+      "text": "akustischen Laserstrahl vorstellen."
+    },
+    {
+      "startMs": 617359,
+      "endMs": 620340,
+      "text": "Und zweitens durch die schnelle Abschwächung von hochfrequentem"
+    },
+    {
+      "startMs": 620380,
+      "endMs": 624161,
+      "text": "Ultraschall in der Luft. Die Energie konzentriert sich auf einen kleinen"
+    },
+    {
+      "startMs": 624201,
+      "endMs": 627662,
+      "text": "Punkt und nimmt mit der Entfernung schnell ab. Für Mensch und Tier soll"
+    },
+    {
+      "startMs": 627702,
+      "endMs": 631263,
+      "text": "es ungefährlich sein, Hunde zum Beispiel nehmen diese Frequenz gar nicht"
+    },
+    {
+      "startMs": 631303,
+      "endMs": 634984,
+      "text": "wahr und die Reichweite ist begrenzt genug, um Fledermäuse nicht zu"
+    },
+    {
+      "startMs": 635024,
+      "endMs": 639006,
+      "text": "stören. Es ist also nicht vergleichbar mit einem flächigen Lärmpegel von"
+    },
+    {
+      "startMs": 639146,
+      "endMs": 643569,
+      "text": "hundertfünfunddreißig Dezibel. Verstehe. Das ist wichtig. Und dieser"
+    },
+    {
+      "startMs": 643609,
+      "endMs": 647893,
+      "text": "Strahl ist stark gebündelt, sagten Sie. Wie stark? Extrem"
+    },
+    {
+      "startMs": 647933,
+      "endMs": 652578,
+      "text": "stark. Der Öffnungswinkel beträgt nur etwa fünf Grad. Das ist viel, viel"
+    },
+    {
+      "startMs": 652618,
+      "endMs": 656362,
+      "text": "enger als jeder menschliche Klick, der ja eher breit abstrahlt. Okay,"
+    },
+    {
+      "startMs": 656402,
+      "endMs": 658865,
+      "text": "fünf Grad. Das ist ja fast wie ein Zeiger."
+    },
+    {
+      "startMs": 659654,
+      "endMs": 663016,
+      "text": "Genau, das Gerät selbst hat dann noch moderne Technik an Bord."
+    },
+    {
+      "startMs": 663056,
+      "endMs": 667198,
+      "text": "Bluetooth, damit man es per Smartphone-App konfigurieren kann, einen"
+    },
+    {
+      "startMs": 667218,
+      "endMs": 672200,
+      "text": "Lagesensor, eine sogenannte IMU mit"
+    },
+    {
+      "startMs": 672240,
+      "endMs": 676782,
+      "text": "Kompass, Gyroskop und Beschleunigungsmesser. Die sagt dem Gerät quasi"
+    },
+    {
+      "startMs": 676802,
+      "endMs": 680484,
+      "text": "wohin es gerade zeigt. Das ist wichtig fürs Scannen und für die"
+    },
+    {
+      "startMs": 680524,
+      "endMs": 685266,
+      "text": "Orientierung später. Dann gibt es taktile Tasten zur Bedienung und einen"
+    },
+    {
+      "startMs": 685306,
+      "endMs": 690253,
+      "text": "eingebauten Synthesizer. Ein Synthesizer in einem Orientierungsgerät?"
+    },
+    {
+      "startMs": 690293,
+      "endMs": 694355,
+      "text": "Wofür braucht man den denn? Naja, um eben verschiedene Audiosignale auf"
+    },
+    {
+      "startMs": 694395,
+      "endMs": 698256,
+      "text": "diesen Ultraschallstrahl zu modulieren. Je nachdem, was man wahrnehmen"
+    },
+    {
+      "startMs": 698276,
+      "endMs": 701678,
+      "text": "möchte, eignen sich unterschiedliche Signale besser. Das ist ein"
+    },
+    {
+      "startMs": 701698,
+      "endMs": 705579,
+      "text": "weiterer großer Vorteil gegenüber dem einfachen Zungenklick. Okay, man"
+    },
+    {
+      "startMs": 705599,
+      "endMs": 709601,
+      "text": "ist nicht auf Klicks festgelegt. Genau, man kann Klicks nutzen, klar."
+    },
+    {
+      "startMs": 709641,
+      "endMs": 714322,
+      "text": "Aber eben auch Rauschen oder sogar sogenannte Chirps. Chirps. Wie bei"
+    },
+    {
+      "startMs": 714362,
+      "endMs": 715783,
+      "text": "Vögeln oder was sind Chirps?"
+    },
+    {
+      "startMs": 716972,
+      "endMs": 720874,
+      "text": "Eher wie bei Delfinen, kann man sagen. Das sind Signale, bei denen die"
+    },
+    {
+      "startMs": 720914,
+      "endMs": 725096,
+      "text": "Frequenz über die Zeit ansteigt oder abfällt. Sehr charakteristisch."
+    },
+    {
+      "startMs": 725836,
+      "endMs": 730218,
+      "text": "Okay. Und es gibt sogar Pläne für eine Community-Plattform, auf der"
+    },
+    {
+      "startMs": 730258,
+      "endMs": 734260,
+      "text": "Nutzer dann vielleicht eigene Signalformen entwickeln und teilen können."
+    },
+    {
+      "startMs": 734300,
+      "endMs": 737382,
+      "text": "Das ist ja spannend. Das eröffnet ja dann ganz unterschiedliche"
+    },
+    {
+      "startMs": 737442,
+      "endMs": 741043,
+      "text": "Anwendungsmöglichkeiten. Wie funktioniert das zum Beispiel bei der"
+    },
+    {
+      "startMs": 741083,
+      "endMs": 745726,
+      "text": "einfachen Ortung von Hindernissen? Wenn ich einfach nur wissen will, ist"
+    },
+    {
+      "startMs": 745746,
+      "endMs": 746086,
+      "text": "da was?"
+    },
+    {
+      "startMs": 747057,
+      "endMs": 750399,
+      "text": "Dafür, und das ist wohl besonders für Anfänger gut geeignet, nimmt man"
+    },
+    {
+      "startMs": 750419,
+      "endMs": 755382,
+      "text": "ein kontinuierliches Rauschsignal. Ein Rauschen. Okay."
+    },
+    {
+      "startMs": 755422,
+      "endMs": 758824,
+      "text": "Man schwenkt das Gerät dann, wie Sie sagten, wie eine Art akustische"
+    },
+    {
+      "startMs": 758864,
+      "endMs": 762806,
+      "text": "Taschenlampe. Trifft der Strahl auf ein Objekt, hört man das Rauschen"
+    },
+    {
+      "startMs": 762826,
+      "endMs": 765848,
+      "text": "von dort zurückkommen, als würde das Objekt selbst rauschen."
+    },
+    {
+      "startMs": 766632,
+      "endMs": 771157,
+      "text": "Ah ok, ich male die Umgebung quasi mit Rauschen an. So kann man es"
+    },
+    {
+      "startMs": 771177,
+      "endMs": 775321,
+      "text": "sagen. Man kann so Kanten und Hindernisse bis etwa zehn Meter Entfernung"
+    },
+    {
+      "startMs": 775361,
+      "endMs": 780106,
+      "text": "aufspüren. Und das Spannende ist, durch diese kurze Wellenlänge werden"
+    },
+    {
+      "startMs": 780146,
+      "endMs": 784090,
+      "text": "eben auch strukturierte Bödenn hörbar, Gras, Schotter oder auch feinere"
+    },
+    {
+      "startMs": 784130,
+      "endMs": 787833,
+      "text": "Strukturen wie Büsche und Zäune, Dinge die für den klassischen"
+    },
+    {
+      "startMs": 787873,
+      "endMs": 791649,
+      "text": "Zungenklick oft unsichtbar sind. Das ist ein großer Unterschied. Und"
+    },
+    {
+      "startMs": 791669,
+      "endMs": 795231,
+      "text": "wenn ich jetzt wissen will, wie weit etwas weg ist. Ein Dauerrauschen"
+    },
+    {
+      "startMs": 795251,
+      "endMs": 798974,
+      "text": "sagt mir das ja nicht, oder? Richtig. Zur Entfernungsschätzung braucht"
+    },
+    {
+      "startMs": 799014,
+      "endMs": 803216,
+      "text": "man kurze, zeitlich klar definierte Signale. Das können Staccato-Töne"
+    },
+    {
+      "startMs": 803256,
+      "endMs": 807138,
+      "text": "sein, also sehr kurze, abgehackte Töne, oder eben kurze"
+    },
+    {
+      "startMs": 807178,
+      "endMs": 811501,
+      "text": "Rauschimpulse. Und dann höre ich das Echo. Genau. Unser Gehör ist"
+    },
+    {
+      "startMs": 811541,
+      "endMs": 815743,
+      "text": "erstaunlich gut darin, die Laufzeitverzögerung des Echos wahrzunehmen."
+    },
+    {
+      "startMs": 815763,
+      "endMs": 819926,
+      "text": "Wenn etwas sehr nah ist, klingt das Echo eher wie Hall. Bei größeren"
+    },
+    {
+      "startMs": 819966,
+      "endMs": 823327,
+      "text": "Entfernungen hört man einen deutlichen zweiten Impuls nach dem"
+    },
+    {
+      "startMs": 823367,
+      "endMs": 827130,
+      "text": "ausgesendeten Signal. Und wie genau ist das? Einen halben bis anderthalb"
+    },
+    {
+      "startMs": 827150,
+      "endMs": 831192,
+      "text": "Meter genau schätzen. Nicht schlecht. Aber das erfordert sicher viel"
+    },
+    {
+      "startMs": 831232,
+      "endMs": 835954,
+      "text": "Training. Gibt es auch einfache Methoden zur Entfernungsmessung? Ja, es"
+    },
+    {
+      "startMs": 835974,
+      "endMs": 839927,
+      "text": "gibt einen alternativen Ansatz im Paper, der eine einstellbare"
+    },
+    {
+      "startMs": 839967,
+      "endMs": 844297,
+      "text": "Pulsfrequenz nutzt. Wie geht das? Man stellt die Frequenz der Impulse,"
+    },
+    {
+      "startMs": 844317,
+      "endMs": 849021,
+      "text": "also wie oft pro Sekunde ein Impuls gesendet wird, so ein, dass bei"
+    },
+    {
+      "startMs": 849061,
+      "endMs": 852183,
+      "text": "einer bestimmten Entfernung, sagen wir mal zehn Metern, das"
+    },
+    {
+      "startMs": 852223,
+      "endMs": 856305,
+      "text": "zurückkommende Echo genau in die Pause zwischen zwei gesendeten Impulsen"
+    },
+    {
+      "startMs": 856345,
+      "endMs": 861209,
+      "text": "fällt. Wenn das Objekt und das Echo perfekt synchron sind, verschmelzen"
+    },
+    {
+      "startMs": 861229,
+      "endMs": 864771,
+      "text": "sie für den Hörer zu einem kontinuierlichen Ton. Wenn man sich dann dem"
+    },
+    {
+      "startMs": 864791,
+      "endMs": 868414,
+      "text": "Objekt nähert oder sich davon entfernt, hört man wieder die einzelnen"
+    },
+    {
+      "startMs": 868454,
+      "endMs": 871856,
+      "text": "Impulse oder es gibt Überlappungen. Das soll intuitiver sein."
+    },
+    {
+      "startMs": 872545,
+      "endMs": 876388,
+      "text": "Verstehe, das ist clever. Und jetzt zu diesen Chirpsignalen. Sie sagten,"
+    },
+    {
+      "startMs": 876408,
+      "endMs": 881231,
+      "text": "die sind für Strukturen. Wofür sind die genau gut? Die sind"
+    },
+    {
+      "startMs": 881251,
+      "endMs": 885073,
+      "text": "besonders interessant für die Erkennung von Strukturen und der"
+    },
+    {
+      "startMs": 885113,
+      "endMs": 888935,
+      "text": "Oberflächenbeschaffenheit. Stellen Sie sich so einen Chirp vor, einen"
+    },
+    {
+      "startMs": 888995,
+      "endMs": 893778,
+      "text": "Ton, dessen Frequenz ansteigt. Trifft dieser klare Chirp auf"
+    },
+    {
+      "startMs": 893798,
+      "endMs": 897521,
+      "text": "eine perfekt glatte Oberfläche wie einen Spiegel, wird er auch als"
+    },
+    {
+      "startMs": 897561,
+      "endMs": 899062,
+      "text": "klarer Chirp reflektiert."
+    },
+    {
+      "startMs": 899982,
+      "endMs": 903746,
+      "text": "Trifft er aber auf eine raue oder strukturierte Oberfläche. Denken Sie"
+    },
+    {
+      "startMs": 903766,
+      "endMs": 908550,
+      "text": "an Gras, einen Busch, Schotter. Dann passiert etwas anderes. Was denn?"
+    },
+    {
+      "startMs": 908590,
+      "endMs": 913454,
+      "text": "Dann wird der Schall diffus in viele Richtungen gestreut. Oder es"
+    },
+    {
+      "startMs": 913494,
+      "endMs": 917318,
+      "text": "entstehen viele kleine Echos von verschiedenen Teilen der Struktur, die"
+    },
+    {
+      "startMs": 917358,
+      "endMs": 920720,
+      "text": "alle mit leicht unterschiedlichen Laufzeiten zurückkommen. Und was höre"
+    },
+    {
+      "startMs": 920760,
+      "endMs": 925401,
+      "text": "ich dann? Nicht mehr den klaren Chirp? Genau. Das klare Signal wird"
+    },
+    {
+      "startMs": 925441,
+      "endMs": 929202,
+      "text": "sozusagen verschmiert. Es kommt als ein verwaschenes, eher"
+    },
+    {
+      "startMs": 929242,
+      "endMs": 933823,
+      "text": "rauschähnliches Geräusch zurück. Und die Art dieses Rauschens, also wie"
+    },
+    {
+      "startMs": 933863,
+      "endMs": 937924,
+      "text": "stark es verwaschen ist, welche Klangfarbe es hat, das verrät dem"
+    },
+    {
+      "startMs": 937964,
+      "endMs": 942205,
+      "text": "geübten Hörer etwas über die Rauigkeit und die Struktur der Oberfläche."
+    },
+    {
+      "startMs": 942225,
+      "endMs": 946570,
+      "text": "Ich kann also hören, ob es eine glatte Wand ist oder ein Busch? Im"
+    },
+    {
+      "startMs": 946590,
+      "endMs": 950493,
+      "text": "Prinzip ja. Man kann lernen, eine glatte Wand von einem Gebüsch oder"
+    },
+    {
+      "startMs": 950534,
+      "endMs": 954277,
+      "text": "einer Wiese zu unterscheiden, auch wenn man sie nicht direkt sieht. Die"
+    },
+    {
+      "startMs": 954337,
+      "endMs": 957679,
+      "text": "acht Millimeter Wellenlänge sind hier wieder entscheidend, weil"
+    },
+    {
+      "startMs": 957699,
+      "endMs": 961082,
+      "text": "Strukturen in dieser Größenordnung das Echo eben signifikant"
+    },
+    {
+      "startMs": 961102,
+      "endMs": 965506,
+      "text": "beeinflussen. Faszinierend. Und wie trägt man so ein Gerät dann am"
+    },
+    {
+      "startMs": 965546,
+      "endMs": 969188,
+      "text": "besten? Gibt es da verschiedene Möglichkeiten? Ja, das Paper beschreibt"
+    },
+    {
+      "startMs": 969228,
+      "endMs": 973452,
+      "text": "verschiedene Optionen, je nach Vorliebe und Situation. Man kann es am"
+    },
+    {
+      "startMs": 973492,
+      "endMs": 977615,
+      "text": "Kopf tragen, also an einer Mütze oder einem Stirnband befestigt. Das ist"
+    },
+    {
+      "startMs": 977635,
+      "endMs": 981978,
+      "text": "dann wie der Blick quasi. Genau, das ist sehr intuitiv, der Strahl folgt"
+    },
+    {
+      "startMs": 982018,
+      "endMs": 985481,
+      "text": "der Blickrichtung und die Hände bleiben frei, zum Beispiel für den"
+    },
+    {
+      "startMs": 985501,
+      "endMs": 990385,
+      "text": "Langstock. Das ähnelt ja auch der Nutzung des Zungenklicks. Man"
+    },
+    {
+      "startMs": 990425,
+      "endMs": 993788,
+      "text": "kann es aber auch vielleicht unauffälliger an einer Kette vor der Brust"
+    },
+    {
+      "startMs": 993828,
+      "endMs": 997951,
+      "text": "tragen. Dann scannt man halt durch Drehen des Oberkörpers. Oder man hält"
+    },
+    {
+      "startMs": 997991,
+      "endMs": 1002515,
+      "text": "es in der Hand. In der Hand. Wie ein Laserpointer oder so? Ja,"
+    },
+    {
+      "startMs": 1002535,
+      "endMs": 1006959,
+      "text": "genau. Das erlaubt schnelle Scan-Bewegungen direkt aus dem Handgelenk."
+    },
+    {
+      "startMs": 1006999,
+      "endMs": 1010502,
+      "text": "Ähnlich wie bei der Führungstechnik des weißen Stocks, nur dass man eben"
+    },
+    {
+      "startMs": 1010522,
+      "endMs": 1013885,
+      "text": "auch Hindernisse in Kopfhöhe oder weiter entfernte Objekte erfassen"
+    },
+    {
+      "startMs": 1013925,
+      "endMs": 1017394,
+      "text": "kann. Und man kann damit sogar Entfernungen schätzen. Ja, mit"
+    },
+    {
+      "startMs": 1017415,
+      "endMs": 1021898,
+      "text": "ausgestrecktem Arm kann man wohl eine Art Triangulation durchführen."
+    },
+    {
+      "startMs": 1021939,
+      "endMs": 1026703,
+      "text": "Objekt anpeilen, Arm zur Seite schwenken, nochmal anpeilen und aus dem"
+    },
+    {
+      "startMs": 1026743,
+      "endMs": 1029725,
+      "text": "Winkel und der Armlänge kann man dann Position und Entfernung"
+    },
+    {
+      "startMs": 1029745,
+      "endMs": 1034670,
+      "text": "abschätzen. Okay. Wurde das denn schon mal in der Praxis getestet? Also"
+    },
+    {
+      "startMs": 1034690,
+      "endMs": 1039600,
+      "text": "mit echten Nutzern? Was kam dabei raus? Ja, es gab eine erste kleine"
+    },
+    {
+      "startMs": 1039640,
+      "endMs": 1043802,
+      "text": "Evaluation mit vier Testpersonen im Alter von fünfundzwanzig bis"
+    },
+    {
+      "startMs": 1043822,
+      "endMs": 1047944,
+      "text": "siebenundzwanzig. Vier Personen nur? Ja. Zwei davon waren"
+    },
+    {
+      "startMs": 1047984,
+      "endMs": 1052086,
+      "text": "blind, einer von Geburt an, der andere seit etwa zehn Jahren und die"
+    },
+    {
+      "startMs": 1052106,
+      "endMs": 1056448,
+      "text": "anderen beiden waren sehende Kontrollpersonen mit Augenbinde. Also"
+    },
+    {
+      "startMs": 1056488,
+      "endMs": 1060590,
+      "text": "wirklich sehr kleine erste Tests, muss man sagen. Aber die Ergebnisse"
+    },
+    {
+      "startMs": 1060630,
+      "endMs": 1063992,
+      "text": "waren wohl recht vielversprechend. Okay, und was konnte man damit schon"
+    },
+    {
+      "startMs": 1064052,
+      "endMs": 1067338,
+      "text": "rausfinden? Hat es funktioniert? Also zum Beispiel die"
+    },
+    {
+      "startMs": 1067378,
+      "endMs": 1071880,
+      "text": "Richtungswahrnehmung. Die funktionierte bei fast allen Zielen gut."
+    },
+    {
+      "startMs": 1071920,
+      "endMs": 1075441,
+      "text": "Insbesondere die beiden blinden Testpersonen konnten die Richtung von"
+    },
+    {
+      "startMs": 1075481,
+      "endMs": 1079242,
+      "text": "Objekten sehr genau angeben. Das ist ja schon mal gut. Interessant war"
+    },
+    {
+      "startMs": 1079262,
+      "endMs": 1084083,
+      "text": "auch die Entfernungsschwelle. Also, ab welcher Distanz bemerkt man"
+    },
+    {
+      "startMs": 1084103,
+      "endMs": 1088504,
+      "text": "ein Hindernis überhaupt. Hier war es eine Säule. Da schnitten die"
+    },
+    {
+      "startMs": 1088524,
+      "endMs": 1092465,
+      "text": "blinden Testpersonen besser ab. Sie nahmen die Säule aus größerer"
+    },
+    {
+      "startMs": 1092505,
+      "endMs": 1095046,
+      "text": "Entfernung wahr als die Sehenden mit Augenbinde."
+    },
+    {
+      "startMs": 1096336,
+      "endMs": 1099779,
+      "text": "Okay. Das deutet darauf hin, dass ihre bereits trainierten"
+    },
+    {
+      "startMs": 1099819,
+      "endMs": 1104703,
+      "text": "Hörfähigkeiten hier geholfen haben, die neuen Signale zu interpretieren."
+    },
+    {
+      "startMs": 1104723,
+      "endMs": 1108486,
+      "text": "Genau. Das ist die Vermutung. Ihre Gehirne sind schon darauf"
+    },
+    {
+      "startMs": 1108526,
+      "endMs": 1113285,
+      "text": "eingestellt, aus Schall Raum zu machen. Und andere Aspekte, konnte man"
+    },
+    {
+      "startMs": 1113325,
+      "endMs": 1116746,
+      "text": "auch Formen oder Oberflächen erkennen? Die Breitenschätzung eines"
+    },
+    {
+      "startMs": 1116787,
+      "endMs": 1120368,
+      "text": "Objekts funktionierte zumindest grob. Und die Unterscheidung von"
+    },
+    {
+      "startMs": 1120408,
+      "endMs": 1124650,
+      "text": "Oberflächengrenzen, also der Übergang von Gras zu Schotter, das wurde"
+    },
+    {
+      "startMs": 1124690,
+      "endMs": 1128311,
+      "text": "von allen vier Personen erkannt. Immerhin! Und die Zuordnung von"
+    },
+    {
+      "startMs": 1128351,
+      "endMs": 1133093,
+      "text": "Entfernungen, also in Kategorien wie nah, mittel, fern, das"
+    },
+    {
+      "startMs": 1133133,
+      "endMs": 1136774,
+      "text": "klappte bei dreien der vier Testpersonen gut. Eine Person meinte aber,"
+    },
+    {
+      "startMs": 1136794,
+      "endMs": 1140575,
+      "text": "dass die fünf Minuten Übungszeit dafür einfach zu kurz waren und sie"
+    },
+    {
+      "startMs": 1140615,
+      "endMs": 1141516,
+      "text": "mehr Training bräuchte."
+    },
+    {
+      "startMs": 1142236,
+      "endMs": 1145997,
+      "text": "Verständlich, fünf Minuten sind ja nichts. Wenn wir das jetzt also"
+    },
+    {
+      "startMs": 1146037,
+      "endMs": 1149158,
+      "text": "direkt mit dem klassischen Zungenklick vergleichen, rein von der Physik"
+    },
+    {
+      "startMs": 1149178,
+      "endMs": 1153336,
+      "text": "her, wo liegen denn da die Hauptvorteile von AHRUS? Da gibt es mehrere"
+    },
+    {
+      "startMs": 1153376,
+      "endMs": 1157982,
+      "text": "entscheidende Punkte. Erstens ganz klar die Wellenlänge. Acht Millimeter"
+    },
+    {
+      "startMs": 1158022,
+      "endMs": 1162167,
+      "text": "bei AHRUS gegenüber, naja, achtzig bis achthundert Millimeter beim"
+    },
+    {
+      "startMs": 1162207,
+      "endMs": 1166836,
+      "text": "Klick. Zehn- bis hundertmal kürzer. Genau. Und das bedeutet potenziell"
+    },
+    {
+      "startMs": 1166876,
+      "endMs": 1170440,
+      "text": "eine viel höhere Auflösung und eben die bessere Erkennung kleinerer"
+    },
+    {
+      "startMs": 1170460,
+      "endMs": 1175286,
+      "text": "Strukturen. Zweitens die Bündelung. Die fünf Grad, ja? Richtig, der"
+    },
+    {
+      "startMs": 1175346,
+      "endMs": 1180051,
+      "text": "AHRUS-Strahl hat nur etwa fünf bis sechs Grad Öffnungswinkel. Ein Klick"
+    },
+    {
+      "startMs": 1180091,
+      "endMs": 1184295,
+      "text": "strahlt viel breiter ab, vielleicht fünfundvierzig bis neunzig Grad. Und"
+    },
+    {
+      "startMs": 1184335,
+      "endMs": 1188722,
+      "text": "diese extreme Bündelung, die erlaubt halt ein sehr selektives Abtasten."
+    },
+    {
+      "startMs": 1188762,
+      "endMs": 1192908,
+      "text": "Man beleuchtet nur einen kleinen Bereich und bekommt Echos nur von dort."
+    },
+    {
+      "startMs": 1192928,
+      "endMs": 1196553,
+      "text": "Man hat nicht diese Überlagerung von Echos aus vielen Richtungen, was"
+    },
+    {
+      "startMs": 1196574,
+      "endMs": 1199838,
+      "text": "die Interpretation oft erschwert. Okay, das leuchtet ein."
+    },
+    {
+      "startMs": 1200599,
+      "endMs": 1203940,
+      "text": "Und die Lautstärke der Echos. Gerade wenn es weiter weg ist oder die"
+    },
+    {
+      "startMs": 1203960,
+      "endMs": 1207862,
+      "text": "Umgebung laut. Das ist der dritte wichtige Punkt. Die Intensität von"
+    },
+    {
+      "startMs": 1207902,
+      "endMs": 1211603,
+      "text": "einem ungebündelten Signal wie dem Klick nimmt ja mit dem Quadrat der"
+    },
+    {
+      "startMs": 1211643,
+      "endMs": 1215765,
+      "text": "Entfernung ab. Die Energie verteilt sich auf eine immer größere Fläche."
+    },
+    {
+      "startMs": 1216525,
+      "endMs": 1220809,
+      "text": "Wird schnell leiser. Genau, der scharf gebündelte AHRUS-Strahl behält"
+    },
+    {
+      "startMs": 1220849,
+      "endMs": 1225312,
+      "text": "seine Intensität aber über eine deutlich größere Distanz bei, ähnlich"
+    },
+    {
+      "startMs": 1225333,
+      "endMs": 1229516,
+      "text": "wie ein Laserstrahl im Vergleich zu einer Glühbirne, wenn Sie so wollen."
+    },
+    {
+      "startMs": 1229556,
+      "endMs": 1233199,
+      "text": "Und das ist natürlich entscheidend, um überhaupt hörbare Echos von"
+    },
+    {
+      "startMs": 1233239,
+      "endMs": 1237182,
+      "text": "weiter entfernten oder vielleicht schlecht reflektierenden Objekten"
+    },
+    {
+      "startMs": 1237222,
+      "endMs": 1241284,
+      "text": "zurückzubekommen. Verstehe. Und was ist mit dem großen Problem der"
+    },
+    {
+      "startMs": 1241344,
+      "endMs": 1245166,
+      "text": "unsichtbaren glatten Flächen? Dieses Stealth-Problem, wie Sie es"
+    },
+    {
+      "startMs": 1245206,
+      "endMs": 1250188,
+      "text": "nannten, hilft AHRUS da auch? Auch da sollte AHRUS helfen, ja. Durch die"
+    },
+    {
+      "startMs": 1250228,
+      "endMs": 1253850,
+      "text": "kurze Wellenlänge von nur acht Millimeter reicht schon eine geringe"
+    },
+    {
+      "startMs": 1253890,
+      "endMs": 1257912,
+      "text": "Oberflächenrauigkeit. Wir sprechen hier von vier bis acht Millimeter"
+    },
+    {
+      "startMs": 1257972,
+      "endMs": 1262889,
+      "text": "aus, um eine diffuse Streuung zu verursachen. Diffuse Streuung heißt?"
+    },
+    {
+      "startMs": 1262909,
+      "endMs": 1267072,
+      "text": "Heißt, der Schall wird in viele Richtungen zurückgeworfen, nicht nur"
+    },
+    {
+      "startMs": 1267112,
+      "endMs": 1270995,
+      "text": "spiegelnd in eine Richtung weg. Das bedeutet, dass selbst"
+    },
+    {
+      "startMs": 1271035,
+      "endMs": 1275538,
+      "text": "schrägstehende, aber eben leicht raue Oberflächen, denken Sie an"
+    },
+    {
+      "startMs": 1275578,
+      "endMs": 1280142,
+      "text": "Asphalt, eine verputzte Wand oder eben Gras und Büsche, hörbar werden"
+    },
+    {
+      "startMs": 1280182,
+      "endMs": 1284445,
+      "text": "sollten. Oberflächen, die für den langwelligen Klick oft wie perfekte"
+    },
+    {
+      "startMs": 1284485,
+      "endMs": 1287107,
+      "text": "Spiegel wirken und unsichtbar bleiben."
+    },
+    {
+      "startMs": 1287770,
+      "endMs": 1292522,
+      "text": "Das Spiegelkabinett wird also durchsichtiger sozusagen. Genau. Es sollte"
+    },
+    {
+      "startMs": 1292542,
+      "endMs": 1294106,
+      "text": "deutlich weniger problematisch sein."
+    },
+    {
+      "startMs": 1295076,
+      "endMs": 1298017,
+      "text": "Die Tabelle im Forschungspapier die fasst das ja ganz gut zusammen."
+    },
+    {
+      "startMs": 1298057,
+      "endMs": 1302618,
+      "text": "AHRUS scheint demnach Vorteile zu haben bei der Ortung kleiner Objekte,"
+    },
+    {
+      "startMs": 1302658,
+      "endMs": 1306479,
+      "text": "bei der Formerkennung durch dieses gezielte Scannen, bei der Wahrnehmung"
+    },
+    {
+      "startMs": 1306519,
+      "endMs": 1309820,
+      "text": "von überlappenden Objekten, also Busch vor Wand, wenn die"
+    },
+    {
+      "startMs": 1309840,
+      "endMs": 1313101,
+      "text": "unterschiedliche Strukturen haben und bei der Entfernungsmessung, weil"
+    },
+    {
+      "startMs": 1313141,
+      "endMs": 1317042,
+      "text": "es selektiver ist und lautere Echos über größere Distanzen liefert. Das"
+    },
+    {
+      "startMs": 1317082,
+      "endMs": 1320423,
+      "text": "sind die theoretischen Vorteile. Ja. Der offensichtliche Nachteil ist"
+    },
+    {
+      "startMs": 1320463,
+      "endMs": 1320843,
+      "text": "natürlich,"
+    },
+    {
+      "startMs": 1323068,
+      "endMs": 1326190,
+      "text": "Man braucht ein elektronisches Gerät. Es ist nicht einfach da wie der"
+    },
+    {
+      "startMs": 1326230,
+      "endMs": 1330793,
+      "text": "Klick. Das ist sicher der entscheidende Punkt für die Praxis, ganz klar."
+    },
+    {
+      "startMs": 1330813,
+      "endMs": 1334915,
+      "text": "Die Akzeptanz steht und fällt natürlich mit der Benutzerfreundlichkeit,"
+    },
+    {
+      "startMs": 1334935,
+      "endMs": 1339538,
+      "text": "der Größe, dem Gewicht, der Akkulaufzeit, wie robust das Ganze ist und"
+    },
+    {
+      "startMs": 1339578,
+      "endMs": 1342880,
+      "text": "nicht zuletzt dem Preis des Geräts. Da muss technisch sicher noch"
+    },
+    {
+      "startMs": 1342900,
+      "endMs": 1347022,
+      "text": "einiges passieren. Absolut. Um aus dem Prototyp ein alltagstaugliches"
+    },
+    {
+      "startMs": 1347062,
+      "endMs": 1350789,
+      "text": "Hilfsmittel zu machen, ist noch Entwicklungsarbeit nötig. Also, was"
+    },
+    {
+      "startMs": 1350829,
+      "endMs": 1355753,
+      "text": "nehmen wir jetzt aus dieser Erkundung mit? AHRUS ist ein ja wirklich"
+    },
+    {
+      "startMs": 1355793,
+      "endMs": 1359516,
+      "text": "faszinierender Ansatz, finde ich. Er versucht die physikalischen"
+    },
+    {
+      "startMs": 1359536,
+      "endMs": 1363780,
+      "text": "Vorteile von Ultraschall zu nutzen, hohe Auflösung, gute Reflexion,"
+    },
+    {
+      "startMs": 1363820,
+      "endMs": 1368524,
+      "text": "weniger Stealth-Effekt, ohne aber in diese Falle der komplexen digitalen"
+    },
+    {
+      "startMs": 1368564,
+      "endMs": 1370446,
+      "text": "HRTF-Simulation zu tappen."
+    },
+    {
+      "startMs": 1372068,
+      "endMs": 1376173,
+      "text": "Indem er die Echos direkt hörbar macht und eben auf diese erstaunliche"
+    },
+    {
+      "startMs": 1376213,
+      "endMs": 1380138,
+      "text": "Verarbeitungsleistung unseres Gehörs und Gehirns setzt, könnte es eine"
+    },
+    {
+      "startMs": 1380178,
+      "endMs": 1384103,
+      "text": "wirklich wertvolle Ergänzung werden. Zu den bewährten Hilfsmitteln wie"
+    },
+    {
+      "startMs": 1384123,
+      "endMs": 1388949,
+      "text": "dem Langstock oder eben dem trainierten Zungenklick. Das Potenzial ist"
+    },
+    {
+      "startMs": 1388989,
+      "endMs": 1392850,
+      "text": "definitiv da. Das sehe ich auch so. Die Autoren selbst betonen aber auch"
+    },
+    {
+      "startMs": 1392870,
+      "endMs": 1397132,
+      "text": "ganz klar, es braucht noch viel Forschung und Entwicklung. Vor allem"
+    },
+    {
+      "startMs": 1397172,
+      "endMs": 1400794,
+      "text": "braucht es mehr Training für die Anwenderinnen und Anwender und"
+    },
+    {
+      "startMs": 1400834,
+      "endMs": 1405816,
+      "text": "natürlich umfangreichere Studien mit mehr Nutzern im realen Alltag. Nur"
+    },
+    {
+      "startMs": 1405836,
+      "endMs": 1409658,
+      "text": "so kann man die tatsächlichen Stärken, die Schwächen und vielleicht auch"
+    },
+    {
+      "startMs": 1409678,
+      "endMs": 1413440,
+      "text": "ganz unerwartete Anwendungsmöglichkeiten dieser Technologie wirklich"
+    },
+    {
+      "startMs": 1413480,
+      "endMs": 1417368,
+      "text": "ausloten. Klar, die Praxis muss es zeigen. Und das führt uns eigentlich"
+    },
+    {
+      "startMs": 1417388,
+      "endMs": 1421149,
+      "text": "zu einer letzten, ziemlich spannenden Frage. …so unglaublich flexibel"
+    },
+    {
+      "startMs": 1421169,
+      "endMs": 1426050,
+      "text": "und lernfähig ist, dass es Schallwellen räumlich interpretieren kann und"
+    },
+    {
+      "startMs": 1426070,
+      "endMs": 1429971,
+      "text": "dafür sogar Areale nutzt, die ursprünglich mal fürs Sehen da waren, wie"
+    },
+    {
+      "startMs": 1429991,
+      "endMs": 1434792,
+      "text": "den visuellen Cortex. Was bedeutet das denn für die Zukunft? Welche"
+    },
+    {
+      "startMs": 1434832,
+      "endMs": 1438453,
+      "text": "anderen Arten von Sinnesinformationen, vielleicht von technischen"
+    },
+    {
+      "startMs": 1438493,
+      "endMs": 1442174,
+      "text": "Sensoren geliefert, könnten wir lernen, als eine Art räumliche"
+    },
+    {
+      "startMs": 1442194,
+      "endMs": 1443374,
+      "text": "Wahrnehmung zu verarbeiten?"
+    },
+    {
+      "startMs": 1444154,
+      "endMs": 1448243,
+      "text": "Könnte Technologie unsere Sinne nicht nur erweitern oder ersetzen,"
+    },
+    {
+      "startMs": 1448283,
+      "endMs": 1451009,
+      "text": "sondern vielleicht unsere Wahrnehmung der Welt auf eine noch viel"
+    },
+    {
+      "startMs": 1451049,
+      "endMs": 1454416,
+      "text": "grundlegendere Weise umformen? Denken Sie mal darüber nach!"
+    }
+  ],
+  "scenes": [
+    {
+      "id": "szene-0",
+      "type": "image",
+      "asset": "assets/approved/ahrus/flur.png",
+      "heading": "Räumliches Hören",
+      "subheading": "",
+      "startMs": 0,
+      "endMs": 10183,
+      "illustration": true,
+      "motion": "static"
+    },
+    {
+      "id": "szene-10183",
+      "type": "image",
+      "asset": "assets/approved/ahrus/flur.png",
+      "heading": "AHRUS",
+      "subheading": "Akustisches Sonargerät für Blinde",
+      "startMs": 10183,
+      "endMs": 18152,
+      "illustration": true,
+      "motion": "static"
+    },
+    {
+      "id": "szene-18152",
+      "type": "image",
+      "startMs": 18152,
+      "heading": "Echoortung",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/flur.png",
+      "illustration": true,
+      "endMs": 26502
+    },
+    {
+      "id": "szene-26502",
+      "type": "diagram",
+      "startMs": 26502,
+      "heading": "Der AHRUS-Prototyp",
+      "subheading": "TH Mittelhessen · HCII 2018, Abb. 3",
+      "asset": "assets/approved/ahrus/fig-05-prototype-overview.png",
+      "endMs": 33485
+    },
+    {
+      "id": "szene-33485",
+      "type": "diagram",
+      "startMs": 33485,
+      "heading": "Wie entsteht ein räumliches Bild?",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/Echo.svg",
+      "endMs": 60032
+    },
+    {
+      "id": "szene-60032",
+      "type": "diagram",
+      "startMs": 60032,
+      "heading": "Vom Echo zur Raumkarte",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/Echo.svg",
+      "endMs": 80404
+    },
+    {
+      "id": "szene-80404",
+      "type": "image",
+      "startMs": 80404,
+      "heading": "Passive Echoortung",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/flur.png",
+      "illustration": true,
+      "endMs": 107103
+    },
+    {
+      "id": "szene-107103",
+      "type": "image",
+      "startMs": 107103,
+      "heading": "Wand und Durchgang",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/flur.png",
+      "illustration": true,
+      "endMs": 116157
+    },
+    {
+      "id": "szene-116157",
+      "type": "image",
+      "startMs": 116157,
+      "asset": "assets/approved/ahrus/flur-wand.jpg",
+      "heading": "Die nahe Wand",
+      "subheading": "",
+      "illustration": true,
+      "endMs": 117378
+    },
+    {
+      "id": "szene-117378",
+      "type": "image",
+      "startMs": 117378,
+      "asset": "assets/approved/ahrus/flur-durchgang.jpg",
+      "heading": "Der offene Durchgang",
+      "subheading": "",
+      "illustration": true,
+      "endMs": 121276
+    },
+    {
+      "id": "szene-121276",
+      "type": "diagram",
+      "startMs": 121276,
+      "heading": "Aktive Echoortung",
+      "subheading": "Flash-Sonar · aktiver Zungenklick",
+      "asset": "assets/approved/ahrus/Echo.svg",
+      "endMs": 146789
+    },
+    {
+      "id": "szene-146789",
+      "type": "diagram",
+      "startMs": 146789,
+      "heading": "Abtasten mit Zungenklicks",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/raum-7.svg",
+      "endMs": 168857
+    },
+    {
+      "id": "szene-168857",
+      "type": "diagram",
+      "startMs": 168857,
+      "heading": "Die Form eines Raumes",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/raum-8.svg",
+      "endMs": 195003
+    },
+    {
+      "id": "szene-195003",
+      "type": "diagram",
+      "startMs": 195003,
+      "heading": "Wellenlängen des hörbaren Klicks",
+      "subheading": "Je nach Frequenz etwa 80 bis 800 mm",
+      "asset": "assets/approved/ahrus/Wellen.svg",
+      "endMs": 218615
+    },
+    {
+      "id": "szene-218615",
+      "type": "diagram",
+      "startMs": 218615,
+      "heading": "Warum dünne Pfosten schwache Echos liefern",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/beugung.svg",
+      "endMs": 239555
+    },
+    {
+      "id": "szene-239555",
+      "type": "diagram",
+      "startMs": 239555,
+      "heading": "Eine glatte Wand wirkt wie ein Spiegel",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/Spiegel.svg",
+      "endMs": 257937
+    },
+    {
+      "id": "szene-257937",
+      "type": "diagram",
+      "startMs": 257937,
+      "heading": "Kurze Wellen treffen auf kleine Strukturen",
+      "subheading": "Eine strukturierte Oberfläche streut kurze Wellen in mehrere Richtungen.",
+      "asset": "assets/approved/ahrus/rau.svg",
+      "endMs": 284005
+    },
+    {
+      "id": "szene-284005",
+      "type": "diagram",
+      "startMs": 284005,
+      "heading": "Warum zwei Mikrofone allein nicht genügen",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/Hören.svg",
+      "endMs": 307105
+    },
+    {
+      "id": "szene-307105",
+      "type": "diagram",
+      "startMs": 307105,
+      "heading": "Links und rechts · Azimut",
+      "subheading": "HCII 2018 · Abb. 1",
+      "asset": "assets/approved/ahrus/fig-02-azimuth-detail.png",
+      "endMs": 326368
+    },
+    {
+      "id": "szene-326368",
+      "type": "diagram",
+      "startMs": 326368,
+      "heading": "Oben und unten · Elevation",
+      "subheading": "HCII 2018 · Abb. 1",
+      "asset": "assets/approved/ahrus/fig-03-elevation-detail.png",
+      "endMs": 343341
+    },
+    {
+      "id": "szene-343341",
+      "type": "diagram",
+      "startMs": 343341,
+      "heading": "Die individuelle Filterwirkung des Außenohrs",
+      "subheading": "Head-Related Transfer Function (HRTF)",
+      "asset": "assets/approved/ahrus/Hören.svg",
+      "endMs": 367325
+    },
+    {
+      "id": "szene-367325",
+      "type": "diagram",
+      "startMs": 367325,
+      "heading": "Audible High Resolution Ultrasonic Sonar",
+      "subheading": "HCII 2018 · Abb. 3",
+      "asset": "assets/approved/ahrus/fig-05-prototype-overview.png",
+      "endMs": 395513
+    },
+    {
+      "id": "szene-395513",
+      "type": "diagram",
+      "startMs": 395513,
+      "heading": "Ein parametrischer Lautsprecher",
+      "subheading": "HCII 2018 · Abb. 2",
+      "asset": "assets/approved/ahrus/fig-04-demodulation.png",
+      "endMs": 424775
+    },
+    {
+      "id": "szene-424775",
+      "type": "diagram",
+      "startMs": 424775,
+      "heading": "Modulation des Ultraschallträgers",
+      "subheading": "HCII 2018 · Abb. 2",
+      "asset": "assets/approved/ahrus/fig-04-demodulation.png",
+      "endMs": 444773
+    },
+    {
+      "id": "szene-444773",
+      "type": "diagram",
+      "startMs": 444773,
+      "heading": "Selbst-Demodulation in der Luft",
+      "subheading": "Die hörbare Komponente entsteht allmählich entlang des Schallwegs.",
+      "asset": "assets/approved/ahrus/fig-04-demodulation.png",
+      "endMs": 469568
+    },
+    {
+      "id": "szene-469568",
+      "type": "diagram",
+      "startMs": 469568,
+      "heading": "Die Wand als scheinbare Schallquelle",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/scheinquelle.svg",
+      "endMs": 497506
+    },
+    {
+      "id": "szene-497506",
+      "type": "diagram",
+      "startMs": 497506,
+      "heading": "Elektronische Orientierungshilfen",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/digitale-ausgabe.svg",
+      "endMs": 520352
+    },
+    {
+      "id": "szene-520352",
+      "type": "diagram",
+      "startMs": 520352,
+      "heading": "Der physikalische Signalweg von AHRUS",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/Signalweg.svg",
+      "endMs": 542271
+    },
+    {
+      "id": "szene-542271",
+      "type": "image",
+      "startMs": 542271,
+      "heading": "Neue Echos deuten lernen",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/flur.png",
+      "illustration": true,
+      "endMs": 569849
+    },
+    {
+      "id": "szene-569849",
+      "type": "diagram",
+      "asset": "assets/approved/ahrus/fig-05-prototype-overview.png",
+      "heading": "Der AHRUS-Prototyp",
+      "subheading": "von Zabiensky, Kreutzer und Bienhaus · HCII 2018 · Abb. 3",
+      "startMs": 569849,
+      "endMs": 574832
+    },
+    {
+      "id": "szene-574832",
+      "type": "diagram",
+      "asset": "assets/approved/ahrus/fig-06-prototype-transducer-detail.png",
+      "heading": "Das Schallwandler-Array",
+      "subheading": "von Zabiensky, Kreutzer und Bienhaus · HCII 2018 · Abb. 3 · Detail",
+      "startMs": 574832,
+      "endMs": 576854
+    },
+    {
+      "id": "szene-576854",
+      "type": "diagram",
+      "asset": "assets/approved/ahrus/fig-06-prototype-transducer-detail.png",
+      "heading": "19 Piezo-Ultraschallsender",
+      "subheading": "von Zabiensky, Kreutzer und Bienhaus · HCII 2018 · Abb. 3 · Detail",
+      "startMs": 576854,
+      "endMs": 585519
+    },
+    {
+      "id": "szene-585519",
+      "type": "diagram",
+      "asset": "assets/approved/ahrus/fig-06-prototype-transducer-detail.png",
+      "heading": "Ultraschallpegel bis zu 135 dB",
+      "subheading": "von Zabiensky, Kreutzer und Bienhaus · HCII 2018 · Abb. 3 · Detail",
+      "startMs": 585519,
+      "endMs": 590262
+    },
+    {
+      "id": "szene-590262",
+      "type": "diagram",
+      "asset": "assets/approved/ahrus/fig-06-prototype-transducer-detail.png",
+      "heading": "Trägerfrequenz 40 kHz",
+      "subheading": "von Zabiensky, Kreutzer und Bienhaus · HCII 2018 · Abb. 3 · Detail",
+      "startMs": 590262,
+      "endMs": 598703
+    },
+    {
+      "id": "szene-598703",
+      "type": "diagram",
+      "startMs": 598703,
+      "heading": "Wellenlänge etwa 8 mm",
+      "subheading": "40 kHz · Die Wellenlänge beschreibt den Schall in Luft.",
+      "asset": "assets/approved/ahrus/fig-06-prototype-transducer-detail.png",
+      "endMs": 611157
+    },
+    {
+      "id": "szene-611157",
+      "type": "diagram",
+      "startMs": 611157,
+      "heading": "Gebündelter Ultraschall",
+      "subheading": "Einschätzung der Autoren · Die Evaluation untersuchte die Wahrnehmung.",
+      "asset": "assets/approved/ahrus/Bündel.svg",
+      "endMs": 640886
+    },
+    {
+      "id": "szene-640886",
+      "type": "diagram",
+      "startMs": 640886,
+      "heading": "Der Öffnungswinkel",
+      "subheading": "AHRUS etwa 5° · voller Öffnungswinkel",
+      "asset": "assets/approved/ahrus/Bündel.svg",
+      "endMs": 659654
+    },
+    {
+      "id": "szene-659654",
+      "type": "diagram",
+      "startMs": 659654,
+      "heading": "Elektronik im Prototyp",
+      "subheading": "HCII 2018 · Abb. 4",
+      "asset": "assets/approved/ahrus/fig-07-system-design.png",
+      "endMs": 670879
+    },
+    {
+      "id": "szene-670879",
+      "type": "diagram",
+      "startMs": 670879,
+      "heading": "Lage und Bewegung erfassen",
+      "subheading": "IMU · Kompass, Gyroskop und Beschleunigungssensor",
+      "asset": "assets/approved/ahrus/fig-07-system-design.png",
+      "endMs": 683245
+    },
+    {
+      "id": "szene-683245",
+      "type": "diagram",
+      "startMs": 683245,
+      "heading": "Taktile Bedienung",
+      "subheading": "HCII 2018 · Abb. 4",
+      "asset": "assets/approved/ahrus/fig-07-system-design.png",
+      "endMs": 686852
+    },
+    {
+      "id": "szene-686852",
+      "type": "diagram",
+      "startMs": 686852,
+      "heading": "Ein Synthesizer für unterschiedliche Signale",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/Chirp.svg",
+      "endMs": 716972
+    },
+    {
+      "id": "szene-716972",
+      "type": "diagram",
+      "startMs": 716972,
+      "heading": "Chirps mit veränderlicher Frequenz",
+      "subheading": "Steigender Chirp · schematischer Frequenzverlauf",
+      "asset": "assets/approved/ahrus/Chirp.svg",
+      "endMs": 747057
+    },
+    {
+      "id": "szene-747057",
+      "type": "image",
+      "startMs": 747057,
+      "heading": "Orten mit kontinuierlichem Rauschen",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/flur.png",
+      "illustration": true,
+      "endMs": 766632
+    },
+    {
+      "id": "szene-766632",
+      "type": "diagram",
+      "startMs": 766632,
+      "heading": "Kanten und strukturierte Oberflächen",
+      "subheading": "Abhängig von Größe und Oberfläche bis etwa 10 m",
+      "asset": "assets/approved/ahrus/Scan.svg",
+      "endMs": 782268
+    },
+    {
+      "id": "szene-782268",
+      "type": "diagram",
+      "startMs": 782268,
+      "asset": "assets/approved/ahrus/detail-782268.svg",
+      "heading": "Unterschiedliche Oberflächen",
+      "subheading": "Diffuse Rückstreuung an strukturiertem Boden",
+      "endMs": 789948
+    },
+    {
+      "id": "szene-789948",
+      "type": "diagram",
+      "startMs": 789948,
+      "heading": "Entfernung aus der Echolaufzeit",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/Impulse.svg",
+      "endMs": 809920
+    },
+    {
+      "id": "szene-809920",
+      "type": "diagram",
+      "startMs": 809920,
+      "heading": "Kurzer Nachhall oder getrennter Impuls",
+      "subheading": "Geübte Personen · Erfahrungswert ca. 0,5–1,5 m Genauigkeit bis 10 m",
+      "asset": "assets/approved/ahrus/Impulse.svg",
+      "endMs": 835652
+    },
+    {
+      "id": "szene-835652",
+      "type": "diagram",
+      "startMs": 835652,
+      "heading": "Eine Referenzdistanz einstellen",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/Impulse.svg",
+      "endMs": 839967
+    },
+    {
+      "id": "szene-839967",
+      "type": "diagram",
+      "startMs": 839967,
+      "heading": "Pulsfolge mit einstellbarer Referenz",
+      "subheading": "Der Abstand zwischen Sendeimpulsen bildet das Zeitraster.",
+      "asset": "assets/approved/ahrus/Impulse.svg",
+      "endMs": 842416
+    },
+    {
+      "id": "szene-842416",
+      "type": "diagram",
+      "startMs": 842416,
+      "heading": "Wenn das Echo die Pause füllt",
+      "subheading": "10 m Abstand · rund 20 m Schallweg · etwa 60 ms Laufzeit",
+      "asset": "assets/approved/ahrus/referenzdistanz.svg",
+      "endMs": 872545
+    },
+    {
+      "id": "szene-872545",
+      "type": "diagram",
+      "startMs": 872545,
+      "heading": "Ein Chirp trifft auf eine glatte Fläche",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/chirp-38.svg",
+      "endMs": 899982
+    },
+    {
+      "id": "szene-899982",
+      "type": "diagram",
+      "startMs": 899982,
+      "heading": "Viele Reflexionspunkte",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/chirp-39.svg",
+      "endMs": 920280
+    },
+    {
+      "id": "szene-920280",
+      "type": "diagram",
+      "startMs": 920280,
+      "heading": "Wenn einzelne Echos sich überlagern",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/chirp-40.svg",
+      "endMs": 946490
+    },
+    {
+      "id": "szene-946490",
+      "type": "diagram",
+      "startMs": 946490,
+      "heading": "Wie rau ist die Oberfläche?",
+      "subheading": "Wellenlänge etwa 8 mm",
+      "asset": "assets/approved/ahrus/Streuung.svg",
+      "endMs": 962223
+    },
+    {
+      "id": "szene-962223",
+      "type": "diagram",
+      "startMs": 962223,
+      "heading": "AHRUS am Kopf",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/Tragen.svg",
+      "endMs": 973492
+    },
+    {
+      "id": "szene-973492",
+      "type": "diagram",
+      "startMs": 973492,
+      "asset": "assets/approved/ahrus/tragen-42.svg",
+      "heading": "Stirnband",
+      "subheading": "Orientierung des Senders und Abtastrichtung · schematisch",
+      "endMs": 979676
+    },
+    {
+      "id": "szene-979676",
+      "type": "diagram",
+      "startMs": 979676,
+      "heading": "Mit Kopf, Oberkörper oder Hand scannen",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/Tragen.svg",
+      "endMs": 993548
+    },
+    {
+      "id": "szene-993548",
+      "type": "diagram",
+      "startMs": 993548,
+      "asset": "assets/approved/ahrus/tragen-43.svg",
+      "heading": "Brustgerät",
+      "subheading": "Orientierung des Senders und Abtastrichtung · schematisch",
+      "endMs": 999092
+    },
+    {
+      "id": "szene-999092",
+      "type": "diagram",
+      "startMs": 999092,
+      "heading": "Das Gerät in der Hand",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/Tragen.svg",
+      "endMs": 999312
+    },
+    {
+      "id": "szene-999312",
+      "type": "diagram",
+      "startMs": 999312,
+      "asset": "assets/approved/ahrus/tragen-44.svg",
+      "heading": "Handgerät",
+      "subheading": "Orientierung des Senders und Abtastrichtung · schematisch",
+      "endMs": 1017034
+    },
+    {
+      "id": "szene-1017034",
+      "type": "diagram",
+      "startMs": 1017034,
+      "heading": "Entfernung durch Triangulation",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/Dreieck.svg",
+      "endMs": 1037359
+    },
+    {
+      "id": "szene-1037359",
+      "type": "diagram",
+      "startMs": 1037359,
+      "heading": "Erste Evaluation · vier Teilnehmende",
+      "subheading": "25–27 Jahre · zwei blind, zwei sehend mit Augenbinde",
+      "asset": "assets/approved/ahrus/Gruppe.svg",
+      "endMs": 1066378
+    },
+    {
+      "id": "szene-1066378",
+      "type": "diagram",
+      "startMs": 1066378,
+      "heading": "Richtungswahrnehmung",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/Studie.svg",
+      "endMs": 1079622
+    },
+    {
+      "id": "szene-1079622",
+      "type": "diagram",
+      "startMs": 1079622,
+      "heading": "Ab welcher Entfernung wird die Säule hörbar?",
+      "subheading": "Beide blinden Personen erkannten die Säule früher.",
+      "asset": "assets/approved/ahrus/saeule.svg",
+      "endMs": 1096336
+    },
+    {
+      "id": "szene-1096336",
+      "type": "diagram",
+      "startMs": 1096336,
+      "heading": "Welche Rolle spielt Hörerfahrung?",
+      "subheading": "Mögliche Erklärung der Beobachtung · kein isolierter Trainingstest",
+      "asset": "assets/approved/ahrus/Gruppe.svg",
+      "endMs": 1111204
+    },
+    {
+      "id": "szene-1111204",
+      "type": "diagram",
+      "startMs": 1111204,
+      "heading": "Breite und Oberflächengrenzen",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/Studie.svg",
+      "endMs": 1115506
+    },
+    {
+      "id": "szene-1115506",
+      "type": "diagram",
+      "asset": "assets/approved/ahrus/breite.svg",
+      "heading": "Breite eines Hindernisses schätzen",
+      "subheading": "Erste Evaluation · vier Teilnehmende · HCII 2018, Abschnitt 7",
+      "startMs": 1115506,
+      "endMs": 1120408
+    },
+    {
+      "id": "szene-1120408",
+      "type": "diagram",
+      "asset": "assets/approved/ahrus/grenze-aufgabe.svg",
+      "heading": "Eine Oberflächengrenze erkennen",
+      "subheading": "Erste Evaluation · vier Teilnehmende · HCII 2018, Abschnitt 7",
+      "startMs": 1120408,
+      "endMs": 1124870
+    },
+    {
+      "id": "szene-1124870",
+      "type": "diagram",
+      "asset": "assets/approved/ahrus/grenze.svg",
+      "heading": "Eine Oberflächengrenze erkennen",
+      "subheading": "Erste Evaluation · vier Teilnehmende · HCII 2018, Abschnitt 7",
+      "startMs": 1124870,
+      "endMs": 1127211
+    },
+    {
+      "id": "szene-1127211",
+      "type": "diagram",
+      "asset": "assets/approved/ahrus/distanz-aufgabe.svg",
+      "heading": "Entfernungen einordnen",
+      "subheading": "Erste Evaluation · vier Teilnehmende · HCII 2018, Abschnitt 7",
+      "startMs": 1127211,
+      "endMs": 1133653
+    },
+    {
+      "id": "szene-1133653",
+      "type": "diagram",
+      "asset": "assets/approved/ahrus/distanz.svg",
+      "heading": "Entfernungen einordnen",
+      "subheading": "Erste Evaluation · vier Teilnehmende · HCII 2018, Abschnitt 7",
+      "startMs": 1133653,
+      "endMs": 1152535
+    },
+    {
+      "id": "szene-1152535",
+      "type": "diagram",
+      "startMs": 1152535,
+      "heading": "Hörbarer Klick und Ultraschall",
+      "subheading": "AHRUS ca. 8 mm · hörbarer Klick 80–800 mm",
+      "asset": "assets/approved/ahrus/Wellen.svg",
+      "endMs": 1162912
+    },
+    {
+      "id": "szene-1162912",
+      "type": "diagram",
+      "startMs": 1162912,
+      "heading": "Selektivität durch Bündelung",
+      "subheading": "AHRUS ca. 5–6° · Zungenklick ca. 45–90°",
+      "asset": "assets/approved/ahrus/Bündel.svg",
+      "endMs": 1184115
+    },
+    {
+      "id": "szene-1184115",
+      "type": "diagram",
+      "startMs": 1184115,
+      "heading": "Einen einzelnen Reflektor auswählen",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/Scan.svg",
+      "endMs": 1200599
+    },
+    {
+      "id": "szene-1200599",
+      "type": "diagram",
+      "startMs": 1200599,
+      "heading": "Intensität mit wachsendem Abstand",
+      "subheading": "Idealisierter Fall · Intensität proportional zu 1/r²",
+      "asset": "assets/approved/ahrus/flaeche.svg",
+      "endMs": 1216525
+    },
+    {
+      "id": "szene-1216525",
+      "type": "diagram",
+      "startMs": 1216525,
+      "heading": "Echos aus größerer Entfernung",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/gerichtet.svg",
+      "endMs": 1238183
+    },
+    {
+      "id": "szene-1238183",
+      "type": "diagram",
+      "startMs": 1238183,
+      "heading": "Das Stealth-Problem",
+      "subheading": "Rauheit etwa 4–8 mm · Beispiel aus Abschnitt 8",
+      "asset": "assets/approved/ahrus/Spiegel.svg",
+      "endMs": 1261448
+    },
+    {
+      "id": "szene-1261448",
+      "type": "diagram",
+      "startMs": 1261448,
+      "heading": "Diffuse Rückstreuung",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/Streuung.svg",
+      "endMs": 1287770
+    },
+    {
+      "id": "szene-1287770",
+      "type": "diagram",
+      "startMs": 1287770,
+      "heading": "Auch bei schrägem Einfall",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/Spiegel.svg",
+      "endMs": 1295076
+    },
+    {
+      "id": "szene-1295076",
+      "type": "diagram",
+      "startMs": 1295076,
+      "heading": "Ein Busch vor einer Wand",
+      "subheading": "Unterschiedliche Oberflächenstrukturen · Vergleich in Tabelle 1",
+      "asset": "assets/approved/ahrus/Scan.svg",
+      "endMs": 1323068
+    },
+    {
+      "id": "szene-1323068",
+      "type": "diagram",
+      "startMs": 1323068,
+      "heading": "Vom Prototyp zum Hilfsmittel",
+      "subheading": "Bedienbarkeit, Gewicht, Laufzeit und Preis",
+      "asset": "assets/approved/ahrus/fig-05-prototype-overview.png",
+      "endMs": 1349988
+    },
+    {
+      "id": "szene-1349988",
+      "type": "diagram",
+      "startMs": 1349988,
+      "heading": "Direkte räumliche Wahrnehmung",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/Signalweg.svg",
+      "endMs": 1372068
+    },
+    {
+      "id": "szene-1372068",
+      "type": "diagram",
+      "startMs": 1372068,
+      "heading": "Ergänzung zum Langstock",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/Tragen.svg",
+      "endMs": 1387848
+    },
+    {
+      "id": "szene-1387848",
+      "type": "diagram",
+      "startMs": 1387848,
+      "heading": "Offene Fragen für weitere Studien",
+      "subheading": "Wie bewährt sich AHRUS im Alltag?",
+      "asset": "assets/approved/ahrus/Gruppe.svg",
+      "endMs": 1416348
+    },
+    {
+      "id": "szene-1416348",
+      "type": "image",
+      "startMs": 1416348,
+      "heading": "Räumliches Hören lernen",
+      "subheading": "",
+      "asset": "assets/approved/ahrus/flur.png",
+      "illustration": true,
+      "endMs": 1444154
+    },
+    {
+      "id": "szene-1444154",
+      "type": "image",
+      "startMs": 1444154,
+      "heading": "Ultrasonic Waves to Support Human Echolocation",
+      "subheading": "Florian von Zabiensky · Michael Kreutzer · Diethelm Bienhaus · HCII 2018",
+      "asset": "assets/approved/ahrus/flur.png",
+      "illustration": true,
+      "endMs": 1454890
+    }
+  ]
+}

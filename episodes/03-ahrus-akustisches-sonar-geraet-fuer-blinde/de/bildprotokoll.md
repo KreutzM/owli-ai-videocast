@@ -119,3 +119,9 @@ Redaktionelle Eigenzeichnungen nach den Abschnitten 3–8 der Publikation. Die S
 Aus Abb. 3 wurde die Gesamtansicht ohne die im Quellbild mitgeführte Papierlegende ausgeschnitten. Im separaten Detail ist das runde Array mit einer elliptischen Maske freigestellt. Die Beschriftungen stehen außerhalb des Bildes. Die Flurszene nutzt das freigegebene Original in voller Auflösung mit sichtbarer KI-Kennzeichnung.
 
 Die Studiengrafiken wurden in SVG gesetzt. Die Ergebniszeile und die Personenmarkierungen erscheinen erst beim gesprochenen Ergebnis. Der hohle vierte Kreis bei der Entfernungseinordnung kennzeichnet die Person, der die Aufgabe Schwierigkeiten bereitete.
+
+## Vollständige Folge
+
+Die Flurvarianten verwenden dasselbe generierte Foto und denselben Prompt. Eine halbtransparente Kontur bezeichnet zuerst die nahe Wand rechts und anschließend den Durchgang links. Die KI-Kennzeichnung bleibt sichtbar. Im Technikteil stammen die Ansichten für Azimut, Elevation, Trägerwelle und Elektronik aus den oben verlinkten Vorlagen. Die Zeitachse des Manifests legt die Detailwechsel fest.
+
+Die zusätzlichen Vektorbilder führen die freigegebenen Skizzen in einzelnen Schritten aus. Sie zeigen Beugung am Pfosten, die Schallwege zur Wand und zum Ohr, digitale Ausgabe, Senderpositionen beim Tragen, Laufzeit, Chirp-Echos, Rauheit und das Verhältnis von Entfernung und bestrahlter Fläche. Die Säulen-Aufgabe zeigt die berichtete Rangfolge qualitativ. Für die Referenzdistanz von 10 m ergibt sich bei 340 m/s eine Laufzeit von etwa 60 ms für Hin- und Rückweg zusammen. Grundlage sind die Abschnitte 3–8 der HCII-Publikation.

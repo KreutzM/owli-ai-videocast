@@ -12,4 +12,4 @@ ffprobe bestätigt je eine Bild- und Tonspur. Die extrahierten Prüfbilder zeige
 
 An zwei Stellen pro Clip wurden je 1,5 Sekunden des decodierten AAC-Tons per Kreuzkorrelation mit der Original-MP3 verglichen. Bei 8 kHz Prüf-Abtastrate ergaben alle sechs Messungen 0 ms Versatz (normierte Korrelation 0,9985 bis 0,9992). Die Tonprüfung war messtechnisch. Die Hörabnahme erfolgt über die drei Clips.
 
-Vorschau-Manifest validiert, 18 Tests erfolgreich, Ruff und TypeScript erfolgreich. Exportfreigabe ausstehend.
+Vorschau-Manifest validiert, 18 Tests erfolgreich, Ruff und TypeScript erfolgreich. Der vollständige Export wurde im Chat am 19. November 2026 freigegeben.
