@@ -69,7 +69,8 @@
             "enum": [
               "title",
               "image",
-              "diagram"
+              "diagram",
+              "model"
             ]
           },
           "startMs": {
@@ -111,7 +112,7 @@
             "if": {
               "properties": {
                 "type": {
-                  "const": "image"
+                  "enum": ["image", "model"]
                 }
               }
             },

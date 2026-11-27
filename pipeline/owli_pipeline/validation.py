@@ -44,6 +44,8 @@ def resolve_asset(relative: str) -> Path:
         raise ValueError("Unsafe source path: " + relative)
     candidate = (ROOT / clean).resolve()
     approved_roots = [(ROOT / "assets" / "approved").resolve(), (ROOT / "data" / "audio").resolve()]
+    if candidate.suffix == ".glb":
+        approved_roots.append((ROOT / "data/scene-assets").resolve())
     if not any(candidate.is_relative_to(folder) for folder in approved_roots):
         raise ValueError("Assets must live in assets/approved/ or data/audio/: " + relative)
     if not candidate.is_file():

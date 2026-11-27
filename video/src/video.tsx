@@ -4,6 +4,7 @@ import {
   AbsoluteFill, Img, Sequence, interpolate,
   staticFile, useCurrentFrame, useVideoConfig
 } from "remotion";
+import {ModelScene} from "./model";
 import type {Scene, VideoManifest} from "./types";
 
 const COLORS = {
@@ -28,6 +29,8 @@ const SceneContent: React.FC<{scene: Scene; editorial: boolean}> = ({scene, edit
   const scale = scene.motion === "slow-zoom"
     ? interpolate(frame, [0, Math.max(1, Math.ceil((scene.endMs - scene.startMs) * fps / 1000))], [1, 1.07], {extrapolateRight: "clamp"})
     : 1;
+
+  if (scene.type === "model") return <ModelScene scene={scene} />;
 
   if (editorial && scene.asset) {
     if (scene.type === "diagram") {
