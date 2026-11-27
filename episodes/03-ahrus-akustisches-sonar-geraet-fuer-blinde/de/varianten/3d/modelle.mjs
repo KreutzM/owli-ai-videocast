@@ -45,7 +45,9 @@ function ray(parent,c,a,b,dashed=false){
 function reflection(tilt,rough=false){
   person(0,3.6);const wall=group(0,0,0);box(wall,stone,0,1.16,-.09,4.6,2.32,.18);
   const reflected=group(0,1.46,0);const angles=tilt?[0,0,.48,.48,0]:[0,0,0,0,0];
-  yaw(wall,angles);yaw(reflected,angles.map(a=>a*2));
+  // Die glatte Wand dreht sich zum gesprochenen „also schräg“.
+  const times=tilt && !rough ? [0,9.6,11.27,18.4,20] : [0,3,5,9,12];
+  yaw(wall,angles,times);yaw(reflected,angles.map(a=>a*2),times);
   ray(root,teal,V(0,1.46,3.3),V(0,1.46,.015));
   ray(reflected,amber,V(0,0,.022),V(0,0,3.3),true);
   if(rough){
@@ -79,7 +81,7 @@ function triangle(){
   person(0,3.3);const a=V(0,1.4,3),b=V(.8,1.4,3),target=V(1.25,1.4,-1.4);
   rod(root,stone,V(target.x,0,target.z),V(target.x,2,target.z),.19);
   rod(root,white,a,b);ray(root,teal,a,target);ray(root,amber,b,target,true);
-  const marker=ball(root,amber,a.x,a.y,a.z,.11);animate(marker,'position',[0,3,5,9,12],[a,a,b,b,a].map(p=>p.toArray()));
+  const marker=ball(root,amber,a.x,a.y,a.z,.11);animate(marker,'position',[0,6.22,7.79,20.4,22],[a,a,b,b,a].map(p=>p.toArray()));
 }
 function array(){
   const p=group(0,1.15,.7);

@@ -1,6 +1,6 @@
 # AHRUS – räumliche Bildfassung
 
-Die Variante übernimmt den freigegebenen Originalton, das korrigierte Transkript und deren Zeitbasis. Die neue Bildfassung liegt zur Freigabe vor.
+Die Variante übernimmt den freigegebenen Originalton, das korrigierte Transkript und deren Zeitbasis. Die Motive der neuen Bildfassung wurden am 27. November 2026 im Chat freigegeben.
 
 [Bildtafeln der zehn 3D-Motive](motive.jpg) · [Bildprotokoll](bildprotokoll.md)
 

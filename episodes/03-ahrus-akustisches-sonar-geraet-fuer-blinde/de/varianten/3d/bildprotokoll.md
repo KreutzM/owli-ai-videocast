@@ -1,6 +1,6 @@
 # Bildprotokoll · AHRUS in 3D
 
-Die zehn Modelle und ihre Bewegungen sind redaktionelle Eigenzeichnungen. Die Bildtafel zeigt Standbilder aus der Remotion-Komposition. Das Originalfoto des Prototyps führt weiterhin zum realen Array. Die anschließende Modellansicht hebt dessen 19 Elemente hervor. Die Motive sind zur Freigabe vorgelegt.
+Die zehn Modelle und ihre Bewegungen sind redaktionelle Eigenzeichnungen. Die Bildtafel zeigt Standbilder aus der Remotion-Komposition. Das Originalfoto des Prototyps führt weiterhin zum realen Array. Die anschließende Modellansicht hebt dessen 19 Elemente hervor. Die zehn Motive und das Storyboard (Stand b63f627) wurden am 27. November 2026 im Chat freigegeben.
 
 | Motiv | Fachliche Grundlage und Darstellung |
 |---|---|
