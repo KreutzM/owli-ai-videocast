@@ -1,0 +1,28 @@
+{
+  "version": 1,
+  "id": "neue-folge",
+  "language": "de",
+  "title": "Titel der Folge",
+  "durationMs": 15000,
+  "burnCaptions": false,
+  "reserveSubtitleSpace": false,
+  "presentation": "editorial",
+  "branding": {
+    "intro": "assets/approved/inclulearn-branding/vorspann-serie.svg",
+    "introMs": 5000,
+    "outro": "assets/approved/inclulearn-branding/nachspann.svg",
+    "outroMs": 38000,
+    "narration": "assets/approved/inclulearn-branding/foerderhinweis.wav",
+    "showEpisodeTitle": true
+  },
+  "audio": null,
+  "scenes": [
+    {
+      "id": "einstieg",
+      "type": "title",
+      "startMs": 0,
+      "endMs": 15000,
+      "heading": "Titel der Folge"
+    }
+  ]
+}

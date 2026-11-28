@@ -34,4 +34,5 @@ export type Branding = {
   introMs: number;
   outroMs: number;
   narration?: string;
+  showEpisodeTitle?: boolean;
 };

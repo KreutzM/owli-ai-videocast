@@ -25,6 +25,9 @@
 - When changing dependencies, update the corresponding lockfile and include it in the same PR.
 - Render a short low-cost test before any full-length render.
 
+## Production branding
+- Start every new video from `templates/episode.json`. Use the approved light IncluLearn.ai intro, THM/EU funding outro and existing Google/Charon narration.
+
 ## Visuals and science
 - Image generation may use Codex's integrated image tool when available; do not silently switch to an API or invent tool availability.
 - Store prompts, provenance and review decisions in versioned editorial files; save approved generated images under assets/approved/ with Git LFS.

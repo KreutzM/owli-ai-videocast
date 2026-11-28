@@ -209,6 +209,9 @@
         "outroMs": {
           "type": "integer",
           "minimum": 1
+        },
+        "showEpisodeTitle": {
+          "type": "boolean"
         }
       }
     }

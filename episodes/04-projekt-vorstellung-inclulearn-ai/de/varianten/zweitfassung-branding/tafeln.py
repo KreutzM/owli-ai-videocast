@@ -30,14 +30,18 @@ def card(name, elements):
     (target / (name + ".svg")).write_text(svg + "\n")
 
 
-card("vorspann", [
-    image(logo, "svg+xml", 112, 102, 570, 149),
-    text(112, 415, 36, "Projektvorstellung", "600", "#007388"),
-    text(108, 556, 81, "Wie werden MINT-Lehrmaterialien", "700"),
-    text(108, 660, 81, "zugänglich?", "700"),
-    '<path d="M112 818H1808" stroke="#cfdae0" stroke-width="2"/>',
-    image(thm, "png", 112, 864, 292, 98),
-])
+def intro(name, label, title_lines):
+    card(name, [
+        image(logo, "svg+xml", 112, 102, 570, 149),
+        text(112, 415, 36, label, "600", "#007388"),
+        *[text(108, 556 + 104 * i, 81, line, "700") for i, line in enumerate(title_lines)],
+        '<path d="M112 818H1808" stroke="#cfdae0" stroke-width="2"/>',
+        image(thm, "png", 112, 864, 292, 98),
+    ])
+
+
+intro("vorspann", "Projektvorstellung", ["Wie werden MINT-Lehrmaterialien", "zugänglich?"])
+intro("vorspann-serie", "Owli-AI Videocast", [])
 card("nachspann", [
     image(logo, "svg+xml", 108, 82, 460, 120),
     image(thm, "png", 672, 95, 288, 96),
