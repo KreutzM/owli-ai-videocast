@@ -20,7 +20,9 @@ const fullScreen: React.CSSProperties = {
   fontFamily: "Inter, DejaVu Sans, Arial, sans-serif",
 };
 
-const SceneContent: React.FC<{scene: Scene; editorial: boolean}> = ({scene, editorial}) => {
+type SceneContentProps = {scene: Scene; editorial: boolean; illustrationLabel: string};
+
+const SceneContent: React.FC<SceneContentProps> = ({scene, editorial, illustrationLabel}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const remainingMs = scene.endMs - scene.startMs - frame * 1000 / fps;
@@ -48,7 +50,7 @@ const SceneContent: React.FC<{scene: Scene; editorial: boolean}> = ({scene, edit
       return (
         <AbsoluteFill style={{...fullScreen, overflow: "hidden"}}>
           <Img src={staticFile(scene.asset)} style={{width: "100%", height: "100%", objectFit: "cover", transform: `scale(${scale})`}} />
-          {scene.illustration && <div style={{position: "absolute", right: 60, top: 42, background: "#203a40", padding: "10px 20px", fontSize: 30}}>KI-Illustration</div>}
+          {scene.illustration && <div style={{position: "absolute", right: 60, top: 42, background: "#203a40", padding: "10px 20px", fontSize: 30}}>{illustrationLabel}</div>}
           <div style={{position: "absolute", bottom: 0, width: "100%", boxSizing: "border-box", padding: "115px 90px 54px", background: "linear-gradient(transparent, rgba(8,23,30,.95) 72%)"}}>
             <h1 style={{fontSize: 74, margin: "0 0 12px"}}>{scene.heading}</h1>
             <div style={{fontSize: 38}}>{scene.subheading}</div>
@@ -63,7 +65,7 @@ const SceneContent: React.FC<{scene: Scene; editorial: boolean}> = ({scene, edit
       <AbsoluteFill style={{...fullScreen, overflow: "hidden", opacity: opacity * fadeOut}}>
         <Img src={staticFile(scene.asset)} style={{width: "100%", height: "100%", objectFit: "cover", transform: `scale(${scale})`}} />
         <div style={{position: "absolute", top: 42, left: 56, background: "#071728eb", color: "#fff", padding: "12px 20px", fontSize: 32}}>
-          {scene.heading} · KI-Illustration
+          {scene.heading} · {illustrationLabel}
         </div>
       </AbsoluteFill>
     );
@@ -104,6 +106,7 @@ export const PodcastVideo: React.FC<VideoManifest> = (props) => {
   const frame = useCurrentFrame();
   const nowMs = frame * 1000 / fps;
   const caption = props.burnCaptions !== false && props.captions?.find((c) => c.startMs <= nowMs && nowMs < c.endMs);
+  const illustrationLabel = props.language === "en" ? "AI illustration" : "KI-Illustration";
 
   return (
     <AbsoluteFill style={fullScreen}>
@@ -115,7 +118,7 @@ export const PodcastVideo: React.FC<VideoManifest> = (props) => {
         return (
           <Sequence key={scene.id} from={from} durationInFrames={until - from}>
             <AbsoluteFill style={{height: props.reserveSubtitleSpace ? "84%" : "100%"}}>
-              <SceneContent scene={scene} editorial={props.presentation === "editorial"} />
+              <SceneContent scene={scene} editorial={props.presentation === "editorial"} illustrationLabel={illustrationLabel} />
             </AbsoluteFill>
           </Sequence>
         );

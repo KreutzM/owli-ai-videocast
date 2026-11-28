@@ -49,4 +49,4 @@ Die lokalen Dateien liegen unter `data/alignment/04-project-presentation-inclule
 - `IncluLearn-ai-EN-Transcript-Review.srt` verwendet die Podcast-Zeitmarken ohne Vorspannversatz.
 - `corrected.json` hält den korrigierten Text und die Suchfenster für das Alignment fest. `corrected.words.json` enthält das daraus berechnete Wort-Timing in Millisekunden.
 
-Text und Timing stehen zur Freigabe aus.
+Text und Timing wurden im Chat freigegeben. Das Episodenmanifest bindet den freigegebenen Wortlaut und die Wortzeitmarken über den SHA-256 des für Remotion vorbereiteten Alignment-JSON.
