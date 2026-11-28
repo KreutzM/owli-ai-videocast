@@ -1,0 +1,409 @@
+{
+  "version": 1,
+  "id": "04-projekt-vorstellung-inclulearn-ai",
+  "language": "de",
+  "variant": "zweitfassung-branding",
+  "title": "Projektvorstellung IncluLearn.ai",
+  "durationMs": 1015928,
+  "audio": "data/audio/04-projekt-vorstellung-inclulearn-ai.mp3",
+  "alignmentSha256": "4385ca1f03649d492f788ff0a02ec9ef57d7e088c54332fee644d3876b478293",
+  "burnCaptions": false,
+  "reserveSubtitleSpace": false,
+  "presentation": "editorial",
+  "scenes": [
+    {
+      "id": "studium",
+      "type": "diagram",
+      "startMs": 0,
+      "endMs": 14301,
+      "heading": "IncluLearn.ai",
+      "subheading": "Ein Gedankenexperiment im Hörsaal eröffnet die KI-Audiozusammenfassung.",
+      "asset": "assets/approved/inclulearn-zweitfassung/studium.svg"
+    },
+    {
+      "id": "leerstelle",
+      "type": "diagram",
+      "startMs": 14301,
+      "endMs": 42254,
+      "heading": "Was fehlt auf der Folie?",
+      "subheading": "Die Bildunterschrift allein verrät den Verlauf der Kurve kaum.",
+      "asset": "assets/approved/inclulearn-zweitfassung/leerstelle.svg"
+    },
+    {
+      "id": "lesen",
+      "type": "diagram",
+      "startMs": 42254,
+      "endMs": 59322,
+      "heading": "Was liest der Screenreader?",
+      "subheading": "Im Beispiel hat das Bild keine Beschreibung. Der Text bleibt zugänglich.",
+      "asset": "assets/approved/inclulearn-zweitfassung/lesen.svg"
+    },
+    {
+      "id": "antrag",
+      "type": "diagram",
+      "startMs": 59322,
+      "endMs": 98702,
+      "heading": "Ein Forschungsprojekt an der THM",
+      "subheading": "IncluLearn.ai untersucht, wie sich der Inhalt visueller Lehrmedien erschließen lässt.",
+      "asset": "assets/approved/inclulearn-zweitfassung/antrag.svg"
+    },
+    {
+      "id": "inhalt",
+      "type": "diagram",
+      "startMs": 98702,
+      "endMs": 138030,
+      "heading": "Wo steckt der Lerninhalt?",
+      "subheading": "Ein Kurvenverlauf, eine Verbindung oder eine Formel kann die Aufgabe selbst enthalten.",
+      "asset": "assets/approved/inclulearn-zweitfassung/inhalt.svg"
+    },
+    {
+      "id": "satz",
+      "type": "diagram",
+      "startMs": 138030,
+      "endMs": 163343,
+      "heading": "Wenn das Verb verschwindet",
+      "subheading": "Erst die Beziehung zwischen den Dingen macht die Aussage verständlich.",
+      "asset": "assets/approved/inclulearn-zweitfassung/satz.svg"
+    },
+    {
+      "id": "material",
+      "type": "diagram",
+      "startMs": 163343,
+      "endMs": 186744,
+      "heading": "Eine Folie für unterschiedliche Lernwege",
+      "subheading": "Auch Übungsblätter und Lernsoftware gehören zu den Ausgangsmaterialien.",
+      "asset": "assets/approved/inclulearn-zweitfassung/material.svg"
+    },
+    {
+      "id": "quelle",
+      "type": "diagram",
+      "startMs": 186744,
+      "endMs": 207747,
+      "heading": "Die Idee einer gemeinsamen Quelle",
+      "subheading": "Das Modell soll die fachliche Beziehung für mehrere Ausgaben verfügbar halten.",
+      "asset": "assets/approved/inclulearn-zweitfassung/quelle.svg"
+    },
+    {
+      "id": "linie",
+      "type": "diagram",
+      "startMs": 207747,
+      "endMs": 226972,
+      "heading": "Was bedeutet diese Linie?",
+      "subheading": "Zwischen den Anschlüssen eines Bauteils haben Striche eine technische Bedeutung.",
+      "asset": "assets/approved/inclulearn-zweitfassung/linie.svg"
+    },
+    {
+      "id": "wert",
+      "type": "diagram",
+      "startMs": 226972,
+      "endMs": 242969,
+      "heading": "Welches Bauteil ist gemeint?",
+      "subheading": "Das Rechteck trägt im Lehrbeispiel einen Namen und einen Widerstandswert.",
+      "asset": "assets/approved/inclulearn-zweitfassung/wert.svg"
+    },
+    {
+      "id": "speichern",
+      "type": "diagram",
+      "startMs": 242969,
+      "endMs": 260799,
+      "heading": "Welche Information bleibt erhalten?",
+      "subheading": "Eine strukturierte Beschreibung hält Bauteil, Wert und Anschlüsse zusammen.",
+      "asset": "assets/approved/inclulearn-zweitfassung/speichern.svg"
+    },
+    {
+      "id": "ableiten",
+      "type": "diagram",
+      "startMs": 260799,
+      "endMs": 292313,
+      "heading": "Wie wird das Modell lesbar, hörbar, tastbar?",
+      "subheading": "Jede Ausgabe greift auf dieselben fachlichen Beziehungen zurück.",
+      "asset": "assets/approved/inclulearn-zweitfassung/ableiten.svg"
+    },
+    {
+      "id": "beschreibung",
+      "type": "diagram",
+      "startMs": 292313,
+      "endMs": 308784,
+      "heading": "Vom Anschluss zur Beschreibung",
+      "subheading": "Ein Text kann Bauteile benennen und ihre Verbindungen in Lesereihenfolge erklären.",
+      "asset": "assets/approved/inclulearn-zweitfassung/beschreibung.svg"
+    },
+    {
+      "id": "relief",
+      "type": "diagram",
+      "startMs": 308784,
+      "endMs": 329142,
+      "heading": "Eine Verbindung ertasten",
+      "subheading": "Ein tastbares Modell soll den Verlauf auch mit den Fingern erschließbar machen.",
+      "asset": "assets/approved/inclulearn-zweitfassung/relief.svg"
+    },
+    {
+      "id": "wahl",
+      "type": "diagram",
+      "startMs": 329142,
+      "endMs": 345029,
+      "heading": "Was hilft in dieser Lernsituation?",
+      "subheading": "Die Person kann zwischen Überblick, genauer Beschreibung und Modell wählen.",
+      "asset": "assets/approved/inclulearn-zweitfassung/wahl.svg"
+    },
+    {
+      "id": "bestand",
+      "type": "diagram",
+      "startMs": 345029,
+      "endMs": 368128,
+      "heading": "Zwanzig Jahre Vorlesungsfolien",
+      "subheading": "Für Lehrende beginnt die Arbeit beim vorhandenen Material.",
+      "asset": "assets/approved/inclulearn-zweitfassung/bestand.svg"
+    },
+    {
+      "id": "korrektur",
+      "type": "diagram",
+      "startMs": 368128,
+      "endMs": 407361,
+      "heading": "Wer prüft den Entwurf?",
+      "subheading": "Die KI schlägt eine Umsetzung vor. Die Lehrkraft prüft die Zuordnung am Ausgangsbild.",
+      "asset": "assets/approved/inclulearn-zweitfassung/korrektur.svg"
+    },
+    {
+      "id": "fragen",
+      "type": "diagram",
+      "startMs": 407361,
+      "endMs": 439298,
+      "heading": "Drei Fragen an das Projekt",
+      "subheading": "Wie lässt sich Bedeutung erkennen, in andere Formen übertragen und prüfen?",
+      "asset": "assets/approved/inclulearn-zweitfassung/fragen.svg"
+    },
+    {
+      "id": "sprache",
+      "type": "diagram",
+      "startMs": 439298,
+      "endMs": 469350,
+      "heading": "Eine Sprache für grafisches Wissen",
+      "subheading": "Ein Strukturmodell soll die Beziehung zwischen Elementen ausdrücken.",
+      "asset": "assets/approved/inclulearn-zweitfassung/sprache.svg"
+    },
+    {
+      "id": "gleich",
+      "type": "diagram",
+      "startMs": 469350,
+      "endMs": 504098,
+      "heading": "Bleibt die Verbindung dieselbe?",
+      "subheading": "Im Text, im Audio und im Relief muss ein Bauteil dieselben Anschlüsse haben.",
+      "asset": "assets/approved/inclulearn-zweitfassung/gleich.svg"
+    },
+    {
+      "id": "pruefung",
+      "type": "diagram",
+      "startMs": 504098,
+      "endMs": 536512,
+      "heading": "Woran erkennt man eine gute Ausgabe?",
+      "subheading": "Zugänglichkeit und fachliche Richtigkeit lassen sich getrennt untersuchen.",
+      "asset": "assets/approved/inclulearn-zweitfassung/pruefung.svg"
+    },
+    {
+      "id": "muster",
+      "type": "diagram",
+      "startMs": 536512,
+      "endMs": 566420,
+      "heading": "Ein Muster wiedererkennen",
+      "subheading": "Beim Katzenbeispiel genügt ein Objektname als Antwort auf die Erkennungsfrage.",
+      "asset": "assets/approved/inclulearn-zweitfassung/muster.svg"
+    },
+    {
+      "id": "reihe",
+      "type": "diagram",
+      "startMs": 566420,
+      "endMs": 595701,
+      "heading": "Vom Objektnamen zur Reihenschaltung",
+      "subheading": "Der Ausschnitt zeigt Widerstand und Spule in Reihe. Zum RLC-Schwingkreis gehört auch ein Kondensator.",
+      "asset": "assets/approved/inclulearn-zweitfassung/reihe.svg"
+    },
+    {
+      "id": "chart",
+      "type": "diagram",
+      "startMs": 595701,
+      "endMs": 608885,
+      "heading": "Was Chart4Blind umwandelt",
+      "subheading": "Die Veröffentlichung untersucht Liniendiagramme. Hier ist ein schematischer Verlauf dargestellt.",
+      "asset": "assets/approved/inclulearn-zweitfassung/chart.svg"
+    },
+    {
+      "id": "mint",
+      "type": "diagram",
+      "startMs": 608885,
+      "endMs": 631113,
+      "heading": "Wie weit trägt das Verfahren?",
+      "subheading": "Schaltungen, UML-Modelle und Moleküle haben unterschiedliche Regeln für Verbindungen.",
+      "asset": "assets/approved/inclulearn-zweitfassung/mint.svg"
+    },
+    {
+      "id": "rahmen",
+      "type": "diagram",
+      "startMs": 631113,
+      "endMs": 667798,
+      "heading": "Ein gemeinsamer Rahmen als Forschungsziel",
+      "subheading": "Ein Verfahren soll unterschiedliche Bildtypen erschließen und in die Lehre passen.",
+      "asset": "assets/approved/inclulearn-zweitfassung/rahmen.svg"
+    },
+    {
+      "id": "institute",
+      "type": "diagram",
+      "startMs": 667798,
+      "endMs": 707501,
+      "heading": "Wer bringt welche Erfahrung ein?",
+      "subheading": "An der THM treffen Forschung zu KI und Erfahrung mit zugänglichen Lernmaterialien zusammen.",
+      "asset": "assets/approved/inclulearn-zweitfassung/institute.svg"
+    },
+    {
+      "id": "zeit",
+      "type": "diagram",
+      "startMs": 707501,
+      "endMs": 724382,
+      "heading": "Welche Laufzeit ist bewilligt?",
+      "subheading": "Der Ton nennt drei Jahre. Die Projektseite weist den Zeitraum Oktober 2026 bis September 2028 aus.",
+      "asset": "assets/approved/inclulearn-zweitfassung/zeit.svg"
+    },
+    {
+      "id": "grundlage",
+      "type": "diagram",
+      "startMs": 724382,
+      "endMs": 739483,
+      "heading": "Zuerst die Aufgabe eingrenzen",
+      "subheading": "Anforderungen und Beispiele aus der Praxis bilden die Grundlage für einen Testdatensatz.",
+      "asset": "assets/approved/inclulearn-zweitfassung/grundlage.svg"
+    },
+    {
+      "id": "entwicklung",
+      "type": "diagram",
+      "startMs": 739483,
+      "endMs": 751819,
+      "heading": "Zwei Schritte in der Entwicklung",
+      "subheading": "Die Arbeitspakete 2 und 3 untersuchen die Extraktion der Struktur und ihre Umwandlung.",
+      "asset": "assets/approved/inclulearn-zweitfassung/entwicklung.svg"
+    },
+    {
+      "id": "studie",
+      "type": "diagram",
+      "startMs": 751819,
+      "endMs": 761704,
+      "heading": "Wie bewährt sich das Material in der Lehre?",
+      "subheading": "Auf einen Piloten soll eine größere Erprobung mit Lernenden folgen.",
+      "asset": "assets/approved/inclulearn-zweitfassung/studie.svg"
+    },
+    {
+      "id": "weitergabe",
+      "type": "diagram",
+      "startMs": 761704,
+      "endMs": 782059,
+      "heading": "Was lässt sich weitergeben?",
+      "subheading": "Zum geplanten Ergebnis gehören ein Prototyp, seine Dokumentation und wissenschaftliche Veröffentlichungen.",
+      "asset": "assets/approved/inclulearn-zweitfassung/weitergabe.svg"
+    },
+    {
+      "id": "orte",
+      "type": "diagram",
+      "startMs": 782059,
+      "endMs": 805724,
+      "heading": "Zwei Lernorte",
+      "subheading": "Die Folge beschreibt die Erprobung an der THM und die geplante Zusammenarbeit mit der blista in Marburg.",
+      "asset": "assets/approved/inclulearn-zweitfassung/orte.svg"
+    },
+    {
+      "id": "teilhabe",
+      "type": "diagram",
+      "startMs": 805724,
+      "endMs": 835471,
+      "heading": "Zugang zur MINT-Bildung",
+      "subheading": "Verständliche Lehrmedien sollen selbstständiges Lernen erleichtern und Bildungschancen eröffnen.",
+      "asset": "assets/approved/inclulearn-zweitfassung/teilhabe.svg"
+    },
+    {
+      "id": "laufzeitende",
+      "type": "diagram",
+      "startMs": 835471,
+      "endMs": 846938,
+      "heading": "Wer nutzt die Ergebnisse später?",
+      "subheading": "Die bewilligte Laufzeit endet im September 2028. Danach gewinnt die Nachnutzung an Bedeutung.",
+      "asset": "assets/approved/inclulearn-zweitfassung/laufzeitende.svg"
+    },
+    {
+      "id": "offen",
+      "type": "diagram",
+      "startMs": 846938,
+      "endMs": 865302,
+      "heading": "Was soll offen zugänglich sein?",
+      "subheading": "Die Folge beschreibt die geplante offene Bereitstellung von Code, Protokollen und Daten.",
+      "asset": "assets/approved/inclulearn-zweitfassung/offen.svg"
+    },
+    {
+      "id": "pflege",
+      "type": "diagram",
+      "startMs": 865302,
+      "endMs": 876710,
+      "heading": "Wer kann weiterarbeiten?",
+      "subheading": "Studentische Projekte wären eine Möglichkeit, Software und Materialien weiterzupflegen.",
+      "asset": "assets/approved/inclulearn-zweitfassung/pflege.svg"
+    },
+    {
+      "id": "rueckweg",
+      "type": "diagram",
+      "startMs": 876710,
+      "endMs": 899895,
+      "heading": "Der Weg von der Grafik zur Bedeutung",
+      "subheading": "Zurück zum Lehrbeispiel. Das Bild enthält ein Bauteil mit zwei bezeichneten Anschlüssen.",
+      "asset": "assets/approved/inclulearn-zweitfassung/rueckweg.svg"
+    },
+    {
+      "id": "auswahl",
+      "type": "diagram",
+      "startMs": 899895,
+      "endMs": 922843,
+      "heading": "Ein Inhalt in mehreren Formen",
+      "subheading": "Aus dem geprüften Modell sollen Texte, Erklärungen und tastbare Modelle entstehen.",
+      "asset": "assets/approved/inclulearn-zweitfassung/auswahl.svg"
+    },
+    {
+      "id": "erstellen",
+      "type": "diagram",
+      "startMs": 922843,
+      "endMs": 955643,
+      "heading": "Zugang beim Erstellen mitdenken",
+      "subheading": "Die Vision beginnt schon beim Entwurf einer Lehrgrafik.",
+      "asset": "assets/approved/inclulearn-zweitfassung/erstellen.svg"
+    },
+    {
+      "id": "verstehen",
+      "type": "diagram",
+      "startMs": 955643,
+      "endMs": 987869,
+      "heading": "Was hilft beim ersten Lesen eines Plans?",
+      "subheading": "Eine strukturierte Erklärung kann auch beim Einstieg in eine komplexe Zeichnung helfen.",
+      "asset": "assets/approved/inclulearn-zweitfassung/verstehen.svg"
+    },
+    {
+      "id": "uml",
+      "type": "diagram",
+      "startMs": 987869,
+      "endMs": 1004166,
+      "heading": "Eine UML-Beziehung Schritt für Schritt",
+      "subheading": "Im Beispiel gehört ein Kurs zu einem Modul. Die Erklärung macht die Verbindung lesbar.",
+      "asset": "assets/approved/inclulearn-zweitfassung/uml.svg"
+    },
+    {
+      "id": "schluss",
+      "type": "diagram",
+      "startMs": 1004166,
+      "endMs": 1015928,
+      "heading": "Wer kann damit besser lernen?",
+      "subheading": "Die Folge endet mit einer offenen Frage nach verständlicheren Lehrmaterialien für alle.",
+      "asset": "assets/approved/inclulearn-zweitfassung/schluss.svg"
+    }
+  ],
+  "branding": {
+    "intro": "assets/approved/inclulearn-branding/vorspann.svg",
+    "introMs": 5000,
+    "outro": "assets/approved/inclulearn-branding/nachspann.svg",
+    "outroMs": 38000,
+    "narration": "assets/approved/inclulearn-branding/foerderhinweis.wav"
+  }
+}

@@ -52,6 +52,8 @@ Die Befehle erzeugen corrected.words.json mit ganzzahligen Millisekunden, correc
 
 Neue Episode durch Kopie von episodes/example/de/episode.json anlegen, id und Sprachkürzel festlegen, durationMs aus der Audiodauer bestimmen und Szenen definieren. Alle Zeitmarken in Millisekunden. Kein Szenenende nach durationMs. Optional captions als Abschnitte hinzufügen. Wissenschaftlich präzise Diagramme als echte Remotion-Komponenten vorsehen.
 
+Die Produktionsvorlage enthält das freigegebene IncluLearn.ai-Branding für alle neuen Videos. Remotion übernimmt den Episodentitel aus `title` in den fünfsekündigen Vorspann. Der 38-sekündige Nachspann verwendet die gemeinsame Fördertafel und die vorhandene Charon-Aufnahme (Google TTS über OpenRouter). Beide Tafeln verwenden den Hintergrundfarbton `#F0E8D9`, der Mittelteil die volle Bildhöhe. Die Zeitmarken der Fachfolge beziehen sich weiterhin auf ihren Originalton. Die externe SRT erhält beim Vorbereiten den Vorspannversatz.
+
 Weitere Bildfassungen derselben Episode liegen unter `episodes/<id>/<sprache>/varianten/<variant>/`. Ihr Manifest ergänzt das Feld `variant`, etwa `zweitfassung`. Die Fassungen teilen sich die Audioquelle und das geprüfte Alignment. Für Varianten verwendet `owli prepare` den Namen `<id>-<sprache>.<variant>` für Render-Manifest, SRT und Medienordner. Die Erstfassung verwendet weiterhin `<id>-<sprache>`. Beim Rendern jeder Fassung einen eigenen MP4-Ausgabepfad angeben.
 
 ## 4. Bildfreigabe und SRT

@@ -40,7 +40,7 @@ Das Skript schreibt standardmäßig nach ../data/renders/video.mp4. Ohne echte A
 
 ## Echte Podcast-Episode hinzufügen
 
-1. Episode aus episodes/example/de/episode.json in ein neues Sprachverzeichnis kopieren und ID, Dauer, Titel und Szenen anpassen.
+1. Episode aus [templates/episode.json](templates/episode.json) in ein neues Sprachverzeichnis kopieren und ID, Dauer, Titel und Szenen anpassen.
 2. Original-Audio lokal unter data/audio/ ablegen und in episode.json relativ zum Repository referenzieren.
 3. Sprachversion mit WhisperX transkribieren (siehe docs/WORKFLOW.md), Text fachlich korrigieren und danach erneut alignieren.
 4. Zeitcodierte Untertitel und Storyboard prüfen. Freigegebene Bilder in assets/approved/ ablegen (Git LFS).

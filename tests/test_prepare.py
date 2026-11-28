@@ -36,3 +36,23 @@ def test_variant_uses_shared_alignment_and_separate_outputs(tmp_path, monkeypatc
     for slug in ("example-de", "example-de.zweite-fassung"):
         assert (tmp_path / "video/public/generated" / slug).is_dir()
         assert "Hallo" in (tmp_path / "data/captions" / f"{slug}.srt").read_text()
+
+
+def test_branding_keeps_episode_clock_and_offsets_external_captions(tmp_path, monkeypatch):
+    monkeypatch.setattr("owli_pipeline.cli.ROOT", tmp_path)
+    episode = json.loads((ROOT / "episodes/example/de/episode.json").read_text())
+    card = tmp_path / "card.svg"
+    card.write_text("<svg/>")
+    monkeypatch.setattr("owli_pipeline.cli.resolve_asset", lambda relative: card)
+    episode.update(
+        audio=None,
+        branding={"intro": "intro.svg", "introMs": 5000, "outro": "outro.svg", "outroMs": 38000},
+        captions=[{"startMs": 200, "endMs": 1000, "text": "Hallo"}],
+    )
+    path = tmp_path / "episode.json"
+    path.write_text(json.dumps(episode))
+    prepared = json.loads(prepare(path).read_text())
+    assert prepared["captions"] == episode["captions"]
+    assert prepared["scenes"] == episode["scenes"]
+    assert (tmp_path / "video/public" / prepared["branding"]["intro"]).is_file()
+    assert "00:00:05,200 --> 00:00:06,000" in (tmp_path / "data/captions/example-de.srt").read_text()

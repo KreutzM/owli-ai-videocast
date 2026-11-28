@@ -179,6 +179,41 @@
       "enum": [
         "editorial"
       ]
+    },
+    "branding": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "intro",
+        "outro",
+        "introMs",
+        "outroMs"
+      ],
+      "properties": {
+        "intro": {
+          "type": "string",
+          "minLength": 1
+        },
+        "outro": {
+          "type": "string",
+          "minLength": 1
+        },
+        "narration": {
+          "type": "string",
+          "minLength": 1
+        },
+        "introMs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "outroMs": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "showEpisodeTitle": {
+          "type": "boolean"
+        }
+      }
     }
   },
   "allOf": [
