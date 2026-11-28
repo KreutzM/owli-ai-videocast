@@ -4,10 +4,10 @@ Die Grafikfolge und ihre Originalaufnahme stammen aus der deutschen Zweitfassung
 
 ## Bild und Ton
 
-- Weiße Tafeln mit dem horizontalen Logo für hellen Hintergrund aus dem bereitgestellten Archiv, Datei `SVG/02_Logo_horizontal.svg`. THM verwendet `assets/branding/thm-logo.png`, der Förderhinweis die horizontale positive deutsche JPEG-Datei aus `assets/branding/Efre/`. Die [Tafelherstellung](tafeln.py) bettet die Originaldateien proportional ein. Referenz für die Rollenbezeichnungen und die Einblendzeiten ist die deutsche PES-Förderfolie.
+- Tafeln im Hintergrundfarbton des Mittelteils (`#F0E8D9`) mit dem horizontalen Logo für hellen Hintergrund aus dem bereitgestellten Archiv, Datei `SVG/02_Logo_horizontal.svg`. THM verwendet `assets/branding/thm-logo.png`, der Förderhinweis die horizontale positive deutsche JPEG-Datei aus `assets/branding/Efre/`. Die [Tafelherstellung](tafeln.py) bettet die Originaldateien proportional ein. Referenz für die Rollenbezeichnungen und die Einblendzeiten ist die deutsche PES-Förderfolie.
 - Die 788 Originalpixel hohe Flagge erscheint bei 1920 × 1080 rund 157 Pixel hoch. Die Bildbereiche der beiden anderen Logos auf der Förderfolie sind 120 und 96 Pixel hoch.
 - Die deutsche Förderansage wurde über den PES-Sprachadapter bei OpenRouter mit Google TTS erzeugt. Modell `google/gemini-3.8-flash-tts`, Stimme `Charon`, eine zusammenhängende Aufnahme mit 24 kHz in Mono. Die Aufnahme dauert 25,32 Sekunden, danach bleiben 12,68 Sekunden zum Lesen. Gemessene Lautheit der Ansage −17,6 LUFS, Originalpodcast −16,7 LUFS. SHA-256 der WAV-Datei: `3cc79d42ebc62a767473628548b5af646dc98b0bcbb157f5184cb3e1634ad24b`. [Sprechertext](foerdertext.txt).
-- Keine eingebrannten Sprachuntertitel. Die separat vorbereitete SRT der Fachfolge enthält den fünfsekündigen Vorspannversatz. Die SRT umfasst die Podcastaufnahme, der Fördertext steht separat bereit.
+- Keine eingebrannten Sprachuntertitel. Alle 43 Einstellungen nutzen die volle Bildhöhe. Die separat vorbereitete SRT der Fachfolge enthält den fünfsekündigen Vorspannversatz. Die SRT umfasst die Podcastaufnahme, der Fördertext steht separat bereit.
 
 ## Vorschau zur Freigabe
 
@@ -19,4 +19,4 @@ Aus dem Repository-Stamm mit `uv run --locked owli prepare episodes/04-projekt-v
 
 ## Geprüfte Folge
 
-Die vollständige MP4 liegt unter `data/renders/inclulearn-zweitfassung-branding/folge/IncluLearn-ai-Zweitfassung-Branding.mp4`. Die Dateien `ffprobe.json` und `Endkontrolle.txt` im selben Ordner dokumentieren die Spuren und Messwerte. 151 decodierte Prüfbilder deckten alle Bildwechsel ab. Zwölf Stichproben wurden mit der freigegebenen Vorschau verglichen. In 43 Tonfenstern der Originalaufnahme und vier der Förderansage lag der gemessene Versatz bei 0 ms. Manifestvalidierung, 19 Python-Tests, Ruff und TypeScript waren erfolgreich.
+Die vollständige MP4 liegt unter `data/renders/inclulearn-zweitfassung-branding/folge/IncluLearn-ai-Zweitfassung-Branding.mp4`. Die Dateien `ffprobe.json` und `Endkontrolle.txt` im selben Ordner dokumentieren die Spuren und Messwerte. 157 decodierte Prüfbilder deckten alle Bildwechsel und die Abschnittsgrenzen des Exports ab. Der untere Bildrand wurde in allen Prüfbildern mit dem gemeinsamen Hintergrundfarbton abgeglichen. Die AAC-Spur stimmt per SHA-256 mit der Charon-Fassung überein. Zwölf Stichproben wurden mit der freigegebenen Vorschau verglichen. In 43 Tonfenstern der Originalaufnahme und vier der Förderansage lag der gemessene Versatz bei 0 ms. Manifestvalidierung, 19 Python-Tests, Ruff und TypeScript waren erfolgreich.

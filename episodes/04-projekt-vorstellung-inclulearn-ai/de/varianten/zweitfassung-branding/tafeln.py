@@ -25,7 +25,7 @@ def text(x, y, size, label, weight="400", color="#112943"):
 def card(name, elements):
     content = '\n'.join(elements)
     svg = f'''<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1920 1080" width="1920" height="1080">
-<rect width="1920" height="1080" fill="white"/>
+<rect width="1920" height="1080" fill="#f0e8d9"/>
 <g font-family="DejaVu Sans, sans-serif">{content}</g></svg>'''
     (target / (name + ".svg")).write_text(svg + "\n")
 
