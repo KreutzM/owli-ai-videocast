@@ -11,4 +11,10 @@ Die Motive und das Storyboard wurden am 28. November 2026 im Chat freigegeben. V
 
 Für die Montage wurden die gesprochenen Schlüsselwörter in der MP3 lokal abgeglichen. In der Vorschau beginnt die Handaufnahme bei „fühlen“ (00:57,433); die Korrektur von C zu B erscheint bei „korrigiert“ (01:16,233). Die neue 3D-Geometrieansicht wurde mit Three.js und Remotion bei 30 fps gerendert.
 
-ffprobe bestätigt 2412 Bilder, 960 × 540, 30 fps, eine H.264-Spur, eine AAC-Spur und 1:20,400 Laufzeit. 40 decodierte Prüfbilder wurden mit den Remotion-Bildern verglichen. Vier Bildreihen dokumentieren die Einstellungen in `Bildkontrolle.jpg` im Vorschauordner. Der Vergleich mit der MP3 ergab an zwölf Prüfstellen einen maximalen absoluten Tonversatz von 0 ms. Manifestvalidierung, 19 Python-Tests, Ruff und TypeScript erfolgreich. Die Freigabe des vollständigen Exports steht aus.
+ffprobe bestätigt 2412 Bilder, 960 × 540, 30 fps, eine H.264-Spur, eine AAC-Spur und 1:20,400 Laufzeit. 40 decodierte Prüfbilder wurden mit den Remotion-Bildern verglichen. Vier Bildreihen dokumentieren die Einstellungen in `Bildkontrolle.jpg` im Vorschauordner. Der Vergleich mit der MP3 ergab an zwölf Prüfstellen einen maximalen absoluten Tonversatz von 0 ms. Manifestvalidierung, 19 Python-Tests, Ruff und TypeScript erfolgreich. Der vollständige Full-HD-Export wurde im Chat freigegeben.
+
+## Vollständige Folge
+
+Die fertige Datei liegt unter `data/renders/inclulearn-bildgeschichte/folge/IncluLearn-ai-Bildgeschichte.mp4`. Der Export umfasst 31 768 Bilder bei 30 fps, 1920 × 1080, H.264 und eine deutsche AAC-Tonspur mit 48 kHz. Laufzeit 17:38,933. Der AAC-Bitstrom stimmt per SHA-256 mit der geprüften Fassung mit Charon-Abspann überein.
+
+344 decodierte Prüfbilder decken alle Bildwechsel ab. Weitere 20 Vergleichsbilder wurden gegen die freigegebene Vorschau geprüft. An 50 Tonstellen der Originalaufnahme und vier Stellen der Förderansage betrug der gemessene Versatz 0 ms. Der Exportordner enthält die ffprobe-Daten, die Bildkontrolle und den Prüfbericht einschließlich der SHA-256-Prüfsumme.
