@@ -66,6 +66,18 @@ def prepare(path: Path) -> Path:
         shutil.copy2(src, dst)
         staged["audio"] = "generated/" + slug + "/" + dst.name
 
+    branding = staged.get("branding")
+    if branding:
+        for key in ("intro", "outro", "narration"):
+            if key not in branding:
+                continue
+            src = resolve_asset(branding[key])
+            if key == "narration" and audio_duration(src) > branding["outroMs"]:
+                raise ValueError("Branding narration exceeds outro duration")
+            dst = public / ("branding-" + key + src.suffix.lower())
+            shutil.copy2(src, dst)
+            branding[key] = "generated/" + slug + "/" + dst.name
+
     for scene in staged["scenes"]:
         if scene["type"] in {"image", "diagram"} and scene.get("asset"):
             src = resolve_asset(scene["asset"])
@@ -76,7 +88,15 @@ def prepare(path: Path) -> Path:
     manifest = ROOT / "data" / "manifests" / (slug + ".json")
     manifest.parent.mkdir(parents=True, exist_ok=True)
     manifest.write_text(json.dumps(staged, ensure_ascii=False, indent=2) + "\n", encoding="utf-8")
-    write_srt(staged.get("captions", []), ROOT / "data" / "captions" / (slug + ".srt"))
+    captions = staged.get("captions", [])
+    if branding:
+        # Remotion starts the episode on the first full frame after the intro.
+        offset = round(((branding["introMs"] * 30 + 999) // 1000) * 1000 / 30)
+        captions = [
+            {**c, "startMs": c["startMs"] + offset, "endMs": c["endMs"] + offset}
+            for c in captions
+        ]
+    write_srt(captions, ROOT / "data" / "captions" / (slug + ".srt"))
     return manifest
 
 

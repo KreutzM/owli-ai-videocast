@@ -15,6 +15,7 @@ export type Caption = {startMs: number; endMs: number; text: string};
 
 export type VideoManifest = {
   version: 1;
+  branding?: Branding;
   id: string;
   language: string;
   title: string;
@@ -25,4 +26,12 @@ export type VideoManifest = {
   burnCaptions?: boolean;
   reserveSubtitleSpace?: boolean;
   presentation?: "editorial";
+};
+
+export type Branding = {
+  intro: string;
+  outro: string;
+  introMs: number;
+  outroMs: number;
+  narration?: string;
 };
