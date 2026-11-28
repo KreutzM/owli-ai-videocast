@@ -1,6 +1,6 @@
 import React from "react";
 import {Audio} from "@remotion/media";
-import {AbsoluteFill, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
+import {AbsoluteFill, Freeze, Img, Sequence, staticFile, useCurrentFrame, useVideoConfig} from "remotion";
 import type {VideoManifest} from "./types";
 import {PodcastVideo} from "./video";
 
@@ -9,7 +9,8 @@ export function episodeTiming(props: VideoManifest, fps: number) {
   const intro = frames(props.branding?.introMs ?? 0);
   const body = frames(props.durationMs);
   const outro = frames(props.branding?.outroMs ?? 0);
-  return {intro, body, outro, total: intro + body + outro};
+  const pause = frames(props.branding?.pauseBeforeOutroMs ?? 0);
+  return {intro, body, pause, outro, total: intro + body + pause + outro};
 }
 
 export const Episode: React.FC<VideoManifest> = (props) => {
@@ -17,8 +18,9 @@ export const Episode: React.FC<VideoManifest> = (props) => {
   const {fps} = useVideoConfig();
   const branding = props.branding;
   if (!branding) return <PodcastVideo {...props}/>;
-  const {intro, body, outro} = episodeTiming(props, fps);
-  const end = intro + body;
+  const {intro, body, pause, outro} = episodeTiming(props, fps);
+  const end = intro + body + pause;
+  const holding = frame >= intro + body && frame < end;
   const fade = Math.min(8, Math.floor(body / 2));
   const card = (src: string, opacity: number, title?: string) => (
     <AbsoluteFill style={{backgroundColor: "white", opacity}}>
@@ -31,7 +33,11 @@ export const Episode: React.FC<VideoManifest> = (props) => {
     </AbsoluteFill>
   );
   return <AbsoluteFill>
-    <Sequence from={intro} durationInFrames={body}><PodcastVideo {...props}/></Sequence>
+    <Freeze frame={intro + body - 1} active={holding}>
+      <Sequence from={intro} durationInFrames={body}>
+        <PodcastVideo {...props} audio={holding ? null : props.audio}/>
+      </Sequence>
+    </Freeze>
     {frame < intro + fade && card(branding.intro, frame < intro ? 1 : (intro + fade - frame) / fade,
       branding.showEpisodeTitle ? props.title : undefined)}
     {frame >= end - fade && card(branding.outro, frame >= end ? 1 : (frame - end + fade) / fade)}
