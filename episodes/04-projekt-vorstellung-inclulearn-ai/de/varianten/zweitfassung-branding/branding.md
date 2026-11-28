@@ -6,7 +6,7 @@ Die Grafikfolge und ihre Originalaufnahme stammen aus der deutschen Zweitfassung
 
 - Weiße Tafeln mit dem horizontalen Logo für hellen Hintergrund aus dem bereitgestellten Archiv, Datei `SVG/02_Logo_horizontal.svg`. THM verwendet `assets/branding/thm-logo.png`, der Förderhinweis die horizontale positive deutsche JPEG-Datei aus `assets/branding/Efre/`. Die [Tafelherstellung](tafeln.py) bettet die Originaldateien proportional ein. Referenz für die Rollenbezeichnungen und die Einblendzeiten ist die deutsche PES-Förderfolie.
 - Die 788 Originalpixel hohe Flagge erscheint bei 1920 × 1080 rund 157 Pixel hoch. Die Bildbereiche der beiden anderen Logos auf der Förderfolie sind 120 und 96 Pixel hoch.
-- Die Förderansage wurde lokal mit Piper und der Stimme de_DE-thorsten-high hergestellt. Im Synthesetext wurde der Projektname als „Inklu Lörn Punkt A I“ ausgesprochen. [Sprechertext](foerdertext.txt). Die WAV-Datei dauert 22,94 Sekunden. Anschließend bleiben rund 15 Sekunden zum Lesen. Gemessene Lautheit der Ansage −16,6 LUFS, Originalpodcast −16,7 LUFS.
+- Die deutsche Förderansage wurde über den PES-Sprachadapter bei OpenRouter mit Google TTS erzeugt. Modell `google/gemini-3.8-flash-tts`, Stimme `Charon`, eine zusammenhängende Aufnahme mit 24 kHz in Mono. Die Aufnahme dauert 25,32 Sekunden, danach bleiben 12,68 Sekunden zum Lesen. Gemessene Lautheit der Ansage −17,6 LUFS, Originalpodcast −16,7 LUFS. SHA-256 der WAV-Datei: `3cc79d42ebc62a767473628548b5af646dc98b0bcbb157f5184cb3e1634ad24b`. [Sprechertext](foerdertext.txt).
 - Keine eingebrannten Sprachuntertitel. Die separat vorbereitete SRT der Fachfolge enthält den fünfsekündigen Vorspannversatz. Die SRT umfasst die Podcastaufnahme, der Fördertext steht separat bereit.
 
 ## Vorschau zur Freigabe
@@ -15,7 +15,7 @@ Die Grafikfolge und ihre Originalaufnahme stammen aus der deutschen Zweitfassung
 
 ## Lokal vorbereiten
 
-Aus dem Repository-Stamm mit `uv run --locked owli prepare episodes/04-projekt-vorstellung-inclulearn-ai/de/varianten/zweitfassung-branding/episode.json` die Medien bereitstellen. Für Remotion verwendet die Komposition `OwliPodcast` die Datei `data/manifests/04-projekt-vorstellung-inclulearn-ai-de.zweitfassung-branding.json` als Props. Die Vorschau einschließlich Förderansage wurde am 28. November 2026 im Chat für den vollständigen Export freigegeben.
+Aus dem Repository-Stamm mit `uv run --locked owli prepare episodes/04-projekt-vorstellung-inclulearn-ai/de/varianten/zweitfassung-branding/episode.json` die Medien bereitstellen. Für Remotion verwendet die Komposition `OwliPodcast` die Datei `data/manifests/04-projekt-vorstellung-inclulearn-ai-de.zweitfassung-branding.json` als Props. Der vollständige Export wurde am 28. November 2026 im Chat freigegeben. Auf die anschließende Korrektur zum TTS-Verfahren hin wurde die Förderansage für Folge und Vorschau mit Charon neu eingesprochen.
 
 ## Geprüfte Folge
 
