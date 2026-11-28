@@ -19,4 +19,15 @@ The English transcript, timings, storyboard and visual motifs received approval 
 - A comparison of 21 audio windows with the original MP3 and adjusted Charon WAV measured a maximum offset of 0.125 ms and a minimum correlation of 0.98527. Decoded silence was checked around 01:04.233–01:06.233 in the preview. The measured integrated loudness of both sources is −24.9 LUFS after the gain adjustment to the narration.
 - The EN manifest validates. All 19 Python tests, Ruff and TypeScript checks passed locally.
 
-The moving preview awaits approval for the full 1080p export.
+## Full export
+
+The moving preview was approved in chat for the complete 1080p export.
+
+- The final MP4 is `data/renders/inclulearn-bildgeschichte-en/folge/IncluLearn-ai-EN.mp4`. Runtime 13:37.233, 24,517 frames at 1920 × 1080 and 30 fps. ffprobe confirms one H.264 video stream, one English AAC audio stream at 48 kHz in mono and no subtitle stream. `burnCaptions` is false.
+- The separate `IncluLearn-ai-EN.srt` in the same directory contains 216 cues for the podcast and funding narration. The cue windows leave the intro, the two-second pause and the final reading time clear.
+- 363 decoded frames cover all 45 scene starts, the title card and the transition to the funding card. The largest mean RGB difference against the Remotion references was 2.875 channel values on a 0–255 scale. The 36 comparisons with the approved preview reached a maximum of 1.569.
+- The original MP3 was compared with the final AAC audio in all 45 podcast scenes. Four more windows covered the Charon narration. Maximum absolute timing offset 0.125 ms, minimum correlation 0.98383. The inserted pause was checked in the decoded AAC. Charon starts at 12:59.233.
+- `ffprobe.json`, `Bildkontrolle.jpg` and `Endkontrolle.txt` are in the export directory. MP4 SHA-256 `e9cb2f282b3e331669756c4a0fdfbd948c8fda4d6b7dd7d060abfeb48413c2b7`.
+- Manifest validation, 19 Python tests, Ruff, TypeScript and the Remotion smoke test for audio and caption timing passed locally. GitHub Actions declined to start its jobs because of an account billing or spending limit. [Preview-stage CI run](https://github.com/KreutzM/owli-ai-videocast/actions/runs/46179185422)
+
+To stage the episode locally, regenerate the tactile GLB with the [generator documented in the image record](bildprotokoll.md), then run `uv run --locked owli prepare episodes/04-projekt-vorstellung-inclulearn-ai/en/episode.json`. The `OwliPodcast` Remotion composition reads `data/manifests/04-projekt-vorstellung-inclulearn-ai-en.bildgeschichte.json`.
