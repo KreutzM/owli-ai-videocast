@@ -1,6 +1,6 @@
 export type Scene = {
   id: string;
-  type: "title" | "image" | "diagram";
+  type: "title" | "image" | "diagram" | "model";
   startMs: number;
   endMs: number;
   heading: string;

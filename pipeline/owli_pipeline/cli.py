@@ -79,7 +79,7 @@ def prepare(path: Path) -> Path:
             branding[key] = "generated/" + slug + "/" + dst.name
 
     for scene in staged["scenes"]:
-        if scene["type"] in {"image", "diagram"} and scene.get("asset"):
+        if scene["type"] in {"image", "diagram", "model"} and scene.get("asset"):
             src = resolve_asset(scene["asset"])
             dst = public / (scene["id"] + src.suffix.lower())
             shutil.copy2(src, dst)

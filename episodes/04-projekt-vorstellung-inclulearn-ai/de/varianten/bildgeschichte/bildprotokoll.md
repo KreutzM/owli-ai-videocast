@@ -1,0 +1,13 @@
+# Bildherkunft und Bildfreigabe
+
+Die Langfassung baut auf der gebrandeten Zweitfassung auf. Die [43 Ausgangseinstellungen](../zweitfassung/storyboard.md) und das [Protokoll der freigegebenen Illustrationen](../../bildprotokoll.md) sind die redaktionellen Vorlagen. Die Motive und das Storyboard wurden im Chat für die bewegte Vorschau freigegeben.
+
+- Die Hörsaal-, Braille-, Tast-, Seminar- und Gruppenbilder stammen aus dem freigegebenen Fotobestand der Erstfassung. Sie werden beim Rendern mit „KI-Illustration“ gekennzeichnet. Das Foto der Hand zeigt eine exemplarische Tastvorlage. Die bezeichnete Verbindung A–R1–B wird im unmittelbar vorausgehenden Modell gezeigt.
+- Die Kurve und das Skript mit „Abb. 1“ sind redaktionelle Vektorgrafiken. Die beiden Ansichten verwenden den gleichen Seitenausschnitt. Bei R1 werden A und B, die Bauteilkennung und der Beispielwert von 100 Ω mit den entsprechenden Aussagen im Originalton eingeblendet.
+- Das Modell übernimmt die Geometrie des Widerstandsreliefs aus der 3D-Fassung (Commit 6849973). Die neue Kamera fährt bei „3D-Drucker“ von der Draufsicht in eine flache Perspektive. Modell und Kamerabahn entstehen mit `node episodes/04-projekt-vorstellung-inclulearn-ai/de/varianten/bildgeschichte/tastrelief.mjs` aus dem Repository-Stamm.
+- Die schematische Prüfung durch die Lehrkraft zeigt einen erfundenen Beispielentwurf mit Anschluss C. Die daneben gezeigte fachliche Vorlage kennzeichnet B. Beim gesprochenen „korrigiert“ wechseln Text und Anschlussbezeichnung auf B.
+- Für die Prüfsituation wurde ein neues fiktives Arbeitsplatzmotiv mit der integrierten Bildgenerierung erstellt. Das freigegebene Motiv liegt unter `assets/approved/inclulearn-bildgeschichte/lehrkraft.png`.
+
+## Prompt für die neue Arbeitsplatzszene
+
+> Photorealistic editorial illustration for a German university science video, landscape 16:9. Medium close-up of a fictional female electrical engineering lecturer, about 50, short brown hair and reading glasses, at her own ordinary office desk. She is actively comparing an old printed exercise sheet beside a laptop, one index finger holding a point on the paper while her gaze turns toward the screen. Frame from beside the laptop, not behind the lecturer. Lecturer on left third, exercise sheet near center, monitor turned away so no diagram or software UI is readable. Daylight from window, modest lived-in German university office, subtle warm beige, navy and muted teal, unposed thoughtful concentration. Focus on the action, no logos, no readable text, no lettering or captions. Leave bottom fifth visually quiet for video titles.
