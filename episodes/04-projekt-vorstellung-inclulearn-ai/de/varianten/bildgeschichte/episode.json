@@ -470,10 +470,11 @@
     }
   ],
   "branding": {
-    "intro": "assets/approved/inclulearn-branding/vorspann.svg",
+    "intro": "assets/approved/inclulearn-branding/vorspann-full-hd.png",
     "introMs": 5000,
     "outro": "assets/approved/inclulearn-branding/nachspann.svg",
     "outroMs": 38000,
-    "narration": "assets/approved/inclulearn-branding/foerderhinweis.wav"
+    "narration": "assets/approved/inclulearn-branding/foerderhinweis.wav",
+    "pauseBeforeOutroMs": 2000
   }
 }

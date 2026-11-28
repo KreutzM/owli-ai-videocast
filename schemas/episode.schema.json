@@ -112,7 +112,10 @@
             "if": {
               "properties": {
                 "type": {
-                  "enum": ["image", "model"]
+                  "enum": [
+                    "image",
+                    "model"
+                  ]
                 }
               }
             },
@@ -213,6 +216,10 @@
         },
         "showEpisodeTitle": {
           "type": "boolean"
+        },
+        "pauseBeforeOutroMs": {
+          "type": "integer",
+          "minimum": 0
         }
       }
     }

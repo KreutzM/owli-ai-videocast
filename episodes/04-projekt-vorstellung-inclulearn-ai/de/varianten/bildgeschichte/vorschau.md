@@ -15,6 +15,6 @@ ffprobe bestätigt 2412 Bilder, 960 × 540, 30 fps, eine H.264-Spur, eine AAC-Sp
 
 ## Vollständige Folge
 
-Die fertige Datei liegt unter `data/renders/inclulearn-bildgeschichte/folge/IncluLearn-ai-Bildgeschichte.mp4`. Der Export umfasst 31 768 Bilder bei 30 fps, 1920 × 1080, H.264 und eine deutsche AAC-Tonspur mit 48 kHz. Laufzeit 17:38,933. Der AAC-Bitstrom stimmt per SHA-256 mit der geprüften Fassung mit Charon-Abspann überein.
+Die fertige Datei liegt unter `data/renders/inclulearn-bildgeschichte/folge/IncluLearn-ai-Bildgeschichte.mp4`. Der Export umfasst 31 828 Bilder bei 30 fps, 1920 × 1080, H.264 und eine deutsche AAC-Tonspur mit 48 kHz. Laufzeit 17:40,933. Der Podcast und die Charon-Aufnahme sind durch eine zweisekündige Tonpause getrennt. Das letzte Bild des Mittelteils bleibt während der Pause sichtbar und blendet zur Fördertafel über. Die Titelkarte ist ein verlustfreies Full-HD-Standbild aus der freigegebenen Branding-Fassung.
 
-344 decodierte Prüfbilder decken alle Bildwechsel ab. Weitere 20 Vergleichsbilder wurden gegen die freigegebene Vorschau geprüft. An 50 Tonstellen der Originalaufnahme und vier Stellen der Förderansage betrug der gemessene Versatz 0 ms. Der Exportordner enthält die ffprobe-Daten, die Bildkontrolle und den Prüfbericht einschließlich der SHA-256-Prüfsumme.
+349 decodierte Prüfbilder decken alle Bildwechsel ab. Weitere 20 Vergleichsbilder wurden gegen die freigegebene Vorschau geprüft. An 50 Tonstellen der Originalaufnahme und vier Stellen der Förderansage betrug der gemessene Versatz 0 ms. Der Exportordner enthält die ffprobe-Daten, die Bildkontrolle und den Prüfbericht einschließlich der SHA-256-Prüfsumme.

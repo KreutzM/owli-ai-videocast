@@ -1,6 +1,6 @@
 # IncluLearn.ai · Vom Plan zum Tastrelief
 
-Zeiten im gebrandeten Film einschließlich fünf Sekunden Vorspann. Die Originalaufnahme der Zweitfassung und der Charon-Nachspann verwenden die bisherigen Zeiten. Gesamtdauer 17:38,933.
+Zeiten im gebrandeten Film einschließlich fünf Sekunden Vorspann. Der Podcast läuft auf der bisherigen Zeitachse. Vor dem Charon-Nachspann liegen zwei Sekunden Stille. Gesamtdauer 17:40,933.
 
 | Beginn im Film | Einstellung | Bild |
 |---|---|---|
@@ -55,4 +55,5 @@ Zeiten im gebrandeten Film einschließlich fünf Sekunden Vorspann. Die Original
 | 16:00,643 | Was hilft beim ersten Lesen eines Plans? | Vektorgrafik · Eine strukturierte Erklärung kann auch beim Einstieg in eine komplexe Zeichnung helfen. |
 | 16:32,869 | Eine UML-Beziehung Schritt für Schritt | Vektorgrafik · Im Beispiel gehört ein Kurs zu einem Modul. Die Erklärung macht die Verbindung lesbar. |
 | 16:49,166 | Wer kann damit besser lernen? | KI-Illustration · Die Frage gilt allen, die eine komplexe Zeichnung verstehen möchten. |
-| 17:00,933 | Fördertafel | Freigegebene Tafel mit Charon-Aufnahme |
+| 17:00,933 | Atempause | Das letzte Seminarbild bleibt stehen. |
+| 17:02,933 | Fördertafel | Freigegebene Tafel mit Charon-Aufnahme |

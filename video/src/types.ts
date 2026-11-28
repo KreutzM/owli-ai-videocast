@@ -33,6 +33,7 @@ export type Branding = {
   outro: string;
   introMs: number;
   outroMs: number;
+  pauseBeforeOutroMs?: number;
   narration?: string;
   showEpisodeTitle?: boolean;
 };
