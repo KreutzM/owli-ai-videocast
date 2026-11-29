@@ -1,6 +1,6 @@
 # AHRUS 3D · English preview
 
-The corrected English transcript and its timing were approved in chat. Visual approval of the storyboard and motifs followed. This preview is ready for review before the full export.
+The corrected English transcript and its timing were approved in chat. Visual approval of the storyboard and motifs followed. The moving preview was approved in chat for the [full export](export.md).
 
 The local MP4 is `data/renders/ahrus-en-3d/vorschau/AHRUS-EN-3D-Preview.mp4`. It runs for 02:13.800 and uses the English original podcast in the selected passages. The review SRT is `data/captions/ahrus-en-3d-preview-review.srt` (37 cues). The full-film SRT is `data/captions/ahrus-en-3d-youtube.srt` (549 cues).
 
