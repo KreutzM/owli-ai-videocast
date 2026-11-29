@@ -1,5 +1,5 @@
 // Aufruf aus dem Repository-Stamm mit Node 22+.
-import {mkdir, writeFile} from 'node:fs/promises';
+import {mkdir, readFile, writeFile} from 'node:fs/promises';
 import {createRequire} from 'node:module';
 import {resolve} from 'node:path';
 import {pathToFileURL} from 'node:url';
@@ -9,7 +9,8 @@ const {GLTFExporter} = await import(pathToFileURL(resolveVideo('three/addons/exp
 globalThis.FileReader = class {
   async readAsArrayBuffer(blob) { this.result = await blob.arrayBuffer(); this.onloadend?.(); }
 };
-const out = 'data/scene-assets/ahrus';
+const timingFile = process.argv[2];
+const out = timingFile ? 'data/scene-assets/ahrus-en' : 'data/scene-assets/ahrus';
 await mkdir(out, {recursive: true});
 const teal = 0x55d6c5, amber = 0xf5b462, stone = 0x819598, white = 0xe6e1d3;
 const V = (x,y,z) => new T.Vector3(x,y,z);
@@ -42,11 +43,11 @@ function ray(parent,c,a,b,dashed=false){
   if(!dashed){rod(parent,c,a,b);return;}
   for(let i=0;i<12;i++)rod(parent,c,a.clone().lerp(b,i/12),a.clone().lerp(b,(i+.62)/12));
 }
-function reflection(tilt,rough=false){
+function reflection(tilt,rough=false,turnTimes){
   person(0,3.6);const wall=group(0,0,0);box(wall,stone,0,1.16,-.09,4.6,2.32,.18);
   const reflected=group(0,1.46,0);const angles=tilt?[0,0,.48,.48,0]:[0,0,0,0,0];
   // Die glatte Wand dreht sich zum gesprochenen „also schräg“.
-  const times=tilt && !rough ? [0,9.6,11.27,18.4,20] : [0,3,5,9,12];
+  const times=turnTimes ?? (tilt && !rough ? [0,9.6,11.27,18.4,20] : [0,3,5,9,12]);
   yaw(wall,angles,times);yaw(reflected,angles.map(a=>a*2),times);
   ray(root,teal,V(0,1.46,3.3),V(0,1.46,.015));
   ray(reflected,amber,V(0,0,.022),V(0,0,3.3),true);
@@ -67,7 +68,7 @@ function corridor(){
   const pulse=ball(root,teal,.25,1.46,2.1,.1);
   animate(pulse,'position',[0,2,4,7,10],[[.25,1.46,2.1],[2.25,1.46,1],[.25,1.46,2.1],[-3.7,1.46,.55],[.25,1.46,2.1]]);
 }
-function landscape(){
+function landscape(times){
   box(root,stone,0,1.15,-1.1,4.8,2.3,.15);
   for(let i=0;i<11;i++){const a=i*2.4;ball(root,0x7b9c69,1.25+.36*Math.sin(a),.65+.4*Math.cos(a),.67+.28*Math.cos(a*.8),.32);}
   const pivot=group(0,1.25,3.8);ball(pivot,white,0,0,0,.15);
@@ -75,13 +76,13 @@ function landscape(){
     const a=i*Math.PI/4,r=4.65*Math.tan(2.5*Math.PI/180);
     rod(pivot,teal,V(0,0,0),V(r*Math.cos(a),r*Math.sin(a),-4.65),.012);
   }
-  yaw(pivot,[.36,.36,-.39,-.39,.36]);
+  yaw(pivot,[.36,.36,-.39,-.39,.36],times);
 }
-function triangle(){
+function triangle(times=[0,6.22,7.79,20.4,22]){
   person(0,3.3);const a=V(0,1.4,3),b=V(.8,1.4,3),target=V(1.25,1.4,-1.4);
   rod(root,stone,V(target.x,0,target.z),V(target.x,2,target.z),.19);
   rod(root,white,a,b);ray(root,teal,a,target);ray(root,amber,b,target,true);
-  const marker=ball(root,amber,a.x,a.y,a.z,.11);animate(marker,'position',[0,6.22,7.79,20.4,22],[a,a,b,b,a].map(p=>p.toArray()));
+  const marker=ball(root,amber,a.x,a.y,a.z,.11);animate(marker,'position',times,[a,a,b,b,a].map(p=>p.toArray()));
 }
 function array(){
   const p=group(0,1.15,.7);
@@ -108,13 +109,24 @@ const models=[
   ...['kopf','brust','hand'].map(mode=>[mode,()=>carry(mode),[3.6,2.8,6.1],[0,.93,1.2]]),
   ['durchgang',corridor,[5.8,5.9,8.8],[0,.7,.45]],
   ['echo',()=>reflection(false),[5.3,4.4,7.4],[0,.85,1.4]],
-  ['reflexion',()=>reflection(true),[5.3,4.4,7.4],[0,.85,1.4]],
+  ['reflexion',times=>reflection(true,false,times),[5.3,4.4,7.4],[0,.85,1.4]],
   ['streuung',()=>reflection(true,true),[5.3,4.4,7.4],[0,.85,1.4]],
   ['scan',landscape,[4.8,5.3,8.1],[0,.85,1.1]],
   ['triangulation',triangle,[3.7,5.5,7.5],[.55,.85,.8]],
   ['array',array,[1.5,2.25,4.95],[0,1.15,.7]],
 ];
-for(const [name,build,eye,look] of models){
+const jobs = timingFile ? Object.entries(JSON.parse(await readFile(timingFile,'utf8'))).map(([name,{model,timesMs}])=>{
+  const modelSpec=models.find(([id])=>id===model);
+  if(!/^[a-z0-9-]+$/.test(name) || !modelSpec ||
+      !['reflexion','scan','triangulation'].includes(model) ||
+      !Array.isArray(timesMs) || timesMs.length!==5 || timesMs[0]!==0 ||
+      timesMs.some((ms,i)=>!Number.isSafeInteger(ms) || (i>0 && ms<=timesMs[i-1]))) {
+    throw new Error('Invalid animation timing for '+name);
+  }
+  const [,build,eye,look]=modelSpec;
+  return [name,()=>build(timesMs.map(ms=>ms/1000)),eye,look];
+}) : models;
+for(const [name,build,eye,look] of jobs){
   root=new T.Scene();tracks=[];serial=0;
   box(root,0x314852,0,-.16,1,10,.25,8.5);
   for(let i=-4;i<=4;i++)box(root,0x3c5560,i,-.031,1,.012,.009,8.4);

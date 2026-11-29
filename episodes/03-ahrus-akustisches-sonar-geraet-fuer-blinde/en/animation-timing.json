@@ -1,0 +1,42 @@
+{
+  "reflection-first-en": {
+    "model": "reflexion",
+    "timesMs": [
+      0,
+      10876,
+      11526,
+      33058,
+      34058
+    ]
+  },
+  "scan-localisation-en": {
+    "model": "scan",
+    "timesMs": [
+      0,
+      541,
+      2741,
+      14978,
+      15778
+    ]
+  },
+  "triangulation-arm-en": {
+    "model": "triangulation",
+    "timesMs": [
+      0,
+      13301,
+      14481,
+      42107,
+      43107
+    ]
+  },
+  "reflection-recap-en": {
+    "model": "reflexion",
+    "timesMs": [
+      0,
+      4403,
+      5503,
+      19484,
+      20484
+    ]
+  }
+}
