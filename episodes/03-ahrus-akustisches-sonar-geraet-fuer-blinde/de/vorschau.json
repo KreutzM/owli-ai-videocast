@@ -1,0 +1,124 @@
+{
+  "version": 1,
+  "id": "03-ahrus-akustisches-sonar-geraet-fuer-blinde",
+  "language": "de",
+  "title": "AHRUS – Akustisches Sonargerät für Blinde",
+  "durationMs": 1454890,
+  "burnCaptions": false,
+  "presentation": "editorial",
+  "audio": "data/audio/03-ahrus-akustisches-sonar-geraet-fuer-blinde.mp3",
+  "scenes": [
+    {
+      "id": "szene-0",
+      "type": "image",
+      "asset": "assets/approved/ahrus/flur.png",
+      "heading": "Räumliches Hören",
+      "subheading": "",
+      "startMs": 0,
+      "endMs": 10183,
+      "illustration": true,
+      "motion": "static"
+    },
+    {
+      "id": "szene-10183",
+      "type": "image",
+      "asset": "assets/approved/ahrus/flur.png",
+      "heading": "AHRUS",
+      "subheading": "Akustisches Sonargerät für Blinde",
+      "startMs": 10183,
+      "endMs": 18152,
+      "illustration": true,
+      "motion": "static"
+    },
+    {
+      "id": "szene-569849",
+      "type": "diagram",
+      "asset": "assets/approved/ahrus/fig-05-prototype-overview.png",
+      "heading": "Der AHRUS-Prototyp",
+      "subheading": "von Zabiensky, Kreutzer und Bienhaus · HCII 2018 · Abb. 3",
+      "startMs": 569849,
+      "endMs": 574832
+    },
+    {
+      "id": "szene-574832",
+      "type": "diagram",
+      "asset": "assets/approved/ahrus/fig-06-prototype-transducer-detail.png",
+      "heading": "Das Schallwandler-Array",
+      "subheading": "von Zabiensky, Kreutzer und Bienhaus · HCII 2018 · Abb. 3 · Detail",
+      "startMs": 574832,
+      "endMs": 576854
+    },
+    {
+      "id": "szene-576854",
+      "type": "diagram",
+      "asset": "assets/approved/ahrus/fig-06-prototype-transducer-detail.png",
+      "heading": "19 Piezo-Ultraschallsender",
+      "subheading": "von Zabiensky, Kreutzer und Bienhaus · HCII 2018 · Abb. 3 · Detail",
+      "startMs": 576854,
+      "endMs": 585519
+    },
+    {
+      "id": "szene-585519",
+      "type": "diagram",
+      "asset": "assets/approved/ahrus/fig-06-prototype-transducer-detail.png",
+      "heading": "Ultraschallpegel bis zu 135 dB",
+      "subheading": "von Zabiensky, Kreutzer und Bienhaus · HCII 2018 · Abb. 3 · Detail",
+      "startMs": 585519,
+      "endMs": 590262
+    },
+    {
+      "id": "szene-590262",
+      "type": "diagram",
+      "asset": "assets/approved/ahrus/fig-06-prototype-transducer-detail.png",
+      "heading": "Trägerfrequenz 40 kHz",
+      "subheading": "von Zabiensky, Kreutzer und Bienhaus · HCII 2018 · Abb. 3 · Detail",
+      "startMs": 590262,
+      "endMs": 598000
+    },
+    {
+      "id": "szene-1115506",
+      "type": "diagram",
+      "asset": "assets/approved/ahrus/breite.svg",
+      "heading": "Breite eines Hindernisses schätzen",
+      "subheading": "Erste Evaluation · vier Teilnehmende · HCII 2018, Abschnitt 7",
+      "startMs": 1115506,
+      "endMs": 1120408
+    },
+    {
+      "id": "szene-1120408",
+      "type": "diagram",
+      "asset": "assets/approved/ahrus/grenze-aufgabe.svg",
+      "heading": "Eine Oberflächengrenze erkennen",
+      "subheading": "Erste Evaluation · vier Teilnehmende · HCII 2018, Abschnitt 7",
+      "startMs": 1120408,
+      "endMs": 1124870
+    },
+    {
+      "id": "szene-1124870",
+      "type": "diagram",
+      "asset": "assets/approved/ahrus/grenze.svg",
+      "heading": "Eine Oberflächengrenze erkennen",
+      "subheading": "Erste Evaluation · vier Teilnehmende · HCII 2018, Abschnitt 7",
+      "startMs": 1124870,
+      "endMs": 1127211
+    },
+    {
+      "id": "szene-1127211",
+      "type": "diagram",
+      "asset": "assets/approved/ahrus/distanz-aufgabe.svg",
+      "heading": "Entfernungen einordnen",
+      "subheading": "Erste Evaluation · vier Teilnehmende · HCII 2018, Abschnitt 7",
+      "startMs": 1127211,
+      "endMs": 1133653
+    },
+    {
+      "id": "szene-1133653",
+      "type": "diagram",
+      "asset": "assets/approved/ahrus/distanz.svg",
+      "heading": "Entfernungen einordnen",
+      "subheading": "Erste Evaluation · vier Teilnehmende · HCII 2018, Abschnitt 7",
+      "startMs": 1133653,
+      "endMs": 1135600
+    }
+  ]
+}
