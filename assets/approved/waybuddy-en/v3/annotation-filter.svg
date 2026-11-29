@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="580" viewBox="0 0 1440 580" role="img"><title>293 images reviewed, 215 retained and 78 excluded</title><g font-family="DejaVu Sans, sans-serif" fill="#203a40">
+<rect x="48" y="50" width="1344" height="480" rx="18" fill="#dce9e3" stroke="#a3b7ac" stroke-width="2"/>
+<text x="720" y="144" text-anchor="middle" font-size="58" font-weight="750" fill="#203a40">293 BGH images</text>
+<rect x="166" y="221" width="813.0375" height="105" fill="#21655e"/>
+<rect x="979.0375" y="221" width="294.9625" height="105" fill="#a2583b"/>
+<text x="572" y="286" text-anchor="middle" font-size="44" font-weight="750" fill="#fffaf0">215 retained</text>
+<text x="1126" y="286" text-anchor="middle" font-size="36" font-weight="750" fill="#fffaf0">78 excluded</text>
+<text x="572" y="400" text-anchor="middle" font-size="39" font-weight="650" fill="#203a40">≈ 73% · BGH-A</text>
+<text x="1126" y="400" text-anchor="middle" font-size="39" font-weight="650" fill="#203a40">≈ 27%</text>
+</g></svg>

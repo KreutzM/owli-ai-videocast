@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="580" viewBox="0 0 1440 580" role="img"><title>Mask overlap, route planning, and field evaluation</title><g font-family="DejaVu Sans, sans-serif" fill="#203a40">
+<rect x="75" y="176" width="374" height="230" rx="18" fill="#dce9e3" stroke="#a3b7ac" stroke-width="2"/>
+<text x="262" y="267" text-anchor="middle" font-size="40" font-weight="700" fill="#203a40">Mask overlap</text>
+<text x="262" y="329" text-anchor="middle" font-size="21" font-weight="400" fill="#203a40">Score labels against a reference</text>
+<rect x="533" y="176" width="374" height="230" rx="18" fill="#dce9e3" stroke="#a3b7ac" stroke-width="2"/>
+<text x="720" y="267" text-anchor="middle" font-size="40" font-weight="700" fill="#203a40">Route planning</text>
+<text x="720" y="329" text-anchor="middle" font-size="21" font-weight="400" fill="#203a40">Choose a direction from the scene</text>
+<rect x="991" y="176" width="374" height="230" rx="18" fill="#dce9e3" stroke="#a3b7ac" stroke-width="2"/>
+<text x="1178" y="267" text-anchor="middle" font-size="40" font-weight="700" fill="#203a40">Field evaluation</text>
+<text x="1178" y="329" text-anchor="middle" font-size="21" font-weight="400" fill="#203a40">Observe actual use</text>
+<path d="M458 291h65m-16-13 16 13-16 13" fill="none" stroke="#17534d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<path d="M916 291h65m-16-13 16 13-16 13" fill="none" stroke="#17534d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+</g></svg>

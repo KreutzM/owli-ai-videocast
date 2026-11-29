@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="580" viewBox="0 0 1440 580" role="img"><title>BiSeNetV2 binary sidewalk segmentation</title><g font-family="DejaVu Sans, sans-serif" fill="#203a40">
+<rect x="48" y="50" width="1344" height="480" rx="18" fill="#dce9e3" stroke="#a3b7ac" stroke-width="2"/>
+<rect x="112" y="111" width="576" height="358" rx="18" fill="#f6f3e9" stroke="#a3b7ac" stroke-width="2"/>
+<text x="400" y="210" text-anchor="middle" font-size="38" font-weight="650" fill="#203a40">Without augmentation</text>
+<text x="400" y="329" text-anchor="middle" font-size="81" font-weight="750" fill="#17534d">76.7%</text>
+<text x="400" y="400" text-anchor="middle" font-size="32" font-weight="400" fill="#203a40">mIoU · BGH-A</text>
+<rect x="752" y="111" width="576" height="358" rx="18" fill="#f6f3e9" stroke="#a3b7ac" stroke-width="2"/>
+<text x="1040" y="210" text-anchor="middle" font-size="38" font-weight="650" fill="#203a40">With augmentation</text>
+<text x="1040" y="329" text-anchor="middle" font-size="81" font-weight="750" fill="#17534d">81.1%</text>
+<text x="1040" y="400" text-anchor="middle" font-size="32" font-weight="400" fill="#203a40">mIoU · BGH-A</text>
+</g></svg>
