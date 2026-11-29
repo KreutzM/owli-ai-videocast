@@ -1,0 +1,846 @@
+{
+  "version": 1,
+  "id": "03-ahrus-akustisches-sonar-geraet-fuer-blinde",
+  "language": "en",
+  "title": "AHRUS – An acoustic sonar device for blind users",
+  "durationMs": 1942491,
+  "burnCaptions": false,
+  "reserveSubtitleSpace": false,
+  "presentation": "editorial",
+  "branding": {
+    "intro": "assets/approved/ahrus-en/intro-en.png",
+    "introMs": 5000,
+    "outro": "assets/approved/inclulearn-bildgeschichte-en/outro-en.png",
+    "outroMs": 38000,
+    "narration": "assets/approved/inclulearn-bildgeschichte-en/funding-narration-en.wav",
+    "pauseBeforeOutroMs": 2000
+  },
+  "audio": "data/audio/03-ahrus-acoustic-sonar-device-for-the-blind.mp3",
+  "scenes": [
+    {
+      "id": "room-opening",
+      "type": "model",
+      "startMs": 0,
+      "endMs": 20338,
+      "heading": "Hearing a space",
+      "subheading": "Illustrative model · A wall and an open passage",
+      "asset": "data/scene-assets/ahrus/durchgang.glb"
+    },
+    {
+      "id": "room-photograph",
+      "type": "image",
+      "startMs": 20338,
+      "endMs": 32492,
+      "heading": "How do we build a map of a room?",
+      "subheading": "A corridor with a wall and an open passage.",
+      "asset": "assets/approved/ahrus/flur.png",
+      "illustration": true
+    },
+    {
+      "id": "prototype-intro",
+      "type": "diagram",
+      "startMs": 32492,
+      "endMs": 63019,
+      "heading": "Audible High Resolution Ultrasonic Sonar",
+      "subheading": "AHRUS prototype presented at HCII 2018.",
+      "asset": "assets/approved/ahrus/fig-05-prototype-overview.png"
+    },
+    {
+      "id": "navigation-scope",
+      "type": "model",
+      "startMs": 63019,
+      "endMs": 80570,
+      "heading": "Supporting orientation",
+      "subheading": "The paper presents AHRUS as an aid alongside the white cane.",
+      "asset": "data/scene-assets/ahrus/hand.glb"
+    },
+    {
+      "id": "active-echo",
+      "type": "model",
+      "startMs": 80570,
+      "endMs": 99011,
+      "heading": "Active human echolocation",
+      "subheading": "Solid line for the outgoing sound. Dashed line for the echo.",
+      "asset": "data/scene-assets/ahrus/echo.glb"
+    },
+    {
+      "id": "target",
+      "type": "diagram",
+      "startMs": 99011,
+      "endMs": 115370,
+      "heading": "What can a returning echo tell us?",
+      "subheading": "Successive clicks help a listener explore an object or space.",
+      "asset": "assets/approved/ahrus-en/raum-7.svg"
+    },
+    {
+      "id": "spatial-processing",
+      "type": "diagram",
+      "startMs": 115370,
+      "endMs": 146629,
+      "heading": "From sound to a spatial impression",
+      "subheading": "The paper discusses the brain’s role in interpreting echoes.",
+      "asset": "assets/approved/ahrus-en/raum-8.svg"
+    },
+    {
+      "id": "long-waves",
+      "type": "diagram",
+      "startMs": 146629,
+      "endMs": 160419,
+      "heading": "Wavelength sets a scale",
+      "subheading": "The paper compares tongue clicks with the shorter ultrasound wavelength.",
+      "asset": "assets/approved/ahrus-en/wavelength-comparison.svg"
+    },
+    {
+      "id": "small-obstacle",
+      "type": "diagram",
+      "startMs": 160419,
+      "endMs": 208899,
+      "heading": "When a post gives a weak echo",
+      "subheading": "Diffraction affects small features relative to wavelength.",
+      "asset": "assets/approved/ahrus-en/beugung.svg"
+    },
+    {
+      "id": "thin-obstacles",
+      "type": "diagram",
+      "startMs": 208899,
+      "endMs": 230091,
+      "heading": "Why thin wire can give a weak return",
+      "subheading": "Features smaller than the wavelength can be hard to hear.",
+      "asset": "assets/approved/ahrus-en/beugung.svg"
+    },
+    {
+      "id": "cane-and-echo",
+      "type": "model",
+      "startMs": 230091,
+      "endMs": 243119,
+      "heading": "Different ways to explore an obstacle",
+      "subheading": "A cane and echolocation provide different information about the space.",
+      "asset": "data/scene-assets/ahrus/hand.glb"
+    },
+    {
+      "id": "mirror-room",
+      "type": "image",
+      "startMs": 243119,
+      "endMs": 249743,
+      "heading": "The mirror effect",
+      "subheading": "A smooth surface can reflect sound away from the listener.",
+      "asset": "assets/approved/ahrus/flur-wand.jpg",
+      "illustration": true
+    },
+    {
+      "id": "mirror-turn",
+      "type": "model",
+      "startMs": 249743,
+      "endMs": 282801,
+      "heading": "A tilted wall redirects the echo",
+      "subheading": "Smooth wall · reflected path shown dashed",
+      "asset": "data/scene-assets/ahrus-en/reflection-first-en.glb"
+    },
+    {
+      "id": "corridor-wall",
+      "type": "image",
+      "startMs": 282801,
+      "endMs": 312062,
+      "heading": "The wall and the opening",
+      "subheading": "Weak echoes can make some smooth walls hard to locate.",
+      "asset": "assets/approved/ahrus/flur-durchgang.jpg",
+      "illustration": true
+    },
+    {
+      "id": "wavelength-recap",
+      "type": "diagram",
+      "startMs": 312062,
+      "endMs": 330547,
+      "heading": "Shorter waves reach finer structures",
+      "subheading": "The two traces illustrate the difference in wavelength.",
+      "asset": "assets/approved/ahrus-en/Wellen.svg"
+    },
+    {
+      "id": "digital-route",
+      "type": "diagram",
+      "startMs": 330547,
+      "endMs": 341351,
+      "heading": "A digital route to the listener",
+      "subheading": "Sensors and processing can feed headphones or haptic feedback.",
+      "asset": "assets/approved/ahrus-en/digitale-ausgabe.svg"
+    },
+    {
+      "id": "left-right",
+      "type": "diagram",
+      "startMs": 341351,
+      "endMs": 347834,
+      "heading": "Listening with two ears",
+      "subheading": "Differences between the ears help estimate sound direction.",
+      "asset": "assets/approved/ahrus-en/Hören.svg"
+    },
+    {
+      "id": "azimuth",
+      "type": "diagram",
+      "startMs": 347834,
+      "endMs": 358720,
+      "heading": "Azimuth · Left and right",
+      "subheading": "Horizontal direction in the original research diagram.",
+      "asset": "assets/approved/ahrus/fig-02-azimuth-detail.png"
+    },
+    {
+      "id": "elevation",
+      "type": "diagram",
+      "startMs": 358720,
+      "endMs": 365064,
+      "heading": "Elevation · Above and below",
+      "subheading": "Vertical direction in the original research diagram.",
+      "asset": "assets/approved/ahrus/fig-03-elevation-detail.png"
+    },
+    {
+      "id": "outer-ear",
+      "type": "diagram",
+      "startMs": 365064,
+      "endMs": 381171,
+      "heading": "The outer ear filters the sound",
+      "subheading": "The pinna shapes directional cues as the sound reaches the ear.",
+      "asset": "assets/approved/ahrus-en/ohrfilter.svg"
+    },
+    {
+      "id": "hrtf",
+      "type": "diagram",
+      "startMs": 381171,
+      "endMs": 404416,
+      "heading": "An acoustic fingerprint",
+      "subheading": "The head-related transfer function depends on the listener and the direction.",
+      "asset": "assets/approved/ahrus-en/Hören.svg"
+    },
+    {
+      "id": "acoustic-route",
+      "type": "diagram",
+      "startMs": 404416,
+      "endMs": 432142,
+      "heading": "Using the listener’s own hearing",
+      "subheading": "The research device develops an audible component in air.",
+      "asset": "assets/approved/ahrus-en/physical-cues.svg"
+    },
+    {
+      "id": "device-breakthrough",
+      "type": "diagram",
+      "startMs": 432142,
+      "endMs": 450414,
+      "heading": "The AHRUS approach",
+      "subheading": "A parametric loudspeaker directs modulated ultrasound.",
+      "asset": "assets/approved/ahrus/fig-05-prototype-overview.png"
+    },
+    {
+      "id": "parametric",
+      "type": "diagram",
+      "startMs": 450414,
+      "endMs": 457321,
+      "heading": "The prototype’s transducer",
+      "subheading": "Detail from the original prototype photograph.",
+      "asset": "assets/approved/ahrus/fig-06-prototype-transducer-detail.png"
+    },
+    {
+      "id": "array",
+      "type": "model",
+      "startMs": 457321,
+      "endMs": 465558,
+      "heading": "19 piezoelectric emitters",
+      "subheading": "Schematic 1 + 6 + 12 array based on the prototype photograph.",
+      "asset": "data/scene-assets/ahrus/array.glb"
+    },
+    {
+      "id": "carrier",
+      "type": "diagram",
+      "startMs": 465558,
+      "endMs": 485843,
+      "heading": "The ultrasonic carrier",
+      "subheading": "Published prototype values. The pressure level refers to ultrasound.",
+      "asset": "assets/approved/ahrus-en/carrier.svg"
+    },
+    {
+      "id": "frequency-range",
+      "type": "diagram",
+      "startMs": 485843,
+      "endMs": 501722,
+      "heading": "40 kHz is above the ordinary hearing range",
+      "subheading": "The carrier and the audible component have different frequencies.",
+      "asset": "assets/approved/ahrus-en/carrier.svg"
+    },
+    {
+      "id": "air-nonlinearity",
+      "type": "diagram",
+      "startMs": 501722,
+      "endMs": 521983,
+      "heading": "Nonlinear propagation in air",
+      "subheading": "Figure 2 shows the modulated wave and emerging acoustic component.",
+      "asset": "assets/approved/ahrus/fig-04-demodulation.png"
+    },
+    {
+      "id": "self-demodulation",
+      "type": "diagram",
+      "startMs": 521983,
+      "endMs": 556251,
+      "heading": "Self-demodulation along the path",
+      "subheading": "The audible component develops gradually while the beam travels.",
+      "asset": "assets/approved/ahrus-en/physical-cues.svg"
+    },
+    {
+      "id": "beam-character",
+      "type": "model",
+      "startMs": 556251,
+      "endMs": 570310,
+      "heading": "A narrow beam",
+      "subheading": "The small aperture confines the area selected by the device.",
+      "asset": "data/scene-assets/ahrus/scan.glb"
+    },
+    {
+      "id": "apparent-source",
+      "type": "model",
+      "startMs": 570310,
+      "endMs": 601992,
+      "heading": "Why the target seems to make the sound",
+      "subheading": "The model shows a reflector and the return path to the ear.",
+      "asset": "data/scene-assets/ahrus/echo.glb"
+    },
+    {
+      "id": "natural-listening",
+      "type": "diagram",
+      "startMs": 601992,
+      "endMs": 607817,
+      "heading": "Spatial cues at the listener’s ears",
+      "subheading": "The system makes the echo available to natural hearing.",
+      "asset": "assets/approved/ahrus-en/Hören.svg"
+    },
+    {
+      "id": "guide-dogs",
+      "type": "diagram",
+      "startMs": 607817,
+      "endMs": 638186,
+      "heading": "What the evaluation covered",
+      "subheading": "The publication’s discussion of guide dogs is separate from the perception study.",
+      "asset": "assets/approved/ahrus-en/safety-context.svg"
+    },
+    {
+      "id": "electronics",
+      "type": "diagram",
+      "startMs": 638186,
+      "endMs": 654668,
+      "heading": "Inside the prototype",
+      "subheading": "The original block diagram includes the transducers, Bluetooth and the IMU.",
+      "asset": "assets/approved/ahrus/fig-07-system-design.png"
+    },
+    {
+      "id": "movement",
+      "type": "diagram",
+      "startMs": 654668,
+      "endMs": 675035,
+      "heading": "Orientation and haptic feedback",
+      "subheading": "The prototype uses an inertial measurement unit and a vibration motor.",
+      "asset": "assets/approved/ahrus-en/motion-and-feedback.svg"
+    },
+    {
+      "id": "signals",
+      "type": "diagram",
+      "startMs": 675035,
+      "endMs": 691159,
+      "heading": "Picking a signal for the task",
+      "subheading": "Clicks, noise and chirps give different kinds of auditory cues.",
+      "asset": "assets/approved/ahrus-en/signale.svg"
+    },
+    {
+      "id": "scanning-introduction",
+      "type": "model",
+      "startMs": 691159,
+      "endMs": 715612,
+      "heading": "Scanning with a focused beam",
+      "subheading": "The model contrasts a narrow sweep with an open environment.",
+      "asset": "data/scene-assets/ahrus/scan.glb"
+    },
+    {
+      "id": "acoustic-cane",
+      "type": "model",
+      "startMs": 715612,
+      "endMs": 720617,
+      "heading": "An acoustic white cane",
+      "subheading": "The authors use this analogy for directional scanning.",
+      "asset": "data/scene-assets/ahrus/hand.glb"
+    },
+    {
+      "id": "continuous-noise",
+      "type": "diagram",
+      "startMs": 720617,
+      "endMs": 740785,
+      "heading": "Localising an object with steady noise",
+      "subheading": "The paper describes a continuous white-noise-like sound for beginners.",
+      "asset": "assets/approved/ahrus-en/signale.svg"
+    },
+    {
+      "id": "sweep",
+      "type": "model",
+      "startMs": 740785,
+      "endMs": 756563,
+      "heading": "Sweep the beam across the scene",
+      "subheading": "Schematic scan · bush and wall",
+      "asset": "data/scene-assets/ahrus-en/scan-localisation-en.glb"
+    },
+    {
+      "id": "range-context",
+      "type": "model",
+      "startMs": 756563,
+      "endMs": 778148,
+      "heading": "How far an object can be heard",
+      "subheading": "The reported range depends on the object and reflecting surface.",
+      "asset": "data/scene-assets/ahrus/durchgang.glb"
+    },
+    {
+      "id": "diffuse",
+      "type": "model",
+      "startMs": 778148,
+      "endMs": 786774,
+      "heading": "Returns from a rough surface",
+      "subheading": "Several dashed paths show diffuse backscattering.",
+      "asset": "data/scene-assets/ahrus/streuung.glb"
+    },
+    {
+      "id": "ground",
+      "type": "diagram",
+      "startMs": 786774,
+      "endMs": 826257,
+      "heading": "Grass and gravel",
+      "subheading": "Surface texture can change the returning sound.",
+      "asset": "assets/approved/ahrus-en/detail-782268.svg"
+    },
+    {
+      "id": "measuring-delay",
+      "type": "model",
+      "startMs": 826257,
+      "endMs": 836286,
+      "heading": "Timing the echo",
+      "subheading": "Distance estimation here uses the sound’s outward and return journey.",
+      "asset": "data/scene-assets/ahrus/echo.glb"
+    },
+    {
+      "id": "short-bursts",
+      "type": "diagram",
+      "startMs": 836286,
+      "endMs": 864943,
+      "heading": "Short bursts give the echo a clear onset",
+      "subheading": "The diagram illustrates delayed returns from distinct pulses.",
+      "asset": "assets/approved/ahrus-en/Impulse.svg"
+    },
+    {
+      "id": "reported-accuracy",
+      "type": "diagram",
+      "startMs": 864943,
+      "endMs": 887085,
+      "heading": "Estimates reported for experienced users",
+      "subheading": "Section 6 gives examples of trained performance.",
+      "asset": "assets/approved/ahrus-en/distance-estimate.svg"
+    },
+    {
+      "id": "distance-reference",
+      "type": "diagram",
+      "startMs": 887085,
+      "endMs": 904531,
+      "heading": "A distance to compare against",
+      "subheading": "The authors describe calibrating perception with a known reference object.",
+      "asset": "assets/approved/ahrus-en/reference-distance.svg"
+    },
+    {
+      "id": "duty-cycle",
+      "type": "diagram",
+      "startMs": 904531,
+      "endMs": 932711,
+      "heading": "Noise and silence in alternation",
+      "subheading": "The paper uses equal-duration bursts and pauses in its example.",
+      "asset": "assets/approved/ahrus-en/burst-pause.svg"
+    },
+    {
+      "id": "echo-fills-pause",
+      "type": "diagram",
+      "startMs": 932711,
+      "endMs": 948095,
+      "heading": "When the return fills the gap",
+      "subheading": "For the 10 m reference, the round trip is approximately 60 ms.",
+      "asset": "assets/approved/ahrus-en/referenzdistanz.svg"
+    },
+    {
+      "id": "different-distance",
+      "type": "diagram",
+      "startMs": 948095,
+      "endMs": 979171,
+      "heading": "When the return no longer fills the gap",
+      "subheading": "A distance change shifts the echo relative to the outgoing sound.",
+      "asset": "assets/approved/ahrus-en/delayed-pulses.svg"
+    },
+    {
+      "id": "surface-structures",
+      "type": "model",
+      "startMs": 979171,
+      "endMs": 999163,
+      "heading": "Listening for surface texture",
+      "subheading": "Small features at different distances can return several echoes.",
+      "asset": "data/scene-assets/ahrus/streuung.glb"
+    },
+    {
+      "id": "smooth-path",
+      "type": "model",
+      "startMs": 999163,
+      "endMs": 1020077,
+      "heading": "A smooth reflector",
+      "subheading": "A small roughness relative to wavelength favours a directed return.",
+      "asset": "data/scene-assets/ahrus/echo.glb"
+    },
+    {
+      "id": "chirp",
+      "type": "diagram",
+      "startMs": 1020077,
+      "endMs": 1035921,
+      "heading": "What is a chirp?",
+      "subheading": "The pitch of a chirp sweeps up or down over time.",
+      "asset": "assets/approved/ahrus-en/chirp-directions.svg"
+    },
+    {
+      "id": "smooth-chirp",
+      "type": "diagram",
+      "startMs": 1035921,
+      "endMs": 1046004,
+      "heading": "A clear chirp from a smooth surface",
+      "subheading": "The waveform is schematic.",
+      "asset": "assets/approved/ahrus-en/chirp-38.svg"
+    },
+    {
+      "id": "rough-chirp",
+      "type": "model",
+      "startMs": 1046004,
+      "endMs": 1066344,
+      "heading": "A chirp meets a textured target",
+      "subheading": "Several reflecting points return sound along different paths.",
+      "asset": "data/scene-assets/ahrus/streuung.glb"
+    },
+    {
+      "id": "overlaid-chirps",
+      "type": "diagram",
+      "startMs": 1066344,
+      "endMs": 1088880,
+      "heading": "Several returns blur the chirp",
+      "subheading": "Different delays can overlap into a noise-like sound.",
+      "asset": "assets/approved/ahrus-en/chirp-40.svg"
+    },
+    {
+      "id": "surface-strips",
+      "type": "diagram",
+      "startMs": 1088880,
+      "endMs": 1115077,
+      "heading": "What texture sounds like",
+      "subheading": "The paper uses differences in returning sound to distinguish surfaces.",
+      "asset": "assets/approved/ahrus-en/detail-782268.svg"
+    },
+    {
+      "id": "mounting",
+      "type": "model",
+      "startMs": 1115077,
+      "endMs": 1128341,
+      "heading": "Where the device can be worn",
+      "subheading": "The paper describes head, torso and hand positions.",
+      "asset": "data/scene-assets/ahrus/brust.glb"
+    },
+    {
+      "id": "head-mount",
+      "type": "model",
+      "startMs": 1128341,
+      "endMs": 1151397,
+      "heading": "Head-mounted AHRUS",
+      "subheading": "The emitter points along the wearer’s head direction.",
+      "asset": "data/scene-assets/ahrus/kopf.glb"
+    },
+    {
+      "id": "hand-mount",
+      "type": "model",
+      "startMs": 1151397,
+      "endMs": 1163047,
+      "heading": "Handheld scanning",
+      "subheading": "The device can sweep across a different area from the white cane.",
+      "asset": "data/scene-assets/ahrus/hand.glb"
+    },
+    {
+      "id": "raised-target",
+      "type": "model",
+      "startMs": 1163047,
+      "endMs": 1176025,
+      "heading": "Looking for obstacles above the ground",
+      "subheading": "A focused scan can check a higher part of the environment.",
+      "asset": "data/scene-assets/ahrus/scan.glb"
+    },
+    {
+      "id": "triangulation-intro",
+      "type": "diagram",
+      "startMs": 1176025,
+      "endMs": 1189195,
+      "heading": "Two bearings for a nearby object",
+      "subheading": "The paper describes repositioning the device by extending the arm.",
+      "asset": "assets/approved/ahrus/fig-05-prototype-overview.png"
+    },
+    {
+      "id": "triangulation",
+      "type": "model",
+      "startMs": 1189195,
+      "endMs": 1231302,
+      "heading": "Triangulation · Shift the viewpoint",
+      "subheading": "Schematic example · Both bearings point to the same target.",
+      "asset": "data/scene-assets/ahrus-en/triangulation-arm-en.glb"
+    },
+    {
+      "id": "comparison-wavelength",
+      "type": "diagram",
+      "startMs": 1231302,
+      "endMs": 1255162,
+      "heading": "Tongue clicks and ultrasound",
+      "subheading": "The paper compares wavelengths from about 80–800 mm with about 8 mm.",
+      "asset": "assets/approved/ahrus-en/wavelength-comparison.svg"
+    },
+    {
+      "id": "comparison-angle",
+      "type": "diagram",
+      "startMs": 1255162,
+      "endMs": 1280292,
+      "heading": "A broad click and a narrow beam",
+      "subheading": "The AHRUS opening is about 5° in the prototype description.",
+      "asset": "assets/approved/ahrus-en/beam-angles.svg"
+    },
+    {
+      "id": "comparison-focus",
+      "type": "model",
+      "startMs": 1280292,
+      "endMs": 1305105,
+      "heading": "Selective scanning",
+      "subheading": "The beam lets a user select a smaller area at a time.",
+      "asset": "data/scene-assets/ahrus/scan.glb"
+    },
+    {
+      "id": "spreading",
+      "type": "diagram",
+      "startMs": 1305105,
+      "endMs": 1327509,
+      "heading": "Why an echo becomes harder to hear",
+      "subheading": "The signal must compete with the background noise.",
+      "asset": "assets/approved/ahrus-en/flaeche.svg"
+    },
+    {
+      "id": "intensity",
+      "type": "model",
+      "startMs": 1327509,
+      "endMs": 1355042,
+      "heading": "Focusing the sound",
+      "subheading": "A narrower beam concentrates sound in the selected direction.",
+      "asset": "data/scene-assets/ahrus/scan.glb"
+    },
+    {
+      "id": "mirror-recap",
+      "type": "model",
+      "startMs": 1355042,
+      "endMs": 1374526,
+      "heading": "Where a smooth surface sends the reflection",
+      "subheading": "The illustrated return turns away when the wall is at an unfavourable angle.",
+      "asset": "data/scene-assets/ahrus-en/reflection-recap-en.glb"
+    },
+    {
+      "id": "rough-recap",
+      "type": "model",
+      "startMs": 1374526,
+      "endMs": 1405306,
+      "heading": "Diffuse reflection can help",
+      "subheading": "Roughness relative to wavelength affects the distribution of reflected sound.",
+      "asset": "data/scene-assets/ahrus/streuung.glb"
+    },
+    {
+      "id": "ground-recap",
+      "type": "diagram",
+      "startMs": 1405306,
+      "endMs": 1436273,
+      "heading": "Small surface features",
+      "subheading": "The paper discusses rough ground and vegetation as examples.",
+      "asset": "assets/approved/ahrus-en/detail-782268.svg"
+    },
+    {
+      "id": "roughness-scale",
+      "type": "model",
+      "startMs": 1436273,
+      "endMs": 1469974,
+      "heading": "Roughness around 4–8 mm",
+      "subheading": "Section 8 reports examples of diffuse returns from structured surfaces.",
+      "asset": "data/scene-assets/ahrus/streuung.glb"
+    },
+    {
+      "id": "mast-range",
+      "type": "diagram",
+      "startMs": 1469974,
+      "endMs": 1501214,
+      "heading": "Range example · A narrow mast",
+      "subheading": "Illustrative comparison from Table 1. Range depends on the conditions.",
+      "asset": "assets/approved/ahrus-en/range-mast.svg"
+    },
+    {
+      "id": "car-range",
+      "type": "diagram",
+      "startMs": 1501214,
+      "endMs": 1526032,
+      "heading": "Range example · A car",
+      "subheading": "Illustrative comparison from Table 1. The perception trial is described separately.",
+      "asset": "assets/approved/ahrus-en/range-car.svg"
+    },
+    {
+      "id": "overlap",
+      "type": "model",
+      "startMs": 1526032,
+      "endMs": 1573309,
+      "heading": "A bush in front of a wall",
+      "subheading": "The paper describes distinguishing targets with different surface structures.",
+      "asset": "data/scene-assets/ahrus/scan.glb"
+    },
+    {
+      "id": "trial-intro",
+      "type": "diagram",
+      "startMs": 1573309,
+      "endMs": 1580330,
+      "heading": "The initial evaluation",
+      "subheading": "A small exploratory study reported five perception tasks.",
+      "asset": "assets/approved/ahrus-en/study-tasks.svg"
+    },
+    {
+      "id": "participants",
+      "type": "diagram",
+      "startMs": 1580330,
+      "endMs": 1607050,
+      "heading": "Four participants aged 25–27",
+      "subheading": "Two participants were blind and two sighted participants wore blindfolds.",
+      "asset": "assets/approved/ahrus-en/Gruppe.svg"
+    },
+    {
+      "id": "direction",
+      "type": "diagram",
+      "startMs": 1607050,
+      "endMs": 1619339,
+      "heading": "Pointing to a target",
+      "subheading": "The target was placed five metres away in this task.",
+      "asset": "assets/approved/ahrus-en/direction-note.svg"
+    },
+    {
+      "id": "direction-result",
+      "type": "diagram",
+      "startMs": 1619339,
+      "endMs": 1635692,
+      "heading": "Direction finding in the trial",
+      "subheading": "One participant identified a bush instead of the intended target.",
+      "asset": "assets/approved/ahrus-en/Studie.svg"
+    },
+    {
+      "id": "threshold",
+      "type": "diagram",
+      "startMs": 1635692,
+      "endMs": 1652739,
+      "heading": "Detecting a car and a pillar",
+      "subheading": "The subjects approached each object from the stated starting distance.",
+      "asset": "assets/approved/ahrus-en/study-distance.svg"
+    },
+    {
+      "id": "pillar-result",
+      "type": "diagram",
+      "startMs": 1652739,
+      "endMs": 1678959,
+      "heading": "When the pillar became audible",
+      "subheading": "Both blind participants reported it from farther away than the blindfolded participants.",
+      "asset": "assets/approved/ahrus-en/saeule.svg"
+    },
+    {
+      "id": "width",
+      "type": "diagram",
+      "startMs": 1678959,
+      "endMs": 1722426,
+      "heading": "Estimating width from three metres",
+      "subheading": "The subjects indicated the width with their hands. Estimates were approximate.",
+      "asset": "assets/approved/ahrus-en/breite.svg"
+    },
+    {
+      "id": "border-task",
+      "type": "diagram",
+      "startMs": 1722426,
+      "endMs": 1737253,
+      "heading": "Where the surface changes",
+      "subheading": "The study used a border between grass and crushed stone.",
+      "asset": "assets/approved/ahrus-en/grenze-aufgabe.svg"
+    },
+    {
+      "id": "border-result",
+      "type": "diagram",
+      "startMs": 1737253,
+      "endMs": 1762599,
+      "heading": "All four identified the border",
+      "subheading": "The result concerns this specific test surface.",
+      "asset": "assets/approved/ahrus-en/grenze.svg"
+    },
+    {
+      "id": "distance-task",
+      "type": "diagram",
+      "startMs": 1762599,
+      "endMs": 1777586,
+      "heading": "Near, middle and far",
+      "subheading": "The study used the distances 1, 2 and 5 metres.",
+      "asset": "assets/approved/ahrus-en/distanz-aufgabe.svg"
+    },
+    {
+      "id": "distance-result",
+      "type": "diagram",
+      "startMs": 1777586,
+      "endMs": 1810036,
+      "heading": "Three participants judged the distances well",
+      "subheading": "One participant asked for more time to practise.",
+      "asset": "assets/approved/ahrus-en/distanz.svg"
+    },
+    {
+      "id": "conclusion",
+      "type": "diagram",
+      "startMs": 1810036,
+      "endMs": 1826229,
+      "heading": "What the prototype demonstrates",
+      "subheading": "The study reports initial observations about perception and orientation.",
+      "asset": "assets/approved/ahrus/fig-05-prototype-overview.png"
+    },
+    {
+      "id": "recap",
+      "type": "diagram",
+      "startMs": 1826229,
+      "endMs": 1873020,
+      "heading": "A physical route to an audible echo",
+      "subheading": "The device combines narrow ultrasound with gradual demodulation in air.",
+      "asset": "assets/approved/ahrus-en/physical-cues.svg"
+    },
+    {
+      "id": "listen",
+      "type": "model",
+      "startMs": 1873020,
+      "endMs": 1901007,
+      "heading": "An echo the listener can interpret",
+      "subheading": "The room model shows the acoustic path used in the explanation.",
+      "asset": "data/scene-assets/ahrus/echo.glb"
+    },
+    {
+      "id": "future",
+      "type": "model",
+      "startMs": 1901007,
+      "endMs": 1931509,
+      "heading": "What could sensory aids do next?",
+      "subheading": "An open question posed by the hosts.",
+      "asset": "data/scene-assets/ahrus/durchgang.glb"
+    },
+    {
+      "id": "paper",
+      "type": "image",
+      "startMs": 1931509,
+      "endMs": 1942491,
+      "heading": "Ultrasonic Waves to Support Human Echolocation",
+      "subheading": "HCII 2018 · Original publication",
+      "asset": "assets/approved/ahrus/flur.png",
+      "illustration": true
+    }
+  ],
+  "variant": "3d",
+  "alignmentSha256": "42c3cd1db67f0453c970a59f9e9a71d52667e6d24593a514c4964b1bc4493aef"
+}

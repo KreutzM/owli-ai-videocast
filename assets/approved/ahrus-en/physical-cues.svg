@@ -1,0 +1,4 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450">
+<rect x="1" y="1" width="1198" height="448" rx="12" fill="#dce9e3" stroke="#a7b8ae" stroke-width="2"/>
+<rect x="96" y="72" width="1008" height="305" rx="12" fill="#f6f3e9" stroke="#a7b8ae" stroke-width="2"/><text x="600" y="160" font-family="DejaVu Sans, sans-serif" text-anchor="middle" font-size="42" font-weight="650" fill="#123744">Modulated ultrasound</text><path d="M274 230H926m-21 -17l21 17l-21 17" fill="none" stroke="#17645e" stroke-width="5" stroke-linecap="round" stroke-linejoin="round"/><circle cx="274" cy="230" r="13" fill="#e7aa58" stroke="#123744" stroke-width="3"/><text x="600" y="315" font-family="DejaVu Sans, sans-serif" text-anchor="middle" font-size="32" font-weight="650" fill="#123744">An audible component develops along the path</text>
+</svg>

@@ -49,4 +49,4 @@ Drei Stellen bleiben zum Gegenhören markiert. Bei 04:23 ist das Adjektiv vor �
 
 Die lokalen Dateien liegen in `data/alignment/03-ahrus-acoustic-sonar-device-for-the-blind-en/`. `AHRUS-EN-Transcript-Review.html` enthält den Originalton und anklickbare Zeitmarken. `AHRUS-EN-Transcript-Review.srt` verwendet denselben Podcast-Zeitbezug. `corrected.json` und `corrected.words.json` enthalten den korrigierten Text und seine Wortzeitmarken. Das Springen zu einer Passage und die Audiowiedergabe wurden in Chromium geprüft.
 
-Text und Zeitmarken stehen zur Freigabe aus.
+Text und Zeitmarken wurden im Chat freigegeben. Das englische Episodenmanifest bindet die freigegebenen Wortzeitmarken per SHA-256 an `data/alignment/03-ahrus-akustisches-sonar-geraet-fuer-blinde-en/03-ahrus-akustisches-sonar-geraet-fuer-blinde.json`.
