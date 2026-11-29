@@ -1,0 +1,450 @@
+{
+  "version": 1,
+  "id": "04-projekt-vorstellung-inclulearn-ai",
+  "language": "en",
+  "title": "How can we make STEM teaching materials accessible?",
+  "durationMs": 772206,
+  "burnCaptions": false,
+  "reserveSubtitleSpace": false,
+  "presentation": "editorial",
+  "branding": {
+    "intro": "assets/approved/inclulearn-bildgeschichte-en/intro-en.png",
+    "introMs": 5000,
+    "outro": "assets/approved/inclulearn-bildgeschichte-en/outro-en.png",
+    "outroMs": 38000,
+    "narration": "assets/approved/inclulearn-bildgeschichte-en/funding-narration-en.wav",
+    "pauseBeforeOutroMs": 2000
+  },
+  "audio": "data/audio/04-project-presentation-inclulearn-ai.mp3",
+  "scenes": [
+    {
+      "id": "lecture",
+      "type": "image",
+      "startMs": 0,
+      "endMs": 23550,
+      "heading": "Who can read a circuit diagram?",
+      "subheading": "IncluLearn.ai · AI-generated podcast summary",
+      "asset": "assets/approved/inclulearn-ai/hoersaal-v1.png",
+      "illustration": true,
+      "motion": "slow-zoom"
+    },
+    {
+      "id": "project-thm",
+      "type": "diagram",
+      "startMs": 23550,
+      "endMs": 35167,
+      "heading": "IncluLearn.ai at THM",
+      "subheading": "A research and transfer project in Germany.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/project-thm.svg"
+    },
+    {
+      "id": "funded-period",
+      "type": "diagram",
+      "startMs": 35167,
+      "endMs": 46371,
+      "heading": "From proposal to funded project",
+      "subheading": "The podcast discusses a 36-month proposal. The confirmed grant covers two years.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/funded-period.svg"
+    },
+    {
+      "id": "acronyms",
+      "type": "diagram",
+      "startMs": 46371,
+      "endMs": 58135,
+      "heading": "STEM and MINT",
+      "subheading": "The German term stands for mathematics, informatics, natural sciences and technology.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/acronyms.svg"
+    },
+    {
+      "id": "assignment",
+      "type": "image",
+      "startMs": 58135,
+      "endMs": 75221,
+      "heading": "An electronics assignment",
+      "subheading": "Imagine learning digital electronics from a dense circuit diagram.",
+      "asset": "assets/approved/inclulearn-ai/skript-braillezeile-v1.png",
+      "illustration": true,
+      "motion": "slow-zoom"
+    },
+    {
+      "id": "circuit",
+      "type": "diagram",
+      "startMs": 75221,
+      "endMs": 83690,
+      "heading": "The drawing encodes connections",
+      "subheading": "Schematic teaching example. A circuit diagram conveys relationships between components.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/circuit.svg"
+    },
+    {
+      "id": "pixel-scan",
+      "type": "diagram",
+      "startMs": 83690,
+      "endMs": 103762,
+      "heading": "Reading pixels one at a time",
+      "subheading": "A row of dark and light marks describes appearance in scanning order.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/pixel-scan.svg"
+    },
+    {
+      "id": "connection",
+      "type": "diagram",
+      "startMs": 103762,
+      "endMs": 121352,
+      "heading": "What does the line mean?",
+      "subheading": "In this example, resistor R1 connects terminal A to terminal B.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/connection.svg"
+    },
+    {
+      "id": "accessible-study",
+      "type": "image",
+      "startMs": 121352,
+      "endMs": 142796,
+      "heading": "Reading with a braille display",
+      "subheading": "",
+      "asset": "assets/approved/inclulearn-ai/braillezeile-bedienen-v1.png",
+      "illustration": true,
+      "motion": "slow-zoom"
+    },
+    {
+      "id": "screen-reader",
+      "type": "diagram",
+      "startMs": 142796,
+      "endMs": 170066,
+      "heading": "When a graphic has no useful description",
+      "subheading": "A screen reader can read the paragraph while the relationship inside the graphic remains unavailable.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/screen-reader.svg"
+    },
+    {
+      "id": "uml",
+      "type": "diagram",
+      "startMs": 170066,
+      "endMs": 182038,
+      "heading": "A relationship in a UML diagram",
+      "subheading": "The connector gives meaning to the two boxes.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/uml.svg"
+    },
+    {
+      "id": "spice",
+      "type": "diagram",
+      "startMs": 182038,
+      "endMs": 206374,
+      "heading": "SPICE circuit simulation",
+      "subheading": "Simulation Program with Integrated Circuit Emphasis.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/spice.svg"
+    },
+    {
+      "id": "music-analogy",
+      "type": "diagram",
+      "startMs": 206374,
+      "endMs": 234299,
+      "heading": "Reading notes aloud",
+      "subheading": "Hearing the names of the notes leaves much of the musical context implicit.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/music-analogy.svg"
+    },
+    {
+      "id": "functional-equivalence",
+      "type": "diagram",
+      "startMs": 234299,
+      "endMs": 263445,
+      "heading": "Functional equivalence",
+      "subheading": "Both learners need the information required to answer the same question.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/functional-equivalence.svg"
+    },
+    {
+      "id": "meaning",
+      "type": "diagram",
+      "startMs": 263445,
+      "endMs": 286438,
+      "heading": "From labels to meaning",
+      "subheading": "Names alone leave the circuit connection implicit.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/meaning.svg"
+    },
+    {
+      "id": "picture-model-outputs",
+      "type": "diagram",
+      "startMs": 286438,
+      "endMs": 299832,
+      "heading": "A single source of truth",
+      "subheading": "The proposed pipeline captures a relationship once for multiple accessible outputs.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/picture-model-outputs.svg"
+    },
+    {
+      "id": "worksheet",
+      "type": "image",
+      "startMs": 299832,
+      "endMs": 314023,
+      "heading": "Start with a teaching document",
+      "subheading": "A lecturer works with an existing exercise sheet.",
+      "asset": "assets/approved/inclulearn-bildgeschichte/lehrkraft.png",
+      "illustration": true,
+      "motion": "slow-zoom"
+    },
+    {
+      "id": "geometry",
+      "type": "diagram",
+      "startMs": 314023,
+      "endMs": 323618,
+      "heading": "Extract the visual structure",
+      "subheading": "The proposed system identifies shapes and maps how they relate.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/geometry.svg"
+    },
+    {
+      "id": "structure",
+      "type": "diagram",
+      "startMs": 323618,
+      "endMs": 349529,
+      "heading": "Keep the connection explicit",
+      "subheading": "The model records the component and the endpoints that it links.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/structure.svg"
+    },
+    {
+      "id": "assembly",
+      "type": "diagram",
+      "startMs": 349529,
+      "endMs": 375265,
+      "heading": "A picture and its assembly instructions",
+      "subheading": "The hosts use a toy castle to explain why the underlying structure matters.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/assembly.svg"
+    },
+    {
+      "id": "text-audio-touch",
+      "type": "diagram",
+      "startMs": 375265,
+      "endMs": 387522,
+      "heading": "One structure, three outputs",
+      "subheading": "The proposal explores text, audio and tactile representations.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/text-audio-touch.svg"
+    },
+    {
+      "id": "printing",
+      "type": "image",
+      "startMs": 387522,
+      "endMs": 412302,
+      "heading": "Preparing a tactile version",
+      "subheading": "The podcast discusses materials for 3D printing.",
+      "asset": "assets/approved/inclulearn-ai/druckvorlage-v1.png",
+      "illustration": true,
+      "motion": "slow-zoom"
+    },
+    {
+      "id": "surface-textures",
+      "type": "diagram",
+      "startMs": 412302,
+      "endMs": 422347,
+      "heading": "Textures can carry information",
+      "subheading": "Illustrative textures from the podcast. A useful tactile encoding needs evaluation.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/surface-textures.svg"
+    },
+    {
+      "id": "tactile-model",
+      "type": "model",
+      "startMs": 422347,
+      "endMs": 428310,
+      "heading": "From circuit diagram to tactile relief",
+      "subheading": "Schematic example · R1 connects A and B.",
+      "asset": "data/scene-assets/inclulearn-bildgeschichte/tastrelief.glb"
+    },
+    {
+      "id": "feeling-the-line",
+      "type": "image",
+      "startMs": 428310,
+      "endMs": 433294,
+      "heading": "Follow the raised line",
+      "subheading": "An example of exploring a tactile teaching aid.",
+      "asset": "assets/approved/inclulearn-ai/tastvorlage-v1.png",
+      "illustration": true,
+      "motion": "slow-zoom"
+    },
+    {
+      "id": "review-draft",
+      "type": "diagram",
+      "startMs": 433294,
+      "endMs": 447913,
+      "heading": "What if the draft invents a connection?",
+      "subheading": "In this example, the draft says C. The source diagram labels the terminal B.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/review-draft.svg"
+    },
+    {
+      "id": "educator",
+      "type": "image",
+      "startMs": 447913,
+      "endMs": 463037,
+      "heading": "A teacher checks the draft",
+      "subheading": "The proposed process keeps human review in the workflow.",
+      "asset": "assets/approved/inclulearn-bildgeschichte/lehrkraft.png",
+      "illustration": true,
+      "motion": "slow-zoom"
+    },
+    {
+      "id": "validation",
+      "type": "diagram",
+      "startMs": 463037,
+      "endMs": 478632,
+      "heading": "Review before release",
+      "subheading": "The teacher compares the result with the source diagram.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/validation.svg"
+    },
+    {
+      "id": "review-fixed",
+      "type": "diagram",
+      "startMs": 478632,
+      "endMs": 500343,
+      "heading": "The draft is corrected",
+      "subheading": "R1 connects A and B in both the source and the reviewed description.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/review-fixed.svg"
+    },
+    {
+      "id": "chart4blind",
+      "type": "diagram",
+      "startMs": 500343,
+      "endMs": 513184,
+      "heading": "What Chart4Blind studied",
+      "subheading": "The paper describes bitmap line charts. The hosts give a bar graph as an example.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/chart4blind.svg"
+    },
+    {
+      "id": "circuit-uml-molecule",
+      "type": "diagram",
+      "startMs": 513184,
+      "endMs": 539386,
+      "heading": "Different conventions across STEM",
+      "subheading": "Circuits, UML diagrams and molecules each use connectors with different meanings.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/circuit-uml-molecule.svg"
+    },
+    {
+      "id": "institutes",
+      "type": "diagram",
+      "startMs": 539386,
+      "endMs": 557402,
+      "heading": "Two teams at THM",
+      "subheading": "ITI contributes AI expertise. BliZ contributes expertise in accessibility and evaluation.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/institutes.svg"
+    },
+    {
+      "id": "collaboration",
+      "type": "image",
+      "startMs": 557402,
+      "endMs": 574698,
+      "heading": "Accessible design and teaching",
+      "subheading": "Design decisions must work in real teaching situations.",
+      "asset": "assets/approved/inclulearn-ai/zusammenarbeit-v2.png",
+      "illustration": true,
+      "motion": "slow-zoom"
+    },
+    {
+      "id": "teaching-workflow",
+      "type": "image",
+      "startMs": 574698,
+      "endMs": 591182,
+      "heading": "Working with existing materials",
+      "subheading": "The proposed process is meant to fit into lecture preparation.",
+      "asset": "assets/approved/inclulearn-ai/vorlesungsmaterial-v1.png",
+      "illustration": true,
+      "motion": "slow-zoom"
+    },
+    {
+      "id": "grant-timeline",
+      "type": "diagram",
+      "startMs": 591182,
+      "endMs": 598745,
+      "heading": "Proposal and funded period",
+      "subheading": "The hosts describe M1–M36 in the proposal. The published grant runs through September 2028.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/funded-period.svg"
+    },
+    {
+      "id": "work-packages-a",
+      "type": "diagram",
+      "startMs": 598745,
+      "endMs": 613460,
+      "heading": "From requirements to extraction",
+      "subheading": "Work packages discussed in the proposal.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/work-packages-a.svg"
+    },
+    {
+      "id": "work-packages-b",
+      "type": "diagram",
+      "startMs": 613460,
+      "endMs": 637256,
+      "heading": "Transform, evaluate and deliver",
+      "subheading": "The studies and prototype are planned milestones.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/work-packages-b.svg"
+    },
+    {
+      "id": "planning-budget",
+      "type": "diagram",
+      "startMs": 637256,
+      "endMs": 666822,
+      "heading": "Resources discussed in the proposal",
+      "subheading": "Staffing and material figures mentioned in the original podcast.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/planning-budget.svg"
+    },
+    {
+      "id": "open-source",
+      "type": "diagram",
+      "startMs": 666822,
+      "endMs": 680989,
+      "heading": "A reference implementation",
+      "subheading": "The hosts discuss testing the concept at a small scale and making the results reusable.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/open-source.svg"
+    },
+    {
+      "id": "partners",
+      "type": "diagram",
+      "startMs": 680989,
+      "endMs": 703861,
+      "heading": "Working with practice partners",
+      "subheading": "blista and Draeger Lienert are associated partners of IncluLearn.ai.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/partners.svg"
+    },
+    {
+      "id": "learn-together",
+      "type": "image",
+      "startMs": 703861,
+      "endMs": 716384,
+      "heading": "Access to the same learning task",
+      "subheading": "Two learners can approach the same material in different ways.",
+      "asset": "assets/approved/inclulearn-ai/mint-teilhabe-v2.png",
+      "illustration": true,
+      "motion": "slow-zoom"
+    },
+    {
+      "id": "format-consistency",
+      "type": "diagram",
+      "startMs": 716384,
+      "endMs": 737427,
+      "heading": "The connection stays the same",
+      "subheading": "R1 links A to B in the structured text, audio explanation and tactile representation.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/format-consistency.svg"
+    },
+    {
+      "id": "return-to-circuit",
+      "type": "diagram",
+      "startMs": 737427,
+      "endMs": 746491,
+      "heading": "From a connection to a tactile route",
+      "subheading": "The podcast returns to its circuit example.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/connection.svg"
+    },
+    {
+      "id": "hypothetical",
+      "type": "diagram",
+      "startMs": 746491,
+      "endMs": 758366,
+      "heading": "How might we learn in the future?",
+      "subheading": "The hosts end with a hypothetical idea outside the project’s development plan.",
+      "asset": "assets/approved/inclulearn-bildgeschichte-en/hypothetical.svg"
+    },
+    {
+      "id": "closing",
+      "type": "image",
+      "startMs": 758366,
+      "endMs": 772206,
+      "heading": "What might the future of learning feel like?",
+      "subheading": "A closing question from the hosts.",
+      "asset": "assets/approved/inclulearn-ai/lerngruppe-v1.png",
+      "illustration": true,
+      "motion": "slow-zoom"
+    }
+  ],
+  "variant": "bildgeschichte",
+  "alignmentSha256": "74ad9b427644bda7c89b5c0ffa0a196fa77684c99b5d81032b38ba074b733492"
+}

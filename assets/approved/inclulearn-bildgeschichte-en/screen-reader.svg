@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450" role="img">
+<rect x="0" y="0" width="1200" height="450" rx="3" fill="#dbe7df"/>
+<g transform="translate(335 190)" stroke="#143744" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse rx="146" ry="124" fill="#eff3e9" stroke="none"/>
+<rect x="-78" y="-86" width="156" height="172" rx="3" fill="#fffaf0"/><path d="M-54 -28H45 M-54 -2H54 M-54 24H25 M-54 50H42"/>
+</g>
+<text x="335" y="369" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">Paragraph</text>
+<g transform="translate(865 190)" stroke="#143744" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse rx="146" ry="124" fill="#eff3e9" stroke="none"/>
+<g stroke-dasharray="12 12"><rect x="-90" y="-63" width="180" height="126" rx="3" fill="none"/></g><text x="0" y="20" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="58" fill="#143744" stroke="none">?</text>
+</g>
+<text x="865" y="369" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">Graphic</text>
+</svg>

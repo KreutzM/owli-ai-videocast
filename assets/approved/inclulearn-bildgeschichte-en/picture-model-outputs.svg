@@ -1,0 +1,20 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="450" viewBox="0 0 1200 450" role="img">
+<rect x="0" y="0" width="1200" height="450" rx="3" fill="#dbe7df"/>
+<g transform="translate(200 190)" stroke="#143744" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse rx="146" ry="124" fill="#eff3e9" stroke="none"/>
+<path d="M-98 0H-48 M48 0H98"/><rect x="-48" y="-17" width="96" height="34" rx="3" fill="#ffd99c"/><circle cx="-106" cy="0" r="8" fill="#ffefcc"/><circle cx="106" cy="0" r="8" fill="#ffefcc"/><text x="-106" y="45" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#143744" stroke="none">A</text><text x="106" y="45" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="24" fill="#143744" stroke="none">B</text><text x="0" y="-34" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="29" fill="#143744" stroke="none">R1</text>
+</g>
+<text x="200" y="369" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">Image</text>
+<path d="M376.0 190h48m-14 -14l14 14l-14 14" stroke="#926133" fill="none" stroke-width="5"/>
+<g transform="translate(600 190)" stroke="#143744" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse rx="146" ry="124" fill="#eff3e9" stroke="none"/>
+<path d="M-65 -43L44 -13L-31 55 M44 -13L82 56"/><circle cx="-65" cy="-43" r="15" fill="#ffefcc"/><circle cx="44" cy="-13" r="15" fill="#ffefcc"/><circle cx="-31" cy="55" r="15" fill="#ffefcc"/><circle cx="82" cy="56" r="15" fill="#ffefcc"/>
+</g>
+<text x="600" y="369" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">Model</text>
+<path d="M776.0 190h48m-14 -14l14 14l-14 14" stroke="#926133" fill="none" stroke-width="5"/>
+<g transform="translate(1000 190)" stroke="#143744" fill="none" stroke-width="5" stroke-linecap="round" stroke-linejoin="round">
+<ellipse rx="146" ry="124" fill="#eff3e9" stroke="none"/>
+<path d="M-85 0H-28Q-19 0 -14 -22L-5 -49Q0 -58 10 -58H70 M-28 0H70 M-28 0Q-19 0 -14 22L-5 49Q0 58 10 58H70"/><circle cx="82" cy="-58" r="9" fill="#ffefcc"/><circle cx="82" cy="0" r="9" fill="#ffefcc"/><circle cx="82" cy="58" r="9" fill="#ffefcc"/>
+</g>
+<text x="1000" y="369" text-anchor="middle" font-family="DejaVu Sans, sans-serif" font-size="36" fill="#143744" stroke="none">Outputs</text>
+</svg>
