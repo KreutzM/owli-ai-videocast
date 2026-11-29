@@ -1,0 +1,33 @@
+{
+  "version": 1,
+  "id": "02-entstehung-von-waybuddy",
+  "language": "de",
+  "manifest": "episode.json",
+  "project": "way-buddy",
+  "title": "Way-Buddy – KI-gestützte Orientierung für blinde Menschen",
+  "description": "Wie kann Computer Vision Menschen mit Sehbehinderung bei der Orientierung unterstützen? Der Videocast erläutert Gehwegerkennung, semantische Segmentierung, Trainingsdaten und die Entwicklung mobiler Assistenzsysteme. Way-Buddy ist ein Forschungsansatz, kein Ersatz für etablierte Mobilitätshilfen.\n\nOriginalpodcasts und weitere Informationen: https://owli-ai.com/podcasts/\nOwli-AI: https://owli-ai.com/\n\nDie Audio-Zusammenfassung wurde KI-generiert (NotebookLM) und durch KI-gestützte Illustrationen sowie technische Visualisierungen ergänzt. Illustrative Szenen sind keine dokumentarischen Aufnahmen oder experimentellen Nachweise.",
+  "openingChapter": "Einführung",
+  "chapterSceneIds": [
+    "szene-08",
+    "szene-15",
+    "szene-21",
+    "szene-35",
+    "szene-42",
+    "szene-56",
+    "szene-63"
+  ],
+  "playlists": [
+    "owli-videocasts-de"
+  ],
+  "hashtags": [
+    "#WayBuddy",
+    "#ComputerVision",
+    "#Barrierefreiheit"
+  ],
+  "fundingReview": "Verify actual intro/outro and distinguish project funding from video-production funding; do not imply IncluLearn.ai funds this research.",
+  "aiGeneratedAudio": true,
+  "aiGeneratedIllustrations": true,
+  "alteredContentReview": "required",
+  "category": "science-and-technology",
+  "audience": "general"
+}

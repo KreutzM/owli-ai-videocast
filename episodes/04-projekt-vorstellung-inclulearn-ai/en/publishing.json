@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "id": "04-projekt-vorstellung-inclulearn-ai",
+  "language": "en",
+  "variant": "bildgeschichte",
+  "manifest": "episode.json",
+  "project": "inclulearn-ai",
+  "title": "IncluLearn.AI – Making STEM Education Accessible with AI",
+  "description": "How can complex STEM teaching materials become accessible to blind and visually impaired learners? IncluLearn.AI is a research project of ITI and BliZ at Technische Hochschule Mittelhessen (THM). It aims to analyse the semantics of visual learning content and derive textual, auditory and tactile representations.\n\nOriginal podcasts and further information: https://owli-ai.com/podcasts/\nOwli-AI: https://owli-ai.com/\n\nThe AI-generated audio summary (NotebookLM) is complemented by AI-assisted illustrations and technical visualisations. Illustrative scenes are not documentary footage or experimental evidence.\n\nThe project is supported by the European Regional Development Fund and the State of Hesse. Co-funded by the European Union.",
+  "openingChapter": "Introduction",
+  "chapterSceneIds": [
+    "assignment",
+    "accessible-study",
+    "music-analogy",
+    "worksheet",
+    "text-audio-touch",
+    "review-fixed",
+    "collaboration",
+    "work-packages-b",
+    "learn-together"
+  ],
+  "playlists": [
+    "owli-videocasts-en"
+  ],
+  "hashtags": [
+    "#IncluLearnAI",
+    "#Accessibility",
+    "#STEMEducation"
+  ],
+  "fundingReview": "Confirm current EFRE/THM requirements and partner attribution before release.",
+  "aiGeneratedAudio": true,
+  "aiGeneratedIllustrations": true,
+  "alteredContentReview": "required",
+  "category": "science-and-technology",
+  "audience": "general"
+}

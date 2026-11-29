@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "id": "04-projekt-vorstellung-inclulearn-ai",
+  "language": "de",
+  "variant": "zweitfassung-branding",
+  "manifest": "varianten/zweitfassung-branding/episode.json",
+  "project": "inclulearn-ai",
+  "title": "IncluLearn.AI – KI für barrierefreie MINT-Lehrmaterialien",
+  "description": "Wie können komplexe MINT-Lehrmaterialien für blinde und sehbehinderte Lernende zugänglich werden? IncluLearn.AI ist ein Forschungsprojekt von ITI und BliZ an der Technischen Hochschule Mittelhessen (THM). Es entwickelt Verfahren zur semantischen Analyse visueller Lehrinhalte und zur Ableitung textueller, auditiver und taktiler Repräsentationen.\n\nOriginalpodcasts und weitere Informationen: https://owli-ai.com/podcasts/\nOwli-AI: https://owli-ai.com/\n\nDie Audio-Zusammenfassung wurde KI-generiert (NotebookLM) und durch KI-gestützte Illustrationen sowie technische Visualisierungen ergänzt. Illustrative Szenen sind keine dokumentarischen Aufnahmen oder experimentellen Nachweise.\n\nDas Projekt wird aus Mitteln des Europäischen Fonds für regionale Entwicklung und des Landes Hessen gefördert. Kofinanziert von der Europäischen Union.",
+  "openingChapter": "Einführung",
+  "chapterSceneIds": [
+    "inhalt",
+    "linie",
+    "beschreibung",
+    "korrektur",
+    "pruefung",
+    "mint",
+    "grundlage",
+    "orte",
+    "pflege"
+  ],
+  "playlists": [
+    "owli-videocasts-de"
+  ],
+  "hashtags": [
+    "#IncluLearnAI",
+    "#Barrierefreiheit",
+    "#MINT"
+  ],
+  "fundingReview": "Confirm current EFRE/THM requirements and partner attribution before release.",
+  "aiGeneratedAudio": true,
+  "aiGeneratedIllustrations": true,
+  "alteredContentReview": "required",
+  "category": "science-and-technology",
+  "audience": "general"
+}

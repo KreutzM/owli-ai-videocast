@@ -26,7 +26,9 @@
 - Render a short low-cost test before any full-length render.
 
 ## Production branding
-- Start every new video from `templates/episode.json`. Use the approved light IncluLearn.ai intro, THM/EU funding outro and existing Google/Charon narration.
+- Start new videos from `templates/episode.json`. Use Owli-AI as the umbrella brand; select approved project- and language-specific branding explicitly. Do not automatically apply IncluLearn.ai funding to unrelated research. Preserve existing manifests and approved exports until a human approves any replacement.
+- Distinguish funding of the research project from funding of the media production. Never infer funding or logo rights.
+- Prepare publishing metadata separately (see `docs/PUBLISHING.md`). Require a final human review of AI disclosure, scientific accuracy, rights, accessibility and funding before any upload/publication.
 
 ## Visuals and science
 - Image generation may use Codex's integrated image tool when available; do not silently switch to an API or invent tool availability.

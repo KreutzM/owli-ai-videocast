@@ -1,0 +1,115 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Owli-AI publishing metadata v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "id",
+    "language",
+    "manifest",
+    "project",
+    "title",
+    "description",
+    "openingChapter",
+    "chapterSceneIds",
+    "playlists",
+    "hashtags",
+    "fundingReview",
+    "aiGeneratedAudio",
+    "aiGeneratedIllustrations",
+    "alteredContentReview",
+    "category",
+    "audience"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "language": {
+      "enum": [
+        "de",
+        "en"
+      ]
+    },
+    "variant": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "manifest": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project": {
+      "enum": [
+        "inclulearn-ai",
+        "ahrus",
+        "way-buddy"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 5000
+    },
+    "openingChapter": {
+      "type": "string",
+      "minLength": 1
+    },
+    "chapterSceneIds": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "playlists": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "hashtags": {
+      "type": "array",
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^#[^\\s#]+$"
+      }
+    },
+    "fundingReview": {
+      "type": "string",
+      "minLength": 1
+    },
+    "aiGeneratedAudio": {
+      "type": "boolean"
+    },
+    "aiGeneratedIllustrations": {
+      "type": "boolean"
+    },
+    "alteredContentReview": {
+      "const": "required"
+    },
+    "category": {
+      "const": "science-and-technology"
+    },
+    "audience": {
+      "const": "general"
+    }
+  }
+}

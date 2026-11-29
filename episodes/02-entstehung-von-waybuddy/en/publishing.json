@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "id": "02-entstehung-von-waybuddy",
+  "language": "en",
+  "variant": "v3",
+  "manifest": "episode.json",
+  "project": "way-buddy",
+  "title": "Way-Buddy – AI-Assisted Mobility for Blind and Visually Impaired People",
+  "description": "How can computer vision support independent orientation? This videocast explores sidewalk detection, semantic segmentation, training data and mobile assistive systems. Way-Buddy is a research approach, not a replacement for established mobility aids.\n\nOriginal podcasts and further information: https://owli-ai.com/podcasts/\nOwli-AI: https://owli-ai.com/\n\nThe AI-generated audio summary (NotebookLM) is complemented by AI-assisted illustrations and technical visualisations. Illustrative scenes are not documentary footage or experimental evidence.",
+  "openingChapter": "Introduction",
+  "chapterSceneIds": [
+    "vehicle-perspective",
+    "foundation-models",
+    "manual-check",
+    "weather-variation",
+    "scene-classes",
+    "curb-tradeoff",
+    "deeplab-mobile",
+    "field-evaluation"
+  ],
+  "playlists": [
+    "owli-videocasts-en"
+  ],
+  "hashtags": [
+    "#WayBuddy",
+    "#ComputerVision",
+    "#Accessibility"
+  ],
+  "fundingReview": "Verify actual intro/outro and distinguish project funding from video-production funding; do not imply IncluLearn.ai funds this research.",
+  "aiGeneratedAudio": true,
+  "aiGeneratedIllustrations": true,
+  "alteredContentReview": "required",
+  "category": "science-and-technology",
+  "audience": "general"
+}

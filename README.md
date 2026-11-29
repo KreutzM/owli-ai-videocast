@@ -2,7 +2,7 @@
 
 Reproduzierbare, wissenschaftlich sorgfältige Videos aus Owli-AI-Podcasts: WhisperX (Wort-Zeitmarken), Codex (Bildideen und Illustrationen) und Remotion (1080p-Rendering).
 
-**Status:** Startfähiges Projektgerüst mit Demo-Komposition und validierbarer Episode. Es enthält noch keine echten Podcast-Audiodateien oder KI-Bilder.
+**Status:** Sechs redaktionelle Episodenfassungen (IncluLearn.ai, AHRUS und Way-Buddy, jeweils DE/EN). Finale Mediendateien liegen lokal unter `data/`. Veröffentlichungsmetadaten sind Entwürfe.
 
 ## Voraussetzungen (Ubuntu 24.04)
 
@@ -56,6 +56,10 @@ Das Skript schreibt standardmäßig nach ../data/renders/video.mp4. Ohne echte A
 - **data/**: Original-Audio, WhisperX-Ausgaben, gerenderte Videos (nicht versioniert)
 - **docs/**: Workflow, Architektur, wissenschaftliche Leitlinien
 - **AGENTS.md**: verbindliche Codex-Projektanweisungen
+
+## Veröffentlichung (YouTube)
+
+Die eigenständige Offline-Publishing-Schicht erstellt aus einer konkreten Videofassung, geprüfter SRT und freigegebenem Thumbnail ein lokales Review-Paket. Sie lädt nichts hoch und ändert keine vorhandenen Renderings. Siehe [Publishing-Workflow](docs/PUBLISHING.md).
 
 ## Qualitätsregeln
 

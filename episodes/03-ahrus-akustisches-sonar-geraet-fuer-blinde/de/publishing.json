@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "id": "03-ahrus-akustisches-sonar-geraet-fuer-blinde",
+  "language": "de",
+  "variant": "3d-branding",
+  "manifest": "varianten/3d-branding/episode.json",
+  "project": "ahrus",
+  "title": "AHRUS – Ultraschall und Echoortung als Orientierungshilfe für Blinde",
+  "description": "Wie lässt sich räumliches Hören mit Ultraschall unterstützen? Der Videocast erläutert menschliche Echoortung, Schallausbreitung, Richtwirkung und den AHRUS-Forschungsprototyp (Audible High Resolution Ultrasonic Sonar). AHRUS ist kein Ersatz für etablierte Mobilitätshilfen.\n\nOriginalpodcasts und weitere Informationen: https://owli-ai.com/podcasts/\nOwli-AI: https://owli-ai.com/\n\nDie Audio-Zusammenfassung wurde KI-generiert (NotebookLM) und durch KI-gestützte Illustrationen sowie technische Visualisierungen ergänzt. Illustrative Szenen sind keine dokumentarischen Aufnahmen oder experimentellen Nachweise.",
+  "openingChapter": "Einführung",
+  "chapterSceneIds": [
+    "szene-116157",
+    "szene-257937",
+    "szene-444773",
+    "szene-686852",
+    "szene-839967",
+    "szene-979676",
+    "szene-1096336",
+    "szene-1323068"
+  ],
+  "playlists": [
+    "owli-videocasts-de"
+  ],
+  "hashtags": [
+    "#AHRUS",
+    "#Echoortung",
+    "#Ultraschall"
+  ],
+  "fundingReview": "Verify actual intro/outro and distinguish project funding from video-production funding; do not imply IncluLearn.ai funds this research.",
+  "aiGeneratedAudio": true,
+  "aiGeneratedIllustrations": true,
+  "alteredContentReview": "required",
+  "category": "science-and-technology",
+  "audience": "general"
+}

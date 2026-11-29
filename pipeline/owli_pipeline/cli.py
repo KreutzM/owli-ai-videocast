@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 from .alignment import align, audio_duration, group_captions, words_from_segments
+from .publishing import prepare_publication
 from .validation import ROOT, load_episode, resolve_asset
 
 
@@ -138,10 +139,19 @@ def main() -> None:
     cues_cmd.add_argument("words", type=Path)
     probe_cmd = commands.add_parser("duration", help="Print audio duration in milliseconds")
     probe_cmd.add_argument("audio", type=Path)
+    publish_cmd = commands.add_parser("publish-prepare", help="Build a local YouTube review package")
+    publish_cmd.add_argument("metadata", type=Path)
+    publish_cmd.add_argument("--video", type=Path, required=True)
+    publish_cmd.add_argument("--subtitles", type=Path, required=True)
+    publish_cmd.add_argument("--thumbnail", type=Path, required=True)
+    publish_cmd.add_argument("--output", type=Path, required=True)
     arguments = parser.parse_args()
 
     try:
-        if arguments.command == "duration":
+        if arguments.command == "publish-prepare":
+            print(prepare_publication(arguments.metadata, arguments.video, arguments.subtitles,
+                                      arguments.thumbnail, arguments.output))
+        elif arguments.command == "duration":
             print(audio_duration(arguments.audio))
         elif arguments.command == "align":
             print(align(arguments.audio, arguments.corrected, arguments.language, arguments.python))

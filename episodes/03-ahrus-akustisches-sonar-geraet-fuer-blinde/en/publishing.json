@@ -1,0 +1,35 @@
+{
+  "version": 1,
+  "id": "03-ahrus-akustisches-sonar-geraet-fuer-blinde",
+  "language": "en",
+  "variant": "3d",
+  "manifest": "episode.json",
+  "project": "ahrus",
+  "title": "AHRUS – Ultrasonic Sonar and Echolocation for Blind People",
+  "description": "How can ultrasound support spatial hearing? This videocast explores human echolocation, acoustic propagation, focused sound and the AHRUS (Audible High Resolution Ultrasonic Sonar) research prototype. It is not a replacement for established mobility aids.\n\nOriginal podcasts and further information: https://owli-ai.com/podcasts/\nOwli-AI: https://owli-ai.com/\n\nThe AI-generated audio summary (NotebookLM) is complemented by AI-assisted illustrations and technical visualisations. Illustrative scenes are not documentary footage or experimental evidence.",
+  "openingChapter": "Introduction",
+  "chapterSceneIds": [
+    "thin-obstacles",
+    "elevation",
+    "air-nonlinearity",
+    "scanning-introduction",
+    "reported-accuracy",
+    "comparison-wavelength",
+    "mast-range",
+    "width"
+  ],
+  "playlists": [
+    "owli-videocasts-en"
+  ],
+  "hashtags": [
+    "#AHRUS",
+    "#Echolocation",
+    "#Ultrasound"
+  ],
+  "fundingReview": "Verify actual intro/outro and distinguish project funding from video-production funding; do not imply IncluLearn.ai funds this research.",
+  "aiGeneratedAudio": true,
+  "aiGeneratedIllustrations": true,
+  "alteredContentReview": "required",
+  "category": "science-and-technology",
+  "audience": "general"
+}
