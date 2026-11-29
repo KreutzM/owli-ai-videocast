@@ -1,6 +1,6 @@
 # Creation of Way-Buddy · English v3 storyboard
 
-**For visual approval.** The approved English transcript sets the cuts. Podcast time starts with the original audio. Film time includes the five-second title card and rounds each cut up to the next frame at 30 fps.
+**Approved for the moving preview.** The approved English transcript sets the cuts. Podcast time starts with the original audio. Film time includes the five-second title card and rounds each cut up to the next frame at 30 fps.
 
 The planned runtime is 17:23.233. The final illustration holds during the two-second pause from 16:43.233. The approved English Charon narration starts at 16:45.233.
 
@@ -76,4 +76,4 @@ The planned runtime is 17:23.233. The final illustration holds during the two-se
 | — | 16:43.233 | Two seconds of silence | Hold the final illustration. |
 | — | 16:45.233 | Funding acknowledgement | Approved English funding card and Google Charon narration. |
 
-The local visual review is `data/image-review/waybuddy-en-v3/WayBuddy-EN-Storyboard-Review.html`. The [image record](bildprotokoll.md) gives the source and treatment of the reused and new assets.
+The local visual review is `data/image-review/waybuddy-en-v3/WayBuddy-EN-Storyboard-Review.html`. The [image record](bildprotokoll.md) gives the source and treatment of the reused and new assets. The [moving preview](vorschau.md) shows representative passages on the film timeline.
