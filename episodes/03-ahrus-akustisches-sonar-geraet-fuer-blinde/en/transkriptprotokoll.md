@@ -25,4 +25,28 @@ Die [HCII-Originalpublikation von 2018](https://owli-ai.com/papers/AHRUS_HCII_fi
 - Abschnitt 7 beschreibt eine erste Evaluation mit vier Personen im Alter von 25 bis 27 Jahren, darunter zwei blinde und zwei sehende mit Augenbinde. Die Ergebnisse beziehen sich auf die beschriebenen Versuchssituationen. Die Studie untersuchte die Wahrnehmung. Die Sicherheitsbewertung im Geräteabschnitt ist eine Einschätzung der Autoren.
 - In der englischen Fassung behalten Abweichungen im Podcast ihren Wortlaut. Der fachliche Abgleich wird zeitcodiert dokumentiert und dient als Grundlage für Einordnungen im Bild.
 
-Text und Zeitmarken werden vor der Storyboard-Arbeit zur Freigabe vorgelegt.
+## Zeitcodierte Einordnung
+
+Die Zeitangaben beziehen sich auf den Originalpodcast. Die Einordnungen sind in der Transkript-Prüffassung mit Hörmarken versehen.
+
+| Stelle | Einordnung für die Bildfassung |
+| --- | --- |
+| 01:02 | Die Moderation spricht vom Ersatz des Sehens. Die Publikation beschreibt AHRUS als Orientierungshilfe und Ergänzung zum Langstock. |
+| 07:30–10:33 | 135 dB beziehen sich auf den Ultraschallpegel bei 40 kHz. Der hörbare Anteil entsteht durch Demodulation. Die Aussage zur Verträglichkeit für Führhunde ist eine Einschätzung aus Abschnitt 5. |
+| 12:32–13:45 und 22:15–24:12 | Reichweite und diffuse Rückstreuung hängen unter anderem von Größe, Winkel und Oberfläche ab. Bei glatten Flächen in ungünstigem Winkel bleiben schwache Echos möglich. |
+| 14:17 | Die Entfernungsschätzung bis etwa 10 m mit 0,5–1,5 m Genauigkeit ist eine Erfahrungsangabe aus Abschnitt 6. |
+| 18:32–20:24 | Die Autoren unterscheiden Kopf-, Brust- und Handhaltung. Die zusätzliche Triangulation verwendet zwei Peilpositionen. |
+| 21:13 | Etwa 6° im Vergleichsabschnitt und etwa 5° in der Gerätebeschreibung sind gerundete Öffnungswinkel. |
+| 24:13–26:06 | Die Entfernungen für Mast und Auto stammen aus den Vergleichsfällen in Tabelle 1. Die Aufgaben der Vier-Personen-Studie sind in Abschnitt 7 beschrieben. |
+| 26:20–29:28 | Beim Richtungstest wurde ein Busch mit dem gewünschten Ziel verwechselt. Beim Annähern hörten die beiden blinden Teilnehmenden die Säule früher. Alle vier erkannten die Grenze zwischen Gras und Schotter. |
+| 29:29–30:09 | Drei von vier Personen ordneten die Aufgaben zu 1, 2 und 5 m gut ein. Eine Person wünschte sich mehr als fünf Minuten Übung. Ein längerfristiger Trainingseffekt wurde nicht gemessen. |
+
+## Prüffassung
+
+WhisperX transkribierte die MP3 lokal auf der CPU im INT8-Modus. Ein zweiter automatischer Durchlauf ausgewählter Ausschnitte half bei der redaktionellen Prüfung. 34 korrigierte Passagen wurden erneut am Originalton ausgerichtet. Die vollständige Prüffassung enthält 5 612 ausgerichtete Wörter und 542 Untertitel-Cues.
+
+Drei Stellen bleiben zum Gegenhören markiert. Bei 04:23 ist das Adjektiv vor „sign“ unsicher. Bei 10:11 ist die kurze Antwort auf die Frage nach Führhunden schwer verständlich. Bei 16:13 ist das Verb vor „the guesswork“ unsicher. Die Prüffassung hält dort die automatisch erkannte Formulierung fest.
+
+Die lokalen Dateien liegen in `data/alignment/03-ahrus-acoustic-sonar-device-for-the-blind-en/`. `AHRUS-EN-Transcript-Review.html` enthält den Originalton und anklickbare Zeitmarken. `AHRUS-EN-Transcript-Review.srt` verwendet denselben Podcast-Zeitbezug. `corrected.json` und `corrected.words.json` enthalten den korrigierten Text und seine Wortzeitmarken. Das Springen zu einer Passage und die Audiowiedergabe wurden in Chromium geprüft.
+
+Text und Zeitmarken stehen zur Freigabe aus.
