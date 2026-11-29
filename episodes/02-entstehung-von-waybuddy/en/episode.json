@@ -1,0 +1,631 @@
+{
+  "version": 1,
+  "id": "02-entstehung-von-waybuddy",
+  "language": "en",
+  "title": "Creation of Way-Buddy",
+  "durationMs": 998217,
+  "burnCaptions": false,
+  "reserveSubtitleSpace": false,
+  "presentation": "editorial",
+  "branding": {
+    "intro": "assets/approved/inclulearn-branding/vorspann-serie.svg",
+    "introMs": 5000,
+    "outro": "assets/approved/inclulearn-bildgeschichte-en/outro-en.png",
+    "outroMs": 38000,
+    "narration": "assets/approved/inclulearn-bildgeschichte-en/funding-narration-en.wav",
+    "showEpisodeTitle": true,
+    "pauseBeforeOutroMs": 2000
+  },
+  "audio": "data/audio/02-creation-of-waybuddy.mp3",
+  "scenes": [
+    {
+      "id": "opening",
+      "type": "image",
+      "startMs": 0,
+      "endMs": 10461,
+      "heading": "Learning to see the sidewalk",
+      "subheading": "How WayBuddy grew out of a training-data problem.",
+      "asset": "assets/approved/waybuddy/baustelle-v1.png",
+      "illustration": true,
+      "motion": "slow-zoom"
+    },
+    {
+      "id": "data-problem",
+      "type": "diagram",
+      "startMs": 10461,
+      "endMs": 30541,
+      "heading": "From a street scene to a mobile aid",
+      "subheading": "The research starts with a question about training data.",
+      "asset": "assets/approved/waybuddy-en/v3/research.svg"
+    },
+    {
+      "id": "mobility-aids",
+      "type": "image",
+      "startMs": 30541,
+      "endMs": 36085,
+      "heading": "Orientation with a guide dog",
+      "subheading": "WayBuddy is being researched as a supplementary aid.",
+      "asset": "assets/approved/waybuddy/fuehrhund-v1.png",
+      "illustration": true
+    },
+    {
+      "id": "changing-sidewalk",
+      "type": "image",
+      "startMs": 36085,
+      "endMs": 42728,
+      "heading": "A sidewalk can change",
+      "subheading": "A bicycle may narrow the path. A low branch can cross it higher up.",
+      "asset": "assets/approved/waybuddy/gehweg-v1.png",
+      "illustration": true,
+      "motion": "slow-zoom"
+    },
+    {
+      "id": "camera-view",
+      "type": "diagram",
+      "startMs": 42728,
+      "endMs": 54211,
+      "heading": "What can a camera add?",
+      "subheading": "Computer vision can map parts of the scene in front of the pedestrian.",
+      "asset": "assets/approved/waybuddy-en/v3/camera.svg"
+    },
+    {
+      "id": "pedestrian-route",
+      "type": "diagram",
+      "startMs": 54211,
+      "endMs": 63824,
+      "heading": "What a sidewalk aid needs to see",
+      "subheading": "The prototype uses the pedestrian's view of the space ahead.",
+      "asset": "assets/approved/waybuddy/v2/route.svg"
+    },
+    {
+      "id": "vehicle-perspective",
+      "type": "image",
+      "startMs": 63824,
+      "endMs": 78820,
+      "heading": "A different point of view",
+      "subheading": "Cityscapes, A2D2 and KITTI capture street scenes from vehicles.",
+      "asset": "assets/approved/waybuddy/blickwinkel-v1.png",
+      "illustration": true,
+      "motion": "slow-zoom"
+    },
+    {
+      "id": "near-field-detail",
+      "type": "diagram",
+      "startMs": 78820,
+      "endMs": 97925,
+      "heading": "Details a pedestrian needs",
+      "subheading": "Small obstacles near the curb matter at walking distance.",
+      "asset": "assets/approved/waybuddy-en/v3/tiny.svg"
+    },
+    {
+      "id": "automation-goal",
+      "type": "diagram",
+      "startMs": 97925,
+      "endMs": 107931,
+      "heading": "Why new training images are needed",
+      "subheading": "The research targets the gap between vehicle and pedestrian views.",
+      "asset": "assets/approved/waybuddy-en/v3/datagap.svg"
+    },
+    {
+      "id": "segmentation-definition",
+      "type": "diagram",
+      "startMs": 107931,
+      "endMs": 119117,
+      "heading": "Labeling a scene pixel by pixel",
+      "subheading": "Semantic segmentation gives image regions individual class labels.",
+      "asset": "assets/approved/waybuddy-en/v3/labels.svg"
+    },
+    {
+      "id": "manual-cost",
+      "type": "diagram",
+      "startMs": 119117,
+      "endMs": 141462,
+      "heading": "Drawing every label by hand",
+      "subheading": "Tracing and checking contours takes time across many scenes.",
+      "asset": "assets/approved/waybuddy-en/v3/annotation.svg"
+    },
+    {
+      "id": "coverage",
+      "type": "diagram",
+      "startMs": 141462,
+      "endMs": 154371,
+      "heading": "One sidewalk, different conditions",
+      "subheading": "Changes in light and weather make pedestrian data more varied.",
+      "asset": "assets/approved/waybuddy-en/v3/weather.svg"
+    },
+    {
+      "id": "foundation-models",
+      "type": "diagram",
+      "startMs": 154371,
+      "endMs": 161312,
+      "heading": "Two pretrained models share the work",
+      "subheading": "The pipeline uses existing models to help build a dataset for this task.",
+      "asset": "assets/approved/waybuddy-en/v3/foundation.svg"
+    },
+    {
+      "id": "two-stage",
+      "type": "diagram",
+      "startMs": 161312,
+      "endMs": 177688,
+      "heading": "From a text prompt to a mask",
+      "subheading": "First locate the region. Then assign a contour to it.",
+      "asset": "assets/approved/waybuddy-en/v3/dino-sam.svg"
+    },
+    {
+      "id": "grounding",
+      "type": "diagram",
+      "startMs": 177688,
+      "endMs": 191448,
+      "heading": "Stage one · Locate the sidewalk",
+      "subheading": "Grounding DINO proposes a box. The paper uses its Swin-T variant.",
+      "asset": "assets/approved/waybuddy-en/v3/box.svg"
+    },
+    {
+      "id": "small-targets",
+      "type": "diagram",
+      "startMs": 191448,
+      "endMs": 201075,
+      "heading": "Why small objects matter",
+      "subheading": "Small objects can be difficult to locate at pedestrian scale.",
+      "asset": "assets/approved/waybuddy-en/v3/tiny.svg"
+    },
+    {
+      "id": "whole-scene",
+      "type": "diagram",
+      "startMs": 201075,
+      "endMs": 225056,
+      "heading": "Find the object in context",
+      "subheading": "A text prompt and the full image provide the input for localization.",
+      "asset": "assets/approved/waybuddy-en/v3/context.svg"
+    },
+    {
+      "id": "clipped-context",
+      "type": "diagram",
+      "startMs": 225056,
+      "endMs": 236660,
+      "heading": "A crop can hide the context",
+      "subheading": "A close crop may lose nearby clues used to identify the object.",
+      "asset": "assets/approved/waybuddy-en/v3/bin-crop.svg"
+    },
+    {
+      "id": "context-restored",
+      "type": "diagram",
+      "startMs": 236660,
+      "endMs": 240132,
+      "heading": "The context comes first",
+      "subheading": "The street view preserves clues around the object.",
+      "asset": "assets/approved/waybuddy-en/v3/context.svg"
+    },
+    {
+      "id": "box-into-mask",
+      "type": "diagram",
+      "startMs": 240132,
+      "endMs": 249652,
+      "heading": "Pass the box to SAM",
+      "subheading": "The position of the box gives the segmentation model a prompt.",
+      "asset": "assets/approved/waybuddy-en/v3/dino-sam.svg"
+    },
+    {
+      "id": "sam-mask",
+      "type": "diagram",
+      "startMs": 249652,
+      "endMs": 261418,
+      "heading": "Stage two · Trace the region",
+      "subheading": "SAM turns a box prompt into a mask. The paper uses ViT-H.",
+      "asset": "assets/approved/waybuddy-en/v3/mask.svg"
+    },
+    {
+      "id": "reference-overlap",
+      "type": "diagram",
+      "startMs": 261418,
+      "endMs": 278036,
+      "heading": "How well do the labels match?",
+      "subheading": "Table 3 compares the generated sidewalk labels against manual reference masks.",
+      "asset": "assets/approved/waybuddy-en/v3/annotation-iou.svg"
+    },
+    {
+      "id": "review-proposals",
+      "type": "diagram",
+      "startMs": 278036,
+      "endMs": 282458,
+      "heading": "A person reviews each image",
+      "subheading": "The reviewer decides whether the proposed annotations are consistent enough to retain.",
+      "asset": "assets/approved/waybuddy-en/v3/review.svg"
+    },
+    {
+      "id": "accept-reject",
+      "type": "diagram",
+      "startMs": 282458,
+      "endMs": 307018,
+      "heading": "The review filters whole images",
+      "subheading": "The 73% in the paper is the share of images retained after review.",
+      "asset": "assets/approved/waybuddy-en/v3/annotation-filter.svg"
+    },
+    {
+      "id": "manual-check",
+      "type": "diagram",
+      "startMs": 307018,
+      "endMs": 322486,
+      "heading": "Automatic proposals, human review",
+      "subheading": "A check of each scene filters out inconsistent classifications before training.",
+      "asset": "assets/approved/waybuddy-en/v3/training-set.svg"
+    },
+    {
+      "id": "boundary-error",
+      "type": "diagram",
+      "startMs": 322486,
+      "endMs": 342731,
+      "heading": "A mask can cross the curb",
+      "subheading": "Road and sidewalk are easy to confuse near their shared boundary.",
+      "asset": "assets/approved/waybuddy-en/v3/audit.svg"
+    },
+    {
+      "id": "dataset-size",
+      "type": "diagram",
+      "startMs": 342731,
+      "endMs": 368408,
+      "heading": "From BGH to BGH-A",
+      "subheading": "The workshop study reports 293 source images and 215 retained after filtering.",
+      "asset": "assets/approved/waybuddy-en/v3/annotation-filter.svg"
+    },
+    {
+      "id": "data-variants",
+      "type": "diagram",
+      "startMs": 368408,
+      "endMs": 388319,
+      "heading": "Ways to add variety",
+      "subheading": "The podcast describes original images, augmentation and synthetic examples.",
+      "asset": "assets/approved/waybuddy-en/v3/augmentation.svg"
+    },
+    {
+      "id": "synthetic-scenarios",
+      "type": "diagram",
+      "startMs": 388319,
+      "endMs": 399230,
+      "heading": "Generating a new training scene",
+      "subheading": "The hosts ask how synthetic examples can preserve the scene structure.",
+      "asset": "assets/approved/waybuddy-en/v3/synthesis.svg"
+    },
+    {
+      "id": "controlnet",
+      "type": "diagram",
+      "startMs": 399230,
+      "endMs": 420032,
+      "heading": "Control the layout, vary the scene",
+      "subheading": "The podcast describes pairing Stable Diffusion with ControlNet.",
+      "asset": "assets/approved/waybuddy-en/v3/synthetic-workflow.svg"
+    },
+    {
+      "id": "weather-variation",
+      "type": "diagram",
+      "startMs": 420032,
+      "endMs": 435986,
+      "heading": "Change the light or weather",
+      "subheading": "The generated variants are meant to add conditions that are rare in the original images.",
+      "asset": "assets/approved/waybuddy-en/v3/weather.svg"
+    },
+    {
+      "id": "task-comparison",
+      "type": "diagram",
+      "startMs": 435986,
+      "endMs": 451831,
+      "heading": "The task changes the result",
+      "subheading": "Sidewalk versus other pixels and road versus sidewalk are evaluated separately in the paper.",
+      "asset": "assets/approved/waybuddy-en/v3/binary-vs-classes.svg"
+    },
+    {
+      "id": "binary-augmentation",
+      "type": "diagram",
+      "startMs": 451831,
+      "endMs": 464599,
+      "heading": "Augmenting the original images",
+      "subheading": "Flips and color changes are examples of training augmentation.",
+      "asset": "assets/approved/waybuddy-en/v3/augmentation.svg"
+    },
+    {
+      "id": "fast-scnn-augmentation",
+      "type": "diagram",
+      "startMs": 464599,
+      "endMs": 473087,
+      "heading": "Fast-SCNN with augmentation",
+      "subheading": "Binary sidewalk segmentation on BGH-A in Table 4.",
+      "asset": "assets/approved/waybuddy-en/v3/fast-scnn-augmentation.svg"
+    },
+    {
+      "id": "cost-of-variants",
+      "type": "diagram",
+      "startMs": 473087,
+      "endMs": 498767,
+      "heading": "More variants can cost more training time",
+      "subheading": "The podcast reports that combinations of synthetic data and augmentation were costly in one experiment.",
+      "asset": "assets/approved/waybuddy-en/v3/tradeoff.svg"
+    },
+    {
+      "id": "domain-match",
+      "type": "diagram",
+      "startMs": 498767,
+      "endMs": 514817,
+      "heading": "Training scenes shape the model",
+      "subheading": "The hosts discuss why variation helps when it reflects the scenes the model will encounter.",
+      "asset": "assets/approved/waybuddy-en/v3/context.svg"
+    },
+    {
+      "id": "scene-classes",
+      "type": "diagram",
+      "startMs": 514817,
+      "endMs": 530204,
+      "heading": "More classes make a harder task",
+      "subheading": "The podcast discusses scenes with road, sidewalk, buildings and people.",
+      "asset": "assets/approved/waybuddy-en/v3/classes.svg"
+    },
+    {
+      "id": "rare-examples",
+      "type": "diagram",
+      "startMs": 530204,
+      "endMs": 547269,
+      "heading": "U-Net · Workshop augmentation result",
+      "subheading": "Table 5 tests road versus sidewalk with offline augmentation. The hosts attribute 69.6% to a synthetic-data experiment.",
+      "asset": "assets/approved/waybuddy-en/v3/unet-road.svg"
+    },
+    {
+      "id": "choose-variation",
+      "type": "diagram",
+      "startMs": 547269,
+      "endMs": 572359,
+      "heading": "Choose examples for the task",
+      "subheading": "The podcast proposes adding examples of conditions or categories that are scarce.",
+      "asset": "assets/approved/waybuddy-en/v3/synthesis.svg"
+    },
+    {
+      "id": "benchmark-models",
+      "type": "diagram",
+      "startMs": 572359,
+      "endMs": 584244,
+      "heading": "Comparing four segmentation models",
+      "subheading": "The workshop compares scores within stated tasks and data conditions.",
+      "asset": "assets/approved/waybuddy-en/v3/model-benchmarks.svg"
+    },
+    {
+      "id": "overlap-definition",
+      "type": "diagram",
+      "startMs": 584244,
+      "endMs": 590686,
+      "heading": "How much do the masks overlap?",
+      "subheading": "IoU divides the overlap by the union. Mean IoU averages scores across classes.",
+      "asset": "assets/approved/waybuddy-en/v3/union.svg"
+    },
+    {
+      "id": "separate-safety",
+      "type": "diagram",
+      "startMs": 590686,
+      "endMs": 609576,
+      "heading": "Safe travel needs its own evaluation",
+      "subheading": "The workshop tests mask quality. Real-world navigation and user evaluation are further research.",
+      "asset": "assets/approved/waybuddy-en/v3/segmentation-and-navigation.svg"
+    },
+    {
+      "id": "binary-results",
+      "type": "diagram",
+      "startMs": 609576,
+      "endMs": 623846,
+      "heading": "Two scores above 80%",
+      "subheading": "Binary sidewalk segmentation on BGH-A without augmentation, Table 4.",
+      "asset": "assets/approved/waybuddy-en/v3/binary-results.svg"
+    },
+    {
+      "id": "compare-datasets",
+      "type": "diagram",
+      "startMs": 623846,
+      "endMs": 634472,
+      "heading": "Two training datasets",
+      "subheading": "BBGH adds data from Sidewalk Semantic to the filtered BGH-A images.",
+      "asset": "assets/approved/waybuddy-en/v3/datensatzvergleich.svg"
+    },
+    {
+      "id": "published-dataset-score",
+      "type": "diagram",
+      "startMs": 634472,
+      "endMs": 648858,
+      "heading": "Comparing the datasets",
+      "subheading": "Section 5.3 reports descriptive averages for the binary segmentation task.",
+      "asset": "assets/approved/waybuddy-en/v3/dataset-summary.svg"
+    },
+    {
+      "id": "precision-runtime",
+      "type": "diagram",
+      "startMs": 648858,
+      "endMs": 658463,
+      "heading": "Mask quality and speed",
+      "subheading": "The phone must process each frame in the available time.",
+      "asset": "assets/approved/waybuddy-en/v3/tradeoff.svg"
+    },
+    {
+      "id": "deeplab-road",
+      "type": "diagram",
+      "startMs": 658463,
+      "endMs": 671695,
+      "heading": "DeepLabV3+ on road and sidewalk",
+      "subheading": "The 74.3% value is the two-class result with offline augmentation, Table 5.",
+      "asset": "assets/approved/waybuddy-en/v3/deeplab-road.svg"
+    },
+    {
+      "id": "reported-fast-benchmark",
+      "type": "diagram",
+      "startMs": 671695,
+      "endMs": 679301,
+      "heading": "Fast-SCNN inference benchmark",
+      "subheading": "The podcast reports this figure in its model comparison.",
+      "asset": "assets/approved/waybuddy-en/v3/fast-scnn-benchmark.svg"
+    },
+    {
+      "id": "curb-tradeoff",
+      "type": "diagram",
+      "startMs": 679301,
+      "endMs": 696293,
+      "heading": "Speed and curb boundaries",
+      "subheading": "A model can run quickly and still mislabel the road edge.",
+      "asset": "assets/approved/waybuddy-en/v3/audit.svg"
+    },
+    {
+      "id": "candidate-models",
+      "type": "diagram",
+      "startMs": 696293,
+      "endMs": 704782,
+      "heading": "Models considered for the phone",
+      "subheading": "The podcast highlights DeepLabV3+ and BiSeNetV2 as candidates.",
+      "asset": "assets/approved/waybuddy-en/v3/mobile.svg"
+    },
+    {
+      "id": "bisenet-binary",
+      "type": "diagram",
+      "startMs": 704782,
+      "endMs": 719409,
+      "heading": "BiSeNetV2 with augmentation",
+      "subheading": "The 81.1% mIoU refers to binary sidewalk segmentation on BGH-A.",
+      "asset": "assets/approved/waybuddy-en/v3/bisenet-augmentation.svg"
+    },
+    {
+      "id": "wearable-prototype",
+      "type": "image",
+      "startMs": 719409,
+      "endMs": 729109,
+      "heading": "The WayBuddy smartphone prototype",
+      "subheading": "A chest mount is one way to place the camera at pedestrian height.",
+      "asset": "assets/approved/waybuddy/tragekonzept-v1.png",
+      "illustration": true,
+      "motion": "slow-zoom"
+    },
+    {
+      "id": "reported-device",
+      "type": "diagram",
+      "startMs": 729109,
+      "endMs": 740972,
+      "heading": "Inference on a Samsung A52s",
+      "subheading": "The podcast describes TorchScript optimization on the test phone.",
+      "asset": "assets/approved/waybuddy-en/v3/phone-detail.svg"
+    },
+    {
+      "id": "feedback-budget",
+      "type": "diagram",
+      "startMs": 740972,
+      "endMs": 751933,
+      "heading": "Half a second for the full chain",
+      "subheading": "The podcast cites a target from image capture to feedback.",
+      "asset": "assets/approved/waybuddy-en/v3/timing.svg"
+    },
+    {
+      "id": "deeplab-mobile",
+      "type": "diagram",
+      "startMs": 751933,
+      "endMs": 771427,
+      "heading": "DeepLabV3+ on the test phone",
+      "subheading": "Average per-frame inference figure reported during the podcast.",
+      "asset": "assets/approved/waybuddy-en/v3/deeplab-mobile.svg"
+    },
+    {
+      "id": "mobile-comparison",
+      "type": "diagram",
+      "startMs": 771427,
+      "endMs": 788155,
+      "heading": "Inference times on the test phone",
+      "subheading": "The figures are for processing one frame on the Samsung A52s.",
+      "asset": "assets/approved/waybuddy-en/v3/mobile-comparison.svg"
+    },
+    {
+      "id": "on-device-example",
+      "type": "diagram",
+      "startMs": 788155,
+      "endMs": 806073,
+      "heading": "Processing on the phone",
+      "subheading": "WayBuddy demonstrates local image processing and orientation feedback.",
+      "asset": "assets/approved/waybuddy-en/v3/local.svg"
+    },
+    {
+      "id": "research-gaps",
+      "type": "image",
+      "startMs": 806073,
+      "endMs": 818953,
+      "heading": "A prototype to evaluate",
+      "subheading": "The closing discussion focuses on safety, route planning and sensing.",
+      "asset": "assets/approved/waybuddy/testplanung-v1.png",
+      "illustration": true,
+      "motion": "slow-zoom"
+    },
+    {
+      "id": "incorrect-direction",
+      "type": "diagram",
+      "startMs": 818953,
+      "endMs": 846737,
+      "heading": "When a cue points toward the road",
+      "subheading": "A plausible segmentation error can suggest an unsafe direction.",
+      "asset": "assets/approved/waybuddy/v2/route-risk.svg"
+    },
+    {
+      "id": "scene-planning",
+      "type": "diagram",
+      "startMs": 846737,
+      "endMs": 875603,
+      "heading": "A route needs scene context",
+      "subheading": "Intersections and sudden lighting changes complicate route selection.",
+      "asset": "assets/approved/waybuddy/v2/route.svg"
+    },
+    {
+      "id": "field-evaluation",
+      "type": "diagram",
+      "startMs": 875603,
+      "endMs": 891140,
+      "heading": "From a mask to a navigation decision",
+      "subheading": "User evaluation and field testing are separate research questions.",
+      "asset": "assets/approved/waybuddy-en/v3/segmentation-and-navigation.svg"
+    },
+    {
+      "id": "depth-sensing",
+      "type": "diagram",
+      "startMs": 891140,
+      "endMs": 926521,
+      "heading": "Could depth sensing help?",
+      "subheading": "The hosts propose pairing camera images with LiDAR or another depth sensor.",
+      "asset": "assets/approved/waybuddy-en/v3/sensor.svg"
+    },
+    {
+      "id": "pipeline-recap",
+      "type": "diagram",
+      "startMs": 926521,
+      "endMs": 936653,
+      "heading": "What the annotation method shows",
+      "subheading": "The research demonstrates a way to produce data for segmentation models.",
+      "asset": "assets/approved/waybuddy-en/v3/dino-sam.svg"
+    },
+    {
+      "id": "research-scope",
+      "type": "diagram",
+      "startMs": 936653,
+      "endMs": 961963,
+      "heading": "Model scores describe mask quality",
+      "subheading": "The paper evaluates segmentation. Safe route guidance needs its own evidence.",
+      "asset": "assets/approved/waybuddy-en/v3/segmentation-and-navigation.svg"
+    },
+    {
+      "id": "closing-question",
+      "type": "diagram",
+      "startMs": 961963,
+      "endMs": 990640,
+      "heading": "How should safe guidance be tested?",
+      "subheading": "The hosts ask how to measure the margin of safety in dynamic streets.",
+      "asset": "assets/approved/waybuddy/v2/route-risk.svg"
+    },
+    {
+      "id": "closing-study",
+      "type": "image",
+      "startMs": 990640,
+      "endMs": 998217,
+      "heading": "Creation of Way-Buddy",
+      "subheading": "Open-vocabulary annotation for pedestrian scene understanding · ECCV workshop.",
+      "asset": "assets/approved/waybuddy/testplanung-v1.png",
+      "illustration": true,
+      "motion": "slow-zoom"
+    }
+  ],
+  "variant": "v3",
+  "alignmentSha256": "143cb04c77a919ef01299be4ef96688e7a58b67fcca98f0814ae96f6c185c140"
+}

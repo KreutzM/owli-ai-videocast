@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1440" height="580" viewBox="0 0 1440 580" role="img"><title>The synthetic image workflow described in the podcast</title><g font-family="DejaVu Sans, sans-serif" fill="#203a40">
+<rect x="56" y="95" width="461" height="170" rx="18" fill="#dce9e3" stroke="#a3b7ac" stroke-width="2"/>
+<text x="286" y="166" text-anchor="middle" font-size="44" font-weight="700" fill="#203a40">Scene mask</text>
+<text x="286" y="223" text-anchor="middle" font-size="33" font-weight="400" fill="#203a40">Layout · ControlNet</text>
+<rect x="56" y="315" width="461" height="170" rx="18" fill="#f6f3e9" stroke="#a3b7ac" stroke-width="2"/>
+<text x="286" y="386" text-anchor="middle" font-size="44" font-weight="700" fill="#203a40">Text prompt</text>
+<text x="286" y="443" text-anchor="middle" font-size="33" font-weight="400" fill="#203a40">Light or weather</text>
+<path d="M543 179h115l135 110m-250 111h115l135-111" fill="none" stroke="#17534d" stroke-width="6" stroke-linejoin="round"/>
+<path d="M803 289h65m-16-13 16 13-16 13" fill="none" stroke="#17534d" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="890" y="176" width="494" height="228" rx="18" fill="#dce9e3" stroke="#a3b7ac" stroke-width="2"/>
+<text x="1137" y="270" text-anchor="middle" font-size="44" font-weight="700" fill="#203a40">Synthetic image</text>
+<text x="1137" y="327" text-anchor="middle" font-size="34" font-weight="400" fill="#203a40">Stable Diffusion</text>
+</g></svg>
