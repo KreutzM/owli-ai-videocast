@@ -1,8 +1,8 @@
 # Creation of Way-Buddy · English v3 moving preview
 
-The English transcript, timing, storyboard and motifs were approved in chat. The moving preview is ready for review before the full export.
+The English transcript, timing, storyboard and motifs were approved in chat. The moving preview was approved in chat for the [full export](export.md).
 
-The local MP4 is `data/renders/waybuddy-en-v3/vorschau/WayBuddy-EN-v3-Preview.mp4`. It runs for 02:54.100. The separate review SRT is `data/captions/waybuddy-en-v3-preview-review.srt` (45 cues). The full-film SRT is `data/captions/waybuddy-en-v3-youtube.srt` (281 cues).
+The local MP4 is `data/renders/waybuddy-en-v3/vorschau/WayBuddy-EN-v3-Preview.mp4`. It runs for 02:54.100. The separate review SRT is `data/captions/waybuddy-en-v3-preview-review.srt` (45 cues). The full-film SRT is `data/captions/waybuddy-en-v3-youtube.srt` (270 cues).
 
 | Preview start | Full-film interval | Material |
 | --- | --- | --- |
