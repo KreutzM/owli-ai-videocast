@@ -6,7 +6,7 @@ The [storyboard](storyboard.md) places 91 scenes on the approved English podcast
 
 - Four scenes use the existing fictional corridor photographs and their versions with wall or opening highlights. The on-screen label is “AI illustration”. The source files and original prompts are documented in the [German image record](../de/bildprotokoll.md).
 - The original English research graphics provide the prototype photograph, the transducer close-up, the azimuth and elevation examples, the demodulation figure and the system diagram. The existing approved crops are used with English headings and explanatory text.
-- Localised SVGs in `assets/approved/ahrus-en/` preserve the German drawings and replace the German labels. The English vectors for the two chirp directions, burst and pause, delayed pulses and the IMU and vibration motor explain the relevant relationships with fewer labels.
+- Localised SVGs in `assets/approved/ahrus-en/` preserve the German drawings and replace the German labels. The English vectors for the two chirp directions, burst and pause, delayed pulses and the IMU and vibration motor explain the relevant relationships with fewer labels. The noise trace is a schematic irregular sequence.
 - The specifications, wavelength, aperture and range cards use the paper’s units. The mast and car examples identify Table 1 as their source. The study cards identify the separate test conditions and the small sample. Comments about safety, all-angle detection and improvement through training are framed according to the evidence recorded in the [transcript notes](transkriptprotokoll.md).
 
 ## Three.js motion

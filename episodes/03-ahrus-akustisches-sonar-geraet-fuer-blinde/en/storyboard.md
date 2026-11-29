@@ -60,7 +60,7 @@ The final image holds for two silent seconds from 32:27.500. The English funding
 | 16:19.171 | 16:24.200 | Listening for surface texture | Three.js model · Small features at different distances can return several echoes. |
 | 16:39.163 | 16:44.167 | A smooth reflector | Three.js model · A small roughness relative to wavelength favours a directed return. |
 | 17:00.077 | 17:05.100 | What is a chirp? | Graphic · The pitch of a chirp sweeps up or down over time. |
-| 17:15.921 | 17:20.933 | A clear chirp from a smooth surface | Graphic · The waveform is schematic. |
+| 17:15.921 | 17:20.933 | A clear chirp from a smooth surface | Graphic · Schematic frequency trace. |
 | 17:26.004 | 17:31.033 | A chirp meets a textured target | Three.js model · Several reflecting points return sound along different paths. |
 | 17:46.344 | 17:51.367 | Several returns blur the chirp | Graphic · Different delays can overlap into a noise-like sound. |
 | 18:08.880 | 18:13.900 | What texture sounds like | Graphic · The paper uses differences in returning sound to distinguish surfaces. |
