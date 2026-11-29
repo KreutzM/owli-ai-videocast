@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "id": "03-ahrus-akustisches-sonar-geraet-fuer-blinde",
+  "language": "de",
+  "variant": "3d-branding",
+  "manifest": "varianten/3d-branding/episode.json",
+  "project": "ahrus",
+  "title": "AHRUS – Ultraschall und Echoortung als Orientierungshilfe für Blinde",
+  "description": "Wie lässt sich räumliches Hören mit Ultraschall unterstützen? Der Videocast erläutert menschliche Echoortung, Schallausbreitung, Richtwirkung und den AHRUS-Forschungsprototyp (Audible High Resolution Ultrasonic Sonar). AHRUS ist kein Ersatz für etablierte Mobilitätshilfen.\n\nBildkontext: Die Animationen zeigen ausgehenden Schall und zurückkehrende Echos anhand vereinfachter Beispiele. Die Publikation berichtet eine erste Evaluation mit vier Personen.\n\nOriginalpodcasts und weitere Informationen: https://owli-ai.com/podcasts/\nOwli-AI: https://owli-ai.com/\nProjektprofil: https://owli-ai.com/research/projects/ahrus/\nOriginalpublikation: https://owli-ai.com/papers/AHRUS_HCII_final.pdf\n\nDie Audio-Zusammenfassung wurde KI-generiert (NotebookLM) und durch KI-gestützte Illustrationen sowie technische Visualisierungen ergänzt. Illustrative Szenen sind keine dokumentarischen Aufnahmen oder experimentellen Nachweise.\n\nDie Fördertafel am Ende betrifft das Projekt IncluLearn.ai. Sie belegt keine Förderung der hier vorgestellten AHRUS-Forschung.",
+  "openingChapter": "Einführung",
+  "chapterSceneIds": [
+    "szene-116157",
+    "szene-257937",
+    "szene-444773",
+    "szene-686852",
+    "szene-839967",
+    "szene-979676",
+    "szene-1096336",
+    "szene-1323068"
+  ],
+  "playlists": [
+    "owli-videocasts-de"
+  ],
+  "hashtags": [
+    "#AHRUS",
+    "#Echoortung",
+    "#Ultraschall"
+  ],
+  "fundingReview": "Die Fassung zeigt IncluLearn.ai und THM am Anfang sowie den deutschen IncluLearn.ai-Förderabspann am Ende. Vor Veröffentlichung schriftlich klären, ob das Branding in einem AHRUS-Beitrag zulässig ist.",
+  "aiGeneratedAudio": true,
+  "aiGeneratedIllustrations": true,
+  "alteredContentReview": "required",
+  "category": "science-and-technology",
+  "audience": "general",
+  "media": {
+    "video": {
+      "path": "data/renders/ahrus-3d-branding/folge/AHRUS-DE-3D-Branding.mp4",
+      "sha256": "80cc24c5ccaecf51728041d6300299517e71573350dbac378bc01b90f3fc9184"
+    },
+    "subtitles": {
+      "path": "data/captions/ahrus-de-3d-branding-youtube.srt",
+      "sha256": "fef23a6dbb6cdb786a36c4cb919e5b7281b315c9df2f9361e03284887c2bf5f8"
+    }
+  },
+  "thumbnail": {
+    "projectName": "AHRUS",
+    "lines": [
+      "Orientierung",
+      "mit Ultraschall"
+    ],
+    "asset": "assets/approved/ahrus/flur.png",
+    "alt": "Innenflur mit breitem Durchgang links und naher Wand rechts.",
+    "label": "KI-Illustration",
+    "accent": "#f5b87a"
+  },
+  "outroChapter": "Förderhinweis zu IncluLearn.ai"
+}

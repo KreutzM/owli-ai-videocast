@@ -1,0 +1,232 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Owli-AI publishing metadata v1",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "version",
+    "id",
+    "language",
+    "manifest",
+    "project",
+    "title",
+    "description",
+    "openingChapter",
+    "chapterSceneIds",
+    "playlists",
+    "hashtags",
+    "fundingReview",
+    "aiGeneratedAudio",
+    "aiGeneratedIllustrations",
+    "alteredContentReview",
+    "category",
+    "audience"
+  ],
+  "properties": {
+    "version": {
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9][a-z0-9-]*$"
+    },
+    "language": {
+      "enum": [
+        "de",
+        "en"
+      ]
+    },
+    "variant": {
+      "type": "string",
+      "pattern": "^[a-z0-9]+(-[a-z0-9]+)*$"
+    },
+    "manifest": {
+      "type": "string",
+      "minLength": 1
+    },
+    "project": {
+      "enum": [
+        "inclulearn-ai",
+        "ahrus",
+        "way-buddy"
+      ]
+    },
+    "title": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 100
+    },
+    "description": {
+      "type": "string",
+      "minLength": 1,
+      "maxLength": 5000
+    },
+    "openingChapter": {
+      "type": "string",
+      "minLength": 1
+    },
+    "chapterSceneIds": {
+      "type": "array",
+      "minItems": 2,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "playlists": {
+      "type": "array",
+      "minItems": 1,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "minLength": 1
+      }
+    },
+    "hashtags": {
+      "type": "array",
+      "maxItems": 5,
+      "uniqueItems": true,
+      "items": {
+        "type": "string",
+        "pattern": "^#[^\\s#]+$"
+      }
+    },
+    "fundingReview": {
+      "type": "string",
+      "minLength": 1
+    },
+    "aiGeneratedAudio": {
+      "type": "boolean"
+    },
+    "aiGeneratedIllustrations": {
+      "type": "boolean"
+    },
+    "alteredContentReview": {
+      "const": "required"
+    },
+    "category": {
+      "const": "science-and-technology"
+    },
+    "audience": {
+      "const": "general"
+    },
+    "media": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "video",
+        "subtitles"
+      ],
+      "properties": {
+        "video": {
+          "$ref": "#/$defs/localMedia"
+        },
+        "subtitles": {
+          "$ref": "#/$defs/localMedia"
+        }
+      }
+    },
+    "thumbnail": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "projectName",
+        "lines",
+        "asset",
+        "alt",
+        "label",
+        "accent"
+      ],
+      "properties": {
+        "projectName": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 18
+        },
+        "lines": {
+          "type": "array",
+          "minItems": 1,
+          "maxItems": 3,
+          "uniqueItems": true,
+          "items": {
+            "type": "string",
+            "minLength": 1,
+            "maxLength": 25
+          }
+        },
+        "asset": {
+          "type": "string",
+          "pattern": "^assets/approved/.+\\.(png|jpg|jpeg)$"
+        },
+        "alt": {
+          "type": "string",
+          "minLength": 1
+        },
+        "label": {
+          "type": "string",
+          "minLength": 1,
+          "maxLength": 32
+        },
+        "accent": {
+          "type": "string",
+          "pattern": "^#[0-9a-fA-F]{6}$"
+        },
+        "contain": {
+          "type": "boolean"
+        }
+      }
+    },
+    "outroChapter": {
+      "type": "string",
+      "minLength": 1
+    },
+    "fundingCaptions": {
+      "type": "array",
+      "minItems": 1,
+      "items": {
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "startMs",
+          "endMs",
+          "text"
+        ],
+        "properties": {
+          "startMs": {
+            "type": "integer",
+            "minimum": 0
+          },
+          "endMs": {
+            "type": "integer",
+            "minimum": 1
+          },
+          "text": {
+            "type": "string",
+            "pattern": "\\S"
+          }
+        }
+      }
+    }
+  },
+  "$defs": {
+    "localMedia": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": [
+        "path",
+        "sha256"
+      ],
+      "properties": {
+        "path": {
+          "type": "string",
+          "pattern": "^data/[^\\\\]+$"
+        },
+        "sha256": {
+          "type": "string",
+          "pattern": "^[0-9a-f]{64}$"
+        }
+      }
+    }
+  }
+}

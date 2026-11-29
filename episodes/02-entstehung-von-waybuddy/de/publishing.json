@@ -1,0 +1,54 @@
+{
+  "version": 1,
+  "id": "02-entstehung-von-waybuddy",
+  "language": "de",
+  "manifest": "episode.json",
+  "project": "way-buddy",
+  "title": "Way-Buddy – KI-gestützte Orientierung für blinde Menschen",
+  "description": "Wie kann Computer Vision Menschen mit Sehbehinderung bei der Orientierung unterstützen? Der Videocast erläutert Gehwegerkennung, semantische Segmentierung, Trainingsdaten und die Entwicklung mobiler Assistenzsysteme. Way-Buddy ist ein Forschungsansatz, kein Ersatz für etablierte Mobilitätshilfen.\n\nBildkontext: Die farbigen Masken markieren vom Modell geschätzte Flächen im Kamerabild. Die gezeigten Segmentierungswerte bewerten die Maskenüberdeckung. Sie belegen keine sichere Wegführung.\n\nOriginalpodcasts und weitere Informationen: https://owli-ai.com/podcasts/\nOwli-AI: https://owli-ai.com/\nProjektprofil: https://owli-ai.com/apps/way-buddy/\nOriginalpublikation: https://owli-ai.com/papers/ECCV_Workshop_2026_Paper_web.pdf\n\nDie Audio-Zusammenfassung wurde KI-generiert (NotebookLM) und durch KI-gestützte Illustrationen sowie technische Visualisierungen ergänzt. Illustrative Szenen sind keine dokumentarischen Aufnahmen oder experimentellen Nachweise.",
+  "openingChapter": "Einführung",
+  "chapterSceneIds": [
+    "szene-08",
+    "szene-15",
+    "szene-21",
+    "szene-35",
+    "szene-42",
+    "szene-56",
+    "szene-63"
+  ],
+  "playlists": [
+    "owli-videocasts-de"
+  ],
+  "hashtags": [
+    "#WayBuddy",
+    "#ComputerVision",
+    "#Barrierefreiheit"
+  ],
+  "fundingReview": "Der freigegebene deutsche Schnitt enthält keine IncluLearn.ai-Fördertafel und keine Förderansage. Die Beschreibung schreibt dem Forschungsprojekt keine Förderung zu.",
+  "aiGeneratedAudio": true,
+  "aiGeneratedIllustrations": true,
+  "alteredContentReview": "required",
+  "category": "science-and-technology",
+  "audience": "general",
+  "media": {
+    "video": {
+      "path": "data/renders/waybuddy-v3.mp4",
+      "sha256": "51ad71d925bb34a1a3e785f233bb42d65b84be704740aaec788cdff0c72c4c49"
+    },
+    "subtitles": {
+      "path": "data/captions/02-entstehung-von-waybuddy-de.srt",
+      "sha256": "d430a0d22ece74a89febdc2d6dc3a0cb644eb415acbe63fc794e583fa45a3398"
+    }
+  },
+  "thumbnail": {
+    "projectName": "Way-Buddy",
+    "lines": [
+      "Wie KI Gehwege",
+      "erkennt"
+    ],
+    "asset": "assets/approved/waybuddy/gehweg-v1.png",
+    "alt": "Ein Fahrrad und ein tief hängender Ast verengen einen Gehweg.",
+    "label": "KI-Illustration",
+    "accent": "#49d5b5"
+  }
+}

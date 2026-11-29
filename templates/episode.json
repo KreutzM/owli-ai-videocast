@@ -7,14 +7,6 @@
   "burnCaptions": false,
   "reserveSubtitleSpace": false,
   "presentation": "editorial",
-  "branding": {
-    "intro": "assets/approved/inclulearn-branding/vorspann-serie.svg",
-    "introMs": 5000,
-    "outro": "assets/approved/inclulearn-branding/nachspann.svg",
-    "outroMs": 38000,
-    "narration": "assets/approved/inclulearn-branding/foerderhinweis.wav",
-    "showEpisodeTitle": true
-  },
   "audio": null,
   "scenes": [
     {

@@ -1,0 +1,57 @@
+{
+  "version": 1,
+  "id": "03-ahrus-akustisches-sonar-geraet-fuer-blinde",
+  "language": "en",
+  "variant": "3d",
+  "manifest": "episode.json",
+  "project": "ahrus",
+  "title": "AHRUS – Ultrasonic Sonar and Echolocation for Blind People",
+  "description": "How can ultrasound support spatial hearing? This videocast explores human echolocation, acoustic propagation, focused sound and the AHRUS (Audible High Resolution Ultrasonic Sonar) research prototype. It is not a replacement for established mobility aids.\n\nVisual context: The animations show outgoing sound and returning echoes in simplified examples. The paper reports an initial evaluation with four participants.\n\nOriginal podcasts and further information: https://owli-ai.com/en/podcasts/\nOwli-AI: https://owli-ai.com/\nProject profile: https://owli-ai.com/en/research/projects/ahrus/\nOriginal research paper: https://owli-ai.com/papers/AHRUS_HCII_final.pdf\n\nThe AI-generated audio summary (NotebookLM) is complemented by AI-assisted illustrations and technical visualisations. Illustrative scenes are not documentary footage or experimental evidence.\n\nThe end credits refer to the separate IncluLearn.ai project. They do not establish funding for the AHRUS research discussed in this episode.",
+  "openingChapter": "Introduction",
+  "chapterSceneIds": [
+    "thin-obstacles",
+    "elevation",
+    "air-nonlinearity",
+    "scanning-introduction",
+    "reported-accuracy",
+    "comparison-wavelength",
+    "mast-range",
+    "width"
+  ],
+  "playlists": [
+    "owli-videocasts-en"
+  ],
+  "hashtags": [
+    "#AHRUS",
+    "#Echolocation",
+    "#Ultrasound"
+  ],
+  "fundingReview": "HOLD: The reused English voice-over says the video was created as part of IncluLearn.ai. Verify the actual funding of the media production and permission to use the credit. The credit must not be read as funding for AHRUS research. Obtain written sign-off or review a replacement export before release.",
+  "aiGeneratedAudio": true,
+  "aiGeneratedIllustrations": true,
+  "alteredContentReview": "required",
+  "category": "science-and-technology",
+  "audience": "general",
+  "media": {
+    "video": {
+      "path": "data/renders/ahrus-en-3d/folge/AHRUS-EN-3D.mp4",
+      "sha256": "e998e56977445a8e87978e4e7f307b4fb7fe39fc6e0cfc9d427dc40e9881d878"
+    },
+    "subtitles": {
+      "path": "data/captions/ahrus-en-3d-youtube.srt",
+      "sha256": "a6a8d57bf5a6f6d80df2778f90ad5e08e55f3ba7c6537ef59bb376e34facfdcb"
+    }
+  },
+  "thumbnail": {
+    "projectName": "AHRUS",
+    "lines": [
+      "Finding your way",
+      "with ultrasound"
+    ],
+    "asset": "assets/approved/ahrus/flur.png",
+    "alt": "Interior corridor with a wide opening on the left and a nearby wall on the right.",
+    "label": "AI illustration",
+    "accent": "#f5b87a"
+  },
+  "outroChapter": "IncluLearn.ai funding credit"
+}

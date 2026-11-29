@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "id": "04-projekt-vorstellung-inclulearn-ai",
+  "language": "en",
+  "variant": "bildgeschichte",
+  "manifest": "episode.json",
+  "project": "inclulearn-ai",
+  "title": "IncluLearn.AI – Making STEM Education Accessible with AI",
+  "description": "How can complex STEM teaching materials become accessible to blind and visually impaired learners? IncluLearn.AI is a research project of ITI and BliZ at Technische Hochschule Mittelhessen (THM). It aims to analyse the semantics of visual learning content and derive textual, auditory and tactile representations.\n\nVisual context: A circuit diagram illustrates how component connections can be represented in text, audio and a tactile graphic.\n\nOriginal podcasts and further information: https://owli-ai.com/en/podcasts/\nOwli-AI: https://owli-ai.com/\nProject profile: https://owli-ai.com/en/research/projects/inclulearn-ai/\nRelated research (Chart4Blind): https://publikationen.bibliothek.kit.edu/1000183463\n\nThe AI-generated audio summary (NotebookLM) is complemented by AI-assisted illustrations and technical visualisations. Illustrative scenes are not documentary footage or experimental evidence.\n\nThe project is supported by the European Regional Development Fund and the State of Hesse. Co-funded by the European Union. The associated partners are blista and Draeger Lienert GmbH & Co. KG. The podcast refers to an earlier proposal. The published funding period is 1 October 2026 to 30 September 2028.",
+  "openingChapter": "Introduction",
+  "chapterSceneIds": [
+    "assignment",
+    "accessible-study",
+    "music-analogy",
+    "worksheet",
+    "text-audio-touch",
+    "review-fixed",
+    "collaboration",
+    "work-packages-b",
+    "learn-together"
+  ],
+  "playlists": [
+    "owli-videocasts-en"
+  ],
+  "hashtags": [
+    "#IncluLearnAI",
+    "#Accessibility",
+    "#STEMEducation"
+  ],
+  "fundingReview": "The film shows and reads the THM and EU funding credits. The narration names blista alone, while the official project profile also lists Draeger Lienert GmbH & Co. KG. Confirm the partner credits and funding card before release.",
+  "aiGeneratedAudio": true,
+  "aiGeneratedIllustrations": true,
+  "alteredContentReview": "required",
+  "category": "science-and-technology",
+  "audience": "general",
+  "media": {
+    "video": {
+      "path": "data/renders/inclulearn-bildgeschichte-en/folge/IncluLearn-ai-EN.mp4",
+      "sha256": "e9cb2f282b3e331669756c4a0fdfbd948c8fda4d6b7dd7d060abfeb48413c2b7"
+    },
+    "subtitles": {
+      "path": "data/captions/inclulearn-bildgeschichte-en-youtube.srt",
+      "sha256": "f0cd1d6cfde8efdf92e39014d536d9149c4caccde35c4d5478baadbd02f31582"
+    }
+  },
+  "thumbnail": {
+    "projectName": "IncluLearn.ai",
+    "lines": [
+      "Accessible STEM",
+      "learning materials"
+    ],
+    "asset": "assets/approved/inclulearn-ai/skript-braillezeile-v1.png",
+    "alt": "A braille display sits in front of a laptop.",
+    "label": "AI illustration",
+    "accent": "#75ccff"
+  },
+  "outroChapter": "IncluLearn.ai funding credit"
+}
