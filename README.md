@@ -59,7 +59,7 @@ Das Skript schreibt standardmäßig nach ../data/renders/video.mp4. Ohne echte A
 
 ## Veröffentlichung (YouTube)
 
-Die eigenständige Offline-Publishing-Schicht erstellt aus einer konkreten Videofassung, geprüfter SRT und freigegebenem Thumbnail ein lokales Review-Paket. Sie lädt nichts hoch und ändert keine vorhandenen Renderings. Siehe [Publishing-Workflow](docs/PUBLISHING.md).
+Die eigenständige Offline-Publishing-Schicht erstellt aus zugeordneter MP4 und SRT ein lokales Review-Paket mit sprachspezifischem Remotion-Thumbnail. Sie lädt nichts hoch und ändert keine vorhandenen Renderings. Siehe [Publishing-Workflow](docs/PUBLISHING.md).
 
 ## Qualitätsregeln
 

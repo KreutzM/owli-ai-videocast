@@ -2,22 +2,24 @@
   "version": 1,
   "id": "04-projekt-vorstellung-inclulearn-ai",
   "language": "de",
-  "variant": "zweitfassung-branding",
-  "manifest": "varianten/zweitfassung-branding/episode.json",
+  "variant": "bildgeschichte",
+  "manifest": "varianten/bildgeschichte/episode.json",
   "project": "inclulearn-ai",
   "title": "IncluLearn.AI – KI für barrierefreie MINT-Lehrmaterialien",
-  "description": "Wie können komplexe MINT-Lehrmaterialien für blinde und sehbehinderte Lernende zugänglich werden? IncluLearn.AI ist ein Forschungsprojekt von ITI und BliZ an der Technischen Hochschule Mittelhessen (THM). Es entwickelt Verfahren zur semantischen Analyse visueller Lehrinhalte und zur Ableitung textueller, auditiver und taktiler Repräsentationen.\n\nOriginalpodcasts und weitere Informationen: https://owli-ai.com/podcasts/\nOwli-AI: https://owli-ai.com/\n\nDie Audio-Zusammenfassung wurde KI-generiert (NotebookLM) und durch KI-gestützte Illustrationen sowie technische Visualisierungen ergänzt. Illustrative Szenen sind keine dokumentarischen Aufnahmen oder experimentellen Nachweise.\n\nDas Projekt wird aus Mitteln des Europäischen Fonds für regionale Entwicklung und des Landes Hessen gefördert. Kofinanziert von der Europäischen Union.",
+  "description": "Wie können komplexe MINT-Lehrmaterialien für blinde und sehbehinderte Lernende zugänglich werden? IncluLearn.AI ist ein Forschungsprojekt von ITI und BliZ an der Technischen Hochschule Mittelhessen (THM). Es entwickelt Verfahren zur semantischen Analyse visueller Lehrinhalte und zur Ableitung textueller, auditiver und taktiler Repräsentationen.\n\nBildkontext: Am Beispiel eines Schaltplans wird gezeigt, wie Anschlussinformationen als Text, Audio und Tastrelief aufbereitet werden können.\n\nOriginalpodcasts und weitere Informationen: https://owli-ai.com/podcasts/\nOwli-AI: https://owli-ai.com/\nProjektprofil: https://owli-ai.com/research/projects/inclulearn-ai/\nVerwandte Publikation (Chart4Blind): https://publikationen.bibliothek.kit.edu/1000183463\n\nDie Audio-Zusammenfassung wurde KI-generiert (NotebookLM) und durch KI-gestützte Illustrationen sowie technische Visualisierungen ergänzt. Illustrative Szenen sind keine dokumentarischen Aufnahmen oder experimentellen Nachweise.\n\nDas Projekt wird aus Mitteln des Europäischen Fonds für regionale Entwicklung und des Landes Hessen gefördert. Kofinanziert von der Europäischen Union. Assoziierte Partner sind blista und Draeger Lienert GmbH & Co. KG. Der Podcast bezieht sich auf einen früheren Projektentwurf. Die ausgewiesene Förderlaufzeit ist 01.10.2026 bis 30.09.2028.",
   "openingChapter": "Einführung",
   "chapterSceneIds": [
+    "antrag",
     "inhalt",
-    "linie",
+    "anschluesse",
     "beschreibung",
-    "korrektur",
+    "korrekt",
     "pruefung",
     "mint",
     "grundlage",
     "orte",
-    "pflege"
+    "pflege",
+    "uml"
   ],
   "playlists": [
     "owli-videocasts-de"
@@ -27,10 +29,64 @@
     "#Barrierefreiheit",
     "#MINT"
   ],
-  "fundingReview": "Confirm current EFRE/THM requirements and partner attribution before release.",
+  "fundingReview": "THM und EU-Kofinanzierung sind im Film sichtbar und hörbar. Die Ansage nennt nur blista. Das offizielle Projektprofil nennt zusätzlich Draeger Lienert GmbH & Co. KG. Vor Veröffentlichung Partnernennung und Fördertafel abzeichnen lassen.",
   "aiGeneratedAudio": true,
   "aiGeneratedIllustrations": true,
   "alteredContentReview": "required",
   "category": "science-and-technology",
-  "audience": "general"
+  "audience": "general",
+  "media": {
+    "video": {
+      "path": "data/renders/inclulearn-bildgeschichte/folge/IncluLearn-ai-Bildgeschichte.mp4",
+      "sha256": "9231fc8b3b52f473a460ee378acbc67e0ff5cd14a7a355627873207dad2baf72"
+    },
+    "subtitles": {
+      "path": "data/captions/04-projekt-vorstellung-inclulearn-ai-de.bildgeschichte.srt",
+      "sha256": "eae6a845783d505f04a90f1bec376be59c1af706195f670983d5e85d501ff178"
+    }
+  },
+  "thumbnail": {
+    "projectName": "IncluLearn.ai",
+    "lines": [
+      "Barrierefreie",
+      "MINT-Materialien"
+    ],
+    "asset": "assets/approved/inclulearn-ai/skript-braillezeile-v1.png",
+    "alt": "Eine Braillezeile liegt vor einem Laptop.",
+    "label": "KI-Illustration",
+    "accent": "#75ccff"
+  },
+  "outroChapter": "Förderhinweis zu IncluLearn.ai",
+  "fundingCaptions": [
+    {
+      "startMs": 460,
+      "endMs": 5084,
+      "text": "Das Projekt IncluLearn.ai an der Technischen Hochschule Mittelhessen"
+    },
+    {
+      "startMs": 5124,
+      "endMs": 8867,
+      "text": "wird aus Mitteln des Europäischen Fonds für regionale Entwicklung und"
+    },
+    {
+      "startMs": 8907,
+      "endMs": 13691,
+      "text": "des Landes Hessen gefördert. Kofinanziert von der Europäischen Union."
+    },
+    {
+      "startMs": 13731,
+      "endMs": 17714,
+      "text": "Das Institut für Technik und Informatik und das Zentrum für blinde und"
+    },
+    {
+      "startMs": 17734,
+      "endMs": 21837,
+      "text": "sehbehinderte Studierende führen das Projekt durch. Assoziierter"
+    },
+    {
+      "startMs": 21877,
+      "endMs": 25000,
+      "text": "Praxispartner ist die Carl-Strehl-Schule-Marburg, blista."
+    }
+  ]
 }

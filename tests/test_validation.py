@@ -1,7 +1,7 @@
 import json
 
 import pytest
-from owli_pipeline.cli import _srt_time, write_srt
+from owli_pipeline.subtitles import _srt_time, write_srt
 from owli_pipeline.validation import ROOT, load_episode, resolve_asset
 
 
