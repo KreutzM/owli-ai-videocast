@@ -34,4 +34,4 @@ The two generator invocations stage the base and retimed GLBs under `data/scene-
 
 - The light title card adapts the approved series layout with the English AHRUS title, the horizontal IncluLearn.ai logo and the THM logo. It is a lossless Full HD PNG.
 - The English funding card and Google-/Charon recording come from the [approved English branding](../../04-projekt-vorstellung-inclulearn-ai/en/bildprotokoll.md). The funding acknowledgement refers to IncluLearn.ai. The original English AHRUS podcast measures −24.8 LUFS. The reused narration measures −24.9 LUFS. The last corridor image holds for the two-second pause before the narration.
-- The local review at `data/image-review/ahrus-en-3d/AHRUS-EN-Storyboard-Review.html` includes all scenes, both branding cards and an extra frame for each of the four timed movements. The storyboard and motifs are ready for visual approval.
+- The local review at `data/image-review/ahrus-en-3d/AHRUS-EN-Storyboard-Review.html` includes all scenes, both branding cards and an extra frame for each of the four timed movements. The storyboard and motifs were approved in chat for the [moving preview](vorschau.md).

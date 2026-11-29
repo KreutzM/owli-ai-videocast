@@ -1,6 +1,6 @@
 # AHRUS 3D · English storyboard
 
-**For visual approval.** The 32:22.491 original English podcast sets the timing. Film time includes the five-second introduction. All image edits start on the first eligible frame at 30 fps. The original English podcast carries the main audio.
+**Approved for the moving preview.** The 32:22.491 original English podcast sets the timing. Film time includes the five-second introduction. All image edits start on the first eligible frame at 30 fps. The original English podcast carries the main audio.
 
 The final image holds for two silent seconds from 32:27.500. The English funding narration begins at 32:29.500. Planned runtime 33:07.500.
 
