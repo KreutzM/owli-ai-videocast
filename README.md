@@ -66,3 +66,7 @@ Die eigenständige Offline-Publishing-Schicht erstellt aus zugeordneter MP4 und 
 Das Originalaudio bleibt unverändert. Eine Illustration darf keine realen Versuchsergebnisse oder Messwerte vortäuschen. Untertitel werden anhand der tatsächlichen Sprachaufnahme synchronisiert; jedes Sprachpaar erhält eigene Zeitmarken. Veröffentlichung und kostenpflichtige API-Aufrufe brauchen explizite Freigabe.
 
 Weitere Details: docs/ARCHITECTURE.md, docs/WORKFLOW.md, docs/VISUAL_STYLE.md.
+
+## Lehrvideo Industrierobotik (Produktionsentwurf)
+
+[Produktionsanleitung, MASTERPLAN, Storyboard und numerisch erzeugte 3D-Szenen](episodes/industrierobotik-grundlagen/de/README.md) (Epic #30). Keine fertigen oder freigegebenen Medien.

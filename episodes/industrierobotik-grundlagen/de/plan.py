@@ -1,0 +1,204 @@
+"""Generate the reproducible numeric scene plan, never the final narration."""
+from __future__ import annotations
+
+import argparse
+import json
+import math
+import struct
+from pathlib import Path
+
+from owli_pipeline.robotics import (
+    cartesian, dh_fk, ik, load_irb, mul, norm, position, ptp, rotation, smooth, sub,
+    translated_pose, validate_keyframes, validate_motion, workspace,
+)
+
+ROOT = Path(__file__).resolve().parents[3]
+MODEL = ROOT / "assets/models/abb-irb2400/abb-irb2400.urdf"
+OUT = ROOT / "data/scene-assets/industrierobotik-grundlagen"
+RATE = 30
+# One explicitly illustrative tool offset, not a manufacturer's TCP specification.
+TCP = .12
+
+# Scene ID, duration seconds, heading, on-screen note.
+SCENES = [
+    ("intro", 45, "Von sechs Achsen zur Bewegung", "Wie wird aus einer Zielpose eine Roboterbewegung?"),
+    ("axes", 85, "Sechs Drehgelenke", "A1 Basis · A2 Schulter · A3 Ellbogen · A4–A6 Handgelenk"),
+    ("chain", 50, "Kinematische Kette", "Starre Glieder und Drehgelenke"),
+    ("frames", 65, "Koordinatensysteme", "Basis · Gelenke · Werkzeug"),
+    ("tcp", 55, "Position und Orientierung", "TCP: Werkzeugmittelpunkt"),
+    ("workspace", 75, "Erreichbarer Arbeitsraum", "Numerische Stichprobe · ohne Kollisionsprüfung"),
+    ("limits", 45, "Gelenkgrenzen und Erreichbarkeit", "Position erreichbar ≠ jede Orientierung erreichbar"),
+    ("fk2r", 85, "Vorwärtskinematik: 2R", "x = L₁ cos q₁ + L₂ cos(q₁+q₂)"),
+    ("fk6r", 95, "Vorwärtskinematik: 6R", "T₀,TCP = A₁ · … · A₆ · T₆,TCP"),
+    ("ik2r", 70, "Inverse Kinematik", "Ein Zielpunkt, zwei Gelenkkonfigurationen (2R)"),
+    ("ik6r", 65, "Von der Zielpose zu Gelenkwinkeln", "Numerische IK · Startwert und Gelenkgrenzen"),
+    ("singularity", 45, "Singularitäten", "Rangverlust der Jacobi-Matrix"),
+    ("dh", 105, "Denavit–Hartenberg", "Rz(θᵢ) · Tz(dᵢ) · Tx(aᵢ) · Rx(αᵢ)"),
+    ("dhchain", 45, "DH- und URDF-Modell", "Gleiche TCP-Pose, unterschiedliche Zwischenframes"),
+    ("ptp", 55, "PTP: Gelenkinterpolation", "Die TCP-Bahn ist nicht im Voraus geometrisch festgelegt"),
+    ("lin", 55, "LIN: Gerade TCP-Bahn", "Kartesischer Sollpfad → inverse Kinematik"),
+    ("circ", 55, "CIRC: Kreisbahn", "Start · Zwischenpunkt · Ziel"),
+    ("trajectory", 15, "Bahn und Trajektorie", "Geometrischer Pfad + Zeitparametrisierung"),
+    ("finale", 45, "Von der Aufgabe zur Bewegung", "Planung → IK → Trajektorie → Achsregelung"),
+    ("outro", 15, "Industrierobotik · Grundlagen", "BSc Ingenieur-Informatik · Lehrentwurf"),
+]
+
+
+def pick_and_place(chain, seed):
+    """Illustrative geometric grasp, not contact dynamics/collision planning.
+
+    Downward tool, piece centre at TCP, two 0.15 m lift segments and rotated transfer.
+    The piece follows FK only between the grasp and release keyframes.
+    """
+    pick = [.78, -.18, 1.02]
+    place = [.78, .18, 1.02]
+    up_a, up_b = [*pick[:2], 1.17], [*place[:2], 1.17]
+    yaw_a, yaw_b = -2.7, -1.65
+
+    def pose(point, yaw):
+        c, s = math.cos(yaw), math.sin(yaw)
+        return [[c, s, 0, point[0]], [s, -c, 0, point[1]],
+                [0, 0, -1, point[2]], [0, 0, 0, 1]]
+
+    # Destination, yaw, duration in frames, desired half-opening of the jaws.
+    phases = [
+        (pick, yaw_a, 60, .070),
+        (pick, yaw_a, 30, .045),
+        (up_a, yaw_a, 60, .045),
+        (up_b, yaw_b, 90, .045),
+        (place, yaw_b, 60, .045),
+        (place, yaw_b, 30, .070),
+        (up_b, yaw_b, 60, .070),
+    ]
+    targets, jaws = [pose(up_a, yaw_a)], [.070]
+    previous, yaw = up_a, yaw_a
+    for goal, angle, frames, opening in phases:
+        initial = jaws[-1]
+        for frame in range(1, frames+1):
+            u = smooth(frame/frames)
+            point = [a+(b-a)*u for a, b in zip(previous, goal, strict=True)]
+            targets.append(pose(point, yaw+(angle-yaw)*u))
+            jaws.append(initial+(opening-initial)*u)
+        previous, yaw = goal, angle
+    poses = cartesian(chain, targets, seed)
+    validate_motion(chain, poses, 1/RATE)
+    for q, goal in zip(poses, targets, strict=True):
+        if norm(sub(position(chain.fk(q)), position(goal))) > 3e-6:
+            raise ValueError("Pick-and-place positional error")
+    # Grasp at frame 90, release before opening at frame 300. Use exact FK matrices
+    # at boundaries for continuity, even with finite solver tolerance.
+    attached = [chain.fk(q) for q in poses]
+    held = [attached[max(90, min(300, i))] for i in range(len(poses))]
+    return poses, {"objectFrames": held, "jawHalfOpening": jaws,
+                   "stations": [pick, place], "graspFrame": 90, "releaseFrame": 300}
+
+
+def motion_keyframes(chain, scenes, motions):
+    """The exported GLB uses these exact float32 times, not the sampling rate."""
+    result = {}
+    for scene, seconds, *_ in scenes:
+        if scene in {"fk2r", "ik2r", "dh", "outro"}:
+            continue
+        names = ("ptp", "lin", "circ") if scene == "trajectory" else (scene,)
+        result[scene] = {}
+        for name in names:
+            poses = motions.get(name, motions["chain"])
+            duration = seconds*.85 if scene == "axes" else min(seconds*.8, 24)
+            # glTF animation inputs are float32. Validate that representation.
+            times = [struct.unpack("<f", struct.pack("<f", duration*i/(len(poses)-1)))[0]
+                     for i in range(len(poses))]
+            validate_keyframes(chain, poses, times, f"{scene}/{name}")
+            result[scene][name] = times
+    return result
+
+
+def make_plan(out=OUT, scenes=SCENES, point_count=3500):
+    chain = load_irb(MODEL, TCP)
+    q0 = [0.25, -.25, .48, .2, .65, -.3]
+    target = chain.fk(q0)
+    p = position(target)
+    count = 241
+    us = [smooth(i/(count-1)) for i in range(count)]
+    # Common endpoints 0.60 m apart, circle in XY; fixed orientation.
+    # Wider movement exposes PTP curvature without distorting the geometry.
+    radius = .30
+    start = [p[0], p[1]-radius, p[2]]
+    end = [p[0], p[1]+radius, p[2]]
+    a = ik(chain, translated_pose(target, start), q0)
+    b = ik(chain, translated_pose(target, end), q0)
+    line_targets = [translated_pose(target, [x+(y-x)*u for x, y in zip(start, end, strict=True)])
+                    for u in us]
+    circle_targets = [translated_pose(target, [p[0]+radius*math.sin(math.pi*u),
+                       p[1]-radius*math.cos(math.pi*u), p[2]]) for u in us]
+    paths = {"ptp": ptp(a, b, count), "lin": cartesian(chain, line_targets, a),
+             "circ": cartesian(chain, circle_targets, a)}
+    for poses in paths.values():
+        validate_motion(chain, poses, 1/RATE)
+    for name, targets in (("lin", line_targets), ("circ", circle_targets)):
+        for q, goal in zip(paths[name], targets, strict=True):
+            if norm(sub(position(chain.fk(q)), position(goal))) > 3e-6:
+                raise ValueError(f"{name} target error")
+    for q in (q0, a, b, [0.]*6):
+        actual, expected = chain.fk(q), dh_fk(q, TCP)
+        if max(abs(x-y) for row, other in zip(actual, expected, strict=True)
+               for x, y in zip(row, other, strict=True)) > 1e-8:
+            raise ValueError("DH/URDF discrepancy")
+
+    axes = [q0]
+    # One isolated axis per 4 seconds; return to baseline between demonstrations.
+    for i, j in enumerate(chain.joints):
+        v = q0.copy()
+        v[i] = min(j.upper, q0[i]+.55)
+        axes.extend(ptp(q0, v, 61)[1:])
+        axes.extend(ptp(v, q0, 61)[1:])
+    validate_motion(chain, axes, 1/RATE)
+    move = paths["lin"]
+    # Pedagogic wrist singularity: q5=0, axes 4 and 6 parallel/coaxial in this URDF.
+    singular = q0.copy()
+    singular[4] = 0.
+    motions = {"axes": axes, "singularity": ptp(q0, singular, 241),
+               **paths}
+    for name in ("intro", "finale", "ik6r", "fk6r", "chain", "frames", "tcp",
+                 "limits", "dhchain", "trajectory"):
+        motions[name] = move if name in ("intro", "finale", "ik6r", "fk6r", "trajectory") else [q0, q0]
+    # Rotate the tool about a fixed TCP; the rotation is relative to world Z.
+    rotated = translated_pose(mul(rotation([0, 0, 1], .30), target), p)
+    q_rot = ik(chain, rotated, q0)
+    # Interpolate desired orientation, not joint angles, to hold the TCP fixed.
+    goals = [translated_pose(mul(rotation([0, 0, 1], .30*u), target), p) for u in us]
+    motions["tcp"] = cartesian(chain, goals, q0)
+    validate_motion(chain, motions["tcp"], 1/RATE)
+    if norm(sub(q_rot, motions["tcp"][-1])) >= .01:
+        raise ValueError("Unexpected IK branch change in TCP orientation example")
+    pick_poses, pick_scene = pick_and_place(chain, q0)
+    motions["intro"] = motions["finale"] = pick_poses
+    # Validate all actual scene timelines, including the three simultaneous robots.
+    times = motion_keyframes(chain, scenes, motions)
+    # The TCP offset, model and target frame are shared by all geometry.
+    data = {"rate": RATE, "tcpOffset": TCP, "scenes": scenes,
+            "motions": motions, "motionTimes": times, "pickScene": pick_scene, "points": workspace(chain, point_count),
+            "trails": {k: [position(chain.fk(q)) for q in v] for k, v in motions.items()},
+            "comparison": {k: [position(chain.fk(q)) for q in v] for k, v in paths.items()}}
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "plan.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    print(out / "plan.json")
+    return data
+
+
+def read_timings(path):
+    durations = json.loads(path.read_text(encoding="utf-8"))
+    if set(durations) != {row[0] for row in SCENES}:
+        raise ValueError("Timing map must contain exactly the scene IDs from SCENES")
+    if any(type(ms) is not int or ms < 3000 for ms in durations.values()):
+        raise ValueError("Scene durations must be integer milliseconds, at least 3 s")
+    if sum(durations.values()) > 1_200_000:
+        raise ValueError("Runtime exceeds 20 min")
+    return [(id_, durations[id_]/1000, title, note) for id_, _, title, note in SCENES]
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--timings", type=Path, help="Reviewed scene durations in milliseconds")
+    parser.add_argument("--output-dir", type=Path, default=OUT)
+    args = parser.parse_args()
+    make_plan(out=args.output_dir, scenes=read_timings(args.timings) if args.timings else SCENES)

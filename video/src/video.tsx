@@ -39,6 +39,8 @@ const SceneAnnotations: React.FC<{scene: Scene}> = ({scene}) => {
       width: annotation.width === undefined ? undefined : `${annotation.width}%`,
       maxWidth: `${100 - annotation.x}%`, whiteSpace: "pre-line", borderRadius: 8,
       ...annotationStyles[annotation.style ?? "label"],
+      ...(scene.layout === "teaching" ? {background: "transparent", padding: 0,
+        boxSizing: "border-box", fontSize: annotation.y < 5 ? 43 : annotation.y < 18 ? 31 : 29} : {}),
     }}>{annotation.text}</div>;
   });
 };

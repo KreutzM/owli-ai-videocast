@@ -1,0 +1,130 @@
+import json
+import runpy
+import sys
+from pathlib import Path
+
+import pytest
+from owli_pipeline import cli, validation
+from owli_pipeline.robotics import load_irb, norm, sub, validate_keyframes
+
+
+def test_numeric_teaching_plan(tmp_path):
+    module = runpy.run_path(str(Path(__file__).resolve().parents[1]
+                                / "episodes/industrierobotik-grundlagen/de/plan.py"))
+    plan = module["make_plan"](out=tmp_path, point_count=20)
+    assert sum(row[1] for row in plan["scenes"]) == 1170
+    assert len(plan["scenes"]) == 20
+    assert len(plan["points"]) == 20
+    for name in ("lin", "circ", "ptp"):
+        assert len(plan["comparison"][name]) == 241
+    a, b = plan["comparison"]["lin"][0], plan["comparison"]["lin"][-1]
+    assert norm(sub(a, b)) == pytest.approx(.60, abs=3e-6)
+    # The actual PTP XY projection differs from LIN by > 40 mm (not an invented curve).
+    assert max(abs(p[0]-a[0]) for p in plan["comparison"]["ptp"]) > .04
+    assert max(abs(p[0]-a[0]) for p in plan["comparison"]["lin"]) < 3e-6
+    chain = load_irb(module["MODEL"], module["TCP"])
+    for scene, motions in plan["motionTimes"].items():
+        for name, times in motions.items():
+            validate_keyframes(chain, plan["motions"].get(name, plan["motions"]["chain"]), times,
+                               f"{scene}/{name}")
+    # The comparison must use its own 15 s scene duration, not 55 s path-scene durations.
+    assert plan["motionTimes"]["trajectory"]["ptp"][-1] == pytest.approx(12)
+    assert plan["motionTimes"]["ptp"]["ptp"][-1] == pytest.approx(24)
+    short = [(id_, 3 if id_ == "axes" else seconds, heading, note)
+             for id_, seconds, heading, note in plan["scenes"]]
+    with pytest.raises(ValueError, match=r"axes/axes: joint_1.*rad/s.*increase scene duration"):
+        module["motion_keyframes"](chain, short, plan["motions"])
+    # A shorter but feasible axes timeline must still be accepted.
+    safe = [(id_, 12 if id_ == "axes" else seconds, heading, note)
+            for id_, seconds, heading, note in plan["scenes"]]
+    assert module["motion_keyframes"](chain, safe, plan["motions"])["axes"]["axes"][-1] == (
+        pytest.approx(10.2)
+    )
+    for name in ("circ", "ptp"):
+        assert norm(sub(a, plan["comparison"][name][0])) < 3e-6
+        assert norm(sub(b, plan["comparison"][name][-1])) < 3e-6
+    pick = plan["pickScene"]
+    assert len(pick["objectFrames"]) == len(plan["motions"]["intro"])
+    assert pick["objectFrames"][0] == pick["objectFrames"][90]
+    assert pick["objectFrames"][-1] == pick["objectFrames"][300]
+    assert pick["objectFrames"][90] != pick["objectFrames"][300]
+    assert pick["jawHalfOpening"][0] > pick["jawHalfOpening"][90]
+    assert pick["jawHalfOpening"][-1] > pick["jawHalfOpening"][300]
+    origin = plan["trails"]["tcp"][0]
+    assert max(norm(sub(p, origin)) for p in plan["trails"]["tcp"]) < 3e-6
+
+
+def test_manifest_contract():
+    module = runpy.run_path(str(Path(__file__).resolve().parents[1]
+                                / "episodes/industrierobotik-grundlagen/de/manifest.py"))
+    plan = runpy.run_path(str(Path(__file__).resolve().parents[1]
+                              / "episodes/industrierobotik-grundlagen/de/plan.py"))
+    data = module["build_manifest"](plan["SCENES"])
+    assert data["durationMs"] == 1170000
+    assert data["audio"] is None
+    assert data["scenes"][0]["startMs"] == 0
+    assert data["scenes"][-1]["endMs"] == data["durationMs"]
+    assert all(a["endMs"] == b["startMs"] for a,b in zip(data["scenes"],data["scenes"][1:]))
+
+
+def test_keyframe_velocity_uses_individual_intervals():
+    module = runpy.run_path(str(Path(__file__).resolve().parents[1]
+                                / "episodes/industrierobotik-grundlagen/de/plan.py"))
+    chain = load_irb(module["MODEL"])
+    poses = [[0.]*6, [.1, 0, 0, 0, 0, 0], [.2, 0, 0, 0, 0, 0]]
+    validate_keyframes(chain, poses, [0., .1, .2])
+    with pytest.raises(ValueError, match="joint_1"):
+        validate_keyframes(chain, poses, [0., .1, .101])
+    with pytest.raises(ValueError, match="non-increasing"):
+        validate_keyframes(chain, poses, [0., .1, .1])
+
+
+def test_review_prepare_cannot_overwrite_final(tmp_path, monkeypatch):
+    """Run the actual manifest CLI and actual staging on isolated files."""
+    module = runpy.run_path(str(Path(__file__).resolve().parents[1]
+                                / "episodes/industrierobotik-grundlagen/de/manifest.py"))
+    root = tmp_path
+    assets = root / "data/scene-assets/industrierobotik-grundlagen"
+    audio = root / "data/audio"
+    assets.mkdir(parents=True)
+    audio.mkdir(parents=True)
+    (assets/"intro.glb").write_bytes(b"final-model")
+    (audio/"final.wav").write_bytes(b"final-audio")
+    (audio/"review.wav").write_bytes(b"review-audio")
+    rows = [["intro", 3, "Intro", "Note"]]
+    (assets/"plan.json").write_text(json.dumps({"scenes": rows, "comparison": {}}))
+    # No ffprobe dependency in the unit test: staging, paths and SRT are real.
+    monkeypatch.setattr(cli, "ROOT", root)
+    monkeypatch.setattr(validation, "ROOT", root)
+    monkeypatch.setattr(cli, "audio_duration", lambda _: 3000)
+    globals_ = module["main"].__globals__
+    monkeypatch.setitem(globals_, "ROOT", root)
+    monkeypatch.setitem(globals_, "ASSETS", assets)
+    monkeypatch.setitem(globals_, "audio_duration", lambda _: 3000)
+    final_captions = [{"startMs": 0, "endMs": 1000, "text": "Final"}]
+    review_captions = [{"startMs": 0, "endMs": 2000, "text": "Review"}]
+    final = module["build_manifest"](rows)
+    final.update(audio="data/audio/final.wav", captions=final_captions)
+    final_manifest = assets/"final.json"
+    final_manifest.write_text(json.dumps(final))
+    final_props = cli.prepare(final_manifest)
+    slug = "industrierobotik-grundlagen-de"
+    final_files = [final_props, root/f"data/captions/{slug}.srt",
+                   root/f"video/public/generated/{slug}/audio.wav",
+                   root/f"video/public/generated/{slug}/intro.glb"]
+    original = {p: p.read_bytes() for p in final_files}
+    # Replacing source GLB and using another audio/captions must not alter staged final.
+    (assets/"intro.glb").write_bytes(b"review-model")
+    captions = root/"review-captions.json"
+    captions.write_text(json.dumps(review_captions))
+    monkeypatch.setattr(sys, "argv", ["manifest.py", "--audio", "data/audio/review.wav",
+                                    "--captions", str(captions)])
+    module["main"]()
+    review = assets/"episode-review.json"
+    assert validation.load_episode(review)["variant"] == "review"
+    review_props = cli.prepare(review)
+    assert review_props.name == f"{slug}.review.json"
+    assert (root/f"data/captions/{slug}.review.srt").read_text().find("Review") >= 0
+    assert (root/f"video/public/generated/{slug}.review/audio.wav").read_bytes() == b"review-audio"
+    assert (root/f"video/public/generated/{slug}.review/intro.glb").read_bytes() == b"review-model"
+    assert {p: p.read_bytes() for p in final_files} == original
