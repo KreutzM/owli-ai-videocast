@@ -348,7 +348,8 @@ function wristAlternative(w, nominal, seconds) {
       ghost.joints.forEach((joint,i)=>joint.child.quaternion.setFromAxisAngle(joint.axis,plan.wristAlternative[i]));
       for(const [name,link] of ghost.links){
         for(const mesh of link.children.filter(child=>child.isMesh)){
-          if(!["link_4","link_5","link_6"].includes(name)){
+          // Display the differing wrist parts without drawing the coincident forearm twice.
+          if(!["link_5","link_6"].includes(name)){
             mesh.removeFromParent();
             continue;
           }

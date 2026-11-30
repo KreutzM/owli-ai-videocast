@@ -165,7 +165,8 @@ def build_manifest(rows, comparison=None, asset_dir=None, plan=None):
                     a = cues.get("tcp", [round(ms*.52)])[0]
                     notes.extend([
                         annotation("Abstand vom Flansch-Frame zum TCP · 0,12 m", 0, a, y=9),
-                        annotation("T  =  ⎡ R   p ⎤\n        ⎣ 0   1 ⎦", a, ms, y=9),
+                        annotation("T =", a, ms, y=10.9, width=4),
+                        annotation("⎡ R  p ⎤\n⎣ 0ᵀ 1 ⎦", a, ms, x=8, y=8, width=17),
                         annotation("R beschreibt die Orientierung · p beschreibt die Position", a, ms, y=92),
                     ])
                 if id_ == "limits":
@@ -186,7 +187,7 @@ def build_manifest(rows, comparison=None, asset_dir=None, plan=None):
     if not 0 < start <= 1_200_000:
         raise ValueError("Invalid lecture duration")
     return {"version": 1, "id": ID, "language": "de", "title": TITLE, "durationMs": start,
-                "audio": None, "burnCaptions": False, "reserveSubtitleSpace": False,
+                "audio": None, "burnCaptions": False, "reserveSubtitleSpace": production,
                 "presentation": "editorial", "scenes": scenes}
 
 

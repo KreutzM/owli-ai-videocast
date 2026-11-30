@@ -5,14 +5,14 @@ import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
 import type {Scene} from "./types";
 import {PathComparisonPanel} from "./path-comparison";
 
-export const ModelScene: React.FC<{scene: Scene}> = ({scene}) => {
+export const ModelScene: React.FC<{scene: Scene; heightScale: number}> = ({scene, heightScale}) => {
   const canvas = useRef<HTMLCanvasElement>(null);
   const labels = useRef<HTMLDivElement>(null);
   const draw = useRef<(time: number) => void>(() => {});
   const frame = useCurrentFrame();
   const {width, height, fps} = useVideoConfig();
   const teaching = scene.layout === "teaching";
-  const viewportHeight = teaching ? Math.round(height * (scene.pathComparison ? .43 : .66)) : height;
+  const viewportHeight = Math.round(height * heightScale * (teaching ? (scene.pathComparison ? .43 : .66) : 1));
   const playback = scene.modelPlayback;
   const time = playback ? Math.min(playback.endMs, playback.startMs + frame * 1000 / fps) / 1000 : frame / fps;
   const currentTime = useRef(time);

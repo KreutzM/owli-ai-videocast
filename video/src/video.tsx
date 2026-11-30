@@ -20,7 +20,7 @@ const fullScreen: React.CSSProperties = {
   fontFamily: "Inter, DejaVu Sans, Arial, sans-serif",
 };
 
-type SceneContentProps = {scene: Scene; editorial: boolean; illustrationLabel: string};
+type SceneContentProps = {scene: Scene; editorial: boolean; illustrationLabel: string; heightScale: number};
 
 const annotationStyles = {
   title: {fontSize: 106, fontWeight: 750, lineHeight: 1.01, letterSpacing: -4, textShadow: "0 4px 16px #07121d"},
@@ -45,7 +45,7 @@ const SceneAnnotations: React.FC<{scene: Scene}> = ({scene}) => {
   });
 };
 
-const SceneContent: React.FC<SceneContentProps> = ({scene, editorial, illustrationLabel}) => {
+const SceneContent: React.FC<SceneContentProps> = ({scene, editorial, illustrationLabel, heightScale}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
   const remainingMs = scene.endMs - scene.startMs - frame * 1000 / fps;
@@ -55,7 +55,7 @@ const SceneContent: React.FC<SceneContentProps> = ({scene, editorial, illustrati
     ? interpolate(frame, [0, Math.max(1, Math.ceil((scene.endMs - scene.startMs) * fps / 1000))], [1, 1.07], {extrapolateRight: "clamp"})
     : 1;
 
-  if (scene.type === "model") return <ModelScene scene={scene} />;
+  if (scene.type === "model") return <ModelScene scene={scene} heightScale={heightScale} />;
 
   if (scene.layout === "full-bleed" && scene.asset) {
     return (
@@ -141,6 +141,7 @@ export const PodcastVideo: React.FC<VideoManifest> = (props) => {
   const nowMs = frame * 1000 / fps;
   const caption = props.burnCaptions !== false && props.captions?.find((c) => c.startMs <= nowMs && nowMs < c.endMs);
   const illustrationLabel = props.language === "en" ? "AI illustration" : "KI-Illustration";
+  const heightScale = props.reserveSubtitleSpace ? .84 : 1;
 
   return (
     <AbsoluteFill style={fullScreen}>
@@ -151,8 +152,9 @@ export const PodcastVideo: React.FC<VideoManifest> = (props) => {
         if (until <= from) return null;
         return (
           <Sequence key={scene.id} from={from} durationInFrames={until - from}>
-            <AbsoluteFill style={{height: props.reserveSubtitleSpace ? "84%" : "100%"}}>
-              <SceneContent scene={scene} editorial={props.presentation === "editorial"} illustrationLabel={illustrationLabel} />
+            <AbsoluteFill style={{height: `${heightScale * 100}%`}}>
+              <SceneContent scene={scene} editorial={props.presentation === "editorial"}
+                illustrationLabel={illustrationLabel} heightScale={heightScale} />
               {scene.annotations && <SceneAnnotations scene={scene} />}
             </AbsoluteFill>
           </Sequence>
