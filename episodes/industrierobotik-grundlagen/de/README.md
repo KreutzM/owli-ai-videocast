@@ -13,7 +13,7 @@ uv run --locked python episodes/industrierobotik-grundlagen/de/manifest.py --poc
 uv run --locked owli prepare data/scene-assets/industrierobotik-grundlagen/episode-poc.json
 mkdir -p data/renders/industrierobotik-grundlagen
 cd video
-npx --no-install remotion render src/index.ts OwliPodcast ../data/renders/industrierobotik-grundlagen/poc-smoke.mp4 --props=../data/manifests/industrierobotik-grundlagen-de.poc.json --frames=0-59 --concurrency=2
+npx --no-install remotion render src/index.ts OwliPodcast ../data/renders/industrierobotik-grundlagen/poc-smoke.mp4 --props=../data/manifests/industrierobotik-grundlagen-de.poc.json --frames=0-59 --concurrency=2 --gl=swangle
 ```
 
 Danach zunächst 75-s-PoC mit gleichem Kommando ohne `--frames` rendern (anderer Dateiname); auf Zielrechner visuell prüfen und Leistung protokollieren. Für einzelne GLB-Iterationen: `ROBOTIK_SCENE=axes node episodes/industrierobotik-grundlagen/de/modelle.mjs` im Repo-Stamm. `REMOTION_BROWSER_EXECUTABLE` kann für den GLB-Generator den lokalen Chromium-Pfad setzen. Keine vollständige Folge ohne Vorschau- und fachliche Freigabe rendern.
@@ -43,7 +43,7 @@ uv run --locked owli prepare data/scene-assets/industrierobotik-grundlagen/episo
 4. Kurze Vorschau mit echtem Ton, Bildwechsel und SRT kontrollieren. Nach Freigabe Reviewmanifest in den Episodenordner übernehmen, finale Render-Props erneut vorbereiten und expliziten Ausgabeort wählen:
 ```bash
 cd video
-npx --no-install remotion render src/index.ts OwliPodcast ../data/renders/industrierobotik-grundlagen/industrierobotik-de.mp4 --props=../data/manifests/industrierobotik-grundlagen-de.json --codec=h264 --concurrency=2
+npx --no-install remotion render src/index.ts OwliPodcast ../data/renders/industrierobotik-grundlagen/industrierobotik-de.mp4 --props=../data/manifests/industrierobotik-grundlagen-de.json --codec=h264 --concurrency=2 --gl=swangle
 ```
 5. ffprobe, SHA-256, Sichtung aller Szenen, SRT (nicht eingebrannt), Transkript, Kapitelmarken, Reproduktionskommandos dokumentieren. Keine YouTube-Veröffentlichung ohne separate Freigabe.
 
@@ -56,3 +56,5 @@ Der numerische Plan ist geometrisch, keine Kollisions-/Dynamiksimulation. DLS-IK
 `publishing.draft.json` ist absichtlich noch kein veröffentlichungsfähiges Medienpaket. Nach Freigabe und finalem Export in `publishing.json` übernehmen, Manifest-Variante abgleichen, tatsächliche MP4/SRT-Hashes und freigegebenes Thumbnail ergänzen; KI-Audioangabe anhand der tatsächlichen Aufnahme prüfen. Keine Platzhalter-Hashes verwenden.
 
 Der isolierte 3D-Smoke-Test `uv run --locked python scripts/robotics_smoke.py` generiert einen numerischen Plan, eine tatsächliche ABB-GLB-Szene und einen kurzen Remotion-Export in einem temporären Unterverzeichnis von data/. Er ist keine Sichtfreigabe. Die CI prüft die numerische Mathematik mit pytest unabhängig davon.
+
+Für Rechner ohne geeignete GPU wird der Software-Renderer `swangle` verwendet (https://www.remotion.dev/docs/gl-options). Bei WebGL-Initialisierungsfehlern zuerst den 3D-Smoke-Test ausführen und Chromium/Renderer-Konfiguration prüfen.

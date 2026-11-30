@@ -38,7 +38,7 @@ def main():
         browser = os.environ.get("REMOTION_BROWSER_EXECUTABLE")
         subprocess.run(["node_modules/.bin/remotion", "render", "src/index.ts", "OwliPodcast",
                         str(output), f"--props={props}", "--codec=h264", "--concurrency=1",
-                        "--gl=swiftshader", *([f"--browser-executable={browser}"] if browser else [])],
+                        "--gl=swangle", *([f"--browser-executable={browser}"] if browser else [])],
                        cwd=ROOT/"video", check=True)
         streams = json.loads(subprocess.check_output(
             ["ffprobe", "-v", "error", "-show_streams", "-of", "json", str(output)]
