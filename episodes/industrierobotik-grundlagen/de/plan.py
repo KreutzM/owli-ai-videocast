@@ -6,7 +6,7 @@ import math
 from pathlib import Path
 
 from owli_pipeline.robotics import (
-    cartesian, dh_fk, ik, load_irb, norm, position, ptp, smooth, sub,
+    cartesian, dh_fk, ik, load_irb, mul, norm, position, ptp, rotation, smooth, sub,
     translated_pose, validate_motion, workspace,
 )
 
@@ -90,6 +90,14 @@ def make_plan():
     for name in ("intro", "finale", "ik6r", "fk6r", "chain", "frames", "tcp",
                  "limits", "dhchain", "trajectory"):
         motions[name] = move if name in ("intro", "finale", "ik6r", "fk6r", "trajectory") else [q0, q0]
+    # Rotate the tool about a fixed TCP; the rotation is relative to world Z.
+    rotated = translated_pose(mul(rotation([0, 0, 1], .30), target), p)
+    q_rot = ik(chain, rotated, q0)
+    # Interpolate desired orientation, not joint angles, to hold the TCP fixed.
+    goals = [translated_pose(mul(rotation([0, 0, 1], .30*u), target), p) for u in us]
+    motions["tcp"] = cartesian(chain, goals, q0)
+    validate_motion(chain, motions["tcp"], 1/RATE)
+    assert norm(sub(q_rot, motions["tcp"][-1])) < .01
     # The TCP offset, model and target frame are shared by all geometry.
     data = {"rate": RATE, "tcpOffset": TCP, "scenes": SCENES,
             "motions": motions, "points": workspace(chain, 3500),
