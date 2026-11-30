@@ -7,6 +7,7 @@ import {resolve} from "node:path";
 import {isDeepStrictEqual} from "node:util";
 
 const fps = 30;
+const sourceAudioRate = 44100;
 const toFrame = (ms) => Math.ceil(ms * fps / 1000);
 const video = resolve("video");
 const requireVideo = createRequire(resolve(video,"package.json"));
@@ -14,22 +15,26 @@ const {bundle} = requireVideo("@remotion/bundler");
 const {selectComposition, renderFrames} = requireVideo("@remotion/renderer");
 const output = resolve("data/renders/kreutzer-dissertation");
 const original = resolve("data/audio/kreutzer-dissertation-de.m4a");
-const variants = ["bildkorrektur","messgeometrie","arbeitsabstand","roboterfahrt"];
+const variants = ["bildkorrektur","messgeometrie","arbeitsabstand","roboterfahrt","inclulearn-dark"];
 const requested = variants.filter(name=>process.argv.includes("--"+name));
 assert(requested.length <= 1);
 const [variant = null] = requested;
 const previous = variants[variants.indexOf(variant)-1] ?? null;
-const stem = "Millimeter-war-gestern-DE" + (variant ? "-"+variant[0].toUpperCase()+variant.slice(1) : "");
+const variantLabel = variant === "inclulearn-dark" ? "IncluLearn-Dark"
+  : variant && variant[0].toUpperCase()+variant.slice(1);
+const stem = "Millimeter-war-gestern-DE" + (variantLabel ? "-"+variantLabel : "");
 const manifestPath = (name) => `data/manifests/kreutzer-dissertation-de${name ? "."+name : ""}.json`;
 const manifest = await readFile(manifestPath(variant),"utf8");
 const inputProps = {...JSON.parse(manifest), audio:null};
 assert.equal(inputProps.burnCaptions,false);
-assert.equal(inputProps.branding,undefined);
-const total = toFrame(inputProps.durationMs);
+const branding = inputProps.branding;
+const intro = toFrame(branding?.introMs ?? 0);
+const body = toFrame(inputProps.durationMs);
+const bodyEnd = intro + body;
+const outroStart = bodyEnd + toFrame(branding?.pauseBeforeOutroMs ?? 0);
+const total = outroStart + toFrame(branding?.outroMs ?? 0);
+const fade = branding ? Math.min(8,Math.floor(body/2)) : 0;
 const preview = process.argv.includes("--vorschau");
-const exportFrames = preview
-  ? toFrame(inputProps.scenes.find(scene=>scene.id === "scanlinien-registrieren").endMs)
-  : total;
 const exportStem = preview ? stem+"-Vorschau" : stem;
 
 function referenceFrames() {
@@ -51,11 +56,28 @@ function referenceFrames() {
       mapped.push(ref);
     }
   }
-  assert.equal(mapped.length,total);
+  assert.equal(mapped.length,body);
   return mapped;
 }
 
-const plan = referenceFrames().slice(0,exportFrames);
+const bodyPlan = referenceFrames();
+const timeline = Array.from({length:total},(_,frame)=>{
+  if (frame < intro) return 0;
+  // Use clean title images. The encoder fades through navy so the two titles never overlap.
+  if (frame < bodyEnd) return intro+Math.max(fade,bodyPlan[frame-intro]);
+  if (frame < outroStart) return intro+bodyPlan.at(-1);
+  return outroStart;
+});
+const previewHead = branding
+  ? toFrame(inputProps.scenes.find(scene=>scene.id === "zelle-soll-ist").endMs)
+  : toFrame(inputProps.scenes.find(scene=>scene.id === "scanlinien-registrieren").endMs);
+// End of the last complete sentence before the farewell starts in the original audio.
+const previewTail = toFrame(1184732);
+const plan = preview ? [
+  ...timeline.slice(0,intro+previewHead),
+  ...(branding ? timeline.slice(intro+previewTail) : []),
+] : timeline;
+const exportFrames = plan.length;
 const rendererFiles = await Promise.all(["video.tsx","model.tsx","root.tsx","episode.tsx"].map(
   name => readFile(resolve(video,"src",name))
 ));
@@ -67,7 +89,8 @@ async function assetBytes(path) {
 }
 async function cacheRevision(raw,props) {
   const h = createHash("sha256").update(raw);
-  for (const asset of new Set(props.scenes.map(scene=>scene.asset).filter(Boolean))) {
+  const assets = [...props.scenes.map(scene=>scene.asset),props.branding?.intro,props.branding?.outro];
+  for (const asset of new Set(assets.filter(Boolean))) {
     h.update(await assetBytes(asset));
   }
   for (const code of rendererFiles) h.update(code);
@@ -88,7 +111,8 @@ async function reuseBaseline(selected,existing) {
   });
   if (!oldManifest) return 0;
   const old = JSON.parse(oldManifest);
-  for (const field of ["language","presentation","reserveSubtitleSpace","burnCaptions","durationMs","branding"]) {
+  assert.equal(old.branding,undefined);
+  for (const field of ["language","presentation","reserveSubtitleSpace","burnCaptions","durationMs"]) {
     if (!isDeepStrictEqual(old[field],inputProps[field])) return 0;
   }
   const oldDir = resolve(output,"arbeit",await cacheRevision(oldManifest,old));
@@ -109,9 +133,11 @@ async function reuseBaseline(selected,existing) {
   }
   let copied = 0;
   for (const frame of selected) {
-    if (existing.has(frame) || !oldFrames.has(frame) || !unchanged.some(([a,b])=>a<=frame && frame<b)) continue;
-    const file = oldFrames.get(frame);
-    const dest = resolve(framesDir,file.split("/").at(-1));
+    const originalFrame = frame-intro;
+    if (existing.has(frame) || originalFrame < fade || !oldFrames.has(originalFrame)
+        || !unchanged.some(([a,b])=>a<=originalFrame && originalFrame<b)) continue;
+    const file = oldFrames.get(originalFrame);
+    const dest = resolve(framesDir,`element-${String(frame).padStart(String(total-1).length,"0")}.jpeg`);
     await link(file,dest);
     existing.set(frame,dest);
     copied++;
@@ -132,10 +158,13 @@ const geometryCheckpoints = [0,6800,11500,16700,20450,24500,34350,37660,40690,45
   948500,1005433,1078000,1086000,1115900,1151800,1192500];
 const motionCheckpoints = [0,6583,7135,8215,9515,10715,11383,11400,12615,14725,16915,18815,20450,
   24500,34350,37660,40690,45600,...geometryCheckpoints.filter(ms=>ms>=48085)];
-const checkpoints = (variant === "roboterfahrt" ? motionCheckpoints
+const checkpoints = (branding ? [0,4900,5110,5350,11600,17200,25200,
+  Math.floor((bodyEnd-1)*1000/fps),Math.floor((bodyEnd+20)*1000/fps),
+  Math.floor((outroStart-4)*1000/fps),Math.floor((outroStart+30)*1000/fps)] :
+  variant === "roboterfahrt" ? motionCheckpoints
   : !variant ? standard : variant === "bildkorrektur" ? revised : geometryCheckpoints)
-  .filter(ms=>toFrame(ms)<exportFrames);
-const selected = [...new Set(sample ? checkpoints.map(ms=>plan[toFrame(ms)]) : plan)];
+  .filter(ms=>toFrame(ms)<(branding ? total : exportFrames));
+const selected = [...new Set(sample ? checkpoints.map(ms=>timeline[toFrame(ms)]) : plan)];
 const existing = await scan();
 if (variant) console.log(`Aus der vorherigen Fassung übernommen: ${await reuseBaseline(selected,existing)} Bilder`);
 const missing = selected.filter(frame => !existing.has(frame));
@@ -162,10 +191,10 @@ if (missing.length) {
 const files = await scan();
 if (sample) {
   await writeFile(resolve(output,`stichproben${variant ? "-"+variant : ""}.json`),JSON.stringify(
-    checkpoints.map(ms=>({ms,frame:plan[toFrame(ms)],file:files.get(plan[toFrame(ms)])})),null,2)+"\n");
+    checkpoints.map(ms=>({ms,frame:timeline[toFrame(ms)],file:files.get(timeline[toFrame(ms)])})),null,2)+"\n");
 } else if (!framesOnly) {
   assert(selected.every(frame=>files.has(frame)));
-  const concat = resolve(framesDir,"bilder.ffconcat");
+  const concat = resolve(framesDir,preview ? "bilder-vorschau.ffconcat" : "bilder.ffconcat");
   const list = ["ffconcat version 1.0"];
   const add = (index,length) => {
     const escaped=files.get(index).replaceAll("'","'\\''");
@@ -181,13 +210,34 @@ if (sample) {
   await writeFile(concat,list.join("\n")+"\n");
   const target=resolve(output,exportStem+".mp4");
   const temporary=resolve(output,"arbeit",exportStem+".encoding.mp4");
+  const duration = (exportFrames/fps).toFixed(9);
+  const durationFilter = `apad,atrim=duration=${duration}[program]`;
+  const audioSamples = (frame)=>frame*sourceAudioRate/fps;
+  const audioGraph = preview
+    ? `[1:a]asplit=2[h][t];[h]atrim=end_sample=${audioSamples(previewHead)},asetpts=PTS-STARTPTS,adelay=${branding?.introMs}:all=1[head];`
+      + `[t]atrim=start_sample=${audioSamples(previewTail)},asetpts=PTS-STARTPTS[tail];[head][tail]concat=n=2:v=0:a=1,${durationFilter}`
+    : `[1:a]adelay=${branding?.introMs}:all=1,${durationFilter}`;
+  const audioArgs = branding
+    ? ["-filter_complex",audioGraph,"-map","[program]","-c:a","aac","-b:a","160k"]
+    : ["-map","1:a:0","-c:a","copy"];
+  const filters = [`fps=${fps}`,`trim=end_frame=${exportFrames}`,
+    "scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709","format=yuv420p"];
+  if (branding) {
+    const frames = 6;
+    const exportOutroStart = exportFrames-(total-outroStart);
+    for (const cut of [intro,exportOutroStart]) {
+      for (const [type,start] of [["out",cut-frames],["in",cut]]) {
+        filters.push(`fade=t=${type}:s=${start}:n=${frames}:color=0x081a2a:enable='between(n,${start},${start+frames-1})'`);
+      }
+    }
+  }
   const args=["-hide_banner","-nostdin","-v","error","-y","-stats_period","15","-progress","pipe:1",
     "-f","concat","-safe","0","-i",concat,"-i",original,
-    "-map","0:v:0","-map","1:a:0","-map_metadata","-1","-map_chapters","-1",
-    "-vf",`fps=30,trim=end_frame=${exportFrames},scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709,format=yuv420p`,
+    "-map","0:v:0",...audioArgs,"-map_metadata","-1","-map_chapters","-1",
+    "-vf",filters.join(","),
     "-c:v","libx264","-preset","veryfast","-crf","16","-threads","8",
-    ...(preview ? ["-t",(exportFrames/fps).toFixed(9)] : []),
-    "-c:a","copy","-color_primaries","bt709","-color_trc","bt709","-colorspace","bt709","-color_range","tv",
+    ...(preview ? ["-t",duration] : []),
+    "-color_primaries","bt709","-color_trc","bt709","-colorspace","bt709","-color_range","tv",
     "-movflags","+faststart","-metadata:s:a:0","language=deu","-metadata","title=Millimeter war gestern",temporary];
   await new Promise((ok,fail)=>{
     const child=spawn("ffmpeg",args,{stdio:"inherit"});
@@ -195,5 +245,13 @@ if (sample) {
     child.on("exit",(code,signal)=>code===0 ? ok() : fail(Error(`FFmpeg ${code ?? signal}`)));
   });
   await rename(temporary,target);
+  if (branding) {
+    const toMs = frame=>Math.round(frame*1000/fps);
+    const segments = preview
+      ? [{startMs:0,endMs:toMs(previewHead),offsetMs:toMs(intro)},
+        {startMs:toMs(previewTail),endMs:inputProps.durationMs,offsetMs:toMs(intro+previewHead-previewTail)}]
+      : [{startMs:0,endMs:inputProps.durationMs,offsetMs:toMs(intro)}];
+    await writeFile(resolve(output,"arbeit",exportStem+".tonsegmente.json"),JSON.stringify(segments,null,2)+"\n");
+  }
   console.log(target);
 }
