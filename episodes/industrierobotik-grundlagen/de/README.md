@@ -1,6 +1,35 @@
-# Lehrvideo Industrierobotik – Produktionsstart
+# Lehrvideo Industrierobotik – Produktionsanleitung
 
-**Status: Roh-Animatic / Draft, nicht freigegeben.** Das Modell liegt versioniert in `assets/models/abb-irb2400/`; kein externer Download erforderlich. Auf dem Zielsystem im Repository-Stamm:
+Der [Sprechertext](sprechertext.md), das [Storyboard](storyboard.md) und die Bildreferenzen stehen zur ersten Freigabe. Der [Masterplan](MASTERPLAN.md) beschreibt die Lernziele. Die [Fachprüfung](fachpruefung.md) dokumentiert Modellnachweise und offene Abnahmen.
+
+## Referenz zum ersten Freigabepunkt
+
+Der lokale Ordner `data/renders/industrierobotik-grundlagen/fachreview-1/` enthält den Kontaktbogen, sechs Full-HD-Stills und `greifclip.mp4`. Zu sehen sind Totale und Nahansicht der Greifbewegung, der Winkel und die Intervallgeschwindigkeit eines isoliert animierten Gelenks, eine zweite validierte Handgelenkstellung, die DH-Schritte und der Bahnvergleich.
+
+Die vorbereitete Referenzachse umfasst 75 s. Sie kombiniert Greifen (20 s), sechs Achsen (15 s), 6R-IK (12 s), DH (13 s) und Bahnvergleich (15 s). Der gerenderte Bewegungstest umfasst die ersten 16 s bei 1280 × 720, 30 fps und einer H.264-Bildspur, ohne Audio. Auf Ubuntu 24.04 und dem Ryzen 5 5600G mit Chromium/`swangle` brauchten 480 Frames bei drei parallelen Renderseiten 51,6 s. FFprobe meldet 3.479.912 Byte. `/usr/bin/time -v` meldet 1.029.204 KiB maximale Resident-Set-Größe, keine Summe über alle Browserprozesse.
+
+Im Repository-Stamm mit gesperrten Abhängigkeiten ausführen. Bei einer neuen Iteration einen eigenen Asset- und Renderordner wählen:
+
+```bash
+export REMOTION_BROWSER_EXECUTABLE="$(command -v chromium)"
+EPISODE=episodes/industrierobotik-grundlagen/de
+REFERENCE_ASSETS=data/scene-assets/industrierobotik-referenz-1
+OUTPUT=data/renders/industrierobotik-grundlagen/fachreview-1
+mkdir -p "$OUTPUT"
+uv run --locked python "$EPISODE/plan.py" --timings "$EPISODE/timings.referenz.json" --output-dir "$REFERENCE_ASSETS"
+ROBOTIK_OUT="$REFERENCE_ASSETS" node "$EPISODE/modelle.mjs"
+uv run --locked python "$EPISODE/manifest.py" --reference --assets-dir "$REFERENCE_ASSETS"
+uv run --locked owli prepare "$REFERENCE_ASSETS/episode-referenz.json"
+cd video
+npx --no-install remotion still src/index.ts OwliPodcast "../$OUTPUT/transfer.png" --frame=240 --props=../data/manifests/industrierobotik-grundlagen-de.referenz.json --gl=swangle --browser-executable="$REMOTION_BROWSER_EXECUTABLE"
+npx --no-install remotion render src/index.ts OwliPodcast "../$OUTPUT/greifclip.mp4" --frames=0-479 --scale=0.6666666666666666 --concurrency=3 --codec=h264 --props=../data/manifests/industrierobotik-grundlagen-de.referenz.json --gl=swangle --browser-executable="$REMOTION_BROWSER_EXECUTABLE"
+```
+
+Weitere Still-Frames sind 140 für das Anheben, 755 für A3, 1310 für die Handgelenkalternative, 1725 für DH und 1980 für den Bahnvergleich. Nach Fachfreigabe steht die vollständige 75-s-Fassung getrennt von der 19:30-Produktion an. Die Vorschau mit echter Narration verwendet später die isolierte Review-Variante.
+
+## Technische Basis
+
+Das Modell liegt versioniert in `assets/models/abb-irb2400/`. Auf dem Zielsystem im Repository-Stamm:
 
 ```bash
 uv sync --locked --group dev
@@ -50,7 +79,7 @@ npx --no-install remotion render src/index.ts OwliPodcast ../data/renders/indust
 
 ## Bekannte Grenzen
 
-Der numerische Plan ist geometrisch, keine Kollisions-/Dynamiksimulation. DLS-IK ist lokal und scheitert explizit bei Nichtkonvergenz. Die GLB-Animationen sind eine erste Produktionsbasis, nicht visuell abgenommene Endfassung. Schematischer Greifer, zwei Stationen, ein zwischen Greifen und Lösen gekoppeltes Werkstück und ein simultaner PTP/LIN/CIRC-Vergleich sind implementiert. Kollisionsprüfung, Gelenkplots, dynamische Formeln/Achsenlabels, Kamerasichtbarkeit und exakte Sprecher-Synchronität sind vor dem finalen Export weiter auszuarbeiten. Keine bestehenden Episoden oder Lockfiles verändert. Keine bezahlten Dienste vorausgesetzt.
+Der numerische Plan modelliert Kinematik. Die geometrische Stichprobenprüfung verwendet die STL-Hüllen und die tatsächlich gerenderten Quader der Greifzelle. Dauer und Auswahl der Paare stehen in der [Fachprüfung](fachpruefung.md). Die Referenzen zeigen den schematischen Greifer, beide Stationen und die gekoppelte Bewegung des Werkstücks zwischen Greifen und Lösen. Vollständige Gelenkplots, Projektionslabels und der Abgleich mit der aufgenommenen Stimme folgen den Freigaben.
 
 ## Publishing-Entwurf und CI
 
