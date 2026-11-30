@@ -6,7 +6,7 @@ import {mergeGeometries} from "three/addons/utils/BufferGeometryUtils.js";
 
 let files, plan;
 window.setupTeaching = (f, p) => { files = f; plan = p; };
-const C = {orange:0xe47b36, cyan:0x68dce5, floor:0x223845, grid:0x425964,
+const C = {orange:0xe47b36, cyan:0x68dce5, floor:0x172837, grid:0x385164,
   x:0xf07878, y:0x84e1a3, z:0x78a9ff, white:0xf5faff, amber:0xffc979};
 const V = (p) => new T.Vector3(...p);
 const world = ([x,y,z]) => [x,z,-y]; // right-handed Z-up URDF -> Y-up render world
@@ -48,28 +48,29 @@ function stage(seconds) {
     const K=k==="quaternion"?T.QuaternionKeyframeTrack:T.VectorKeyframeTrack;
     tracks.push(new K(o.name+"."+k,t,values.flat()));
   };
-  const camera = (focus=[0,.85,0], distance=3.8, planar=false) => {
+  const camera = (focus=[0,.85,0], distance=3.8, planar=false, orbit) => {
     const cam=name(new T.PerspectiveCamera(planar?35:38,16/9,.025,40)); scene.add(cam);
     const positions=[], quats=[];
-    const ts=[0,seconds*.5,seconds+.1];
-    for(const angle of [42,58,46]) {
-      cam.position.set(...(planar?[0,focus[1]+.28,distance]:[distance*Math.cos(angle*rad),focus[1]+1.25,distance*Math.sin(angle*rad)]));
+    const views = orbit ?? [[0,42,distance,1.25],[.5,58,distance,1.25],[1,46,distance,1.25]];
+    const ts=views.map(([time])=>time === 1 ? seconds+.1 : seconds*time);
+    for(const [,angle,radius,height] of views) {
+      cam.position.set(...(planar?[0,focus[1]+.28,radius]:[radius*Math.cos(angle*rad),focus[1]+height,radius*Math.sin(angle*rad)]));
       cam.lookAt(...focus); positions.push(cam.position.toArray()); quats.push(cam.quaternion.toArray());
     }
     cam.position.fromArray(positions[0]);cam.quaternion.fromArray(quats[0]);
     track(cam,"position",ts,positions);track(cam,"quaternion",ts,quats);
   };
   if(seconds>0){
-    shape(new T.BoxGeometry(8,.04,5),C.floor,scene,[0,-.04,0]);
-    for(let i=-10;i<=10;i++){
-      line([[-2.5,-.015,i*.25],[2.5,-.015,i*.25]],C.grid);
-      line([[i*.25,-.015,-2.5],[i*.25,-.015,2.5]],C.grid);
+    shape(new T.BoxGeometry(10,.04,7),C.floor,scene,[0,-.02,0]);
+    for(let i=-8;i<=8;i++){
+      line([[-4,.001,i*.25],[4,.001,i*.25]],C.grid);
+      line([[i*.5,.001,-2],[i*.5,.001,2]],C.grid);
     }
   }
   return {scene,tracks,group,shape,line,rod,dot,frame,track,camera,name};
 }
 
-function robot(w) {
+function robot(w, toolMarker=true) {
   const xml=new DOMParser().parseFromString(files["abb-irb2400.urdf"],"application/xml");
   if(xml.querySelector("parsererror")) throw Error("Invalid URDF");
   const loader=new ColladaLoader(), links=new Map(), pivots=[], joints=[];
@@ -111,8 +112,10 @@ function robot(w) {
   if(joints.length!==6)throw Error("Expected six joints");
   const base=links.get("base_link");w.scene.add(base);base.rotation.x=-Math.PI/2;
   const tcp=w.group(links.get("tool0"));tcp.position.z=plan.tcpOffset;
-  w.rod([0,0,0],[0,0,plan.tcpOffset],.035,C.white,links.get("tool0"));
-  w.dot([0,0,0],C.cyan,.023,tcp);
+  if (toolMarker) {
+    w.rod([0,0,0],[0,0,plan.tcpOffset],.022,C.white,links.get("tool0"));
+    w.dot([0,0,0],C.cyan,.018,tcp);
+  }
   return {base,tcp,joints,pivots,links};
 }
 
@@ -177,8 +180,8 @@ function animateRobot(w,r,id,seconds,comparison=false) {
       r.links.forEach(g=>g.children.forEach(o=>{if(o.isMesh){o.material.transparent=true;o.material.opacity=.26;}}));
     }
   }
-  if(["tcp","ik6r","intro","finale","ptp","lin","circ","trajectory"].includes(id))w.frame(r.tcp,.22);
-  if(!comparison&&["intro","finale","ptp","lin","circ","ik6r"].includes(id)){
+  if(["tcp","ik6r","ptp","lin","circ","trajectory"].includes(id))w.frame(r.tcp,.22);
+  if(!comparison&&["finale","ptp","lin","circ"].includes(id)){
     const trail=plan.trails[id].map(world);w.line(trail,C.cyan);
     w.dot(trail[0],C.white,.028);w.dot(trail.at(-1),C.amber,.028);
   }
@@ -189,15 +192,16 @@ function animateRobot(w,r,id,seconds,comparison=false) {
   if(["intro","finale"].includes(id)){
     const demo=plan.pickScene;
     const tool=r.links.get("tool0");
-    // Compact schematic parallel gripper; no contact/dynamics claim.
-    w.shape(new T.BoxGeometry(.145,.065,.035),0x526472,tool,[0,0,.045]);
-    const jawL=w.shape(new T.BoxGeometry(.015,.055,.08),C.white,tool,[-.070,0,.085]);
-    const jawR=w.shape(new T.BoxGeometry(.015,.055,.08),C.white,tool,[.070,0,.085]);
-    for(const [sign,jaw] of [[-1,jawL],[1,jawR]]){
-      const values=demo.jawHalfOpening.map(x=>[sign*x,0,.085]);
+    const geometry=demo.geometry;
+    for(const [name,{size,center}] of Object.entries(geometry.gripper)){
+      w.shape(new T.BoxGeometry(...size),name==="mount"?0x9cacb9:0x394c5c,tool,center);
+    }
+    for(const sign of [-1,1]){
+      const values=demo.jawHalfOpening.map(x=>[sign*x,0,geometry.jawZ]);
+      const jaw=w.shape(new T.BoxGeometry(...geometry.jawSize),0xd6e5ed,tool,values[0]);
       w.track(jaw,"position",[...times,seconds+.1],[...values,values.at(-1)]);
     }
-    const block=w.shape(new T.BoxGeometry(.075,.065,.044),C.amber,w.scene);
+    const block=w.shape(new T.BoxGeometry(...geometry.pieceSize),C.amber,w.scene);
     const convert=new T.Matrix4().makeRotationX(-Math.PI/2), positions=[],rotations=[];
     for(const matrix of demo.objectFrames){
       const p=new T.Vector3(),q=new T.Quaternion(),m=new T.Matrix4().set(...matrix.flat());
@@ -207,10 +211,9 @@ function animateRobot(w,r,id,seconds,comparison=false) {
     block.position.fromArray(positions[0]);block.quaternion.fromArray(rotations[0]);
     w.track(block,"position",[...times,seconds+.1],[...positions,positions.at(-1)]);
     w.track(block,"quaternion",[...times,seconds+.1],[...rotations,rotations.at(-1)]);
-    for(const p of demo.stations){
-      const [x,y,z]=world(p), height=y-.022;
-      w.shape(new T.BoxGeometry(.18,height,.18),0x415968,w.scene,[x,height/2,z]);
-      w.shape(new T.BoxGeometry(.23,.018,.23),0x738b94,w.scene,[x,height-.009,z]);
+    for(const [name,{size:[x,y,z],center}] of Object.entries(geometry.stations)){
+      const plate=name.endsWith("plate");
+      w.shape(new T.BoxGeometry(x,z,y),plate?0x849daa:0x30485b,w.scene,world(center));
     }
   }
   if(id==="workspace"){
@@ -218,6 +221,27 @@ function animateRobot(w,r,id,seconds,comparison=false) {
     const gs=plan.points.map(p=>unit.clone().translate(...world(p)));
     const geometry=mergeGeometries(gs);gs.forEach(g=>g.dispose());unit.dispose();
     w.shape(geometry,C.cyan,w.scene,[0,0,0],true);
+  }
+}
+
+function wristAlternative(w, nominal, seconds) {
+  const alternative=robot(w,false);
+  alternative.joints.forEach((joint,i)=>joint.child.quaternion.setFromAxisAngle(joint.axis,plan.wristAlternative[i]));
+  const tcp=nominal.tcp.getWorldPosition(new T.Vector3());
+  const target=nominal.tcp.getWorldQuaternion(new T.Quaternion());
+  if(tcp.distanceTo(alternative.tcp.getWorldPosition(new T.Vector3()))>1e-7 ||
+     target.angleTo(alternative.tcp.getWorldQuaternion(new T.Quaternion()))>1e-6)
+    throw Error("Wrist alternatives must share position and orientation");
+  const hidden=[.00001,.00001,.00001], shown=[1,1,1];
+  for(const [name,link] of alternative.links){
+    for(const mesh of link.children.filter(child=>child.isMesh)){
+      if(!["link_4","link_5","link_6"].includes(name)){mesh.removeFromParent();continue;}
+      mesh.material.color.setHex(C.cyan);
+      mesh.material.transparent=true;
+      mesh.material.opacity=.46;
+      mesh.scale.fromArray(hidden);
+      w.track(mesh,"scale",[0,seconds*.21,seconds*.27,seconds+.1],[hidden,hidden,shown,shown]);
+    }
   }
 }
 
@@ -254,7 +278,8 @@ function planar(w,id,seconds){
 
 function dh(w,seconds){
   // Generic classical DH example, independent of the ABB dimensions.
-  const base=w.group(w.scene);base.position.set(-.6,.6,0);
+  const base=w.group(w.scene);base.position.set(-.48,.65,0);
+  base.rotation.x=-Math.PI/2;
   w.frame(base,.38);
   const moving=w.group(base);w.frame(moving,.38);w.dot([0,0,0],C.cyan,.035,moving);
   const m=new T.Matrix4(),rz=new T.Matrix4().makeRotationZ(35*rad);
@@ -268,7 +293,7 @@ function dh(w,seconds){
   const times=[0,seconds*.2,seconds*.4,seconds*.6,seconds*.8,seconds+.1];
   w.track(moving,"position",times,[...positions,positions.at(-1)]);
   w.track(moving,"quaternion",times,[...rotations,rotations.at(-1)]);
-  w.camera([0,.9,0],3.1);
+  w.camera([-.23,.98,-.08],2.12,false,[[0,45,2.12,.68],[.48,53,2.06,.73],[1,62,2.14,.7]]);
 }
 
 window.exportTeachingScene=async(id)=>{
@@ -290,8 +315,21 @@ window.exportTeachingScene=async(id)=>{
     w.camera([.4,.85,0],6.9,true);
   }
   else{
-    const r=robot(w);animateRobot(w,r,id,seconds);
-    w.camera([0,.85,0],id==="workspace"?5.2:3.65);
+    const pick=["intro","finale"].includes(id);
+    const r=robot(w,!pick);
+    animateRobot(w,r,id,seconds);
+    if(pick){
+      w.camera([.36,.87,0],3.6,false,[[0,59,3.85,1.05],[.27,55,3.56,.93],
+        [.54,51,3.31,.9],[.78,48,3.3,1.0],[1,46,3.56,1.15]]);
+      w.camera([.78,1.09,0],1.25,false,[[0,18,1.28,.42],[.45,20,1.24,.40],
+        [1,24,1.26,.40]]);
+    }else if(id==="ik6r"){
+      wristAlternative(w,r,seconds);
+      const [x,y,z]=world(plan.trails.ik6r[0]);
+      w.camera([x-.26,y-.09,z],2.05,false,[[0,52,2.35,.71],[.48,64,1.96,.76],[1,76,2.03,.83]]);
+    }else{
+      w.camera([0,.85,0],id==="workspace"?5.2:id==="axes"?3.25:3.65);
+    }
   }
   const clip=new T.AnimationClip("Lehrszene",-1,w.tracks);
   const buffer=await new GLTFExporter().parseAsync(w.scene,{binary:true,animations:[clip]});

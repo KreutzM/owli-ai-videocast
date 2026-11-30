@@ -79,8 +79,19 @@ export const ModelScene: React.FC<{scene: Scene}> = ({scene}) => {
         cancelRender(new Error("3D asset requires a perspective camera"));
         return;
       }
-      camera.aspect = width / viewportHeight;
+      const candidate = gltf.cameras[1];
+      const detail = teaching && candidate instanceof THREE.PerspectiveCamera ? candidate : undefined;
+      const mainWidth = detail ? Math.round(width * .66) : width;
+      camera.aspect = mainWidth / viewportHeight;
       camera.updateProjectionMatrix();
+      const detailBox = {
+        x: Math.round(width * .661), y: Math.round(viewportHeight * .115),
+        width: Math.round(width * .299), height: Math.round(viewportHeight * .77),
+      };
+      if (detail) {
+        detail.aspect = detailBox.width / detailBox.height;
+        detail.updateProjectionMatrix();
+      }
       root.add(new THREE.HemisphereLight(0xfff6df, 0x598494, 2.1));
       const light = new THREE.DirectionalLight(0xffedcb, 2.3);
       light.position.set(-3, 8, 6);
@@ -89,7 +100,25 @@ export const ModelScene: React.FC<{scene: Scene}> = ({scene}) => {
       for (const clip of gltf.animations) mixer.clipAction(clip).play();
       draw.current = (seconds) => {
         mixer.setTime(seconds);
+        if (!detail) {
+          renderer.render(root, camera);
+          return;
+        }
+        renderer.setScissorTest(false);
+        renderer.setClearColor(0x132832);
+        renderer.clear();
+        renderer.setScissorTest(true);
+        renderer.setViewport(0, 0, mainWidth, viewportHeight);
+        renderer.setScissor(0, 0, mainWidth, viewportHeight);
         renderer.render(root, camera);
+        renderer.setClearColor(0x587487);
+        renderer.setScissor(detailBox.x, detailBox.y, detailBox.width, detailBox.height);
+        renderer.clear();
+        const {x, y, width, height} = detailBox;
+        renderer.setViewport(x + 2, y + 2, width - 4, height - 4);
+        renderer.setScissor(x + 2, y + 2, width - 4, height - 4);
+        renderer.setClearColor(0x101e2b);
+        renderer.render(root, detail);
       };
       draw.current(currentTime.current);
       continueRender(handle);
@@ -102,7 +131,7 @@ export const ModelScene: React.FC<{scene: Scene}> = ({scene}) => {
       renderer.dispose();
       renderer.forceContextLoss();
     };
-  }, [scene.asset, width, viewportHeight]);
+  }, [scene.asset, teaching, width, viewportHeight]);
   useLayoutEffect(() => { draw.current(time); }, [time]);
   return <AbsoluteFill style={{background: "#132832", color: "#fff", fontFamily: "DejaVu Sans, sans-serif"}}>
     <canvas ref={canvas} style={{position:"absolute", top: teaching ? "18%" : 0,

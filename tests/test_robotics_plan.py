@@ -5,7 +5,16 @@ from pathlib import Path
 
 import pytest
 from owli_pipeline import cli, validation
-from owli_pipeline.robotics import load_irb, norm, sub, validate_keyframes
+from owli_pipeline.robotics import (
+    eye,
+    load_irb,
+    norm,
+    rotation,
+    sub,
+    translation,
+    validate_keyframes,
+)
+from owli_pipeline.robotics_geometry import Box, collision_boxes
 
 
 def test_numeric_teaching_plan(tmp_path):
@@ -43,6 +52,9 @@ def test_numeric_teaching_plan(tmp_path):
     for name in ("circ", "ptp"):
         assert norm(sub(a, plan["comparison"][name][0])) < 3e-6
         assert norm(sub(b, plan["comparison"][name][-1])) < 3e-6
+    center = [(x+y)/2 for x, y in zip(a, b, strict=True)]
+    assert all(abs(p[2] - center[2]) < 3e-6 for p in plan["comparison"]["circ"])
+    assert all(abs(norm(sub(p, center)) - .30) < 3e-6 for p in plan["comparison"]["circ"])
     pick = plan["pickScene"]
     assert len(pick["objectFrames"]) == len(plan["motions"]["intro"])
     assert pick["objectFrames"][0] == pick["objectFrames"][90]
@@ -50,6 +62,15 @@ def test_numeric_teaching_plan(tmp_path):
     assert pick["objectFrames"][90] != pick["objectFrames"][300]
     assert pick["jawHalfOpening"][0] > pick["jawHalfOpening"][90]
     assert pick["jawHalfOpening"][-1] > pick["jawHalfOpening"][300]
+    assert pick["clearance"]["sampleCount"] == 391
+    minima = pick["clearance"]["minima"]
+    assert minima["linksToStations"]["gapM"] > .12
+    assert minima["toolToStations"]["gapM"] == pytest.approx(.017, abs=3e-6)
+    assert minima["intendedContacts"]["gapM"] == pytest.approx(0, abs=1e-5)
+    alternative = plan["wristAlternative"]
+    assert chain.valid(alternative)
+    for row, expected in zip(chain.fk(alternative), chain.fk(plan["motions"]["ik6r"][0]), strict=True):
+        assert row == pytest.approx(expected, abs=1e-8)
     origin = plan["trails"]["tcp"][0]
     assert max(norm(sub(p, origin)) for p in plan["trails"]["tcp"]) < 3e-6
 
@@ -65,6 +86,20 @@ def test_manifest_contract():
     assert data["scenes"][0]["startMs"] == 0
     assert data["scenes"][-1]["endMs"] == data["durationMs"]
     assert all(a["endMs"] == b["startMs"] for a,b in zip(data["scenes"],data["scenes"][1:]))
+    assert all(a["y"] < 18 or a["y"] >= 84
+               for scene in data["scenes"] for a in scene.get("annotations", []))
+
+
+def test_collision_model_and_oriented_box_separation():
+    model = Path(__file__).resolve().parents[1] / "assets/models/abb-irb2400/abb-irb2400.urdf"
+    assert len(collision_boxes(model, load_irb(model))) == 7
+    small = Box((0., 0., 0.), (2., 1., 1.))
+    anchor = small.transformed(eye())
+    quarter_turn = rotation([0, 0, 1], 1.5707963267948966)
+    quarter_turn[0][3] = 2.
+    assert anchor.separation(small.transformed(quarter_turn)) == pytest.approx(.5)
+    assert anchor.separation(small.transformed(translation([2., 0., 0.]))) == pytest.approx(0)
+    assert anchor.separation(small.transformed(translation([1.5, 0., 0.]))) < 0
 
 
 def test_keyframe_velocity_uses_individual_intervals():
