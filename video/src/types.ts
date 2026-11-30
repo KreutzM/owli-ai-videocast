@@ -25,7 +25,7 @@ export type MotionComparison = {
   speedDegPerS: Record<Movement, number[]>;
 };
 
-export type PathComparison = Record<Movement, number[][]> & {motion?: MotionComparison};
+export type PathComparison = Record<Movement, number[][]> & {motion?: MotionComparison; only?: Movement};
 
 export type Annotation = {
   text: string;

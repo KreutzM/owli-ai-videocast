@@ -146,19 +146,23 @@ def load_irb(path: Path, tcp_offset=0.0):
     return Chain(tuple(chain), mul(fixed, translation([0, 0, tcp_offset])))
 
 
-def dh_fk(q, tcp_offset=0.0):
-    """Classical DH for the *committed* IRB model, independently checked against URDF.
-
-    Rows: theta offset, d, a, alpha. Frame 6 -> tool0 is Rz(pi).
-    """
+def dh_frames(q):
+    """Classical DH frames of the committed IRB model, expressed in the base."""
     h = math.pi/2
     rows = [(0, .615, .1, -h), (-h, 0, .705, 0), (0, 0, .135, -h),
             (0, .755, 0, h), (0, 0, 0, -h), (0, .085, 0, 0)]
     t = eye()
+    frames = []
     for (offset, d, a, alpha), angle in zip(rows, q, strict=True):
         t = mul(t, mul(rotation([0, 0, 1], angle+offset),
                    mul(translation([0, 0, d]), mul(translation([a, 0, 0]), rotation([1, 0, 0], alpha)))))
-    return mul(t, mul(rotation([0, 0, 1], math.pi), translation([0, 0, tcp_offset])))
+        frames.append(t)
+    return frames
+
+
+def dh_fk(q, tcp_offset=0.0):
+    """Classical DH TCP pose. The fixed frame 6 -> tool0 transform is Rz(pi)."""
+    return mul(dh_frames(q)[-1], mul(rotation([0, 0, 1], math.pi), translation([0, 0, tcp_offset])))
 
 
 def orientation_error(current, goal):

@@ -14,7 +14,7 @@ const bounds = (series: Record<Movement, number[]>, step: number, zero = false):
   return [low, Math.max(high, low + step)];
 };
 
-const JointTraces: React.FC<{motion: MotionComparison; at: number[]}> = ({motion, at: [ms, index, fraction]}) => {
+const JointTraces: React.FC<{motion: MotionComparison; at: number[]; only?: Movement}> = ({motion, at: [ms, index, fraction], only}) => {
   const {timesMs, angleDeg, speedDegPerS, joint} = motion;
   const duration = timesMs[timesMs.length - 1];
   const charts = useMemo(() => {
@@ -40,11 +40,12 @@ const JointTraces: React.FC<{motion: MotionComparison; at: number[]}> = ({motion
   }, [angleDeg, duration, speedDegPerS, timesMs]);
 
   return methods.map((key, method) => {
+    if (only && key !== only) return null;
     const angles = angleDeg[key], speeds = speedDegPerS[key];
     const angle = angles[index] + fraction * (angles[index + 1] - angles[index]);
     const speed = ms === duration ? 0 : speeds[index];
     const color = colors[method];
-    return <svg key={key} viewBox="0 0 580 235" style={panelStyle}>
+    return <svg key={key} viewBox="0 0 580 235" style={{...panelStyle, width: only ? "55%" : panelStyle.width}}>
       <text x="20" y="28" fill={color} fontSize="27" fontWeight="bold">{key.toUpperCase()}</text>
       <text x="560" y="28" fill="#D6E4EA" fontSize="19" textAnchor="end">{joint} · t = {decimal.format(ms / 1000)} s</text>
       {charts.map((chart, i) => {
@@ -90,16 +91,22 @@ const PathTraces: React.FC<{paths: PathComparison; at: number[] | undefined}> = 
   const a = point(start), b = point(end);
 
   return methods.map((key, i) => {
+    if (paths.only && key !== paths.only) return null;
     const path = paths[key];
     const deviation = Math.max(...path.map(distance)) * 1000;
     const cursor = at && point(path[at[1]].map((v, j) => v + at[2] * (path[at[1] + 1][j] - v)));
-    return <svg key={key} viewBox="0 0 580 235" style={panelStyle}>
+    const arcPoint = paths.only === "circ" && point(path[Math.floor(path.length / 2)]);
+    return <svg key={key} viewBox="0 0 580 235" style={{...panelStyle, width: paths.only ? "55%" : panelStyle.width}}>
       <text x="20" y="28" fill={colors[i]} fontSize="27" fontWeight="bold">{key.toUpperCase()}</text>
       <text x="560" y="28" fill="#A5B7C7" fontSize="20" textAnchor="end">Draufsicht XY</text>
       <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#8195A1" strokeWidth="2" strokeDasharray="7 6"/>
       <polyline points={path.map(v => point(v).join(",")).join(" ")} fill="none" stroke={colors[i]} strokeWidth="5" strokeLinejoin="round"/>
       <circle cx={a[0]} cy={a[1]} r="6" fill="#F5FAFF"/>
       <circle cx={b[0]} cy={b[1]} r="6" fill="#FFC979"/>
+      {arcPoint && <g>
+        <circle cx={arcPoint[0]} cy={arcPoint[1]} r="7" fill="#F5FAFF"/>
+        <text x={arcPoint[0] + 14} y={arcPoint[1] + 4} fill="#F5FAFF" fontSize="17">Zwischenpunkt</text>
+      </g>}
       {cursor && <circle cx={cursor[0]} cy={cursor[1]} r="8" fill="#102632" stroke={colors[i]} strokeWidth="3"/>}
       <line x1="20" y1="191" x2={20 + .1 * scale} y2="191" stroke="#A5B7C7" strokeWidth="3"/>
       <text x="20" y="216" fill="#A5B7C7" fontSize="18">100 mm</text>
@@ -120,7 +127,9 @@ function motionSample(times: number[], clock: number): [number, number, number] 
 export const PathComparisonPanel: React.FC<{paths: PathComparison; timeMs: number}> = ({paths, timeMs}) => {
   const {motion} = paths;
   const at = motion && motionSample(motion.timesMs, timeMs);
-  return <div style={{position: "absolute", top: "61%", height: "23%", left: "3%", right: "3%", display: "flex", gap: 16}}>
-    {motion && at && timeMs >= motion.showFromMs ? <JointTraces motion={motion} at={at}/> : <PathTraces paths={paths} at={at}/>}
+  return <div style={{position: "absolute", top: "61%", height: "23%", left: "3%", right: "3%",
+    display: "flex", justifyContent: "center", gap: 16}}>
+    {motion && at && timeMs >= motion.showFromMs
+      ? <JointTraces motion={motion} at={at} only={paths.only}/> : <PathTraces paths={paths} at={at}/>}
   </div>;
 };

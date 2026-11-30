@@ -23,11 +23,11 @@ def annotation(text, start, end, x=4, y=86, width=92, style="note"):
     return {"text": text, "startMs": start, "endMs": end, "x": x, "y": y, "width": width, "style": style}
 
 
-def axis_readouts(duration_ms, times, poses):
+def axis_readouts(duration_ms, times, poses, boundaries=None):
     active_ms = round(times[-1]*1000)
     result = []
-    for axis in range(6):
-        begin, stop = round(active_ms*axis/6), round(active_ms*(axis + 1)/6)
+    limits = boundaries or [round(active_ms*axis/6) for axis in range(7)]
+    for axis, (begin, stop) in enumerate(pairwise(limits)):
         for start in range(begin, stop, 250):
             end = min(start + 250, stop)
             i = min(bisect_right(times, start/1000) - 1, len(times) - 2)
@@ -40,10 +40,10 @@ def axis_readouts(duration_ms, times, poses):
     return result
 
 
-def comparison_motion(plan, duration_ms):
-    times = plan["motionTimes"]["trajectory"]
-    timeline = times["ptp"]
-    if any(times[name] != timeline for name in PATHS):
+def comparison_motion(plan, duration_ms, scene="trajectory"):
+    times = plan["motionTimes"][scene]
+    timeline = times["ptp" if scene == "trajectory" else scene]
+    if scene == "trajectory" and any(times[name] != timeline for name in PATHS):
         raise ValueError("The comparison motions must share their exported clock")
     angle = {}
     velocity = {}
@@ -72,6 +72,8 @@ def wrist_readout(q):
 def build_manifest(rows, comparison=None, asset_dir=None, plan=None):
     asset_dir = asset_dir or f"data/scene-assets/{ID}"
     motion_times = (plan or {}).get("motionTimes", {})
+    production = (plan or {}).get("production", False)
+    cues = (plan or {}).get("cues", {})
     scenes = []
     start = 0
     for id_, seconds, heading, note in rows:
@@ -85,17 +87,23 @@ def build_manifest(rows, comparison=None, asset_dir=None, plan=None):
             if id_ == "axes":
                 names = ["A1 – Basis", "A2 – Schulter", "A3 – Ellbogen",
                          "A4 – Unterarm", "A5 – Handgelenk", "A6 – Flansch"]
-                for i, name in enumerate(names):
-                    a, b = round(ms*.85*i/6), round(ms*.85*(i+1)/6)
+                boundaries = cues.get("axes") or [round(ms*.85*i/6) for i in range(7)]
+                for name, (a, b) in zip(names, pairwise(boundaries), strict=True):
                     notes.append(annotation(name, a, b, y=9, width=45, style="label"))
                 if "axes" in motion_times:
-                    notes.extend(axis_readouts(ms, motion_times["axes"]["axes"], plan["motions"]["axes"]))
+                    notes.extend(axis_readouts(ms, motion_times["axes"]["axes"],
+                                              plan["motions"]["axes"], boundaries))
             if id_ == "dh":
-                for i, name in enumerate(["1 · θᵢ um z drehen", "2 · dᵢ entlang z verschieben",
-                                          "3 · aᵢ entlang x verschieben", "4 · αᵢ um x drehen",
-                                          "Vier Operationen · eine Transformation"]):
-                    notes.append(annotation(name, round(ms*i/5), round(ms*(i+1)/5),
-                                            y=9, width=65, style="label"))
+                steps = ["1 · θᵢ um z drehen", "2 · dᵢ entlang z verschieben",
+                         "3 · aᵢ entlang x verschieben", "4 · αᵢ um x drehen"]
+                if dh_clock := cues.get("dh"):
+                    boundaries = [0, *dh_clock, ms]
+                    steps = ["Basis und bewegtes Bezugssystem", *steps]
+                else:
+                    boundaries = [round(ms*i/5) for i in range(6)]
+                    steps.append("Vier Operationen · eine Transformation")
+                for name, (a, b) in zip(steps, pairwise(boundaries), strict=True):
+                    notes.append(annotation(name, a, b, y=9, width=65, style="label"))
             if id_ == "fk2r":
                 notes.append(annotation("y = L₁ sin q₁ + L₂ sin(q₁+q₂)", 0, ms, y=92))
             if id_ == "fk6r":
@@ -103,7 +111,8 @@ def build_manifest(rows, comparison=None, asset_dir=None, plan=None):
             if id_ == "workspace":
                 notes.append(annotation("3 500 Stichproben · TCP-Offset 0,12 m", 0, ms, y=9))
             if id_ == "singularity":
-                notes.append(annotation("q₅ = 0: Achsen A4 und A6 koaxial", round(ms*.8), ms,
+                cue = cues.get("singularity", [round(ms*.8)])[0]
+                notes.append(annotation("q₅ = 0 · Achsen A4 und A6 koaxial", cue, ms,
                                         y=9, width=70))
             if id_ == "trajectory":
                 switch_ms = ms
@@ -111,6 +120,7 @@ def build_manifest(rows, comparison=None, asset_dir=None, plan=None):
                     scene["pathComparison"] = {**comparison}
                     if "trajectory" in motion_times:
                         motion = comparison_motion(plan, ms)
+                        motion["showFromMs"] = cues.get("trajectory", [motion["showFromMs"]])[0]
                         scene["pathComparison"]["motion"] = motion
                         switch_ms = motion["showFromMs"]
                 notes.append(annotation("Gleiche Start- und Zielpose · gleiche räumliche Skala",
@@ -140,7 +150,37 @@ def build_manifest(rows, comparison=None, asset_dir=None, plan=None):
                 else:
                     notes.append(annotation("Eine TCP-Pose · zwei Gelenkkonfigurationen",
                                             round(ms*.27), ms, y=9, style="label"))
+            if production:
+                if id_ in PATHS and comparison is not None:
+                    motion = comparison_motion(plan, ms, id_)
+                    motion["showFromMs"] = round(ms*.44) if id_ == "lin" else ms
+                    scene["pathComparison"] = {**comparison, "only": id_, "motion": motion}
+                    note = {
+                        "ptp": "Gelenkwinkel interpolieren · Werkzeugbahn durch Vorwärtskinematik",
+                        "lin": "Werkzeugposition auf der Geraden · Orientierung bleibt konstant",
+                        "circ": "Drei Punkte bestimmen den Kreisbogen · Radius 0,30 m",
+                    }[id_]
+                    notes.append(annotation(note, 0, ms, y=9))
+                if id_ == "tcp":
+                    a = cues.get("tcp", [round(ms*.52)])[0]
+                    notes.extend([
+                        annotation("Abstand vom Flansch-Frame zum TCP · 0,12 m", 0, a, y=9),
+                        annotation("T  =  ⎡ R   p ⎤\n        ⎣ 0   1 ⎦", a, ms, y=9),
+                        annotation("R beschreibt die Orientierung · p beschreibt die Position", a, ms, y=92),
+                    ])
+                if id_ == "limits":
+                    notes.append(annotation("A1 laut Modell · −180° bis +180°", 0, ms, y=9))
+                if id_ == "ik2r":
+                    notes.append(annotation("Erreichbare Radien · 0,30 m bis 1,70 m", round(ms*.45), ms, y=9))
+                if id_ == "finale":
+                    a = cues.get("finale", [round(ms*.55)])[0]
+                    notes[1] = annotation("Zielpose → Bahnplanung → IK → Gelenksollwerte → Achsregelung", a, ms)
             scene["annotations"] = notes
+        elif production:
+            scene["subheading"] = "BSc Ingenieur-Informatik · Technische Hochschule Mittelhessen"
+            scene["annotations"] = [
+                annotation("ABB IRB 2400 · ROS-Industrial-Modell · Apache 2.0", 0, ms, y=80)
+            ]
         scenes.append(scene)
         start += ms
     if not 0 < start <= 1_200_000:

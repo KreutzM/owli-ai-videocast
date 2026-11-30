@@ -261,7 +261,8 @@
                   "angleDeg": {"$ref": "#/$defs/comparisonTraces"},
                   "speedDegPerS": {"$ref": "#/$defs/comparisonTraces"}
                 }
-              }
+              },
+              "only": {"enum": ["ptp", "lin", "circ"]}
             }
           }
         },

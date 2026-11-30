@@ -5,11 +5,13 @@ import argparse
 import json
 import math
 import struct
+from itertools import pairwise
 from pathlib import Path
 
 from owli_pipeline.robotics import (
     cartesian,
     dh_fk,
+    dh_frames,
     eye,
     ik,
     load_irb,
@@ -174,7 +176,7 @@ def pick_and_place(chain, seed):
                    "steps": steps}
 
 
-def motion_keyframes(chain, scenes, motions):
+def motion_keyframes(chain, scenes, motions, cues=None):
     """The exported GLB uses these exact float32 times, not the sampling rate."""
     result = {}
     for scene, seconds, *_ in scenes:
@@ -185,15 +187,25 @@ def motion_keyframes(chain, scenes, motions):
         for name in names:
             poses = motions.get(name, motions["chain"])
             duration = seconds*.85 if scene == "axes" else min(seconds*.8, 24)
+            if scene == "singularity" and (cues or {}).get(scene):
+                duration = cues[scene][0]/1000
             # glTF animation inputs are float32. Validate that representation.
-            times = [struct.unpack("<f", struct.pack("<f", duration*i/(len(poses)-1)))[0]
-                     for i in range(len(poses))]
+            axis_windows = (cues or {}).get("axes")
+            if scene == "axes" and axis_windows:
+                raw = [0.]
+                for start, end in pairwise(axis_windows):
+                    raw.extend((start + (end - start)*i/120)/1000 for i in range(120))
+                raw.append(axis_windows[-1]/1000)
+            else:
+                raw = [duration*i/(len(poses)-1) for i in range(len(poses))]
+            times = [struct.unpack("<f", struct.pack("<f", t))[0] for t in raw]
             validate_keyframes(chain, poses, times, f"{scene}/{name}")
             result[scene][name] = times
     return result
 
 
-def make_plan(out=OUT, scenes=SCENES, point_count=3500):
+def make_plan(out=OUT, scenes=SCENES, point_count=3500, production=False, cues=None):
+    cues = cues or {}
     chain = load_irb(MODEL, TCP)
     q0 = [0.25, -.25, .48, .2, .65, -.3]
     target = chain.fk(q0)
@@ -244,6 +256,14 @@ def make_plan(out=OUT, scenes=SCENES, point_count=3500):
     for name in ("intro", "finale", "ik6r", "fk6r", "chain", "frames", "tcp",
                  "limits", "dhchain", "trajectory"):
         motions[name] = move if name in ("intro", "finale", "ik6r", "fk6r", "trajectory") else [q0, q0]
+    if production:
+        arm = q0.copy()
+        arm[2] += .42
+        motions["chain"] = [q0] * 50 + ptp(q0, arm, 61) + ptp(arm, q0, 61)[1:]
+        limit = [chain.joints[0].upper, *q0[1:]]
+        motions["limits"] = ptp(q0, limit, 181)
+    if "axes" in cues:
+        motions["axes"].insert(0, q0)
     # Rotate the tool about a fixed TCP; the rotation is relative to world Z.
     rotated = translated_pose(mul(rotation([0, 0, 1], .30), target), p)
     q_rot = ik(chain, rotated, q0)
@@ -265,7 +285,7 @@ def make_plan(out=OUT, scenes=SCENES, point_count=3500):
         raise ValueError("Alternative wrist pose failed forward check")
     motions["ik6r"] = [q0, q0]
     # Validate all actual scene timelines, including the three simultaneous robots.
-    times = motion_keyframes(chain, scenes, motions)
+    times = motion_keyframes(chain, scenes, motions, cues)
     fixtures = station_boxes(pick_scene["stations"])
     pick_scene["geometry"] = {
         "stations": {name: vars(box) for name, box in fixtures.items()},
@@ -283,6 +303,8 @@ def make_plan(out=OUT, scenes=SCENES, point_count=3500):
             "wristAlternative": wrist_flip, "wristView": "split", "points": workspace(chain, point_count),
             "trails": {k: [position(chain.fk(q)) for q in v] for k, v in motions.items()},
             "comparison": {k: [position(chain.fk(q)) for q in v] for k, v in paths.items()}}
+    if production:
+        data.update(production=True, cues=cues, dhFrames=dh_frames(q0), tcpFrame=target)
     out.mkdir(parents=True, exist_ok=True)
     (out / "plan.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     print(out / "plan.json")
@@ -304,5 +326,11 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--timings", type=Path, help="Reviewed scene durations in milliseconds")
     parser.add_argument("--output-dir", type=Path, default=OUT)
+    parser.add_argument("--production", action="store_true", help="Expanded production visualizations")
+    parser.add_argument("--cues", type=Path, help="Aligned scene-relative choreography windows in milliseconds")
     args = parser.parse_args()
-    make_plan(out=args.output_dir, scenes=read_timings(args.timings) if args.timings else SCENES)
+    if args.cues and not args.production:
+        parser.error("--cues requires --production")
+    cues = json.loads(args.cues.read_text(encoding="utf-8")) if args.cues else None
+    make_plan(out=args.output_dir, scenes=read_timings(args.timings) if args.timings else SCENES,
+              production=args.production, cues=cues)

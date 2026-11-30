@@ -50,6 +50,12 @@ def test_numeric_teaching_plan(tmp_path):
     assert module["motion_keyframes"](chain, safe, plan["motions"])["axes"]["axes"][-1] == (
         pytest.approx(10.2)
     )
+    # The spoken switches determine actual GLB keyframes. The first duplicate is a stationary hold.
+    windows = [3000, 6500, 12400, 19000, 24500, 30000, 38600]
+    scheduled = {**plan["motions"], "axes": [plan["motions"]["axes"][0], *plan["motions"]["axes"]]}
+    clock = module["motion_keyframes"](chain, plan["scenes"], scheduled, {"axes": windows})["axes"]["axes"]
+    assert clock[0] == 0
+    assert [round(clock[1 + i*120]*1000) for i in range(7)] == windows
     for name in ("circ", "ptp"):
         assert norm(sub(a, plan["comparison"][name][0])) < 3e-6
         assert norm(sub(b, plan["comparison"][name][-1])) < 3e-6
