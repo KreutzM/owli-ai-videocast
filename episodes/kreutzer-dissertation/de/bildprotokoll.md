@@ -3,7 +3,7 @@
 ## Quellen
 
 - Michael Kreutzer, *Entwurf, Simulation und Optimierung mehrkamerabasierter 6D-Pose-Messsysteme zur Verringerung der Positionsunsicherheit in der robotergestützten Koordinatenmesstechnik* (2016). Lokales PDF aus dem bereitgestellten Material. Gedruckte Seitenangaben sind in den Motiven aufgeführt.
-- ABB IRB 2400. Lokales URDF mit sieben COLLADA-Sichtnetzen aus ROS-Industrial. Die Begleitdatei nennt Apache 2.0 und den Commit `d14aa23e51ed6e57066b027c2422c6ea14c6c745`. Für die lokale Vorschau wurden Gelenktransformationen aus dem URDF übernommen, Oberflächen für den Render angepasst und Flanschträger, Scanner, Werkstück sowie Zielmarkenhalter ergänzt. [Paket im Quellrepository](https://github.com/ros-industrial/abb/tree/d14aa23e51ed6e57066b027c2422c6ea14c6c745/abb_irb2400_support)
+- ABB IRB 2400. URDF mit sieben COLLADA-Sichtnetzen aus ROS-Industrial. Für die Visualisierung wurden Gelenktransformationen aus dem URDF übernommen, Oberflächen für den Render angepasst und Flanschträger, Scanner, Werkstück sowie Zielmarkenhalter ergänzt. [Modell und Lizenz im Repository](../../../assets/models/abb-irb2400/README.md) · [Paket im Quellrepository](https://github.com/ros-industrial/abb/tree/d14aa23e51ed6e57066b027c2422c6ea14c6c745/abb_irb2400_support)
 
 ## Motive aus dem Modell, der Dissertation und der Vektorgrafik
 
