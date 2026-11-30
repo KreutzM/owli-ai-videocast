@@ -1,6 +1,6 @@
 # Zeitcodierte Regie · Freigabeentwurf
 
-Gesamtlänge 19:30 einschließlich integrierter Titel- und Abschlusskarte. Pro Szene sind Zeitfenster auf der redaktionellen Achse angegeben. Angaben wie `+0:16` beziehen sich auf den jeweiligen Szenenbeginn. Die gleichnamigen Abschnitte im [Sprechertext](sprechertext.md) enthalten den vollständigen Einsprechtext. Formelpausen und Bildwechsel werden an die später aufgenommene Stimme angepasst.
+Gesamtlänge 19:30 einschließlich integrierter Titel- und Abschlusskarte. Die Regieplanung unten verwendet die freigegebene redaktionelle Achse. Angaben wie `+0:16` beziehen sich auf den jeweiligen Szenenbeginn. Die gleichnamigen Abschnitte im [Sprechertext](sprechertext.md) enthalten den vollständigen Einsprechtext. Die Abweichungen und Wortanker der Charon-Vorschau stehen am Ende.
 
 ## Bildsprache und Lesbarkeit
 
@@ -75,4 +75,18 @@ Gesamtlänge 19:30 einschließlich integrierter Titel- und Abschlusskarte. Pro S
 | 18:30–19:15 · `finale` · 45 s | Zielpose, Bahn, Zeitparametrisierung, IK und Achsregelung in sinnvoller Reihenfolge verbinden. | +0:00 Szene aus dem Intro wiedererkennen. +0:10 Hub und Drehung, Marker pro Phase. +0:24 während der Ablage die Steuerungskette in den Textbereich setzen. +0:36 Abschlussbild mit ruhender Zelle und sichtbar abgelegtem Werkstück. | Objekt folgt TCP nur zwischen den Greifzuständen. Modellgrenzen für Kontakt, Kollision, Dynamik und Sicherheit ausdrücklich nennen. |
 | 19:15–19:30 · `outro` · 15 s | Leitfragen auf eine neue Roboteraufgabe übertragen. | Statische, gut lesbare Quellen- und Abschlusskarte im dunklen Stil. Integrierter Abspann innerhalb der 19:30. | Herkunft des Modells nennen, institutionelle Wort-/Bildmarke erst nach redaktioneller Prüfung einsetzen. |
 
-Die Umsetzung vor dem ersten Freigabepunkt umfasst die technische Bestandsprüfung und konkrete Referenzmotive. Die Regie der übrigen Kapitel, die endgültige Gestaltung des 75-Sekunden-Demonstrators und der Abgleich mit der Stimme folgen den dokumentierten Freigaben.
+## Wortanker der Charon-Vorschau
+
+Die Charon-Vorschau belegt dieselben 20 Szenen. Der Wechsel von DH zu DH/URDF liegt nach dem Einsprechen bei **14:42,820**. Alle anderen Szenengrenzen der redaktionellen Achse bleiben erhalten. Die folgende Auswahl zeigt auf Millisekunden aufgelöste Wortanker aus WhisperX. Bildwechsel greifen sie am nächsten verfügbaren Videobild auf.
+
+| Zeit in der Vorschau | Visueller Einsatz |
+| --- | --- |
+| 00:59,860 · 01:03,845 · 01:06,788 · 01:23,280 · 01:26,564 · 01:29,027 | A1 bis A6 einzeln hervorheben und zugehörige aktuelle Winkelwerte zeigen |
+| 02:12,652 | Kinematische Kette über dem abgeblendeten CAD-Modell sichtbar machen |
+| 04:43,501 | Homogene Matrix zu Position und Orientierung aufbauen |
+| 07:30,071 | Komponenten des ebenen 2R-Arms zur Berechnung des Endpunkts hervorheben |
+| 11:14,435–11:29,575 | Alternative Handgelenkstellung in der linken Vergleichsansicht transparent überlagern. Beide Ansichten zeigen dieselbe validierte TCP-Pose. |
+| 12:23,441 | Gemeinsame Gerade von A4 und A6 in der Endpose hervorheben |
+| 13:31,010 · 13:36,035 · 13:40,379 · 13:47,325 | Vier aufeinanderfolgende klassische DH-Operationen darstellen |
+| 18:22,542 | Vom Vergleich der XY-Bahnen zu den Gelenkwinkel- und Geschwindigkeitsdiagrammen wechseln |
+| 18:50,310 | Schritte von der Zielpose bis zur Achsregelung mit der abschließenden Greifbewegung zusammenführen |

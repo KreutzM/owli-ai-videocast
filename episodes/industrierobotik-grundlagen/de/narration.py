@@ -147,6 +147,7 @@ def cue_points(work):
         "chain": ("Sichtbar bleiben",),
         "tcp": ("In der homogenen",),
         "fk2r": ("Jedes Glied trägt",),
+        "ik6r": ("überlagerten Konfigurationen", "Die numerische inverse Kinematik"),
         "singularity": ("auf derselben Geraden",),
         "trajectory": ("Die Winkel und Geschwindigkeitskurven",),
         "finale": ("Die Planung bestimmt",),

@@ -342,6 +342,24 @@ function wristAlternative(w, nominal, seconds) {
     nominal.base.userData.view="left";
     alternative.base.userData.view="right";
     w.frame(alternative.tcp,.22);
+    if(plan.production&&plan.cues?.ik6r){
+      const ghost=robot(w,false);
+      ghost.base.userData.view="left";
+      ghost.joints.forEach((joint,i)=>joint.child.quaternion.setFromAxisAngle(joint.axis,plan.wristAlternative[i]));
+      for(const [name,link] of ghost.links){
+        for(const mesh of link.children.filter(child=>child.isMesh)){
+          if(!["link_4","link_5","link_6"].includes(name)){
+            mesh.removeFromParent();
+            continue;
+          }
+          mesh.material.color.setHex(C.cyan);
+          mesh.material.transparent=true;
+          mesh.material.opacity=.46;
+          mesh.material.depthWrite=false;
+        }
+      }
+      w.visibleDuring(ghost.base,...plan.cues.ik6r.map(ms=>ms/1000));
+    }
     for(const r of [nominal,alternative]){
       const joint=r.joints[4], axis=joint.axis.toArray();
       w.rod(axis.map(value=>-.16*value),axis.map(value=>.16*value),.012,C.white,joint.pivot);
