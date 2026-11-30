@@ -69,6 +69,12 @@ def wrist_readout(q):
     )
 
 
+def transform_product(left, factors, accent, intervals):
+    return {"left": left, "factors": factors, "accent": accent, "highlights": [
+        {"startMs": start, "endMs": end, "factor": index} for start, end, index in intervals
+    ]}
+
+
 def review_annotations(scene_id, scene, notes, plan, duration):
     beats = plan["visualReview"].get(scene_id, [])
     if scene_id == "fk2r":
@@ -95,6 +101,13 @@ def review_annotations(scene_id, scene, notes, plan, duration):
         notes.append(annotation("Fester Werkzeugfaktor · T₆,TCP", beats[8][0], beats[9][0], y=13))
         beats = [[beats[3][0], beats[3][1]], *beats[4:]]
         notes.append(annotation("A₁ bis A₆ · relative Übergänge der Modellkette", 0, beats[0][0]))
+        if plan.get("finalVisual"):
+            notes = [notes[0], notes[-1]]
+            scene["transformProduct"] = transform_product("T₀,TCP", [*factors, "T₆,TCP"], plan["factorAccent"], [
+                *((a, b, i) for i, (a, b) in enumerate(pairwise(clock))),
+                (beats[5][0], beats[6][0], 6),
+                (beats[6][0], beats[7][0], 2),
+            ])
     elif scene_id == "dh":
         params = plan["dhParameters"]
         given = [f"θ = {params['thetaDeg']}°", f"d = {params['dM']:.2f} m",
@@ -104,6 +117,13 @@ def review_annotations(scene_id, scene, notes, plan, duration):
         clock = [*plan["cues"]["dh"], beats[7][0]]
         notes.extend(annotation(value.replace(".", ","), first, last, x=76, width=20, y=21, style="formula")
                      for value, (first, last) in zip(given, pairwise(clock), strict=True))
+        if plan.get("finalVisual"):
+            clock = [*plan["cues"]["dh"], duration]
+            notes = [notes[0], annotation("Vorheriger Frame gestrichelt · transformierter Frame durchgezogen", clock[0], duration)]
+            beats = [[at, text.split(" · ", 1)[-1] if at in clock[:-1] else text] for at, text in beats]
+            scene["transformProduct"] = transform_product("Aᵢ", ["Rz(θᵢ)", "Tz(dᵢ)", "Tx(aᵢ)", "Rx(αᵢ)"],
+                                                          plan["factorAccent"],
+                                                          ((a, b, i) for i, (a, b) in enumerate(pairwise(clock))))
     elif scene_id == "dhchain":
         offset, d, a, alpha = plan["abbDHRow"]
         label = f"ABB, klassische DH-Zeile 3 · θ-Offset {math.degrees(offset):.0f}° · d {d:g} m · a {a:g} m · α {math.degrees(alpha):.0f}°"

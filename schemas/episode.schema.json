@@ -201,6 +201,25 @@
               "description": "Timed technical graphics or labels. Times are relative to the scene and coordinates are percentages of the display area."
             }
           },
+          "transformProduct": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["left", "factors", "accent", "highlights"],
+            "properties": {
+              "left": {"type": "string", "minLength": 1},
+              "factors": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 1}},
+              "accent": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
+              "highlights": {"type": "array", "items": {
+                "type": "object", "additionalProperties": false,
+                "required": ["startMs", "endMs", "factor"],
+                "properties": {
+                  "startMs": {"type": "integer", "minimum": 0},
+                  "endMs": {"type": "integer", "minimum": 1},
+                  "factor": {"type": "integer", "minimum": 0}
+                }
+              }}
+            }
+          },
           "planarFK": {
             "type": "object",
             "additionalProperties": false,

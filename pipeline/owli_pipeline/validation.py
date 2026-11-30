@@ -39,6 +39,13 @@ def load_episode(path: Path) -> dict:
                 raise ValueError("Invalid annotation timing: " + scene["id"])
             if annotation.get("width", 0) + annotation["x"] > 100:
                 raise ValueError("Annotation exceeds scene width: " + scene["id"])
+        if product := scene.get("transformProduct"):
+            end = 0
+            for beat in product["highlights"]:
+                if (not end <= beat["startMs"] < beat["endMs"] <= scene["endMs"] - scene["startMs"]
+                        or beat["factor"] >= len(product["factors"])):
+                    raise ValueError("Invalid transform product highlights: " + scene["id"])
+                end = beat["endMs"]
         if diagram := scene.get("planarFK"):
             keyframes = diagram["keyframes"]
             times = [keyframe["atMs"] for keyframe in keyframes]

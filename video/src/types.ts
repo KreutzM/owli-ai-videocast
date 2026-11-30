@@ -12,8 +12,16 @@ export type Scene = {
   layout?: "full-bleed" | "teaching";
   pathComparison?: PathComparison;
   planarFK?: PlanarFKData;
+  transformProduct?: TransformProductData;
   annotations?: Annotation[];
   modelPlayback?: {startMs: number; endMs: number};
+};
+
+export type TransformProductData = {
+  left: string;
+  factors: string[];
+  accent: string;
+  highlights: {startMs: number; endMs: number; factor: number}[];
 };
 
 export type PlanarFKData = {

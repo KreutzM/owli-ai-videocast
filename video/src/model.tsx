@@ -32,13 +32,22 @@ export const ModelScene: React.FC<{scene: Scene; heightScale: number}> = ({scene
       const root = gltf.scene;
       release = () => {
         root.traverse((object) => {
-          if (object instanceof THREE.Mesh) {
+          if (object instanceof THREE.Mesh || object instanceof THREE.Line) {
             object.geometry.dispose();
             for (const material of [object.material].flat()) material.dispose();
           }
         });
       };
       if (disposed) { release(); return; }
+      root.traverse(object => {
+        if (object instanceof THREE.Mesh && object.userData.lessonOverlay === true) {
+          for (const material of [object.material].flat()) {
+            material.depthTest = false;
+            material.depthWrite = false;
+          }
+          object.renderOrder = 30;
+        }
+      });
       const mode = !teaching || gltf.cameras.length < 2 ? "single"
         : root.userData.panelLayout === "triple" ? "triple"
         : root.userData.splitView === true ? "split" : "inset";
@@ -61,26 +70,32 @@ export const ModelScene: React.FC<{scene: Scene; heightScale: number}> = ({scene
         camera.aspect = panelAspect(boxes[i]);
         camera.updateProjectionMatrix();
       });
-      const anchors: {node: THREE.Object3D; element: HTMLSpanElement; panel?: number; halfWidth: number}[] = [];
+      const anchors: {node: THREE.Object3D; element: HTMLSpanElement; panel?: number; halfWidth: number;
+        halfHeight: number; required?: boolean; below?: boolean; screenOffset?: [number, number]}[] = [];
       root.traverse(node => {
-        const label = node.userData.projectedLabel as {text?: string; color?: string} | undefined;
+        const label = node.userData.projectedLabel as
+          {text?: string; color?: string; required?: boolean; below?: boolean; fontSize?: number;
+            screenOffset?: [number, number]} | undefined;
         if (!label?.text || !labels.current) return;
         const element = document.createElement("span");
         element.textContent = label.text;
         Object.assign(element.style, {
           position: "absolute", padding: "2px 5px", borderRadius: "4px",
           color: label.color ?? "#F5FAFF", background: "#101e2be6",
-          fontSize: "22px", fontWeight: "700", whiteSpace: "nowrap",
+          fontSize: (label.fontSize ?? 22) + "px", fontWeight: "700", whiteSpace: "nowrap",
         });
         labels.current.append(element);
-        const halfWidth = element.offsetWidth / 2 + 3;
-        anchors.push({node, element, halfWidth});
+        const anchor = {node, element, halfWidth: element.offsetWidth / 2 + 3,
+          halfHeight: element.offsetHeight / 2 + 2, required: label.required, below: label.below, screenOffset: label.screenOffset};
+        anchors.push(anchor);
         if (mode === "inset" && root.userData.detailLabels === true) {
           const detail = element.cloneNode(true) as HTMLSpanElement;
           labels.current.append(detail);
-          anchors.push({node, element: detail, panel: 1, halfWidth});
+          anchors.push({...anchor, element: detail, panel: 1});
         }
       });
+      anchors.sort((a, b) => Number(Boolean(b.required)) - Number(Boolean(a.required)));
+      const advancedLabels = anchors.some(anchor => anchor.required);
       const disposeScene = release;
       release = () => {
         anchors.forEach(anchor => anchor.element.remove());
@@ -88,31 +103,39 @@ export const ModelScene: React.FC<{scene: Scene; heightScale: number}> = ({scene
       };
       const scale = new THREE.Vector3(), point = new THREE.Vector3();
       const positionLabels = () => {
-        const placed: {text: string; x: number; y: number; halfWidth: number}[] = [];
-        for (const {node, element, panel, halfWidth} of anchors) {
+        const placed: {text: string; x: number; y: number; halfWidth: number; halfHeight: number}[] = [];
+        for (const {node, element, panel, halfWidth, halfHeight, required, below, screenOffset} of anchors) {
           const index = panel ?? Math.max(0, boxes.findIndex((_, i) => node.layers.isEnabled(i + 1)));
           const view = cameras[index];
           const box = boxes[index];
           node.getWorldScale(scale);
           node.getWorldPosition(point).project(view);
-          const inside = scale.lengthSq() > .1 && Math.abs(point.x) < .94
-            && Math.abs(point.y) < .92 && Math.abs(point.z) < 1;
+          const inside = scale.lengthSq() > .1 && Math.abs(point.z) < 1
+            && (required || (Math.abs(point.x) < .94 && Math.abs(point.y) < .92));
           if (!inside) {
             element.style.display = "none";
             continue;
           }
           const text = element.textContent ?? "";
-          const x = box.x + box.width * (1 + point.x) / 2;
+          let x = box.x + box.width * (1 + point.x) / 2;
           const top = viewportHeight - box.y - box.height;
-          const y = top + box.height * (1 - point.y) / 2;
+          let y = top + box.height * (1 - point.y) / 2;
+          const pad = 4;
+          if (required) {
+            const [dx, dy] = screenOffset ?? [0, below ? 42 : -35];
+            x = Math.max(box.x + halfWidth + pad, Math.min(box.x + box.width - halfWidth - pad, x + dx));
+            y = Math.max(top + halfHeight + pad, Math.min(top + box.height - halfHeight - pad, y + dy));
+          }
           const offsets = placed.some(p => p.text === text && Math.hypot(p.x-x, p.y-y) < 32)
-            ? [] : [0, -28, 28, -56, 56];
+            ? [] : advancedLabels ? [0, -32, 32, -64, 64] : [0, -28, 28, -56, 56];
+          const verticalPadding = advancedLabels ? halfHeight + 3 : 13;
           const offset = offsets.find(shift => x - halfWidth >= box.x + 3 && x + halfWidth <= box.x + box.width - 3
-            && y + shift > top + 13 && y + shift < top + box.height - 13
-            && placed.every(p => Math.abs(y + shift - p.y) >= 27 || Math.abs(x - p.x) > halfWidth + p.halfWidth));
+            && y + shift > top + verticalPadding && y + shift < top + box.height - verticalPadding
+            && placed.every(p => Math.abs(y + shift - p.y) >= (advancedLabels ? halfHeight + p.halfHeight : 27)
+              || Math.abs(x - p.x) > halfWidth + p.halfWidth));
           element.style.display = offset === undefined ? "none" : "block";
           if (offset === undefined) continue;
-          placed.push({text, x, y: y + offset, halfWidth});
+          placed.push({text, x, y: y + offset, halfWidth, halfHeight});
           element.style.left = `${x}px`;
           element.style.top = `${y + offset}px`;
           element.style.transform = "translate(-50%, -50%)";

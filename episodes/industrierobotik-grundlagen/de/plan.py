@@ -209,7 +209,7 @@ def motion_keyframes(chain, scenes, motions, cues=None, visual_review=None):
     return result
 
 
-def make_plan(out=OUT, scenes=SCENES, point_count=3500, production=False, cues=None, visual_review=None):
+def make_plan(out=OUT, scenes=SCENES, point_count=3500, production=False, cues=None, visual_review=None, final_visual=False):
     cues = cues or {}
     chain = load_irb(MODEL, TCP)
     q0 = [0.25, -.25, .48, .2, .65, -.3]
@@ -322,6 +322,8 @@ def make_plan(out=OUT, scenes=SCENES, point_count=3500, production=False, cues=N
         data["abbDHRow"] = IRB2400_DH[2]
         a, c, e, finish = (row[0] for row in visual_review["fk6r"][:4])
         data["fk6rFactorMs"] = [a, (a+c)//2, c, (c+e)//2, e, (e+finish)//2, finish]
+    if final_visual:
+        data.update(finalVisual=True, factorAccent="#ffc979")
     out.mkdir(parents=True, exist_ok=True)
     (out / "plan.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     print(out / "plan.json")
@@ -345,6 +347,7 @@ if __name__ == "__main__":
     parser.add_argument("--output-dir", type=Path, default=OUT)
     parser.add_argument("--production", action="store_true", help="Expanded production visualizations")
     parser.add_argument("--cues", type=Path, help="Aligned scene-relative choreography windows in milliseconds")
+    parser.add_argument("--final-visual", action="store_true", help="Apply the final quality-pass graphics")
     parser.add_argument("--visual-review", type=Path, help="Approved WhisperX word alignment for visual review beats")
     args = parser.parse_args()
     if args.cues and not args.production:
@@ -358,4 +361,7 @@ if __name__ == "__main__":
         from visual_review import align_visual_beats
 
         visual_review = align_visual_beats(scenes, json.loads(args.visual_review.read_text(encoding="utf-8")))
-    make_plan(out=args.output_dir, scenes=scenes, production=args.production, cues=cues, visual_review=visual_review)
+    if args.final_visual and not visual_review:
+        parser.error("--final-visual requires --visual-review")
+    make_plan(out=args.output_dir, scenes=scenes, production=args.production, cues=cues,
+              visual_review=visual_review, final_visual=args.final_visual)

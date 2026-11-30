@@ -4,6 +4,7 @@ import {
   AbsoluteFill, Img, Sequence, interpolate,
   staticFile, useCurrentFrame, useVideoConfig
 } from "remotion";
+import {TransformProduct} from "./transform-product";
 import {PlanarFK} from "./planar-fk";
 import {ModelScene} from "./model";
 import type {Scene, VideoManifest} from "./types";
@@ -160,6 +161,7 @@ export const PodcastVideo: React.FC<VideoManifest> = (props) => {
               <SceneContent scene={scene} editorial={props.presentation === "editorial"}
                 illustrationLabel={illustrationLabel} heightScale={heightScale} />
               {scene.annotations && <SceneAnnotations scene={scene} />}
+              {scene.transformProduct && <TransformProduct product={scene.transformProduct} sceneStartMs={scene.startMs} />}
             </AbsoluteFill>
           </Sequence>
         );

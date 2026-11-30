@@ -36,10 +36,10 @@ function stage(seconds, floor=true) {
     m.quaternion.setFromUnitVectors(V([0,1,0]),delta.normalize()); return m;
   };
   const dot = (p,color,r=.025,parent=scene) => shape(new T.SphereGeometry(r,12,8),color,parent,p,true);
-  const label = (parent,text,p,color=C.white) => {
+  const label = (parent,text,p,color=C.white,options={}) => {
     const g=group(parent);
     g.position.set(...p);
-    g.userData.projectedLabel={text,color:'#'+color.toString(16).padStart(6,'0')};
+    g.userData.projectedLabel={text,color:'#'+color.toString(16).padStart(6,'0'),...options};
     return g;
   };
   const frame = (parent,len=.22,letters=false) => {
@@ -52,9 +52,9 @@ function stage(seconds, floor=true) {
     });
     return g;
   };
-  const track = (o,k,t,values) => {
+  const track = (o,k,t,values,interpolation) => {
     const K=k==="quaternion"?T.QuaternionKeyframeTrack:T.VectorKeyframeTrack;
-    tracks.push(new K(o.name+"."+k,t,values.flat()));
+    tracks.push(new K(o.name+"."+k,t,values.flat(),interpolation));
   };
   const visibleDuring = (object, start=0, end=seconds) => {
     const full=object.scale.toArray(), hidden=full.map(size=>size*.00001);
@@ -73,17 +73,27 @@ function stage(seconds, floor=true) {
     object.scale.fromArray(initial);
     track(object,"scale",times,values);
   };
-  const camera = (focus=[0,.85,0], distance=3.8, planar=false, orbit) => {
+  const stepVisible = (object, start, end=seconds+.1) => {
+    const full=object.scale.toArray(), hidden=full.map(size=>size*.00001);
+    object.scale.fromArray(start===0?full:hidden);
+    const times=start===0?[0,end]:[0,start,end];
+    const values=start===0?[full,hidden]:[hidden,full,hidden];
+    track(object,"scale",times,values,T.InterpolateDiscrete);
+  };
+  const camera = (focus=[0,.85,0], distance=3.8, planar=false, orbit, discrete=false) => {
     const cam=name(new T.PerspectiveCamera(planar?35:38,16/9,.025,40)); scene.add(cam);
     const positions=[], quats=[];
     const views = orbit ?? [[0,42,distance,1.25],[.5,58,distance,1.25],[1,46,distance,1.25]];
     const ts=views.map(([time])=>time === 1 ? seconds+.1 : seconds*time);
-    for(const [,angle,radius,height] of views) {
-      cam.position.set(...(planar?[0,focus[1]+.28,radius]:[radius*Math.cos(angle*rad),focus[1]+height,radius*Math.sin(angle*rad)]));
-      cam.lookAt(...focus); positions.push(cam.position.toArray()); quats.push(cam.quaternion.toArray());
+    for(const [,angle,radius,height,anchor] of views) {
+      const aim=anchor??focus;
+      cam.position.set(...(planar?[0,aim[1]+.28,radius]:[(anchor?.[0]??0)+radius*Math.cos(angle*rad),
+        aim[1]+height,(anchor?.[2]??0)+radius*Math.sin(angle*rad)]));
+      cam.lookAt(...aim); positions.push(cam.position.toArray()); quats.push(cam.quaternion.toArray());
     }
     cam.position.fromArray(positions[0]);cam.quaternion.fromArray(quats[0]);
-    track(cam,"position",ts,positions);track(cam,"quaternion",ts,quats);
+    const interpolation=discrete?T.InterpolateDiscrete:undefined;
+    track(cam,"position",ts,positions,interpolation);track(cam,"quaternion",ts,quats,interpolation);
     return cam;
   };
   if(floor){
@@ -93,7 +103,7 @@ function stage(seconds, floor=true) {
       line([[i*.5,.001,-2],[i*.5,.001,2]],C.grid);
     }
   }
-  return {scene,tracks,group,shape,line,rod,dot,frame,label,visibleDuring,track,camera,name};
+  return {scene,tracks,group,shape,line,rod,dot,frame,label,visibleDuring,stepVisible,track,camera,name};
 }
 
 function robot(w, toolMarker=true) {
@@ -265,6 +275,7 @@ function animateRobot(w,r,id,seconds,comparison=false) {
 }
 
 function productionRobotGraphics(w,r,id,seconds){
+  const accent=plan.finalVisual?Number.parseInt(plan.factorAccent.slice(1),16):C.amber;
   if(["chain","fk6r"].includes(id)){
     const split=(id==="fk6r" && plan.visualReview ? plan.visualReview.fk6r[0][0] : plan.cues?.chain?.[0]??seconds*180)/1000;
     for(const link of r.links.values()){
@@ -297,16 +308,22 @@ function productionRobotGraphics(w,r,id,seconds){
     r.joints.forEach((joint,i)=>{
       const marker=w.group(joint.pivot);
       w.frame(marker,.24,true);
-      w.dot([0,0,0],C.amber,.049,marker);
-      w.visibleDuring(marker,switchTimes[i],switchTimes[i+1]);
+      w.dot([0,0,0],accent,.049,marker);
+      if(plan.finalVisual)w.stepVisible(marker,switchTimes[i],switchTimes[i+1]);
+      else w.visibleDuring(marker,switchTimes[i],switchTimes[i+1]);
     });
     const point=w.group(r.tcp);
     w.frame(point,.27,true);
     w.label(point,"TCP",[0,.13,.09],C.cyan);
     w.visibleDuring(point,beats[8]);
+    if(plan.finalVisual){
+      const toolFocus=w.dot([0,0,0],accent,.059,r.tcp);
+      w.stepVisible(toolFocus,beats[8],beats[9]);
+    }
     const active=w.group(r.joints[2].pivot);
-    w.dot([0,0,0],C.amber,.053,active);
-    w.visibleDuring(active,beats[9],beats[10]);
+    w.dot([0,0,0],accent,.053,active);
+    if(plan.finalVisual)w.stepVisible(active,beats[9],beats[10]);
+    else w.visibleDuring(active,beats[9],beats[10]);
   }
   if(id==="tcp" && plan.visualReview){
     const point=w.group(w.scene);
@@ -319,10 +336,26 @@ function productionRobotGraphics(w,r,id,seconds){
   if(id==="singularity" && plan.visualReview){
     const joint=r.joints[3], axis=joint.axis.toArray();
     const common=w.group(joint.pivot);
-    w.rod(axis.map(x=>-.15*x),axis.map(x=>.89*x),.012,C.amber,common);
-    w.label(common,"A4 / A6",axis.map(x=>.94*x),C.amber);
+    const guide=w.rod(axis.map(x=>-.15*x),axis.map(x=>.89*x),.012,C.amber,common);
+    if(plan.finalVisual){
+      const q=plan.motions.singularity.at(-1), reach=plan.motionTimes.singularity.singularity.at(-1);
+      if(Math.abs(q[4])>1e-10) throw Error("Common axis requires q5=0");
+      for(const [index,j] of r.joints.entries()) j.child.quaternion.setFromAxisAngle(j.axis,q[index]);
+      const first=w.scene.getObjectByName(joint.pivot.name);
+      const sixth=r.joints[5];
+      const d4=V(axis).applyQuaternion(first.getWorldQuaternion(new T.Quaternion()));
+      const d6=sixth.axis.clone().applyQuaternion(sixth.pivot.getWorldQuaternion(new T.Quaternion()));
+      const separation=sixth.pivot.getWorldPosition(new T.Vector3()).sub(first.getWorldPosition(new T.Vector3()));
+      if(d6.cross(d4).length()>1e-7||separation.cross(d4).length()>1e-7) throw Error("Wrist axes are not coaxial");
+      r.joints.forEach((j,i)=>j.child.quaternion.setFromAxisAngle(j.axis,plan.motions.singularity[0][i]));
+      guide.userData.lessonOverlay=true;
+      w.label(common,"A4 / A6",axis.map(x=>.58*x),C.amber,{required:true,fontSize:27,below:true});
+      w.stepVisible(common,Math.max(reach,plan.cues.singularity[0]/1000));
+    }else{
+      w.label(common,"A4 / A6",axis.map(x=>.94*x),C.amber);
+      w.visibleDuring(common,plan.cues.singularity[0]/1000);
+    }
     r.axisGuide=common;
-    w.visibleDuring(common,plan.cues.singularity[0]/1000);
   }
   if(id==="frames"){
     const base=w.frame(r.base,plan.visualReview ? .40 : .32,true);
@@ -501,12 +534,78 @@ function planar(w,id,seconds){
   else w.camera([0,1.05,0],4.6,true);
 }
 
+function dhOperationViews(w,base,stages,moving,seconds,parameters,cues){
+  const accent=Number.parseInt(plan.factorAccent.slice(1),16);
+  const vectors=[[1,0,0],[0,1,0],[0,0,1]];
+  function arrow(parent,from,to,color,radius){
+    w.rod(from,to,radius,color,parent);
+    const tip=w.shape(new T.ConeGeometry(radius*2.7,.095,14),color,parent,to,true);
+    tip.quaternion.setFromUnitVectors(V([0,1,0]),V(to).sub(V(from)).normalize());
+  }
+  vectors.forEach((v,i)=>{
+    const end=v.map(component=>component*.68);
+    const color=[C.x,C.y,C.z][i];
+    arrow(moving,[0,0,0],end,color,.015);
+    w.label(moving,"XYZ"[i],v.map(component=>component*.827),color,{fontSize:29});
+  });
+  w.dot([0,0,0],C.cyan,.039,moving);
+  const {thetaDeg,dM,aM,alphaDeg}=parameters;
+  const values=[`θ = ${thetaDeg}°`,`d = ${dM.toFixed(2)} m`,`a = ${aM.toFixed(2)} m`,`α = ${alphaDeg}°`];
+  const axisIndices=[2,2,0,0];
+  const aimPoints=stages.map(matrix=>new T.Vector3().setFromMatrixPosition(matrix).applyMatrix4(base.matrixWorld));
+  const setup=[0,46,1.55,.65,aimPoints[0].toArray()];
+  const camera=[setup];
+  for(let i=0;i<4;i++){
+    const begin=cues[i]/1000, end=(cues[i+1]??seconds*1000)/1000;
+    const previous=w.group(base);
+    previous.applyMatrix4(stages[i]);
+    // Six short independent dashes per axis distinguish the reference frame in depth.
+    for(const vector of vectors){
+      for(let j=0;j<6;j++){
+        const from=vector.map(value=>value*(.06+j*.100)), to=vector.map(value=>value*(.113+j*.100));
+        w.rod(from,to,.010,0x88a5b6,previous);
+      }
+    }
+    const axis=vectors[axisIndices[i]];
+    const rotate=i===0||i===3;
+    let labelPosition;
+    if(rotate){
+      const theta=(i===0?thetaDeg:alphaDeg)*rad;
+      const arcShape=(angle,radius)=>i===0?[radius*Math.cos(angle),radius*Math.sin(angle),0]
+        :[0,radius*Math.cos(angle),radius*Math.sin(angle)];
+      const points=Array.from({length:29},(_,j)=>V(arcShape(theta*j/28,.52)));
+      w.shape(new T.TubeGeometry(new T.CatmullRomCurve3(points),30,.018,8,false),accent,previous,[0,0,0],true);
+      arrow(previous,points.at(-2).toArray(),points.at(-1).toArray(),accent,.016);
+      labelPosition=arcShape(theta*.48,.74);
+    }else{
+      const displacement=i===1?dM:aM;
+      const endpoint=axis.map(value=>value*displacement);
+      arrow(previous,[0,0,0],endpoint,accent,.024);
+      labelPosition=i===1?[-.18,.14,displacement*.58]:[displacement*.56,-.11,.22];
+    }
+    const screenOffset=[[0,42],[-142,5],[0,105],[112,40]][i];
+    w.label(previous,values[i].replace(".",","),labelPosition,accent,{required:true,fontSize:30,screenOffset});
+    w.stepVisible(previous,begin,i===3?seconds+.1:end);
+
+    const aim=aimPoints[i].clone().lerp(aimPoints[i+1],.53);
+    // View z-rotation from above. View x-rotation approximately along the rotated x-axis.
+    const [azimuth,distance,height]=[[43,1.28,1.38],[63,1.77,.27],[67,1.85,.56],[-48,1.52,.40]][i];
+    if(i===0||i===3) aim.y+=.16;
+    camera.push([begin/seconds,azimuth,distance,height,aim.toArray()]);
+  }
+  camera.push([1,...camera.at(-1).slice(1)]);
+  w.camera(undefined,undefined,false,camera,true);
+}
+
 function dh(w,seconds){
   // Generic classical DH example, independent of the ABB dimensions.
   const base=w.group(w.scene);base.position.set(-.48,.65,0);
   base.rotation.x=-Math.PI/2;
-  w.frame(base,.38,Boolean(plan.production));
-  const moving=w.group(base);w.frame(moving,.38,Boolean(plan.production));w.dot([0,0,0],C.cyan,.035,moving);
+  const moving=w.group(base);
+  if(!plan.finalVisual){
+    w.frame(base,.38,Boolean(plan.production));
+    w.frame(moving,.38,Boolean(plan.production));w.dot([0,0,0],C.cyan,.035,moving);
+  }
   const {thetaDeg=35,dM=.38,aM=.65,alphaDeg=65}=plan.dhParameters??{};
   const m=new T.Matrix4(),rz=new T.Matrix4().makeRotationZ(thetaDeg*rad);
   const stages=[new T.Matrix4(),rz.clone(),rz.clone().multiply(new T.Matrix4().makeTranslation(0,0,dM)),
@@ -515,9 +614,9 @@ function dh(w,seconds){
   const positions=[], rotations=[];
   for(const stage of stages){const p=new T.Vector3(),q=new T.Quaternion();m.copy(stage).decompose(p,q,new T.Vector3());
     positions.push(p.toArray());rotations.push(q.toArray());}
-  w.line(positions,C.cyan,base);
+  if(!plan.finalVisual)w.line(positions,C.cyan,base);
   const dhCues=plan.cues?.dh;
-  if(plan.visualReview){
+  if(plan.visualReview&&!plan.finalVisual){
     stages.slice(0,4).forEach((matrix,index)=>{
       const start=dhCues[index]/1000, end=(dhCues[index+1]??seconds*1000)/1000;
       const previous=w.group(base);
@@ -559,7 +658,10 @@ function dh(w,seconds){
     w.track(moving,"position",times,[...positions,positions.at(-1)]);
     w.track(moving,"quaternion",times,[...rotations,rotations.at(-1)]);
   }
-  if(plan.visualReview){
+  if(plan.finalVisual){
+    base.updateWorldMatrix(true,false);
+    dhOperationViews(w,base,stages,moving,seconds,plan.dhParameters,dhCues);
+  }else if(plan.visualReview){
     const first=dhCues[0]/(seconds*1000);
     w.camera([-.30,.80,-.08],2.12,false,[[0,42,1.18,.43],[first-.045,49,1.28,.47],
       [first+.02,52,1.99,.70],[.55,55,2.08,.72],[1,62,2.14,.70]]);
@@ -578,7 +680,8 @@ window.exportTeachingScene=async(id)=>{
   if(id==="fk2r"||id==="ik2r")planar(w,id,seconds);
   else if(id==="dh"){
     const diagram=dh(w,seconds);
-    if(review) subjects=[{roots:[diagram],kind:"DH-Triaden und Vektoren",margin:.86}];
+    if(review) subjects=[{roots:[diagram],kind:"DH-Triaden und Vektoren",
+      margin:plan.finalVisual?.91:.86, independentShots:Boolean(plan.finalVisual)}];
   }
   else if(id==="trajectory"){
     const robots=[];

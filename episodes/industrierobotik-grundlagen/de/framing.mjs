@@ -21,9 +21,13 @@ function meshCorners(roots) {
 export function fitFraming(w, seconds, mode, comparison, subjects, keyTimes) {
   const boxes = modelPanels(1920, modelViewportHeight(1080, .84, comparison), mode);
   const cameras = w.scene.children.filter(object => object.isCamera);
-  const checks = subjects.map(({roots, ...options}, i) => ({
-    camera: cameras[i], aspect: panelAspect(boxes[i]), meshes: meshCorners(roots), ...options,
-  }));
+  const checks = subjects.map(({roots, independentShots, ...options}, i) => {
+    const camera = cameras[i];
+    const shotStarts = independentShots
+      ? Array.from(w.tracks.find(track => track.name === `${camera.name}.position`).times).slice(0, -1) : [0];
+    return {camera, shotStarts, aspect: panelAspect(boxes[i]), meshes: meshCorners(roots), ...options};
+  });
+  const shotIndex = (starts, time) => starts.findLastIndex(start => start <= time);
   const sampleTimes = [...new Set([0, ...keyTimes, ...w.tracks.flatMap(track => {
     if (!cameras.some(camera => track.name.startsWith(`${camera.name}.`))) return [];
     return Array.from(track.times);
@@ -34,12 +38,13 @@ export function fitFraming(w, seconds, mode, comparison, subjects, keyTimes) {
   function measure() {
     const mixer = new T.AnimationMixer(w.scene);
     mixer.clipAction(new T.AnimationClip("framing", -1, w.tracks)).play();
-    const state = checks.map(() => ({shift: -Infinity, maxX: 0, maxY: 0, minDepth: Infinity, frames: 0}));
+    const state = checks.map(({shotStarts}) => shotStarts.map(
+      () => ({shift: -Infinity, maxX: 0, maxY: 0, minDepth: Infinity, frames: 0})));
     for (const time of sampleTimes) {
       mixer.setTime(time);
       w.scene.updateMatrixWorld(true);
-      checks.forEach(({camera, aspect, meshes, margin}, i) => {
-        const result = state[i];
+      checks.forEach(({camera, aspect, meshes, margin, shotStarts}, i) => {
+        const result = state[i][shotIndex(shotStarts, time)];
         const tangent = Math.tan(T.MathUtils.degToRad(camera.fov) / 2);
         result.frames++;
         for (const [mesh, corners] of meshes) {
@@ -61,12 +66,12 @@ export function fitFraming(w, seconds, mode, comparison, subjects, keyTimes) {
   }
 
   const rotation = new T.Quaternion(), backward = new T.Vector3();
-  function shiftCamera(camera, amount) {
+  function shiftCamera(camera, shotStarts, shifts) {
     const position = w.tracks.find(track => track.name === `${camera.name}.position`);
     const quaternion = w.tracks.find(track => track.name === `${camera.name}.quaternion`);
     for (let i = 0; i < position.times.length; i++) {
       rotation.fromArray(quaternion.values, i * 4);
-      backward.set(0, 0, amount).applyQuaternion(rotation);
+      backward.set(0, 0, shifts[shotIndex(shotStarts,position.times[i])]).applyQuaternion(rotation);
       p.fromArray(position.values, i * 3).add(backward).toArray(position.values, i * 3);
     }
     camera.position.fromArray(position.values);
@@ -74,14 +79,21 @@ export function fitFraming(w, seconds, mode, comparison, subjects, keyTimes) {
 
   for (let pass = 0; pass < 3; pass++) {
     const measurements = measure();
-    const commonShift = mode === "triple" ? Math.max(...measurements.map(state => state.shift)) : null;
-    checks.forEach(({camera}, i) => {
-      const shift = commonShift ?? measurements[i].shift;
-      if (!Number.isFinite(shift)) throw new Error("No visible camera subjects");
-      if (pass === 0 || shift > .002) shiftCamera(camera, shift + .025);
+    const commonShift = mode === "triple" ? Math.max(...measurements.map(state => state[0].shift)) : null;
+    checks.forEach(({camera, shotStarts}, i) => {
+      const shifts = measurements[i].map(state => {
+        const shift = commonShift ?? state.shift;
+        if (!Number.isFinite(shift)) throw new Error("No visible camera subjects");
+        return pass === 0 || shift > .002 ? shift + .025 : 0;
+      });
+      shiftCamera(camera, shotStarts, shifts);
     });
   }
-  return measure().map(({maxX, maxY, minDepth, frames}, i) => {
+  return measure().map((shots, i) => {
+    const maxX = Math.max(...shots.map(shot => shot.maxX));
+    const maxY = Math.max(...shots.map(shot => shot.maxY));
+    const minDepth = Math.min(...shots.map(shot => shot.minDepth));
+    const frames = shots.reduce((count, shot) => count + shot.frames, 0);
     const {kind, margin} = checks[i];
     if (maxX > margin + .01 || maxY > margin + .01 || minDepth < .12) {
       throw new Error(`${kind} framing exceeds its viewport (${maxX}, ${maxY}, depth ${minDepth})`);
