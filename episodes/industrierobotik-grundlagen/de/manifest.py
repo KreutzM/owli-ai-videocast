@@ -16,6 +16,7 @@ ID = "industrierobotik-grundlagen"
 ASSETS = ROOT / "data/scene-assets" / ID
 TITLE = "Industrierobotik – Von sechs Achsen zur Bewegung"
 REFERENCE = ("intro", "axes", "ik6r", "dh", "trajectory")
+PATHS = ("ptp", "lin", "circ")
 
 
 def annotation(text, start, end, x=4, y=86, width=92, style="note"):
@@ -37,6 +38,35 @@ def axis_readouts(duration_ms, times, poses):
     if active_ms < duration_ms:
         result.append(annotation("q = (q₁, q₂, q₃, q₄, q₅, q₆)", active_ms, duration_ms, y=92))
     return result
+
+
+def comparison_motion(plan, duration_ms):
+    times = plan["motionTimes"]["trajectory"]
+    timeline = times["ptp"]
+    if any(times[name] != timeline for name in PATHS):
+        raise ValueError("The comparison motions must share their exported clock")
+    angle = {}
+    velocity = {}
+    for name in PATHS:
+        q = [pose[0] for pose in plan["motions"][name]]
+        angle[name] = [math.degrees(value) for value in q]
+        velocity[name] = [
+            math.degrees((b - a) / (end - start))
+            for (a, b), (start, end) in zip(pairwise(q), pairwise(timeline), strict=True)
+        ]
+    return {
+        "joint": "A1", "showFromMs": round(duration_ms * .4),
+        "timesMs": [round(time * 1000) for time in timeline],
+        "angleDeg": angle, "speedDegPerS": velocity,
+    }
+
+
+def wrist_readout(q):
+    labels = ("q₄", "q₅", "q₆")
+    return "   ·   ".join(
+        f"{label} {math.degrees(value):+.1f}°".replace(".", ",").replace("-", "−")
+        for label, value in zip(labels, q[3:], strict=True)
+    )
 
 
 def build_manifest(rows, comparison=None, asset_dir=None, plan=None):
@@ -76,10 +106,18 @@ def build_manifest(rows, comparison=None, asset_dir=None, plan=None):
                 notes.append(annotation("q₅ = 0: Achsen A4 und A6 koaxial", round(ms*.8), ms,
                                         y=9, width=70))
             if id_ == "trajectory":
+                switch_ms = ms
                 if comparison is not None:
-                    scene["pathComparison"] = comparison
+                    scene["pathComparison"] = {**comparison}
+                    if "trajectory" in motion_times:
+                        motion = comparison_motion(plan, ms)
+                        scene["pathComparison"]["motion"] = motion
+                        switch_ms = motion["showFromMs"]
                 notes.append(annotation("Gleiche Start- und Zielpose · gleiche räumliche Skala",
-                                        0, ms, y=9))
+                                        0, switch_ms, y=9))
+                if switch_ms < ms:
+                    notes.append(annotation("Achse A1 · gleiche Zeitskala und gleiche Werteachse je Größe",
+                                            switch_ms, ms, y=9))
             if id_ in ("intro", "finale"):
                 notes.append(annotation("Geometrische Greifanimation · keine Kontaktsimulation",
                                         0, ms, y=92))
@@ -91,8 +129,17 @@ def build_manifest(rows, comparison=None, asset_dir=None, plan=None):
                     for (a, label), (b, _) in pairwise([*edges, (ms, "")]):
                         notes.append(annotation(label, a, b, y=9, width=45, style="label"))
             if id_ == "ik6r":
-                notes.append(annotation("Eine TCP-Pose · zwei Gelenkkonfigurationen",
-                                        round(ms*.27), ms, y=9, style="label"))
+                if plan and plan.get("wristView") == "split":
+                    notes.extend([
+                        annotation("Konfiguration A", 0, ms, y=9, width=43, style="label"),
+                        annotation("Konfiguration B", 0, ms, x=51, y=9, width=43, style="label"),
+                        annotation(wrist_readout(plan["motions"]["ik6r"][0]), 0, ms, y=92, width=43),
+                        annotation(wrist_readout(plan["wristAlternative"]), 0, ms, x=51, y=92, width=45),
+                    ])
+                    notes[1] = annotation("Gleiche TCP-Position und -Orientierung", 0, ms)
+                else:
+                    notes.append(annotation("Eine TCP-Pose · zwei Gelenkkonfigurationen",
+                                            round(ms*.27), ms, y=9, style="label"))
             scene["annotations"] = notes
         scenes.append(scene)
         start += ms

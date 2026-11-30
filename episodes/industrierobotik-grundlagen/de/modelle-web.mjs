@@ -225,13 +225,33 @@ function animateRobot(w,r,id,seconds,comparison=false) {
 }
 
 function wristAlternative(w, nominal, seconds) {
-  const alternative=robot(w,false);
+  const alternative=robot(w,plan.wristView==="split");
   alternative.joints.forEach((joint,i)=>joint.child.quaternion.setFromAxisAngle(joint.axis,plan.wristAlternative[i]));
   const tcp=nominal.tcp.getWorldPosition(new T.Vector3());
   const target=nominal.tcp.getWorldQuaternion(new T.Quaternion());
   if(tcp.distanceTo(alternative.tcp.getWorldPosition(new T.Vector3()))>1e-7 ||
      target.angleTo(alternative.tcp.getWorldQuaternion(new T.Quaternion()))>1e-6)
     throw Error("Wrist alternatives must share position and orientation");
+  if(plan.wristView==="split"){
+    w.scene.userData.splitView=true;
+    nominal.base.userData.view="left";
+    alternative.base.userData.view="right";
+    w.frame(alternative.tcp,.22);
+    for(const r of [nominal,alternative]){
+      const joint=r.joints[4], axis=joint.axis.toArray();
+      w.rod(axis.map(value=>-.16*value),axis.map(value=>.16*value),.012,C.white,joint.pivot);
+    }
+    for(const name of ["link_4","link_5","link_6"]){
+      for(const child of alternative.links.get(name).children){
+        if(child.isMesh) child.material.color.setHex(C.cyan);
+      }
+    }
+    const focus=[tcp.x-.21,tcp.y-.07,tcp.z];
+    const common=[[0,55,2.18,.54],[.44,55,2.18,.54]];
+    w.camera(focus,2.18,false,[...common,[1,60,2.18,.54]]);
+    w.camera(focus,2.18,false,[...common,[1,94,2.18,.54]]);
+    return;
+  }
   const hidden=[.00001,.00001,.00001], shown=[1,1,1];
   for(const [name,link] of alternative.links){
     for(const mesh of link.children.filter(child=>child.isMesh)){
@@ -325,8 +345,10 @@ window.exportTeachingScene=async(id)=>{
         [1,24,1.26,.40]]);
     }else if(id==="ik6r"){
       wristAlternative(w,r,seconds);
-      const [x,y,z]=world(plan.trails.ik6r[0]);
-      w.camera([x-.26,y-.09,z],2.05,false,[[0,52,2.35,.71],[.48,64,1.96,.76],[1,76,2.03,.83]]);
+      if(plan.wristView!=="split"){
+        const [x,y,z]=world(plan.trails.ik6r[0]);
+        w.camera([x-.26,y-.09,z],2.05,false,[[0,52,2.35,.71],[.48,64,1.96,.76],[1,76,2.03,.83]]);
+      }
     }else{
       w.camera([0,.85,0],id==="workspace"?5.2:id==="axes"?3.25:3.65);
     }

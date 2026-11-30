@@ -1,6 +1,7 @@
 """Short isolated end-to-end IRB render smoke; run from any working directory."""
 import json
 import os
+import runpy
 import subprocess
 import sys
 import tempfile
@@ -24,13 +25,15 @@ def main():
         subprocess.run(["node", str(EP/"modelle.mjs")], cwd=ROOT, check=True,
                        env={**os.environ, "ROBOTIK_OUT": str(work), "ROBOTIK_SCENE": "trajectory"})
         plan = json.loads((work/"plan.json").read_text(encoding="utf-8"))
+        comparison_motion = runpy.run_path(str(EP/"manifest.py"))["comparison_motion"]
+        comparison = {**plan["comparison"], "motion": comparison_motion(plan, 15000)}
         model = work/"intro.glb"
         assert model.read_bytes()[:4] == b"glTF"
         slug = work.name.replace("_", "-").lower()
         episode = work/"episode.json"
         episode.write_text(json.dumps({
             "version": 1, "id": slug, "language": "de", "title": "IRB smoke",
-            "durationMs": 600, "audio": None, "burnCaptions": False,
+            "durationMs": 900, "audio": None, "burnCaptions": False,
             "scenes": [{"id": "probe", "type": "model", "heading": "IRB",
                         "layout": "teaching", "startMs": 0, "endMs": 300,
                         "annotations": [{"text": "Lehrszene", "x": 4, "y": 2, "startMs": 0,
@@ -42,8 +45,13 @@ def main():
                        {"id": "compare", "type": "model", "heading": "PTP/LIN/CIRC",
                         "layout": "teaching", "startMs": 300, "endMs": 600,
                         "asset": str((work/"trajectory.glb").relative_to(ROOT)),
-                        "pathComparison": plan["comparison"],
-                        "modelPlayback": {"startMs": 6000, "endMs": 6299}}]
+                        "pathComparison": comparison,
+                        "modelPlayback": {"startMs": 5000, "endMs": 5299}},
+                       {"id": "joint-traces", "type": "model", "heading": "Gelenkverläufe",
+                        "layout": "teaching", "startMs": 600, "endMs": 900,
+                        "asset": str((work/"trajectory.glb").relative_to(ROOT)),
+                        "pathComparison": comparison,
+                        "modelPlayback": {"startMs": 7500, "endMs": 7799}}]
         }), encoding="utf-8")
         props = prepare(episode)
         output = work/"test.mp4"
@@ -83,7 +91,17 @@ def main():
         amber = sum(r > 150 and g > 100 and r > 1.3*b
                     for r, g, b in zip(band[::3], band[1::3], band[2::3]))
         assert cyan > 5 and amber > 5, (cyan, amber)
-        print(f"IRB GLB, Python/Three FK, reserved text bands and comparison rendered ({warm} warm pixels).")
+        chart = subprocess.check_output([
+            "ffmpeg", "-v", "error", "-ss", "0.6", "-i", str(output), "-frames:v", "1",
+            "-vf", "scale=320:180", "-pix_fmt", "rgb24", "-f", "rawvideo", "-"
+        ])
+        assert len(chart) == 320*180*3
+        graph_band = chart[122*320*3:137*320*3]
+        graph_marks = sum(g > 120 and b > 120 and g > 1.2*r
+                          for r, g, b in zip(graph_band[::3], graph_band[1::3], graph_band[2::3]))
+        assert graph_marks > 5, f"No visible cyan joint traces ({graph_marks})"
+        assert graph_band != comparison[122*320*3:137*320*3]
+        print(f"IRB GLB, Python/Three FK, text bands, paths and joint traces rendered ({warm} warm pixels).")
 
 
 if __name__ == "__main__":

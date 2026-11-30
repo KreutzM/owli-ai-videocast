@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import math
+from itertools import pairwise
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
@@ -37,6 +39,18 @@ def load_episode(path: Path) -> dict:
                 raise ValueError("Invalid annotation timing: " + scene["id"])
             if annotation.get("width", 0) + annotation["x"] > 100:
                 raise ValueError("Annotation exceeds scene width: " + scene["id"])
+        paths = scene.get("pathComparison", {})
+        if motion := paths.get("motion"):
+            times = motion["timesMs"]
+            if times[0] != 0 or any(a >= b for a, b in pairwise(times)):
+                raise ValueError("Invalid motion comparison clock: " + scene["id"])
+            for name in ("ptp", "lin", "circ"):
+                angles = motion["angleDeg"][name]
+                speeds = motion["speedDegPerS"][name]
+                if (len(paths[name]) != len(times) or len(angles) != len(times)
+                        or len(speeds) != len(times) - 1
+                        or not all(math.isfinite(value) for value in (*angles, *speeds))):
+                    raise ValueError("Invalid motion comparison samples: " + scene["id"])
     for caption in data.get("captions", []):
         if caption["endMs"] <= caption["startMs"]:
             raise ValueError("Caption has non-positive duration")

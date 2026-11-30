@@ -280,7 +280,7 @@ def make_plan(out=OUT, scenes=SCENES, point_count=3500):
     # The TCP offset, model and target frame are shared by all geometry.
     data = {"rate": RATE, "tcpOffset": TCP, "scenes": scenes,
             "motions": motions, "motionTimes": times, "pickScene": pick_scene,
-            "wristAlternative": wrist_flip, "points": workspace(chain, point_count),
+            "wristAlternative": wrist_flip, "wristView": "split", "points": workspace(chain, point_count),
             "trails": {k: [position(chain.fk(q)) for q in v] for k, v in motions.items()},
             "comparison": {k: [position(chain.fk(q)) for q in v] for k, v in paths.items()}}
     out.mkdir(parents=True, exist_ok=True)

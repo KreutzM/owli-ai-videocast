@@ -1,4 +1,5 @@
 import json
+import math
 import runpy
 import sys
 from pathlib import Path
@@ -71,6 +72,28 @@ def test_numeric_teaching_plan(tmp_path):
     assert chain.valid(alternative)
     for row, expected in zip(chain.fk(alternative), chain.fk(plan["motions"]["ik6r"][0]), strict=True):
         assert row == pytest.approx(expected, abs=1e-8)
+    manifest = runpy.run_path(str(Path(__file__).resolve().parents[1]
+                                  / "episodes/industrierobotik-grundlagen/de/manifest.py"))
+    data = manifest["build_manifest"](plan["scenes"], plan["comparison"], plan=plan)
+    comparison = next(s["pathComparison"] for s in data["scenes"] if s["id"] == "trajectory")
+    motion = comparison["motion"]
+    assert motion["timesMs"] == list(range(0, 12_001, 50))
+    assert motion["showFromMs"] == 6000
+    for method in ("ptp", "lin", "circ"):
+        times = plan["motionTimes"]["trajectory"][method]
+        poses = plan["motions"][method]
+        i = 120
+        assert motion["angleDeg"][method][i] == pytest.approx(math.degrees(poses[i][0]))
+        assert motion["speedDegPerS"][method][i] == pytest.approx(
+            math.degrees((poses[i + 1][0] - poses[i][0]) / (times[i + 1] - times[i]))
+        )
+    review = tmp_path / "manifest.json"
+    review.write_text(json.dumps(data), encoding="utf-8")
+    assert validation.load_episode(review) == data
+    motion["timesMs"][2] = motion["timesMs"][1]
+    review.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ValueError, match="Invalid motion comparison clock"):
+        validation.load_episode(review)
     origin = plan["trails"]["tcp"][0]
     assert max(norm(sub(p, origin)) for p in plan["trails"]["tcp"]) < 3e-6
 

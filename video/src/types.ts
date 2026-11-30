@@ -10,10 +10,22 @@ export type Scene = {
   fadeOutMs?: number;
   motion?: "static" | "slow-zoom" | "pan-left";
   layout?: "full-bleed" | "teaching";
-  pathComparison?: {ptp: number[][]; lin: number[][]; circ: number[][]};
+  pathComparison?: PathComparison;
   annotations?: Annotation[];
   modelPlayback?: {startMs: number; endMs: number};
 };
+
+export type Movement = "ptp" | "lin" | "circ";
+
+export type MotionComparison = {
+  joint: string;
+  showFromMs: number;
+  timesMs: number[];
+  angleDeg: Record<Movement, number[]>;
+  speedDegPerS: Record<Movement, number[]>;
+};
+
+export type PathComparison = Record<Movement, number[][]> & {motion?: MotionComparison};
 
 export type Annotation = {
   text: string;
