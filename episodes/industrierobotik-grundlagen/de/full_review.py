@@ -170,7 +170,7 @@ def verify_full(renderer, output):
     for i, first in enumerate(range(0, len(pairs), 20), start=1):
         sheet(f"Szenenuebergaenge-{i}.jpg", pairs[first:first+20], columns=4)
     details = [235, 285, 440, 466, 479, 512, 520, 576, 584, 742, 744, 762, 805, 813.5,
-               818.5, 823, 830, 889, 1099, 1105.8, 1121, 1136]
+               818.5, 823, 830, 859, 889, 1099, 1105.8, 1121, 1136]
     sheet("Fachdetails.jpg", [round(second*FPS) for second in details], columns=4, width=480)
     for name, seconds in {"TCP":285, "2R":466, "DH":818.5, "Vergleich":1105.8}.items():
         renderer.prepare(output / f"SRT-{name}-1080p.png", {"videoSha256": digest, "seconds": seconds, "srt": sha256(subtitle)},

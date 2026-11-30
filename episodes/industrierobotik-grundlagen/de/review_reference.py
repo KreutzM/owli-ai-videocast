@@ -42,8 +42,8 @@ FINAL_STILLS = {
     "dh-translation-a": 823, "dh-rotation-alpha": 830,
 }
 FINAL_CLIPS = {
-    "01-6r-faktoren": (511, 523), "02-6r-werkzeug": (575, 585),
-    "03-singularitaet": (741, 750), "04-dh-theta-d": (810, 822), "05-dh-a-alpha": (820, 833),
+    "01-6r-faktoren": (517, 526), "02-6r-werkzeug": (575, 583),
+    "03-singularitaet": (741, 748), "04-dh-theta-d": (810, 821), "05-dh-a-alpha": (820, 832),
 }
 
 

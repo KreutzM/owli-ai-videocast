@@ -585,11 +585,12 @@ function dhOperationViews(w,base,stages,moving,seconds,parameters,cues){
     }
     const screenOffset=[[0,42],[-142,5],[0,105],[112,40]][i];
     w.label(previous,values[i].replace(".",","),labelPosition,accent,{required:true,fontSize:30,screenOffset});
-    w.stepVisible(previous,begin,i===3?seconds+.1:end);
+    const explanationEnd=plan.visualReview.dh[9][0]/1000;
+    w.stepVisible(previous,begin,i===3?explanationEnd:end);
 
     const aim=aimPoints[i].clone().lerp(aimPoints[i+1],.53);
     // View z-rotation from above. View x-rotation approximately along the rotated x-axis.
-    const [azimuth,distance,height]=[[43,1.28,1.38],[63,1.77,.27],[67,1.85,.56],[-48,1.52,.40]][i];
+    const [azimuth,distance,height]=[[43,1.28,1.38],[28,1.77,.40],[67,1.85,.56],[-48,1.52,.40]][i];
     if(i===0||i===3) aim.y+=.16;
     camera.push([begin/seconds,azimuth,distance,height,aim.toArray()]);
   }

@@ -118,8 +118,9 @@ def review_annotations(scene_id, scene, notes, plan, duration):
         notes.extend(annotation(value.replace(".", ","), first, last, x=76, width=20, y=21, style="formula")
                      for value, (first, last) in zip(given, pairwise(clock), strict=True))
         if plan.get("finalVisual"):
-            clock = [*plan["cues"]["dh"], duration]
-            notes = [notes[0], annotation("Vorheriger Frame gestrichelt · transformierter Frame durchgezogen", clock[0], duration)]
+            clock = [*plan["cues"]["dh"], beats[9][0]]
+            notes = [notes[0], annotation("Vorheriger Frame gestrichelt · transformierter Frame durchgezogen",
+                                         clock[0], clock[-1])]
             beats = [[at, text.split(" · ", 1)[-1] if at in clock[:-1] else text] for at, text in beats]
             scene["transformProduct"] = transform_product("Aᵢ", ["Rz(θᵢ)", "Tz(dᵢ)", "Tx(aᵢ)", "Rx(αᵢ)"],
                                                           plan["factorAccent"],
