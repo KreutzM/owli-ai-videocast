@@ -2,7 +2,7 @@
   "version": 1,
   "id": "industrierobotik-grundlagen",
   "language": "de",
-  "manifest": "episodes/industrierobotik-grundlagen/de/episode.json",
+  "manifest": "episode.json",
   "project": "industrierobotik",
   "title": "Industrierobotik – Von sechs Achsen zur Bewegung",
   "description": "Lehrvideo-Entwurf für BSc Ingenieur-Informatik: 6R-Aufbau, TCP, Arbeitsraum, FK/IK, DH und Bewegungsplanung. Geometrische Animationen auf Basis des ROS-Industrial-IRB-2400-Modells; keine reale Sicherheits- oder Dynamiksimulation. Modellquelle und Lizenz: assets/models/abb-irb2400/README.md. Vor Veröffentlichung Text, Audio, Quellen, Rechte und Branding freigeben.",
@@ -30,5 +30,6 @@
   "aiGeneratedIllustrations": false,
   "alteredContentReview": "required",
   "category": "science-and-technology",
-  "audience": "general"
+  "audience": "general",
+  "variant": "animatic"
 }

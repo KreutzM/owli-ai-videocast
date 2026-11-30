@@ -50,3 +50,9 @@ npx --no-install remotion render src/index.ts OwliPodcast ../data/renders/indust
 ## Bekannte Grenzen
 
 Der numerische Plan ist geometrisch, keine Kollisions-/Dynamiksimulation. DLS-IK ist lokal und scheitert explizit bei Nichtkonvergenz. Die GLB-Animationen sind eine erste Produktionsbasis, nicht visuell abgenommene Endfassung. Insbesondere Werkstück/Greifer mit echten Greifzuständen, vollständiger Split-Screen und Gelenkplots, dynamische Formeln/Achsenlabels, Kamerasichtbarkeit und exakte Sprecher-Synchronität sind vor dem finalen Export weiter auszuarbeiten. Keine bestehenden Episoden oder Lockfiles verändert. Keine bezahlten Dienste vorausgesetzt.
+
+## Publishing-Entwurf und CI
+
+`publishing.draft.json` ist absichtlich noch kein veröffentlichungsfähiges Medienpaket. Nach Freigabe und finalem Export in `publishing.json` übernehmen, Manifest-Variante abgleichen, tatsächliche MP4/SRT-Hashes und freigegebenes Thumbnail ergänzen; KI-Audioangabe anhand der tatsächlichen Aufnahme prüfen. Keine Platzhalter-Hashes verwenden.
+
+Der isolierte 3D-Smoke-Test `uv run --locked python scripts/robotics_smoke.py` generiert einen numerischen Plan, eine tatsächliche ABB-GLB-Szene und einen kurzen Remotion-Export in einem temporären Unterverzeichnis von data/. Er ist keine Sichtfreigabe. Die CI prüft die numerische Mathematik mit pytest unabhängig davon.

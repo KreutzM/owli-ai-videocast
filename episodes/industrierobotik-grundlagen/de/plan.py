@@ -125,5 +125,6 @@ def read_timings(path):
 if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--timings", type=Path, help="Reviewed scene durations in milliseconds")
+    parser.add_argument("--output-dir", type=Path, default=OUT)
     args = parser.parse_args()
-    make_plan(scenes=read_timings(args.timings) if args.timings else SCENES)
+    make_plan(out=args.output_dir, scenes=read_timings(args.timings) if args.timings else SCENES)

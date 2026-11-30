@@ -64,7 +64,7 @@ try {
     }}));
   });
   await evaluate(bundle.text);
-  const out = resolve("data/scene-assets/industrierobotik-grundlagen");
+  const out = resolve(process.env.ROBOTIK_OUT ?? "data/scene-assets/industrierobotik-grundlagen");
   const plan = JSON.parse(await readFile(join(out,"plan.json"),"utf8"));
   await evaluate("window.setupTeaching(" + JSON.stringify(Object.fromEntries(files)) + "," + JSON.stringify(plan) + ")");
   const requested = process.env.ROBOTIK_SCENE;

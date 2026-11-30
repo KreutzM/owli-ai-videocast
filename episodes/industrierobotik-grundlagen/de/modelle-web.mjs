@@ -122,6 +122,15 @@ function animateRobot(w,r,id,seconds) {
     j.child.quaternion.fromArray(values[0]);
     w.track(j.child,"quaternion",[...times,seconds+.1],[...values,values.at(-1)]);
   }
+  // Independent Python FK and rendered Three.js hierarchy must agree at sampled poses.
+  const trail=plan.trails[id]??plan.trails.chain;
+  for(const sample of new Set([0,Math.floor(poses.length/2),poses.length-1])){
+    r.joints.forEach((j,i)=>j.child.quaternion.setFromAxisAngle(j.axis,poses[sample][i]));
+    const actual=r.tcp.getWorldPosition(new T.Vector3());
+    if(actual.distanceTo(V(world(trail[sample])))>1e-7)
+      throw Error("Renderer/Python TCP disagreement: "+id+" sample "+sample);
+  }
+  r.joints.forEach((j,i)=>j.child.quaternion.setFromAxisAngle(j.axis,poses[0][i]));
   if(id==="axes"||id==="singularity"){
     r.joints.forEach((j,i)=>{
       const axis=j.axis.toArray();
