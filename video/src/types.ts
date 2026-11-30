@@ -9,6 +9,19 @@ export type Scene = {
   illustration?: boolean;
   fadeOutMs?: number;
   motion?: "static" | "slow-zoom" | "pan-left";
+  layout?: "full-bleed";
+  annotations?: Annotation[];
+  modelPlayback?: {startMs: number; endMs: number};
+};
+
+export type Annotation = {
+  text: string;
+  startMs: number;
+  endMs: number;
+  x: number;
+  y: number;
+  width?: number;
+  style?: "title" | "label" | "note";
 };
 
 export type Caption = {startMs: number; endMs: number; text: string};

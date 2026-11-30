@@ -1,0 +1,369 @@
+{
+  "version": 1,
+  "id": "kreutzer-dissertation",
+  "language": "de",
+  "title": "Millimeter war gestern",
+  "durationMs": 1198428,
+  "burnCaptions": false,
+  "reserveSubtitleSpace": false,
+  "presentation": "editorial",
+  "audio": "data/audio/kreutzer-dissertation-de.m4a",
+  "scenes": [
+    {
+      "id": "titel",
+      "type": "image",
+      "startMs": 0,
+      "endMs": 6583,
+      "heading": "Millimeter war gestern",
+      "asset": "assets/approved/kreutzer-dissertation/01-messzelle.png",
+      "layout": "full-bleed",
+      "illustration": true,
+      "motion": "slow-zoom",
+      "annotations": [
+        {
+          "text": "OWLI-AI",
+          "startMs": 0,
+          "endMs": 6583,
+          "x": 5.6,
+          "y": 15,
+          "style": "note"
+        },
+        {
+          "text": "Millimeter\nwar gestern",
+          "startMs": 0,
+          "endMs": 6583,
+          "x": 5.6,
+          "y": 31,
+          "style": "title",
+          "width": 41
+        },
+        {
+          "text": "Kameratechnik für die\nRobotermesstechnik",
+          "startMs": 3281,
+          "endMs": 6583,
+          "x": 5.8,
+          "y": 56,
+          "style": "label",
+          "width": 32
+        }
+      ]
+    },
+    {
+      "id": "zelle-soll-ist",
+      "type": "model",
+      "startMs": 6583,
+      "endMs": 27883,
+      "heading": "Industrieroboter bei der Messfahrt",
+      "asset": "data/scene-assets/kreutzer-dissertation/zelle.glb",
+      "layout": "full-bleed",
+      "annotations": [
+        {
+          "text": "Industrieroboter",
+          "startMs": 0,
+          "endMs": 4802,
+          "x": 4.4,
+          "y": 9,
+          "style": "label"
+        },
+        {
+          "text": "Bahngenauigkeit",
+          "startMs": 4802,
+          "endMs": 21300,
+          "x": 4.4,
+          "y": 8.5,
+          "style": "label"
+        },
+        {
+          "text": "Sollbahn · durchgezogen",
+          "startMs": 5117,
+          "endMs": 21300,
+          "x": 4.4,
+          "y": 21,
+          "style": "note"
+        },
+        {
+          "text": "Istbahn · gestrichelt",
+          "startMs": 5117,
+          "endMs": 21300,
+          "x": 4.4,
+          "y": 27,
+          "style": "note"
+        },
+        {
+          "text": "Abweichung schematisch vergrößert",
+          "startMs": 5117,
+          "endMs": 21300,
+          "x": 4.4,
+          "y": 87,
+          "style": "note"
+        }
+      ]
+    },
+    {
+      "id": "auge-in-hand",
+      "type": "model",
+      "startMs": 137564,
+      "endMs": 159563,
+      "heading": "Auge-in-Hand",
+      "asset": "data/scene-assets/kreutzer-dissertation/flansch.glb",
+      "layout": "full-bleed",
+      "annotations": [
+        {
+          "text": "Kamerabasiertes\nPose-Messsystem (CPMS)",
+          "startMs": 0,
+          "endMs": 21999,
+          "x": 4.4,
+          "y": 7,
+          "style": "label"
+        },
+        {
+          "text": "Auge-in-Hand",
+          "startMs": 4504,
+          "endMs": 21999,
+          "x": 4.4,
+          "y": 20,
+          "style": "note"
+        },
+        {
+          "text": "Kamerakopf am\nWerkzeugflansch",
+          "startMs": 6806,
+          "endMs": 14372,
+          "x": 4.4,
+          "y": 29,
+          "style": "note"
+        },
+        {
+          "text": "Lichtschnittscanner",
+          "startMs": 11410,
+          "endMs": 18436,
+          "x": 4.4,
+          "y": 72,
+          "style": "note"
+        },
+        {
+          "text": "Ortsfeste Zielmarken",
+          "startMs": 18096,
+          "endMs": 21999,
+          "x": 4.4,
+          "y": 80,
+          "style": "note"
+        }
+      ]
+    },
+    {
+      "id": "pose-aus-kamerabildern",
+      "type": "model",
+      "startMs": 159563,
+      "endMs": 185334,
+      "heading": "6D-Pose",
+      "asset": "data/scene-assets/kreutzer-dissertation/pose.glb",
+      "layout": "full-bleed",
+      "annotations": [
+        {
+          "text": "Zielmarken im Sichtfeld",
+          "startMs": 0,
+          "endMs": 8743,
+          "x": 4.4,
+          "y": 8,
+          "style": "label"
+        },
+        {
+          "text": "6D-Pose der Roboterhand",
+          "startMs": 8743,
+          "endMs": 25771,
+          "x": 4.4,
+          "y": 8,
+          "style": "label"
+        },
+        {
+          "text": "Position",
+          "startMs": 8743,
+          "endMs": 25771,
+          "x": 4.4,
+          "y": 20,
+          "style": "note"
+        },
+        {
+          "text": "Orientierung",
+          "startMs": 9643,
+          "endMs": 25771,
+          "x": 4.4,
+          "y": 26,
+          "style": "note"
+        },
+        {
+          "text": "Zeitstempel für jede Pose · Berechnung zeitverzögert",
+          "startMs": 7323,
+          "endMs": 25771,
+          "x": 4.4,
+          "y": 87,
+          "style": "note"
+        }
+      ]
+    },
+    {
+      "id": "zwei-zu-drei-kameras",
+      "type": "model",
+      "startMs": 748726,
+      "endMs": 792983,
+      "heading": "Kameraanordnung",
+      "asset": "data/scene-assets/kreutzer-dissertation/anordnung.glb",
+      "layout": "full-bleed",
+      "annotations": [
+        {
+          "text": "Zwei Kameras",
+          "startMs": 0,
+          "endMs": 13346,
+          "x": 4.4,
+          "y": 8,
+          "style": "label"
+        },
+        {
+          "text": "90° im simulierten Vergleich",
+          "startMs": 0,
+          "endMs": 7983,
+          "x": 4.4,
+          "y": 18,
+          "style": "note"
+        },
+        {
+          "text": "Vergleich in der Simulation",
+          "startMs": 7983,
+          "endMs": 13346,
+          "x": 4.4,
+          "y": 18,
+          "style": "note"
+        },
+        {
+          "text": "Drei Kameras",
+          "startMs": 13346,
+          "endMs": 34570,
+          "x": 4.4,
+          "y": 8,
+          "style": "label"
+        },
+        {
+          "text": "120° zwischen den optischen Achsen",
+          "startMs": 16087,
+          "endMs": 34570,
+          "x": 4.4,
+          "y": 18,
+          "style": "note"
+        },
+        {
+          "text": "120°",
+          "startMs": 16500,
+          "endMs": 27325,
+          "x": 48.0,
+          "y": 23,
+          "style": "note"
+        },
+        {
+          "text": "120°",
+          "startMs": 16500,
+          "endMs": 27325,
+          "x": 36.0,
+          "y": 65,
+          "style": "note"
+        },
+        {
+          "text": "120°",
+          "startMs": 16500,
+          "endMs": 27325,
+          "x": 58.6,
+          "y": 65,
+          "style": "note"
+        },
+        {
+          "text": "Sechs Freiheitsgrade",
+          "startMs": 34570,
+          "endMs": 44257,
+          "x": 4.4,
+          "y": 8,
+          "style": "label"
+        },
+        {
+          "text": "Drei Ortskoordinaten",
+          "startMs": 37251,
+          "endMs": 44257,
+          "x": 4.4,
+          "y": 20,
+          "style": "note"
+        },
+        {
+          "text": "Drei Drehwinkel",
+          "startMs": 40033,
+          "endMs": 44257,
+          "x": 4.4,
+          "y": 26,
+          "style": "note"
+        }
+      ]
+    },
+    {
+      "id": "versuchsaufbau",
+      "type": "diagram",
+      "startMs": 803573,
+      "endMs": 812200,
+      "heading": "Vom Versuchsaufbau zur Simulation",
+      "asset": "assets/approved/kreutzer-dissertation/abb-14.png",
+      "subheading": "Drei Kameras auf dem XYZ-Lineartisch · Originalabbildung 14, Kreutzer 2016"
+    },
+    {
+      "id": "erklaerung-messgroessen",
+      "type": "diagram",
+      "startMs": 812200,
+      "endMs": 833835,
+      "heading": "Was die Simulation untersucht",
+      "asset": "assets/approved/kreutzer-dissertation/simulation-begriffe.svg",
+      "layout": "full-bleed",
+      "annotations": [
+        {
+          "text": "Präzision",
+          "startMs": 16731,
+          "endMs": 21635,
+          "x": 21.5,
+          "y": 53.4,
+          "style": "note"
+        },
+        {
+          "text": "Richtigkeit",
+          "startMs": 19853,
+          "endMs": 21635,
+          "x": 64.5,
+          "y": 52.7,
+          "style": "note"
+        }
+      ]
+    },
+    {
+      "id": "simulierte-position",
+      "type": "diagram",
+      "startMs": 833835,
+      "endMs": 843079,
+      "heading": "Positionswerte in der Simulation",
+      "asset": "assets/approved/kreutzer-dissertation/simulation-position.svg",
+      "layout": "full-bleed"
+    },
+    {
+      "id": "simulierte-orientierung",
+      "type": "diagram",
+      "startMs": 843079,
+      "endMs": 846960,
+      "heading": "Orientierungswerte in der Simulation",
+      "asset": "assets/approved/kreutzer-dissertation/simulation-orientierung.svg",
+      "layout": "full-bleed"
+    },
+    {
+      "id": "einordnung-roboterbahn",
+      "type": "diagram",
+      "startMs": 846960,
+      "endMs": 864525,
+      "heading": "Pose-Messung und Roboterbahn",
+      "asset": "assets/approved/kreutzer-dissertation/simulation-vergleich.svg",
+      "layout": "full-bleed"
+    }
+  ],
+  "variant": "vorschau",
+  "alignmentSha256": "3cca2313c5976b0bd8d65e0ff235281b71b85328ccf661ba2952a33b8ee369b9"
+}

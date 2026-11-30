@@ -1,0 +1,2028 @@
+{
+  "version": 1,
+  "id": "kreutzer-dissertation",
+  "language": "de",
+  "title": "Millimeter war gestern",
+  "durationMs": 1198428,
+  "burnCaptions": false,
+  "reserveSubtitleSpace": false,
+  "presentation": "editorial",
+  "audio": "data/audio/kreutzer-dissertation-de.m4a",
+  "scenes": [
+    {
+      "id": "titel",
+      "type": "image",
+      "startMs": 0,
+      "heading": "Millimeter war gestern",
+      "asset": "assets/approved/kreutzer-dissertation/01-messzelle.png",
+      "layout": "full-bleed",
+      "illustration": true,
+      "motion": "slow-zoom",
+      "annotations": [
+        {
+          "text": "OWLI-AI",
+          "startMs": 0,
+          "endMs": 6583,
+          "x": 5.6,
+          "y": 15,
+          "style": "note"
+        },
+        {
+          "text": "Millimeter\nwar gestern",
+          "startMs": 0,
+          "endMs": 6583,
+          "x": 5.6,
+          "y": 31,
+          "style": "title",
+          "width": 41
+        },
+        {
+          "text": "Kameratechnik für die\nRobotermesstechnik",
+          "startMs": 3281,
+          "endMs": 6583,
+          "x": 5.8,
+          "y": 56,
+          "style": "label",
+          "width": 32
+        }
+      ],
+      "endMs": 6583
+    },
+    {
+      "id": "zelle-soll-ist",
+      "type": "model",
+      "startMs": 6583,
+      "heading": "Industrieroboter bei der Messfahrt",
+      "asset": "data/scene-assets/kreutzer-dissertation/zelle.glb",
+      "layout": "full-bleed",
+      "annotations": [
+        {
+          "text": "Industrieroboter",
+          "startMs": 0,
+          "endMs": 4802,
+          "x": 4.4,
+          "y": 9,
+          "style": "label"
+        },
+        {
+          "text": "Bahngenauigkeit",
+          "startMs": 4802,
+          "endMs": 27367,
+          "x": 4.4,
+          "y": 8.5,
+          "style": "label"
+        },
+        {
+          "text": "Sollbahn · durchgezogen",
+          "startMs": 5117,
+          "endMs": 27367,
+          "x": 4.4,
+          "y": 21,
+          "style": "note"
+        },
+        {
+          "text": "Istbahn · gestrichelt",
+          "startMs": 5117,
+          "endMs": 27367,
+          "x": 4.4,
+          "y": 27,
+          "style": "note"
+        },
+        {
+          "text": "Abweichung schematisch vergrößert",
+          "startMs": 5117,
+          "endMs": 27367,
+          "x": 4.4,
+          "y": 87,
+          "style": "note"
+        }
+      ],
+      "modelPlayback": {
+        "startMs": 0,
+        "endMs": 22600
+      },
+      "endMs": 33950
+    },
+    {
+      "id": "scan-im-raum",
+      "type": "model",
+      "startMs": 33950,
+      "heading": "Lichtschnitt-Scanner",
+      "asset": "data/scene-assets/kreutzer-dissertation/scan.glb",
+      "layout": "full-bleed",
+      "modelPlayback": {
+        "startMs": 1700,
+        "endMs": 9200
+      },
+      "annotations": [
+        {
+          "text": "Lichtschnitt am Werkstück",
+          "x": 4.5,
+          "y": 8,
+          "startMs": 0,
+          "endMs": 6870,
+          "style": "label"
+        },
+        {
+          "text": "Eine Aufnahme ergibt eine Scanlinie",
+          "x": 4.5,
+          "y": 19,
+          "startMs": 2700,
+          "endMs": 6870,
+          "style": "note"
+        }
+      ],
+      "endMs": 40820
+    },
+    {
+      "id": "scanlinien-registrieren",
+      "type": "diagram",
+      "startMs": 40820,
+      "heading": "Scanlinien zusammenführen",
+      "asset": "assets/approved/kreutzer-dissertation/scanlinien.svg",
+      "layout": "full-bleed",
+      "endMs": 48085
+    },
+    {
+      "id": "vom-werkstueck-zur-dissertation",
+      "type": "model",
+      "startMs": 48085,
+      "heading": "Ein neuer Ansatz",
+      "asset": "data/scene-assets/kreutzer-dissertation/scan.glb",
+      "layout": "full-bleed",
+      "modelPlayback": {
+        "startMs": 5100,
+        "endMs": 10200
+      },
+      "annotations": [
+        {
+          "text": "Messaufgaben in der Fertigung",
+          "x": 4.5,
+          "y": 8,
+          "startMs": 0,
+          "endMs": 7982,
+          "style": "label"
+        }
+      ],
+      "endMs": 56067
+    },
+    {
+      "id": "dissertation",
+      "type": "image",
+      "startMs": 56067,
+      "heading": "Dissertation zur Robotermesstechnik",
+      "asset": "assets/approved/kreutzer-dissertation/01-messzelle.png",
+      "layout": "full-bleed",
+      "illustration": true,
+      "annotations": [
+        {
+          "text": "Michael Kreutzer · Dissertation, 2016",
+          "x": 6,
+          "y": 23,
+          "startMs": 0,
+          "endMs": 4000,
+          "width": 39,
+          "style": "label"
+        },
+        {
+          "text": "Universität Clausthal und\nTechnische Hochschule Mittelhessen",
+          "x": 6,
+          "y": 42,
+          "startMs": 0,
+          "endMs": 4000,
+          "width": 35,
+          "style": "note"
+        }
+      ],
+      "endMs": 60067
+    },
+    {
+      "id": "position-und-ausrichtung",
+      "type": "model",
+      "startMs": 60067,
+      "heading": "Position und Ausrichtung",
+      "asset": "data/scene-assets/kreutzer-dissertation/pose.glb",
+      "layout": "full-bleed",
+      "modelPlayback": {
+        "startMs": 7900,
+        "endMs": 15100
+      },
+      "annotations": [
+        {
+          "text": "Die 6D-Pose",
+          "x": 4.5,
+          "y": 8,
+          "startMs": 0,
+          "endMs": 17448,
+          "style": "label"
+        },
+        {
+          "text": "Position im Raum",
+          "x": 4.5,
+          "y": 19,
+          "startMs": 0,
+          "endMs": 17448,
+          "style": "note"
+        },
+        {
+          "text": "Orientierung im Raum",
+          "x": 4.5,
+          "y": 25,
+          "startMs": 3850,
+          "endMs": 17448,
+          "style": "note"
+        }
+      ],
+      "endMs": 77515
+    },
+    {
+      "id": "cpms-uebersicht",
+      "type": "model",
+      "startMs": 77515,
+      "heading": "Kameras, Zielmarken und Auswertung",
+      "asset": "data/scene-assets/kreutzer-dissertation/flansch.glb",
+      "layout": "full-bleed",
+      "modelPlayback": {
+        "startMs": 17100,
+        "endMs": 22300
+      },
+      "annotations": [
+        {
+          "text": "Kamerabasiertes Pose-Messsystem · CPMS",
+          "x": 4.5,
+          "y": 8,
+          "startMs": 0,
+          "endMs": 16228,
+          "style": "label"
+        },
+        {
+          "text": "Kameras am Werkzeug",
+          "x": 4.5,
+          "y": 20,
+          "startMs": 500,
+          "endMs": 16228,
+          "style": "note"
+        },
+        {
+          "text": "Zielmarken im Arbeitsraum",
+          "x": 4.5,
+          "y": 26,
+          "startMs": 2800,
+          "endMs": 16228,
+          "style": "note"
+        },
+        {
+          "text": "Auswertung der Bilder",
+          "x": 4.5,
+          "y": 32,
+          "startMs": 7350,
+          "endMs": 16228,
+          "style": "note"
+        }
+      ],
+      "endMs": 93743
+    },
+    {
+      "id": "wiederholgenauigkeit",
+      "type": "diagram",
+      "startMs": 93743,
+      "heading": "Wiederholgenauigkeit und Bahngenauigkeit",
+      "asset": "assets/approved/kreutzer-dissertation/bahngenauigkeit.svg",
+      "layout": "full-bleed",
+      "annotations": [
+        {
+          "text": "Wiederholt denselben Punkt anfahren",
+          "x": 5.3,
+          "y": 81.5,
+          "startMs": 0,
+          "endMs": 9910,
+          "style": "note"
+        },
+        {
+          "text": "Aₜ beschreibt die absolute Bahngenauigkeit",
+          "x": 51.5,
+          "y": 81.5,
+          "startMs": 9910,
+          "endMs": 23028,
+          "style": "note"
+        }
+      ],
+      "endMs": 116771
+    },
+    {
+      "id": "mikrometer",
+      "type": "diagram",
+      "startMs": 116771,
+      "heading": "Millimeter und Mikrometer",
+      "asset": "assets/approved/kreutzer-dissertation/einheiten.svg",
+      "layout": "full-bleed",
+      "endMs": 128594
+    },
+    {
+      "id": "groessenordnungen-quelle",
+      "type": "diagram",
+      "startMs": 128594,
+      "heading": "Sensor und Roboter im Vergleich",
+      "asset": "assets/approved/kreutzer-dissertation/abb-01.png",
+      "subheading": "Messunsicherheit und Positionsunsicherheit · Originalabbildung 1, Kreutzer 2016",
+      "endMs": 137564
+    },
+    {
+      "id": "auge-in-hand",
+      "type": "model",
+      "startMs": 137564,
+      "heading": "Auge-in-Hand",
+      "asset": "data/scene-assets/kreutzer-dissertation/flansch.glb",
+      "layout": "full-bleed",
+      "annotations": [
+        {
+          "text": "Kamerabasiertes\nPose-Messsystem (CPMS)",
+          "startMs": 0,
+          "endMs": 21999,
+          "x": 4.4,
+          "y": 7,
+          "style": "label"
+        },
+        {
+          "text": "Auge-in-Hand",
+          "startMs": 4504,
+          "endMs": 21999,
+          "x": 4.4,
+          "y": 20,
+          "style": "note"
+        },
+        {
+          "text": "Kamerakopf am\nWerkzeugflansch",
+          "startMs": 6806,
+          "endMs": 14372,
+          "x": 4.4,
+          "y": 29,
+          "style": "note"
+        },
+        {
+          "text": "Lichtschnittscanner",
+          "startMs": 11410,
+          "endMs": 18436,
+          "x": 4.4,
+          "y": 72,
+          "style": "note"
+        },
+        {
+          "text": "Ortsfeste Zielmarken",
+          "startMs": 18096,
+          "endMs": 21999,
+          "x": 4.4,
+          "y": 80,
+          "style": "note"
+        }
+      ],
+      "endMs": 159563
+    },
+    {
+      "id": "pose-aus-kamerabildern",
+      "type": "model",
+      "startMs": 159563,
+      "heading": "6D-Pose",
+      "asset": "data/scene-assets/kreutzer-dissertation/pose.glb",
+      "layout": "full-bleed",
+      "annotations": [
+        {
+          "text": "Zielmarken im Sichtfeld",
+          "startMs": 0,
+          "endMs": 8743,
+          "x": 4.4,
+          "y": 8,
+          "style": "label"
+        },
+        {
+          "text": "6D-Pose der Roboterhand",
+          "startMs": 8743,
+          "endMs": 12965,
+          "x": 4.4,
+          "y": 8,
+          "style": "label"
+        },
+        {
+          "text": "Position",
+          "startMs": 8743,
+          "endMs": 12965,
+          "x": 4.4,
+          "y": 20,
+          "style": "note"
+        },
+        {
+          "text": "Orientierung",
+          "startMs": 9643,
+          "endMs": 12965,
+          "x": 4.4,
+          "y": 26,
+          "style": "note"
+        },
+        {
+          "text": "Zeitstempel für jede Pose · Berechnung zeitverzögert",
+          "startMs": 7323,
+          "endMs": 12965,
+          "x": 4.4,
+          "y": 87,
+          "style": "note"
+        }
+      ],
+      "endMs": 172528
+    },
+    {
+      "id": "unabhaengige-pose",
+      "type": "diagram",
+      "startMs": 172528,
+      "heading": "Die unabhängige Pose-Messung",
+      "asset": "assets/approved/kreutzer-dissertation/signalwege.svg",
+      "layout": "full-bleed",
+      "endMs": 185334
+    },
+    {
+      "id": "abb-roboter-ueber-dem-werkstueck",
+      "type": "model",
+      "startMs": 185334,
+      "heading": "Roboter beim Scannen",
+      "asset": "data/scene-assets/kreutzer-dissertation/scan.glb",
+      "layout": "full-bleed",
+      "modelPlayback": {
+        "startMs": 0,
+        "endMs": 8200
+      },
+      "annotations": [
+        {
+          "text": "Scannen mit dem Roboter",
+          "x": 4.5,
+          "y": 8,
+          "startMs": 0,
+          "endMs": 8603,
+          "style": "label"
+        },
+        {
+          "text": "Beispielmodell · ABB IRB 2400",
+          "x": 4.5,
+          "y": 19,
+          "startMs": 0,
+          "endMs": 8603,
+          "style": "note"
+        }
+      ],
+      "endMs": 193937
+    },
+    {
+      "id": "werkzeugflansch-im-detail",
+      "type": "model",
+      "startMs": 193937,
+      "heading": "Werkzeugflansch und Sensorik",
+      "asset": "data/scene-assets/kreutzer-dissertation/flansch.glb",
+      "layout": "full-bleed",
+      "modelPlayback": {
+        "startMs": 5300,
+        "endMs": 11700
+      },
+      "annotations": [
+        {
+          "text": "Werkzeugflansch",
+          "x": 4.5,
+          "y": 8,
+          "startMs": 0,
+          "endMs": 10603,
+          "style": "label"
+        },
+        {
+          "text": "Kamerakopf auf der Trägerplatte",
+          "x": 4.5,
+          "y": 19,
+          "startMs": 1550,
+          "endMs": 10603,
+          "style": "note"
+        },
+        {
+          "text": "Lichtschnittscanner darunter",
+          "x": 4.5,
+          "y": 25,
+          "startMs": 3390,
+          "endMs": 10603,
+          "style": "note"
+        }
+      ],
+      "endMs": 204540
+    },
+    {
+      "id": "ortsfeste-marken",
+      "type": "model",
+      "startMs": 204540,
+      "heading": "Ortsfeste Zielmarken",
+      "asset": "data/scene-assets/kreutzer-dissertation/flansch.glb",
+      "layout": "full-bleed",
+      "modelPlayback": {
+        "startMs": 13700,
+        "endMs": 20200
+      },
+      "annotations": [
+        {
+          "text": "Zielmarken im Messraum",
+          "x": 4.5,
+          "y": 8,
+          "startMs": 0,
+          "endMs": 13443,
+          "style": "label"
+        },
+        {
+          "text": "Die Marken bleiben bei der Bewegung ortsfest",
+          "x": 4.5,
+          "y": 19,
+          "startMs": 3100,
+          "endMs": 13443,
+          "style": "note"
+        }
+      ],
+      "endMs": 217983
+    },
+    {
+      "id": "testaufbau-im-original",
+      "type": "diagram",
+      "startMs": 217983,
+      "heading": "Der Aufbau im Labor",
+      "asset": "assets/approved/kreutzer-dissertation/abb-14.png",
+      "subheading": "Drei-Kamera-Testsystem und XYZ-Lineartisch · Originalabbildung 14, Kreutzer 2016",
+      "endMs": 224265
+    },
+    {
+      "id": "zielmarke-im-original",
+      "type": "diagram",
+      "startMs": 224265,
+      "heading": "Photogrammetrie · Messung aus Bildern",
+      "asset": "assets/approved/kreutzer-dissertation/abb-11.png",
+      "subheading": "Zielmarke und ihre perspektivische Projektion · Originalabbildung 11, Kreutzer 2016",
+      "endMs": 238393
+    },
+    {
+      "id": "kreuzungspunkte",
+      "type": "diagram",
+      "startMs": 238393,
+      "heading": "Referenzpunkte auf der photogrammetrischen Zielmarke",
+      "asset": "assets/approved/kreutzer-dissertation/pixel.svg",
+      "layout": "full-bleed",
+      "endMs": 250370
+    },
+    {
+      "id": "subpixel",
+      "type": "diagram",
+      "startMs": 250370,
+      "heading": "Von der Zielmarke zum Bildpixel",
+      "asset": "assets/approved/kreutzer-dissertation/pixel.svg",
+      "layout": "full-bleed",
+      "annotations": [
+        {
+          "text": "Subpixelgenauigkeit",
+          "x": 61,
+          "y": 83.8,
+          "startMs": 11463,
+          "endMs": 26082,
+          "style": "note"
+        }
+      ],
+      "endMs": 276452
+    },
+    {
+      "id": "grauwert",
+      "type": "diagram",
+      "startMs": 276452,
+      "heading": "Helligkeitsübergang über mehrere Pixel",
+      "asset": "assets/approved/kreutzer-dissertation/grauwert.svg",
+      "layout": "full-bleed",
+      "endMs": 295058
+    },
+    {
+      "id": "gradient",
+      "type": "diagram",
+      "startMs": 295058,
+      "heading": "Gradient und Lage der Kante",
+      "asset": "assets/approved/kreutzer-dissertation/gradient.svg",
+      "layout": "full-bleed",
+      "annotations": [
+        {
+          "text": "Gradient = Änderung der Helligkeit",
+          "x": 8,
+          "y": 69.5,
+          "startMs": 3463,
+          "endMs": 35946,
+          "style": "note"
+        },
+        {
+          "text": "Bruchteile eines Pixels · Bildmessung",
+          "x": 53.5,
+          "y": 82,
+          "startMs": 24657,
+          "endMs": 35946,
+          "style": "note"
+        }
+      ],
+      "endMs": 331004
+    },
+    {
+      "id": "bildebene-im-raum",
+      "type": "model",
+      "startMs": 331004,
+      "heading": "Bildebene und Zielmarke",
+      "asset": "data/scene-assets/kreutzer-dissertation/projektion.glb",
+      "layout": "full-bleed",
+      "modelPlayback": {
+        "startMs": 0,
+        "endMs": 8200
+      },
+      "annotations": [
+        {
+          "text": "Von Bildkoordinaten zur Pose",
+          "x": 4.5,
+          "y": 8,
+          "startMs": 0,
+          "endMs": 12124,
+          "style": "label"
+        },
+        {
+          "text": "Bildebene · Cyan",
+          "x": 4.5,
+          "y": 20,
+          "startMs": 2500,
+          "endMs": 12124,
+          "style": "note"
+        },
+        {
+          "text": "Bekannte Referenzpunkte · Orange",
+          "x": 4.5,
+          "y": 26,
+          "startMs": 5500,
+          "endMs": 12124,
+          "style": "note"
+        }
+      ],
+      "endMs": 343128
+    },
+    {
+      "id": "einzelkamera-kalibrieren",
+      "type": "model",
+      "startMs": 343128,
+      "heading": "Kalibriermodell der Kamera",
+      "asset": "data/scene-assets/kreutzer-dissertation/projektion.glb",
+      "layout": "full-bleed",
+      "modelPlayback": {
+        "startMs": 3200,
+        "endMs": 8800
+      },
+      "annotations": [
+        {
+          "text": "Die Einzelkamera kalibrieren",
+          "x": 4.5,
+          "y": 8,
+          "startMs": 0,
+          "endMs": 14890,
+          "style": "label"
+        },
+        {
+          "text": "Intrinsische Kameraparameter",
+          "x": 4.5,
+          "y": 19,
+          "startMs": 6585,
+          "endMs": 14890,
+          "style": "note"
+        }
+      ],
+      "endMs": 358018
+    },
+    {
+      "id": "intrinsische-parameter",
+      "type": "diagram",
+      "startMs": 358018,
+      "heading": "Brennweite und Verzeichnung",
+      "asset": "assets/approved/kreutzer-dissertation/lochkamera.svg",
+      "layout": "full-bleed",
+      "annotations": [
+        {
+          "text": "Brennweite und Verzeichnung",
+          "x": 68,
+          "y": 32,
+          "startMs": 0,
+          "endMs": 11512,
+          "style": "note"
+        }
+      ],
+      "endMs": 369530
+    },
+    {
+      "id": "verzeichnung",
+      "type": "diagram",
+      "startMs": 369530,
+      "heading": "Tonnen- und kissenförmige Verzeichnung",
+      "asset": "assets/approved/kreutzer-dissertation/verzeichnung.svg",
+      "layout": "full-bleed",
+      "endMs": 381419
+    },
+    {
+      "id": "erweitertes-lochkameramodell",
+      "type": "diagram",
+      "startMs": 381419,
+      "heading": "Lochkameramodell mit Verzeichnung",
+      "asset": "assets/approved/kreutzer-dissertation/lochkamera.svg",
+      "layout": "full-bleed",
+      "endMs": 388144
+    },
+    {
+      "id": "rueckwaertsschnitt",
+      "type": "model",
+      "startMs": 388144,
+      "heading": "Rückwärtsschnitt mit Vergleichspose",
+      "asset": "data/scene-assets/kreutzer-dissertation/quer.glb",
+      "layout": "full-bleed",
+      "modelPlayback": {
+        "startMs": 0,
+        "endMs": 8650
+      },
+      "annotations": [
+        {
+          "text": "Welcher Blick erzeugt dieses Bild?",
+          "x": 4.5,
+          "y": 8,
+          "startMs": 0,
+          "endMs": 12079,
+          "style": "label"
+        },
+        {
+          "text": "Referenzpunkte sind im Raum bekannt",
+          "x": 4.5,
+          "y": 19,
+          "startMs": 1200,
+          "endMs": 12079,
+          "style": "note"
+        },
+        {
+          "text": "Eine andere Pose erzeugt eine andere Projektion",
+          "x": 4.5,
+          "y": 25,
+          "startMs": 4400,
+          "endMs": 12079,
+          "style": "note"
+        }
+      ],
+      "endMs": 400223
+    },
+    {
+      "id": "reprojektion",
+      "type": "diagram",
+      "startMs": 400223,
+      "heading": "Beobachtete und projizierte Bildpunkte",
+      "asset": "assets/approved/kreutzer-dissertation/optimierung.svg",
+      "layout": "full-bleed",
+      "endMs": 412042
+    },
+    {
+      "id": "optimierung",
+      "type": "diagram",
+      "startMs": 412042,
+      "heading": "Die 6D-Pose als Optimierungsproblem",
+      "asset": "assets/approved/kreutzer-dissertation/optimierung.svg",
+      "layout": "full-bleed",
+      "annotations": [
+        {
+          "text": "Levenberg–Marquardt-Verfahren",
+          "x": 54,
+          "y": 81.8,
+          "startMs": 14977,
+          "endMs": 18310,
+          "style": "note"
+        }
+      ],
+      "endMs": 430352
+    },
+    {
+      "id": "fertigung-realitaet",
+      "type": "image",
+      "startMs": 430352,
+      "heading": "Messzelle unter Praxisbedingungen",
+      "asset": "assets/approved/kreutzer-dissertation/01-messzelle.png",
+      "layout": "full-bleed",
+      "motion": "slow-zoom",
+      "illustration": true,
+      "annotations": [
+        {
+          "text": "Messung unter\nPraxisbedingungen",
+          "x": 6.0,
+          "y": 40,
+          "startMs": 0,
+          "endMs": 6748,
+          "width": 33,
+          "style": "label"
+        }
+      ],
+      "endMs": 437100
+    },
+    {
+      "id": "kante-im-hallenlicht",
+      "type": "image",
+      "startMs": 437100,
+      "heading": "Beleuchtung in der Fertigung",
+      "asset": "assets/approved/kreutzer-dissertation/02-werkstueckkante.png",
+      "layout": "full-bleed",
+      "motion": "slow-zoom",
+      "illustration": true,
+      "annotations": [
+        {
+          "text": "Schatten und Hallenlicht",
+          "x": 5.2,
+          "y": 45,
+          "startMs": 0,
+          "endMs": 20307,
+          "width": 31,
+          "style": "label"
+        }
+      ],
+      "endMs": 457407
+    },
+    {
+      "id": "markentafel-im-schatten",
+      "type": "image",
+      "startMs": 457407,
+      "heading": "Schatten auf der Markentafel",
+      "asset": "data/scene-assets/kreutzer-dissertation/markentafel-voll.svg",
+      "layout": "full-bleed",
+      "illustration": true,
+      "annotations": [
+        {
+          "text": "Schatten auf der\nZielmarke",
+          "x": 5.3,
+          "y": 41,
+          "startMs": 0,
+          "endMs": 6643,
+          "width": 35,
+          "style": "label"
+        }
+      ],
+      "endMs": 464050
+    },
+    {
+      "id": "verschobene-schaetzung",
+      "type": "diagram",
+      "startMs": 464050,
+      "heading": "Schatten verschiebt die Kantenschätzung",
+      "asset": "assets/approved/kreutzer-dissertation/schatten.svg",
+      "layout": "full-bleed",
+      "endMs": 480642
+    },
+    {
+      "id": "lichtquelle-am-messkopf",
+      "type": "model",
+      "startMs": 480642,
+      "heading": "Beleuchtung am Messkopf",
+      "asset": "data/scene-assets/kreutzer-dissertation/flansch.glb",
+      "layout": "full-bleed",
+      "modelPlayback": {
+        "startMs": 8000,
+        "endMs": 14700
+      },
+      "annotations": [
+        {
+          "text": "Beleuchtung gezielt anordnen",
+          "x": 4.5,
+          "y": 8,
+          "startMs": 0,
+          "endMs": 16866,
+          "style": "label"
+        },
+        {
+          "text": "Die Zielmarke gleichmäßig ausleuchten",
+          "x": 4.5,
+          "y": 19,
+          "startMs": 4450,
+          "endMs": 16866,
+          "style": "note"
+        }
+      ],
+      "endMs": 497508
+    },
+    {
+      "id": "korrekturmodell",
+      "type": "diagram",
+      "startMs": 497508,
+      "heading": "Beleuchtung schätzen und rechnerisch kompensieren",
+      "asset": "assets/approved/kreutzer-dissertation/lichtkorrektur.svg",
+      "layout": "full-bleed",
+      "annotations": [
+        {
+          "text": "Beleuchtung aus dem Markenbild schätzen",
+          "x": 53.5,
+          "y": 82.5,
+          "startMs": 21430,
+          "endMs": 28578,
+          "style": "note"
+        }
+      ],
+      "endMs": 526086
+    },
+    {
+      "id": "globale-homogenisierung-original",
+      "type": "diagram",
+      "startMs": 526086,
+      "heading": "Systematische Verzerrung durch Beleuchtung",
+      "asset": "assets/approved/kreutzer-dissertation/abb-53.png",
+      "subheading": "Vor und nach der globalen Korrektur · Originalabbildung 53, Kreutzer 2016",
+      "endMs": 535872
+    },
+    {
+      "id": "einordnung-korrektur",
+      "type": "diagram",
+      "startMs": 535872,
+      "heading": "Bis zu eine Größenordnung",
+      "asset": "assets/approved/kreutzer-dissertation/lichtkorrektur.svg",
+      "layout": "full-bleed",
+      "annotations": [
+        {
+          "text": "Simulation: bis zu eine Größenordnung weniger systematischer Bildmessfehler",
+          "x": 5.3,
+          "y": 86,
+          "startMs": 0,
+          "endMs": 3502,
+          "width": 82,
+          "style": "note"
+        }
+      ],
+      "endMs": 539374
+    },
+    {
+      "id": "rauschen-und-fehler",
+      "type": "diagram",
+      "startMs": 539374,
+      "heading": "Verschiedene Fehlerarten",
+      "asset": "assets/approved/kreutzer-dissertation/simulation-begriffe.svg",
+      "layout": "full-bleed",
+      "annotations": [
+        {
+          "text": "Zufällige Streuung",
+          "x": 20,
+          "y": 46.3,
+          "startMs": 0,
+          "endMs": 11606,
+          "style": "note"
+        },
+        {
+          "text": "Systematische Abweichung",
+          "x": 60.5,
+          "y": 46.3,
+          "startMs": 0,
+          "endMs": 11606,
+          "style": "note"
+        }
+      ],
+      "endMs": 550980
+    },
+    {
+      "id": "werkzeug-in-bewegung",
+      "type": "model",
+      "startMs": 550980,
+      "heading": "Bewegung des Roboters während der Aufnahme",
+      "asset": "data/scene-assets/kreutzer-dissertation/scan.glb",
+      "layout": "full-bleed",
+      "modelPlayback": {
+        "startMs": 2600,
+        "endMs": 9900
+      },
+      "annotations": [
+        {
+          "text": "Aufnahme während der Fahrt",
+          "x": 4.5,
+          "y": 8,
+          "startMs": 0,
+          "endMs": 7288,
+          "style": "label"
+        }
+      ],
+      "endMs": 558268
+    },
+    {
+      "id": "verwischte-kante",
+      "type": "diagram",
+      "startMs": 558268,
+      "heading": "Bewegungsunschärfe bei der Kantenmessung",
+      "asset": "assets/approved/kreutzer-dissertation/bewegungsunschaerfe.svg",
+      "layout": "full-bleed",
+      "endMs": 573662
+    },
+    {
+      "id": "mit-led-impuls",
+      "type": "diagram",
+      "startMs": 573662,
+      "heading": "Die Kamera und der LED-Impuls",
+      "asset": "assets/approved/kreutzer-dissertation/belichtungszeit.svg",
+      "layout": "full-bleed",
+      "annotations": [
+        {
+          "text": "1 ms Belichtungszeit im Beispiel",
+          "x": 7.5,
+          "y": 77.5,
+          "startMs": 13033,
+          "endMs": 36050,
+          "style": "note"
+        },
+        {
+          "text": "Bei 1 ms trägt die Beschleunigung im Beispiel weniger als 1 % zum Gesamtfehler bei.",
+          "x": 7.5,
+          "y": 83.5,
+          "startMs": 24185,
+          "endMs": 36050,
+          "width": 84,
+          "style": "note"
+        }
+      ],
+      "endMs": 609712
+    },
+    {
+      "id": "bewegung-und-bildaenderung",
+      "type": "model",
+      "startMs": 609712,
+      "heading": "Beobachtbarkeit von Bewegung",
+      "asset": "data/scene-assets/kreutzer-dissertation/projektion.glb",
+      "layout": "full-bleed",
+      "modelPlayback": {
+        "startMs": 0,
+        "endMs": 6900
+      },
+      "annotations": [
+        {
+          "text": "Bewegung im Raum",
+          "x": 4.5,
+          "y": 8,
+          "startMs": 0,
+          "endMs": 17750,
+          "style": "label"
+        },
+        {
+          "text": "Bildebene und Zielmarke",
+          "x": 4.5,
+          "y": 20,
+          "startMs": 1700,
+          "endMs": 17750,
+          "style": "note"
+        }
+      ],
+      "endMs": 627462
+    },
+    {
+      "id": "zielmarke-als-referenz",
+      "type": "model",
+      "startMs": 627462,
+      "heading": "Seitliche Bewegung der Kamera",
+      "asset": "data/scene-assets/kreutzer-dissertation/quer.glb",
+      "layout": "full-bleed",
+      "modelPlayback": {
+        "startMs": 0,
+        "endMs": 8400
+      },
+      "annotations": [
+        {
+          "text": "Seitlich zur optischen Achse",
+          "x": 4.5,
+          "y": 8,
+          "startMs": 0,
+          "endMs": 12559,
+          "style": "label"
+        },
+        {
+          "text": "Die Bildpunkte verschieben sich deutlich",
+          "x": 4.5,
+          "y": 19,
+          "startMs": 4000,
+          "endMs": 12559,
+          "style": "note"
+        }
+      ],
+      "endMs": 640021
+    },
+    {
+      "id": "tiefe-entlang-der-achse",
+      "type": "model",
+      "startMs": 640021,
+      "heading": "Bewegung in Blickrichtung",
+      "asset": "data/scene-assets/kreutzer-dissertation/achse.glb",
+      "layout": "full-bleed",
+      "modelPlayback": {
+        "startMs": 0,
+        "endMs": 7600
+      },
+      "annotations": [
+        {
+          "text": "Bewegung entlang der Sichtachse",
+          "x": 4.5,
+          "y": 8,
+          "startMs": 0,
+          "endMs": 10457,
+          "style": "label"
+        },
+        {
+          "text": "Die Ausdehnung im Bild ändert sich",
+          "x": 4.5,
+          "y": 19,
+          "startMs": 3800,
+          "endMs": 10457,
+          "style": "note"
+        }
+      ],
+      "endMs": 650478
+    },
+    {
+      "id": "direktvergleich-projektion",
+      "type": "diagram",
+      "startMs": 650478,
+      "heading": "Gleicher Bewegungsbetrag, verschiedene Bildänderungen",
+      "asset": "assets/approved/kreutzer-dissertation/bewegungsvergleich.svg",
+      "layout": "full-bleed",
+      "endMs": 666390
+    },
+    {
+      "id": "achsenbewegung-im-raum",
+      "type": "model",
+      "startMs": 666390,
+      "heading": "Bewegung entlang der Sichtachse",
+      "asset": "data/scene-assets/kreutzer-dissertation/achse.glb",
+      "layout": "full-bleed",
+      "modelPlayback": {
+        "startMs": 5600,
+        "endMs": 8000
+      },
+      "annotations": [
+        {
+          "text": "Verschiebung in Blickrichtung",
+          "x": 4.5,
+          "y": 8,
+          "startMs": 0,
+          "endMs": 5077,
+          "style": "label"
+        }
+      ],
+      "endMs": 671467
+    },
+    {
+      "id": "fehlerfortpflanzung",
+      "type": "diagram",
+      "startMs": 671467,
+      "heading": "Ein gleich großer Bildfehler kann die Pose verschieden stark beeinflussen",
+      "asset": "assets/approved/kreutzer-dissertation/beobachtbarkeit.svg",
+      "layout": "full-bleed",
+      "endMs": 693058
+    },
+    {
+      "id": "anordnung-der-kameras",
+      "type": "model",
+      "startMs": 693058,
+      "heading": "Anordnung der Kameras",
+      "asset": "data/scene-assets/kreutzer-dissertation/orthogonal.glb",
+      "layout": "full-bleed",
+      "modelPlayback": {
+        "startMs": 0,
+        "endMs": 6800
+      },
+      "annotations": [
+        {
+          "text": "Geometrie des Kamerakopfs",
+          "x": 4.5,
+          "y": 8,
+          "startMs": 0,
+          "endMs": 11590,
+          "style": "label"
+        },
+        {
+          "text": "Drei orthogonale Richtungen als Vergleich",
+          "x": 4.5,
+          "y": 20,
+          "startMs": 1250,
+          "endMs": 11590,
+          "style": "note"
+        }
+      ],
+      "endMs": 704648
+    },
+    {
+      "id": "analyse-jakobimatrix",
+      "type": "diagram",
+      "startMs": 704648,
+      "heading": "Analyse der lokalen Empfindlichkeit",
+      "asset": "assets/approved/kreutzer-dissertation/jakobimatrix.svg",
+      "layout": "full-bleed",
+      "endMs": 717938
+    },
+    {
+      "id": "orthogonale-geometrie",
+      "type": "model",
+      "startMs": 717938,
+      "heading": "Orthogonale Kameraanordnung",
+      "asset": "data/scene-assets/kreutzer-dissertation/orthogonal.glb",
+      "layout": "full-bleed",
+      "modelPlayback": {
+        "startMs": 5100,
+        "endMs": 9000
+      },
+      "annotations": [
+        {
+          "text": "Kameraanordnung als Entwurfsgröße",
+          "x": 4.5,
+          "y": 8,
+          "startMs": 0,
+          "endMs": 13971,
+          "style": "label"
+        },
+        {
+          "text": "Drei Richtungen in diesem Beispiel",
+          "x": 4.5,
+          "y": 19,
+          "startMs": 2650,
+          "endMs": 13971,
+          "style": "note"
+        }
+      ],
+      "endMs": 731909
+    },
+    {
+      "id": "vergleich-einzelkamera",
+      "type": "model",
+      "startMs": 731909,
+      "heading": "Grundkonfiguration einer einzelnen Kamera",
+      "asset": "data/scene-assets/kreutzer-dissertation/einzel.glb",
+      "layout": "full-bleed",
+      "modelPlayback": {
+        "startMs": 0,
+        "endMs": 8300
+      },
+      "annotations": [
+        {
+          "text": "Eine Kamera",
+          "x": 4.5,
+          "y": 8,
+          "startMs": 0,
+          "endMs": 16817,
+          "style": "label"
+        },
+        {
+          "text": "Abstand und Drehung um die Sichtachse sind aufwendiger zu bestimmen",
+          "x": 4.5,
+          "y": 19,
+          "startMs": 6869,
+          "endMs": 16817,
+          "style": "note"
+        }
+      ],
+      "endMs": 748726
+    },
+    {
+      "id": "zwei-zu-drei-kameras",
+      "type": "model",
+      "startMs": 748726,
+      "heading": "Kameraanordnung",
+      "asset": "data/scene-assets/kreutzer-dissertation/anordnung.glb",
+      "layout": "full-bleed",
+      "annotations": [
+        {
+          "text": "Zwei Kameras",
+          "startMs": 0,
+          "endMs": 13346,
+          "x": 4.4,
+          "y": 8,
+          "style": "label"
+        },
+        {
+          "text": "90° im simulierten Vergleich",
+          "startMs": 0,
+          "endMs": 7983,
+          "x": 4.4,
+          "y": 18,
+          "style": "note"
+        },
+        {
+          "text": "Vergleich in der Simulation",
+          "startMs": 7983,
+          "endMs": 13346,
+          "x": 4.4,
+          "y": 18,
+          "style": "note"
+        },
+        {
+          "text": "Drei Kameras",
+          "startMs": 13346,
+          "endMs": 34570,
+          "x": 4.4,
+          "y": 8,
+          "style": "label"
+        },
+        {
+          "text": "120° zwischen den optischen Achsen",
+          "startMs": 16087,
+          "endMs": 34570,
+          "x": 4.4,
+          "y": 18,
+          "style": "note"
+        },
+        {
+          "text": "120°",
+          "startMs": 16500,
+          "endMs": 27325,
+          "x": 48.0,
+          "y": 23,
+          "style": "note"
+        },
+        {
+          "text": "120°",
+          "startMs": 16500,
+          "endMs": 27325,
+          "x": 36.0,
+          "y": 65,
+          "style": "note"
+        },
+        {
+          "text": "120°",
+          "startMs": 16500,
+          "endMs": 27325,
+          "x": 58.6,
+          "y": 65,
+          "style": "note"
+        },
+        {
+          "text": "Sechs Freiheitsgrade",
+          "startMs": 34570,
+          "endMs": 44257,
+          "x": 4.4,
+          "y": 8,
+          "style": "label"
+        },
+        {
+          "text": "Drei Ortskoordinaten",
+          "startMs": 37251,
+          "endMs": 44257,
+          "x": 4.4,
+          "y": 20,
+          "style": "note"
+        },
+        {
+          "text": "Drei Drehwinkel",
+          "startMs": 40033,
+          "endMs": 44257,
+          "x": 4.4,
+          "y": 26,
+          "style": "note"
+        }
+      ],
+      "modelPlayback": {
+        "startMs": 0,
+        "endMs": 44230
+      },
+      "endMs": 792983
+    },
+    {
+      "id": "kamerakopf-kartesisch",
+      "type": "model",
+      "startMs": 792983,
+      "heading": "Drei Kameras orthogonal und planar im Vergleich",
+      "asset": "data/scene-assets/kreutzer-dissertation/orthogonal.glb",
+      "layout": "full-bleed",
+      "modelPlayback": {
+        "startMs": 8600,
+        "endMs": 9200
+      },
+      "annotations": [
+        {
+          "text": "Gleiche Hardware, andere Geometrie",
+          "x": 4.5,
+          "y": 8,
+          "startMs": 0,
+          "endMs": 6386,
+          "style": "label"
+        },
+        {
+          "text": "Orthogonale Anordnung · Vergleichsfall",
+          "x": 4.5,
+          "y": 20,
+          "startMs": 0,
+          "endMs": 6386,
+          "style": "note"
+        }
+      ],
+      "endMs": 799369
+    },
+    {
+      "id": "kamerakopf-planar",
+      "type": "model",
+      "startMs": 799369,
+      "heading": "Die planare Anordnung verringert den erwarteten Pose-Fehler",
+      "asset": "data/scene-assets/kreutzer-dissertation/anordnung.glb",
+      "layout": "full-bleed",
+      "modelPlayback": {
+        "startMs": 19300,
+        "endMs": 20100
+      },
+      "annotations": [
+        {
+          "text": "Planare Anordnung · 120°",
+          "x": 4.5,
+          "y": 8,
+          "startMs": 0,
+          "endMs": 4204,
+          "style": "label"
+        },
+        {
+          "text": "Mittlerer erwarteter Pose-Fehler im Modell ungefähr halbiert",
+          "x": 4.5,
+          "y": 20,
+          "startMs": 0,
+          "endMs": 4204,
+          "style": "note"
+        }
+      ],
+      "endMs": 803573
+    },
+    {
+      "id": "versuchsaufbau",
+      "type": "diagram",
+      "startMs": 803573,
+      "heading": "Vom Versuchsaufbau zur Simulation",
+      "asset": "assets/approved/kreutzer-dissertation/abb-14.png",
+      "subheading": "Drei Kameras auf dem XYZ-Lineartisch · Originalabbildung 14, Kreutzer 2016",
+      "endMs": 812200
+    },
+    {
+      "id": "erklaerung-messgroessen",
+      "type": "diagram",
+      "startMs": 812200,
+      "heading": "Was die Simulation untersucht",
+      "asset": "assets/approved/kreutzer-dissertation/simulation-begriffe.svg",
+      "layout": "full-bleed",
+      "annotations": [
+        {
+          "text": "Präzision",
+          "startMs": 16731,
+          "endMs": 21635,
+          "x": 21.5,
+          "y": 53.4,
+          "style": "note"
+        },
+        {
+          "text": "Richtigkeit",
+          "startMs": 19853,
+          "endMs": 21635,
+          "x": 64.5,
+          "y": 52.7,
+          "style": "note"
+        }
+      ],
+      "endMs": 833835
+    },
+    {
+      "id": "simulierte-position",
+      "type": "diagram",
+      "startMs": 833835,
+      "heading": "Positionswerte in der Simulation",
+      "asset": "assets/approved/kreutzer-dissertation/simulation-position.svg",
+      "layout": "full-bleed",
+      "endMs": 843079
+    },
+    {
+      "id": "simulierte-orientierung",
+      "type": "diagram",
+      "startMs": 843079,
+      "heading": "Orientierungswerte in der Simulation",
+      "asset": "assets/approved/kreutzer-dissertation/simulation-orientierung.svg",
+      "layout": "full-bleed",
+      "endMs": 846960
+    },
+    {
+      "id": "einordnung-roboterbahn",
+      "type": "diagram",
+      "startMs": 846960,
+      "heading": "Pose-Messung und Roboterbahn",
+      "asset": "assets/approved/kreutzer-dissertation/simulation-vergleich.svg",
+      "layout": "full-bleed",
+      "endMs": 866566
+    },
+    {
+      "id": "inline-fertigung",
+      "type": "image",
+      "startMs": 866566,
+      "heading": "Mögliches Einsatzszenario in der Fertigung",
+      "asset": "assets/approved/kreutzer-dissertation/04-fertigungslinie.png",
+      "layout": "full-bleed",
+      "motion": "slow-zoom",
+      "illustration": true,
+      "annotations": [
+        {
+          "text": "Mögliches Einsatzszenario",
+          "x": 5.6,
+          "y": 12,
+          "startMs": 0,
+          "endMs": 14906,
+          "width": 44,
+          "style": "label"
+        }
+      ],
+      "endMs": 881472
+    },
+    {
+      "id": "abtastung-in-der-linie",
+      "type": "model",
+      "startMs": 881472,
+      "heading": "Scannen in einem möglichen Einsatzszenario",
+      "asset": "data/scene-assets/kreutzer-dissertation/scan.glb",
+      "layout": "full-bleed",
+      "modelPlayback": {
+        "startMs": 0,
+        "endMs": 10000
+      },
+      "annotations": [
+        {
+          "text": "Möglicher Einsatz · Inline-Messung",
+          "x": 4.5,
+          "y": 8,
+          "startMs": 0,
+          "endMs": 13080,
+          "style": "label"
+        }
+      ],
+      "endMs": 894552
+    },
+    {
+      "id": "zusaetzliche-komponenten",
+      "type": "model",
+      "startMs": 894552,
+      "heading": "Zusätzliches Pose-Messsystem",
+      "asset": "data/scene-assets/kreutzer-dissertation/flansch.glb",
+      "layout": "full-bleed",
+      "modelPlayback": {
+        "startMs": 5200,
+        "endMs": 20100
+      },
+      "annotations": [
+        {
+          "text": "Der Roboter als Trägersystem",
+          "x": 4.5,
+          "y": 8,
+          "startMs": 0,
+          "endMs": 19151,
+          "style": "label"
+        },
+        {
+          "text": "Messkopf und Scanner am Werkzeugflansch",
+          "x": 4.5,
+          "y": 19,
+          "startMs": 4300,
+          "endMs": 19151,
+          "style": "note"
+        },
+        {
+          "text": "Zielmarken im Arbeitsraum",
+          "x": 4.5,
+          "y": 25,
+          "startMs": 11800,
+          "endMs": 19151,
+          "style": "note"
+        }
+      ],
+      "endMs": 913703
+    },
+    {
+      "id": "orientierungsgenauigkeit",
+      "type": "diagram",
+      "startMs": 913703,
+      "heading": "Orientierungsgenauigkeit in der Simulation",
+      "asset": "assets/approved/kreutzer-dissertation/simulation-orientierung.svg",
+      "layout": "full-bleed",
+      "endMs": 920050
+    },
+    {
+      "id": "lasertracker-und-orientierung",
+      "type": "diagram",
+      "startMs": 920050,
+      "heading": "Orientierung und Lasertracker",
+      "asset": "assets/approved/kreutzer-dissertation/orientierung.svg",
+      "layout": "full-bleed",
+      "endMs": 934025
+    },
+    {
+      "id": "geometrie-des-gesamtsystems",
+      "type": "model",
+      "startMs": 934025,
+      "heading": "Kameraposen und Zielmarken im Arbeitsraum",
+      "asset": "data/scene-assets/kreutzer-dissertation/kalibrierung.glb",
+      "layout": "full-bleed",
+      "modelPlayback": {
+        "startMs": 0,
+        "endMs": 9700
+      },
+      "annotations": [
+        {
+          "text": "Systemkalibrierung",
+          "x": 4.5,
+          "y": 8,
+          "startMs": 0,
+          "endMs": 19167,
+          "style": "label"
+        },
+        {
+          "text": "Kameras relativ zum Träger",
+          "x": 4.5,
+          "y": 20,
+          "startMs": 5262,
+          "endMs": 19167,
+          "style": "note"
+        },
+        {
+          "text": "Zielmarken im Weltkoordinatensystem",
+          "x": 4.5,
+          "y": 26,
+          "startMs": 9800,
+          "endMs": 19167,
+          "style": "note"
+        }
+      ],
+      "endMs": 953192
+    },
+    {
+      "id": "zielmarken-stationen",
+      "type": "diagram",
+      "startMs": 953192,
+      "heading": "Ein beispielhaftes Messvolumen",
+      "asset": "assets/approved/kreutzer-dissertation/abb-84.png",
+      "subheading": "Drei planare Kameras und ringförmige Zielmarkenanordnung · Originalabbildung 84, Kreutzer 2016",
+      "endMs": 962473
+    },
+    {
+      "id": "intrinsisch-extrinsisch",
+      "type": "diagram",
+      "startMs": 962473,
+      "heading": "Einzelkamera und Gesamtsystem",
+      "asset": "assets/approved/kreutzer-dissertation/systemkalibrierung.svg",
+      "layout": "full-bleed",
+      "annotations": [
+        {
+          "text": "Intrinsische Parameter",
+          "x": 7.1,
+          "y": 81.6,
+          "startMs": 1801,
+          "endMs": 15686,
+          "style": "note"
+        },
+        {
+          "text": "Extrinsische Parameter und Zielmarken",
+          "x": 54,
+          "y": 81.6,
+          "startMs": 15686,
+          "endMs": 27410,
+          "style": "note"
+        }
+      ],
+      "endMs": 989883
+    },
+    {
+      "id": "targets-weltkoordinaten",
+      "type": "model",
+      "startMs": 989883,
+      "heading": "Position der Zielmarken im Raum",
+      "asset": "data/scene-assets/kreutzer-dissertation/kalibrierung.glb",
+      "layout": "full-bleed",
+      "modelPlayback": {
+        "startMs": 7100,
+        "endMs": 10100
+      },
+      "annotations": [
+        {
+          "text": "Weltkoordinatensystem der Zielmarken",
+          "x": 4.5,
+          "y": 8,
+          "startMs": 0,
+          "endMs": 11580,
+          "style": "label"
+        }
+      ],
+      "endMs": 1001463
+    },
+    {
+      "id": "referenzmarken-im-raum",
+      "type": "model",
+      "startMs": 1001463,
+      "heading": "Kalibrierung an bekannten Referenzmarken",
+      "asset": "data/scene-assets/kreutzer-dissertation/kalibrierung.glb",
+      "layout": "full-bleed",
+      "modelPlayback": {
+        "startMs": 0,
+        "endMs": 9900
+      },
+      "annotations": [
+        {
+          "text": "Referenz-Zielmarken",
+          "x": 4.5,
+          "y": 8,
+          "startMs": 0,
+          "endMs": 10512,
+          "style": "label"
+        },
+        {
+          "text": "Bekannte räumliche Lagen definieren den Bezug",
+          "x": 4.5,
+          "y": 20,
+          "startMs": 3184,
+          "endMs": 10512,
+          "style": "note"
+        }
+      ],
+      "endMs": 1011975
+    },
+    {
+      "id": "bekannte-ziele",
+      "type": "diagram",
+      "startMs": 1011975,
+      "heading": "Bekannte Marken und zu bestimmende Posen",
+      "asset": "assets/approved/kreutzer-dissertation/referenzen.svg",
+      "layout": "full-bleed",
+      "annotations": [
+        {
+          "text": "Bekannte Referenzen im Arbeitsraum",
+          "x": 7.1,
+          "y": 81,
+          "startMs": 0,
+          "endMs": 11637,
+          "style": "note"
+        }
+      ],
+      "endMs": 1023612
+    },
+    {
+      "id": "referenz-6d",
+      "type": "diagram",
+      "startMs": 1023612,
+      "heading": "Kalibrieren am Referenzmesssystem",
+      "asset": "assets/approved/kreutzer-dissertation/referenzen.svg",
+      "layout": "full-bleed",
+      "annotations": [
+        {
+          "text": "Externe Referenzposen",
+          "x": 53.6,
+          "y": 81,
+          "startMs": 1921,
+          "endMs": 16367,
+          "style": "note"
+        }
+      ],
+      "endMs": 1039979
+    },
+    {
+      "id": "kalibrierpose",
+      "type": "model",
+      "startMs": 1039979,
+      "heading": "Referenzpose beim Kontrollblick auf das System",
+      "asset": "data/scene-assets/kreutzer-dissertation/kalibrierung.glb",
+      "layout": "full-bleed",
+      "modelPlayback": {
+        "startMs": 6100,
+        "endMs": 10300
+      },
+      "annotations": [
+        {
+          "text": "Kameraposen und Zielmarken bestimmen",
+          "x": 4.5,
+          "y": 8,
+          "startMs": 0,
+          "endMs": 6962,
+          "style": "label"
+        }
+      ],
+      "endMs": 1046941
+    },
+    {
+      "id": "kalibrierwege-original",
+      "type": "diagram",
+      "startMs": 1046941,
+      "heading": "Zwei Verfahren im Vergleich",
+      "asset": "assets/approved/kreutzer-dissertation/abb-88.png",
+      "subheading": "Referenz-Zielmarken und Referenzmesssystem · Originalabbildung 88, Kreutzer 2016",
+      "endMs": 1057509
+    },
+    {
+      "id": "kalibrier-vergleich",
+      "type": "diagram",
+      "startMs": 1057509,
+      "heading": "Anwendung und Referenz bestimmen das Verfahren",
+      "asset": "assets/approved/kreutzer-dissertation/referenzen.svg",
+      "layout": "full-bleed",
+      "endMs": 1069357
+    },
+    {
+      "id": "fazit-messzelle",
+      "type": "model",
+      "startMs": 1069357,
+      "heading": "Das Messprinzip im Überblick",
+      "asset": "data/scene-assets/kreutzer-dissertation/flansch.glb",
+      "layout": "full-bleed",
+      "modelPlayback": {
+        "startMs": 13800,
+        "endMs": 22300
+      },
+      "annotations": [
+        {
+          "text": "Bilder erfassen",
+          "x": 4.5,
+          "y": 8,
+          "startMs": 0,
+          "endMs": 17866,
+          "style": "label"
+        },
+        {
+          "text": "6D-Pose bestimmen",
+          "x": 4.5,
+          "y": 20,
+          "startMs": 6030,
+          "endMs": 17866,
+          "style": "note"
+        },
+        {
+          "text": "Scanlinien registrieren",
+          "x": 4.5,
+          "y": 26,
+          "startMs": 13500,
+          "endMs": 17866,
+          "style": "note"
+        }
+      ],
+      "endMs": 1087223
+    },
+    {
+      "id": "fazit-signalweg",
+      "type": "diagram",
+      "startMs": 1087223,
+      "heading": "Messprinzip im Überblick",
+      "asset": "assets/approved/kreutzer-dissertation/signalwege.svg",
+      "layout": "full-bleed",
+      "endMs": 1098060
+    },
+    {
+      "id": "fazit-subpixel",
+      "type": "diagram",
+      "startMs": 1098060,
+      "heading": "Die Bildmessung",
+      "asset": "assets/approved/kreutzer-dissertation/pixel.svg",
+      "layout": "full-bleed",
+      "annotations": [
+        {
+          "text": "Subpixelgenauigkeit",
+          "x": 57,
+          "y": 83.8,
+          "startMs": 4742,
+          "endMs": 9343,
+          "style": "note"
+        }
+      ],
+      "endMs": 1107403
+    },
+    {
+      "id": "fazit-kalibrierung",
+      "type": "diagram",
+      "startMs": 1107403,
+      "heading": "Die Kalibrierung",
+      "asset": "assets/approved/kreutzer-dissertation/systemkalibrierung.svg",
+      "layout": "full-bleed",
+      "endMs": 1111764
+    },
+    {
+      "id": "fazit-stoereinfluesse",
+      "type": "diagram",
+      "startMs": 1111764,
+      "heading": "Beleuchtung und Bewegungsunschärfe",
+      "asset": "assets/approved/kreutzer-dissertation/lichtkorrektur.svg",
+      "layout": "full-bleed",
+      "annotations": [
+        {
+          "text": "Beleuchtung oder Bewegungsunschärfe erkennen und kompensieren",
+          "x": 6,
+          "y": 86,
+          "startMs": 0,
+          "endMs": 8303,
+          "width": 87,
+          "style": "note"
+        }
+      ],
+      "endMs": 1120067
+    },
+    {
+      "id": "fazit-geometrie",
+      "type": "model",
+      "startMs": 1120067,
+      "heading": "Die Geometrie der drei Kameras",
+      "asset": "data/scene-assets/kreutzer-dissertation/anordnung.glb",
+      "layout": "full-bleed",
+      "modelPlayback": {
+        "startMs": 17100,
+        "endMs": 24000
+      },
+      "annotations": [
+        {
+          "text": "Drei Kameras · planar",
+          "x": 4.5,
+          "y": 8,
+          "startMs": 0,
+          "endMs": 9263,
+          "style": "label"
+        },
+        {
+          "text": "120° zwischen den optischen Achsen",
+          "x": 4.5,
+          "y": 19,
+          "startMs": 0,
+          "endMs": 9263,
+          "style": "note"
+        }
+      ],
+      "endMs": 1129330
+    },
+    {
+      "id": "fazit-simulation",
+      "type": "diagram",
+      "startMs": 1129330,
+      "heading": "Systemdesign in der Simulation",
+      "asset": "assets/approved/kreutzer-dissertation/abb-84.png",
+      "subheading": "Beispiel eines Messvolumens · Originalabbildung 84, Kreutzer 2016",
+      "endMs": 1144276
+    },
+    {
+      "id": "rechenzeit",
+      "type": "diagram",
+      "startMs": 1144276,
+      "heading": "Rechenzeit für die Pose-Messung",
+      "asset": "assets/approved/kreutzer-dissertation/latenz.svg",
+      "layout": "full-bleed",
+      "endMs": 1158801
+    },
+    {
+      "id": "gpu-ausblick",
+      "type": "diagram",
+      "startMs": 1158801,
+      "heading": "Parallele Verarbeitung als Ausblick",
+      "asset": "assets/approved/kreutzer-dissertation/ausblick.svg",
+      "layout": "full-bleed",
+      "endMs": 1172745
+    },
+    {
+      "id": "ausblick-produktion",
+      "type": "image",
+      "startMs": 1172745,
+      "heading": "Ausblick auf industrielle Messaufgaben",
+      "asset": "assets/approved/kreutzer-dissertation/04-fertigungslinie.png",
+      "layout": "full-bleed",
+      "motion": "slow-zoom",
+      "illustration": true,
+      "annotations": [
+        {
+          "text": "Mögliches Einsatzszenario",
+          "x": 5.6,
+          "y": 12,
+          "startMs": 0,
+          "endMs": 12686,
+          "width": 43,
+          "style": "label"
+        }
+      ],
+      "endMs": 1185431
+    },
+    {
+      "id": "schluss",
+      "type": "image",
+      "startMs": 1185431,
+      "heading": "Quellen und Abschluss",
+      "asset": "assets/approved/kreutzer-dissertation/01-messzelle.png",
+      "layout": "full-bleed",
+      "illustration": true,
+      "annotations": [
+        {
+          "text": "OWLI-AI",
+          "x": 5.6,
+          "y": 14,
+          "startMs": 0,
+          "endMs": 12997,
+          "style": "note"
+        },
+        {
+          "text": "Millimeter\nwar gestern",
+          "x": 5.6,
+          "y": 28,
+          "startMs": 0,
+          "endMs": 12997,
+          "width": 42,
+          "style": "title"
+        },
+        {
+          "text": "Michael Kreutzer · Dissertation, 2016\nUniversität Clausthal und\nTechnische Hochschule Mittelhessen",
+          "x": 5.7,
+          "y": 61,
+          "startMs": 0,
+          "endMs": 12997,
+          "width": 35,
+          "style": "note"
+        }
+      ],
+      "endMs": 1198428
+    }
+  ],
+  "alignmentSha256": "3cca2313c5976b0bd8d65e0ff235281b71b85328ccf661ba2952a33b8ee369b9"
+}

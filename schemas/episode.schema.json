@@ -105,6 +105,38 @@
           },
           "illustration": {
             "type": "boolean"
+          },
+          "layout": {
+            "const": "full-bleed",
+            "description": "Use the asset as a full-screen composition instead of a surrounding template."
+          },
+          "modelPlayback": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["startMs", "endMs"],
+            "properties": {
+              "startMs": {"type": "integer", "minimum": 0},
+              "endMs": {"type": "integer", "minimum": 0}
+            },
+            "description": "Optional trim in the model animation's own clock. Hold the last pose when the scene outlasts the trim."
+          },
+          "annotations": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "additionalProperties": false,
+              "required": ["text", "startMs", "endMs", "x", "y"],
+              "properties": {
+                "text": {"type": "string", "minLength": 1},
+                "startMs": {"type": "integer", "minimum": 0},
+                "endMs": {"type": "integer", "minimum": 1},
+                "x": {"type": "number", "minimum": 0, "exclusiveMaximum": 100},
+                "y": {"type": "number", "minimum": 0, "exclusiveMaximum": 100},
+                "width": {"type": "number", "exclusiveMinimum": 0, "maximum": 100},
+                "style": {"enum": ["title", "label", "note"]}
+              },
+              "description": "Timed technical graphics or labels. Times are relative to the scene and coordinates are percentages of the display area."
+            }
           }
         },
         "allOf": [
