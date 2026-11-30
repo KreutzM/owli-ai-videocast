@@ -1,0 +1,105 @@
+"""Generate the reproducible numeric scene plan, never the final narration."""
+from __future__ import annotations
+
+import json
+import math
+from pathlib import Path
+
+from owli_pipeline.robotics import (
+    cartesian, dh_fk, ik, load_irb, norm, position, ptp, smooth, sub,
+    translated_pose, validate_motion, workspace,
+)
+
+ROOT = Path(__file__).resolve().parents[3]
+MODEL = ROOT / "assets/models/abb-irb2400/abb-irb2400.urdf"
+OUT = ROOT / "data/scene-assets/industrierobotik-grundlagen"
+RATE = 30
+# One explicitly illustrative tool offset, not a manufacturer's TCP specification.
+TCP = .12
+
+# Scene ID, duration seconds, heading, on-screen note.
+SCENES = [
+    ("intro", 45, "Von sechs Achsen zur Bewegung", "Wie wird aus einer Zielpose eine Roboterbewegung?"),
+    ("axes", 85, "Sechs Drehgelenke", "A1 Basis · A2 Schulter · A3 Ellbogen · A4–A6 Handgelenk"),
+    ("chain", 50, "Kinematische Kette", "Starre Glieder und Drehgelenke"),
+    ("frames", 65, "Koordinatensysteme", "Basis · Gelenke · Werkzeug"),
+    ("tcp", 55, "Position und Orientierung", "TCP: Werkzeugmittelpunkt"),
+    ("workspace", 75, "Erreichbarer Arbeitsraum", "Numerische Stichprobe · ohne Kollisionsprüfung"),
+    ("limits", 45, "Gelenkgrenzen und Erreichbarkeit", "Position erreichbar ≠ jede Orientierung erreichbar"),
+    ("fk2r", 85, "Vorwärtskinematik: 2R", "x = L₁ cos q₁ + L₂ cos(q₁+q₂)"),
+    ("fk6r", 95, "Vorwärtskinematik: 6R", "T₀,TCP = A₁ · … · A₆ · T₆,TCP"),
+    ("ik2r", 70, "Inverse Kinematik", "Ein Zielpunkt, zwei Gelenkkonfigurationen (2R)"),
+    ("ik6r", 65, "Von der Zielpose zu Gelenkwinkeln", "Numerische IK · Startwert und Gelenkgrenzen"),
+    ("singularity", 45, "Singularitäten", "Rangverlust der Jacobi-Matrix"),
+    ("dh", 105, "Denavit–Hartenberg", "Rz(θᵢ) · Tz(dᵢ) · Tx(aᵢ) · Rx(αᵢ)"),
+    ("dhchain", 45, "DH- und URDF-Modell", "Gleiche TCP-Pose, unterschiedliche Zwischenframes"),
+    ("ptp", 55, "PTP: Gelenkinterpolation", "Die TCP-Bahn ist nicht im Voraus geometrisch festgelegt"),
+    ("lin", 55, "LIN: Gerade TCP-Bahn", "Kartesischer Sollpfad → inverse Kinematik"),
+    ("circ", 55, "CIRC: Kreisbahn", "Start · Zwischenpunkt · Ziel"),
+    ("trajectory", 15, "Bahn und Trajektorie", "Geometrischer Pfad + Zeitparametrisierung"),
+    ("finale", 45, "Von der Aufgabe zur Bewegung", "Planung → IK → Trajektorie → Achsregelung"),
+    ("outro", 15, "Industrierobotik · Grundlagen", "BSc Ingenieur-Informatik · Lehrentwurf"),
+]
+
+
+def make_plan():
+    chain = load_irb(MODEL, TCP)
+    q0 = [0.25, -.25, .48, .2, .65, -.3]
+    target = chain.fk(q0)
+    p = position(target)
+    count = 241
+    us = [smooth(i/(count-1)) for i in range(count)]
+    # A small nearby circle in the XY plane; same endpoints and fixed orientation.
+    radius = .045
+    start = [p[0], p[1]-radius, p[2]]
+    end = [p[0], p[1]+radius, p[2]]
+    a = ik(chain, translated_pose(target, start), q0)
+    b = ik(chain, translated_pose(target, end), q0)
+    line_targets = [translated_pose(target, [x+(y-x)*u for x, y in zip(start, end, strict=True)])
+                    for u in us]
+    circle_targets = [translated_pose(target, [p[0]+radius*math.sin(math.pi*u),
+                       p[1]-radius*math.cos(math.pi*u), p[2]]) for u in us]
+    paths = {"ptp": ptp(a, b, count), "lin": cartesian(chain, line_targets, a),
+             "circ": cartesian(chain, circle_targets, a)}
+    for poses in paths.values():
+        validate_motion(chain, poses, 1/RATE)
+    for name, targets in (("lin", line_targets), ("circ", circle_targets)):
+        for q, goal in zip(paths[name], targets, strict=True):
+            if norm(sub(position(chain.fk(q)), position(goal))) > 3e-6:
+                raise ValueError(f"{name} target error")
+    for q in (q0, a, b, [0.]*6):
+        actual, expected = chain.fk(q), dh_fk(q, TCP)
+        if max(abs(x-y) for row, other in zip(actual, expected, strict=True)
+               for x, y in zip(row, other, strict=True)) > 1e-8:
+            raise ValueError("DH/URDF discrepancy")
+
+    axes = [q0]
+    # One isolated axis per 4 seconds; return to baseline between demonstrations.
+    for i, j in enumerate(chain.joints):
+        v = q0.copy()
+        v[i] = min(j.upper, q0[i]+.55)
+        axes.extend(ptp(q0, v, 61)[1:])
+        axes.extend(ptp(v, q0, 61)[1:])
+    validate_motion(chain, axes, 1/RATE)
+    move = paths["lin"]
+    # Pedagogic wrist singularity: q5=0, axes 4 and 6 parallel/coaxial in this URDF.
+    singular = q0.copy()
+    singular[4] = 0.
+    motions = {"axes": axes, "singularity": ptp(q0, singular, 241),
+               **paths}
+    for name in ("intro", "finale", "ik6r", "fk6r", "chain", "frames", "tcp",
+                 "limits", "dhchain", "trajectory"):
+        motions[name] = move if name in ("intro", "finale", "ik6r", "fk6r", "trajectory") else [q0, q0]
+    # The TCP offset, model and target frame are shared by all geometry.
+    data = {"rate": RATE, "tcpOffset": TCP, "scenes": SCENES,
+            "motions": motions, "points": workspace(chain, 3500),
+            "trails": {k: [position(chain.fk(q)) for q in v] for k, v in motions.items()},
+            "comparison": {k: [position(chain.fk(q)) for q in v] for k, v in paths.items()}}
+    OUT.mkdir(parents=True, exist_ok=True)
+    (OUT / "plan.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    print(OUT / "plan.json")
+    return data
+
+
+if __name__ == "__main__":
+    make_plan()
