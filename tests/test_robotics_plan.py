@@ -17,6 +17,13 @@ def test_numeric_teaching_plan(tmp_path):
     for name in ("circ", "ptp"):
         assert norm(sub(a, plan["comparison"][name][0])) < 3e-6
         assert norm(sub(b, plan["comparison"][name][-1])) < 3e-6
+    pick = plan["pickScene"]
+    assert len(pick["objectFrames"]) == len(plan["motions"]["intro"])
+    assert pick["objectFrames"][0] == pick["objectFrames"][90]
+    assert pick["objectFrames"][-1] == pick["objectFrames"][300]
+    assert pick["objectFrames"][90] != pick["objectFrames"][300]
+    assert pick["jawHalfOpening"][0] > pick["jawHalfOpening"][90]
+    assert pick["jawHalfOpening"][-1] > pick["jawHalfOpening"][300]
     origin = plan["trails"]["tcp"][0]
     assert max(norm(sub(p, origin)) for p in plan["trails"]["tcp"]) < 3e-6
 

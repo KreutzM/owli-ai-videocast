@@ -49,7 +49,11 @@ def build_manifest(rows):
                 notes.append(annotation("q₅ = 0: Achsen A4 und A6 koaxial", round(ms*.8), ms,
                                         y=15, width=70))
             if id_ == "trajectory":
-                notes.append(annotation("Weiß: PTP · Türkis: LIN · Gold: CIRC", 0, ms, y=15))
+                for x, label in [(6, "PTP"), (39, "LIN"), (72, "CIRC")]:
+                    notes.append(annotation(label, 0, ms, x=x, y=15, width=23, style="label"))
+            if id_ in ("intro", "finale"):
+                notes.append(annotation("Geometrische Greifanimation · keine Kontaktsimulation",
+                                        0, ms, y=66))
             scene["annotations"] = notes
         scenes.append(scene)
         start += ms

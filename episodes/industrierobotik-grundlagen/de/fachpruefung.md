@@ -8,7 +8,7 @@
 | Bahn | Stichproben LIN/CIRC <3 µm, Limits/Geschwindigkeit im Modell | Generator prüft |
 | Workspace | Seed 2400, 3500 Punkte, ohne Kollisionen/Dexteritätsnachweis | Generator |
 | GLB | Render auf Zielsystem, Mesh-Orientierung/Pivots, Tool0/TCP gegen Python vergleichen | offen |
-| Pick-and-Place | Greifzustände, Werkstück, Kollisionsfreiheit; erst nach Nachweis behaupten | offen |
+| Pick-and-Place | Geometrische Greifzustände und Werkstücktrajektorie implementiert; Sichtprüfung und Kollisionsfreiheit offen | Teilweise implementiert |
 | Didaktik | Lernziele, Text, Tempo, Formeln, fachliche Quellen, visuelle Reduktion | Freigabe offen |
 | Barrierefreiheit | gesprochene Beschreibung, Kontrast, X/Y/Z-Labels, separate SRT | Freigabe offen |
 | Audio/Timing | tatsächlicher Ton, korrigiertes Alignment, SRT und Dauer | offen |

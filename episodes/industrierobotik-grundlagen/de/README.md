@@ -49,7 +49,7 @@ npx --no-install remotion render src/index.ts OwliPodcast ../data/renders/indust
 
 ## Bekannte Grenzen
 
-Der numerische Plan ist geometrisch, keine Kollisions-/Dynamiksimulation. DLS-IK ist lokal und scheitert explizit bei Nichtkonvergenz. Die GLB-Animationen sind eine erste Produktionsbasis, nicht visuell abgenommene Endfassung. Insbesondere Werkstück/Greifer mit echten Greifzuständen, vollständiger Split-Screen und Gelenkplots, dynamische Formeln/Achsenlabels, Kamerasichtbarkeit und exakte Sprecher-Synchronität sind vor dem finalen Export weiter auszuarbeiten. Keine bestehenden Episoden oder Lockfiles verändert. Keine bezahlten Dienste vorausgesetzt.
+Der numerische Plan ist geometrisch, keine Kollisions-/Dynamiksimulation. DLS-IK ist lokal und scheitert explizit bei Nichtkonvergenz. Die GLB-Animationen sind eine erste Produktionsbasis, nicht visuell abgenommene Endfassung. Schematischer Greifer, zwei Stationen, ein zwischen Greifen und Lösen gekoppeltes Werkstück und ein simultaner PTP/LIN/CIRC-Vergleich sind implementiert. Kollisionsprüfung, Gelenkplots, dynamische Formeln/Achsenlabels, Kamerasichtbarkeit und exakte Sprecher-Synchronität sind vor dem finalen Export weiter auszuarbeiten. Keine bestehenden Episoden oder Lockfiles verändert. Keine bezahlten Dienste vorausgesetzt.
 
 ## Publishing-Entwurf und CI
 

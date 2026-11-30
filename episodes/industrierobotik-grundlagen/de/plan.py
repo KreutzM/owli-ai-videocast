@@ -43,6 +43,55 @@ SCENES = [
 ]
 
 
+def pick_and_place(chain, seed):
+    """Illustrative geometric grasp, not contact dynamics/collision planning.
+
+    Downward tool, piece centre at TCP, two 0.15 m lift segments and rotated transfer.
+    The piece follows FK only between the grasp and release keyframes.
+    """
+    pick = [.78, -.18, 1.02]
+    place = [.78, .18, 1.02]
+    up_a, up_b = [*pick[:2], 1.17], [*place[:2], 1.17]
+    yaw_a, yaw_b = -2.7, -1.65
+
+    def pose(point, yaw):
+        c, s = math.cos(yaw), math.sin(yaw)
+        return [[c, s, 0, point[0]], [s, -c, 0, point[1]],
+                [0, 0, -1, point[2]], [0, 0, 0, 1]]
+
+    # Destination, yaw, duration in frames, desired half-opening of the jaws.
+    phases = [
+        (pick, yaw_a, 60, .070),
+        (pick, yaw_a, 30, .045),
+        (up_a, yaw_a, 60, .045),
+        (up_b, yaw_b, 90, .045),
+        (place, yaw_b, 60, .045),
+        (place, yaw_b, 30, .070),
+        (up_b, yaw_b, 60, .070),
+    ]
+    targets, jaws = [pose(up_a, yaw_a)], [.070]
+    previous, yaw = up_a, yaw_a
+    for goal, angle, frames, opening in phases:
+        initial = jaws[-1]
+        for frame in range(1, frames+1):
+            u = smooth(frame/frames)
+            point = [a+(b-a)*u for a, b in zip(previous, goal, strict=True)]
+            targets.append(pose(point, yaw+(angle-yaw)*u))
+            jaws.append(initial+(opening-initial)*u)
+        previous, yaw = goal, angle
+    poses = cartesian(chain, targets, seed)
+    validate_motion(chain, poses, 1/RATE)
+    for q, goal in zip(poses, targets, strict=True):
+        if norm(sub(position(chain.fk(q)), position(goal))) > 3e-6:
+            raise ValueError("Pick-and-place positional error")
+    # Grasp at frame 90, release before opening at frame 300. Use exact FK matrices
+    # at boundaries for continuity, even with finite solver tolerance.
+    attached = [chain.fk(q) for q in poses]
+    held = [attached[max(90, min(300, i))] for i in range(len(poses))]
+    return poses, {"objectFrames": held, "jawHalfOpening": jaws,
+                   "stations": [pick, place], "graspFrame": 90, "releaseFrame": 300}
+
+
 def make_plan(out=OUT, scenes=SCENES, point_count=3500):
     chain = load_irb(MODEL, TCP)
     q0 = [0.25, -.25, .48, .2, .65, -.3]
@@ -100,9 +149,11 @@ def make_plan(out=OUT, scenes=SCENES, point_count=3500):
     validate_motion(chain, motions["tcp"], 1/RATE)
     if norm(sub(q_rot, motions["tcp"][-1])) >= .01:
         raise ValueError("Unexpected IK branch change in TCP orientation example")
+    pick_poses, pick_scene = pick_and_place(chain, q0)
+    motions["intro"] = motions["finale"] = pick_poses
     # The TCP offset, model and target frame are shared by all geometry.
     data = {"rate": RATE, "tcpOffset": TCP, "scenes": scenes,
-            "motions": motions, "points": workspace(chain, point_count),
+            "motions": motions, "pickScene": pick_scene, "points": workspace(chain, point_count),
             "trails": {k: [position(chain.fk(q)) for q in v] for k, v in motions.items()},
             "comparison": {k: [position(chain.fk(q)) for q in v] for k, v in paths.items()}}
     out.mkdir(parents=True, exist_ok=True)

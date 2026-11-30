@@ -33,7 +33,7 @@ Aᵢ = Rz(qᵢ + Offsetᵢ) Tz(dᵢ) Tx(aᵢ) Rx(αᵢ). Frame 6 → tool0 = Rz(
 1. #31/#32: Entwurf, Modell und Quellen fachlich prüfen. Lizenz Apache-2.0 dokumentiert; Freigabe/Markenrechte vor Veröffentlichung gesondert beurteilen.
 2. #33/#34: numerische Tests, Frame-Abgleich, IK-Rückprüfung, Arbeitsraum, Bahnfehler und Gelenkgrenzen. DLS ist lokal, Nichtkonvergenz kein Beweis der Nichterreichbarkeit. Keine Kollisions-/Sicherheitszertifizierung.
 3. #35: 75-s-PoC ohne Ton als technische Vorschau. Auf Zielrechner tatsächlich rendern, Ressourcen und Sichtprüfung dokumentieren; danach Design freigeben.
-4. #36–38: vollständige Animatic als Rohfassung, Storyboard und visuelle Regie schärfen. Geometrische Pick-and-Place-Handlung und Gelenkplots vervollständigen; fachlich/visuell prüfen.
+4. #36–38: vollständige Animatic als Rohfassung, Storyboard und visuelle Regie schärfen. Geometrische Pick-and-Place-Handlung und Dreifachvergleich visuell prüfen; Gelenkplots vervollständigen.
 5. #39: Sprechertextentwurf abnehmen, Sprecherwahl/Audio, tatsächliche Zeitmarken und SRT. Audio nicht synthetisieren ohne Entscheidung. Originalton erhalten.
 6. #40: Rendering erst nach Freigabe; Laufzeit, ffprobe, SHA-256, Szenengrenzen, Untertitel, Barrierefreiheit, Rechte, CI und lokale Reproduzierbarkeit.
 

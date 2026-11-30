@@ -53,14 +53,14 @@ function stage(seconds) {
     const positions=[], quats=[];
     const ts=[0,seconds*.5,seconds+.1];
     for(const angle of [42,58,46]) {
-      cam.position.set(...(planar?[0,1.05,4.6]:[distance*Math.cos(angle*rad),focus[1]+1.25,distance*Math.sin(angle*rad)]));
+      cam.position.set(...(planar?[0,focus[1]+.28,distance]:[distance*Math.cos(angle*rad),focus[1]+1.25,distance*Math.sin(angle*rad)]));
       cam.lookAt(...focus); positions.push(cam.position.toArray()); quats.push(cam.quaternion.toArray());
     }
     cam.position.fromArray(positions[0]);cam.quaternion.fromArray(quats[0]);
     track(cam,"position",ts,positions);track(cam,"quaternion",ts,quats);
   };
   if(seconds>0){
-    shape(new T.BoxGeometry(5,.04,5),C.floor,scene,[0,-.04,0]);
+    shape(new T.BoxGeometry(8,.04,5),C.floor,scene,[0,-.04,0]);
     for(let i=-10;i<=10;i++){
       line([[-2.5,-.015,i*.25],[2.5,-.015,i*.25]],C.grid);
       line([[i*.25,-.015,-2.5],[i*.25,-.015,2.5]],C.grid);
@@ -113,7 +113,7 @@ function robot(w) {
   return {base,tcp,joints,pivots,links};
 }
 
-function animateRobot(w,r,id,seconds) {
+function animateRobot(w,r,id,seconds,comparison=false) {
   const poses=plan.motions[id]??plan.motions.chain;
   const duration=id==="axes"?seconds*.85:Math.min(seconds*.8,24);
   const times=poses.map((_,i)=>duration*i/Math.max(1,poses.length-1));
@@ -156,13 +156,40 @@ function animateRobot(w,r,id,seconds) {
     }
   }
   if(["tcp","ik6r","intro","finale","ptp","lin","circ","trajectory"].includes(id))w.frame(r.tcp,.22);
-  if(["intro","finale","ptp","lin","circ","ik6r"].includes(id)){
+  if(!comparison&&["intro","finale","ptp","lin","circ","ik6r"].includes(id)){
     const trail=plan.trails[id].map(world);w.line(trail,C.cyan);
     w.dot(trail[0],C.white,.028);w.dot(trail.at(-1),C.amber,.028);
   }
   if(id==="trajectory"){
     const colors={ptp:C.white,lin:C.cyan,circ:C.amber};
     for(const [k,v] of Object.entries(plan.comparison))w.line(v.map(world),colors[k]);
+  }
+  if(["intro","finale"].includes(id)){
+    const demo=plan.pickScene;
+    const tool=r.links.get("tool0");
+    // Compact schematic parallel gripper; no contact/dynamics claim.
+    w.shape(new T.BoxGeometry(.145,.065,.035),0x526472,tool,[0,0,.045]);
+    const jawL=w.shape(new T.BoxGeometry(.015,.055,.08),C.white,tool,[-.070,0,.085]);
+    const jawR=w.shape(new T.BoxGeometry(.015,.055,.08),C.white,tool,[.070,0,.085]);
+    for(const [sign,jaw] of [[-1,jawL],[1,jawR]]){
+      const values=demo.jawHalfOpening.map(x=>[sign*x,0,.085]);
+      w.track(jaw,"position",[...times,seconds+.1],[...values,values.at(-1)]);
+    }
+    const block=w.shape(new T.BoxGeometry(.075,.065,.044),C.amber,w.scene);
+    const convert=new T.Matrix4().makeRotationX(-Math.PI/2), positions=[],rotations=[];
+    for(const matrix of demo.objectFrames){
+      const p=new T.Vector3(),q=new T.Quaternion(),m=new T.Matrix4().set(...matrix.flat());
+      m.premultiply(convert).decompose(p,q,new T.Vector3());
+      positions.push(p.toArray());rotations.push(q.toArray());
+    }
+    block.position.fromArray(positions[0]);block.quaternion.fromArray(rotations[0]);
+    w.track(block,"position",[...times,seconds+.1],[...positions,positions.at(-1)]);
+    w.track(block,"quaternion",[...times,seconds+.1],[...rotations,rotations.at(-1)]);
+    for(const p of demo.stations){
+      const [x,y,z]=world(p), height=y-.022;
+      w.shape(new T.BoxGeometry(.18,height,.18),0x415968,w.scene,[x,height/2,z]);
+      w.shape(new T.BoxGeometry(.23,.018,.23),0x738b94,w.scene,[x,height-.009,z]);
+    }
   }
   if(id==="workspace"){
     const unit=new T.SphereGeometry(.008,5,3);
@@ -227,6 +254,19 @@ window.exportTeachingScene=async(id)=>{
   const w=stage(seconds);
   if(id==="fk2r"||id==="ik2r")planar(w,id,seconds);
   else if(id==="dh")dh(w,seconds);
+  else if(id==="trajectory"){
+    for(const [i,name] of ["ptp","lin","circ"].entries()){
+      const r=robot(w);
+      animateRobot(w,r,name,seconds,true);
+      // Translate entire model after the independent FK comparison, keeping its local axes.
+      const offset=(i-1)*2.5;
+      r.base.position.x=offset;
+      const trail=plan.trails[name].map(p=>{const v=world(p);v[0]+=offset;return v;});
+      w.line(trail,[C.white,C.cyan,C.amber][i]);
+      w.dot(trail[0],C.white,.025);w.dot(trail.at(-1),C.amber,.025);
+    }
+    w.camera([.4,.85,0],7.8,true);
+  }
   else{
     const r=robot(w);animateRobot(w,r,id,seconds);
     w.camera([0,.85,0],id==="workspace"?5.2:3.65);

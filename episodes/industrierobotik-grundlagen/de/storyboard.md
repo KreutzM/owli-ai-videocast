@@ -28,9 +28,9 @@ Ziel: 19:30 min einschließlich integrierter Titel-/Schlussszene. Die Bildzeit i
 ## Regie und Weiterentwicklung
 
 - Orange: Roboter, Türkis: mathematische Größen, Blau/Grün/Rot: lokale Achsen (zusätzlich X/Y/Z im Sprechertext erklären). Ruhige Kamerafahrt, kein hektischer Schnitt, keine dekorativen KI-Bilder.
-- Intro/Fazit: geometrische Zustellbewegung zwischen zwei Zielpunkten als erster Animatic-Stand. Für die endgültige Pick-and-Place-Geschichte sind Greifer, Werkstück, Kontakt-/Greifzustände, Kollisionsprüfung und geeignete Bahn separat zu ergänzen. Keine vorgetäuschte physische Greifoperation.
+- Intro/Fazit: geometrisch berechnete Pick-and-Place-Bewegung mit zwei Stationen, schematischem Parallelgreifer, Werkstück, Heben/Absenken und 60°-Drehung während des Transfers. Das Werkstück folgt dem TCP ausschließlich zwischen Greifen und Lösen. Keine Kontaktkraft-/Kollisionssimulation; Abstände und visuelle Greifzustände vor Freigabe prüfen.
 - Achsen: sechs isolierte Bewegungen (jeweils Rückkehr zur Ausgangspose), mit hervorgehobener Drehachse und zeitgesteuertem Label. Vor Freigabe DAE-Orientierung, Joint-Pivots und Kamerasichtbarkeit am Render prüfen.
 - 2R: zwei Längen 1 m / 0,7 m; abstraktes Ersatzmodell. IK zeigt zwei Positionslösungen, nicht zwei vollständige Orientierungsposen.
 - 6R: numerische Trajektorie und feste TCP-Orientierung bzw. Rotation um einen festen TCP. TCP-Offset 0,12 m ist didaktisch gesetzt, keine Herstellerangabe. DH-Beispiel zeigt allgemeine vier Transformationen, DH-Kette am ABB separat numerisch vergleichen.
 - Workspace: 3500 deterministisch gezogene Gelenkvektoren, ausschließlich Positionsarbeitsraum ohne Kollisionsprüfung. Keine Hüllfläche oder dexteren Arbeitsraum behaupten.
-- PTP/LIN/CIRC: drei einzelne Szenen plus Überlagerung. Gleiche Endposen; CIRC zusätzlich Zwischenpunkt; geplante Zeitlupe ohne Behauptung über Herstellerregler. Gelenkwinkelplots, dynamische numerische Labels, detaillierte Split-Screen-Regie und weitere Schnitte sind für den finalen Schliff offen.
+- PTP/LIN/CIRC: drei einzelne Szenen plus gleichzeitiger Vergleich der drei identischen Modelle. Gleiche Endposen; CIRC zusätzlich Zwischenpunkt; geplante Zeitlupe ohne Behauptung über Herstellerregler. Gelenkwinkelplots, dynamische numerische Labels und weitere Schnitte sind für den finalen Schliff offen.
