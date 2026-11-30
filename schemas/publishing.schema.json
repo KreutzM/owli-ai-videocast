@@ -48,7 +48,8 @@
       "enum": [
         "inclulearn-ai",
         "ahrus",
-        "way-buddy"
+        "way-buddy",
+        "kreutzer-dissertation"
       ]
     },
     "title": {

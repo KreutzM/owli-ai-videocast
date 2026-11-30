@@ -44,6 +44,15 @@ Jedes Paket enthält neun Dateien:
 
 Eine vorhandene Ausgabe führt zu einem Fehler. Die Erstellung benutzt lokale Dateien und Werkzeuge.
 
+## Dissertationsfolge „Millimeter war gestern“
+
+Das Paket `data/publishing/kreutzer-dissertation-de/` verwendet die deutsche Dark-Mode-Fassung mit IncluLearn.ai-Projektbranding. Die Eingabe-SRT enthält die Förderansage bereits auf der Zeitachse der MP4. Die Zuordnung, das Motiv für das Thumbnail und die Kapitel stehen in den [Publishing-Metadaten](../episodes/kreutzer-dissertation/de/publishing.json).
+
+~~~bash
+uv run --locked owli publish-prepare episodes/kreutzer-dissertation/de/publishing.json --output data/publishing/kreutzer-dissertation-de
+(cd data/publishing/kreutzer-dissertation-de && sha256sum -c checksums.sha256)
+~~~
+
 ## Geprüfter Stand zu PR #24
 
 - **Video und Ton:** Alle sechs MP4 sind Full HD bei 30 fps. FFprobe bestätigt je eine H.264- und eine AAC-Spur und null Untertitelspuren. 83 Vergleiche zwischen dekodiertem AAC und der jeweiligen Originalaufnahme oder der vorhandenen Charon-Ansage ergaben auf dem Prüfraster von 0,125 ms jeweils 0 ms Versatz. Die fünf gebrandeten Fassungen haben zwei Sekunden digitale Stille zwischen Podcast und Förderansage. Die Stichprobe schließt die Umgebung von 51 Kapitelstellen ein.
