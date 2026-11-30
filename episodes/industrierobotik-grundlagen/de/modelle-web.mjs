@@ -115,7 +115,7 @@ function robot(w) {
 
 function animateRobot(w,r,id,seconds) {
   const poses=plan.motions[id]??plan.motions.chain;
-  const duration=id==="axes"?72:Math.min(seconds*.8,24);
+  const duration=id==="axes"?seconds*.85:Math.min(seconds*.8,24);
   const times=poses.map((_,i)=>duration*i/Math.max(1,poses.length-1));
   for(const [i,j] of r.joints.entries()){
     const values=poses.map(q=>new T.Quaternion().setFromAxisAngle(j.axis,q[i]).toArray());
@@ -128,7 +128,7 @@ function animateRobot(w,r,id,seconds) {
       const g=w.group(j.pivot);
       w.rod(axis.map(x=>-.26*x),axis.map(x=>.26*x),.017,C.cyan,g);
       if(id==="axes"){
-        const start=i*12,stop=start+12;
+        const start=i*duration/6,stop=(i+1)*duration/6;
         const t=[0, Math.max(.001,start-.001),Math.max(.002,start),stop-.001,stop,seconds+.1];
         // Nondecreasing key times, including axis 1 at t=0.
         const small=[.00001,.00001,.00001], full=[1,1,1];

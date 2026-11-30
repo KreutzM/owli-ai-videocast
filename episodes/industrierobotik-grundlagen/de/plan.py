@@ -1,6 +1,7 @@
 """Generate the reproducible numeric scene plan, never the final narration."""
 from __future__ import annotations
 
+import argparse
 import json
 import math
 from pathlib import Path
@@ -42,7 +43,7 @@ SCENES = [
 ]
 
 
-def make_plan():
+def make_plan(out=OUT, scenes=SCENES, point_count=3500):
     chain = load_irb(MODEL, TCP)
     q0 = [0.25, -.25, .48, .2, .65, -.3]
     target = chain.fk(q0)
@@ -97,17 +98,32 @@ def make_plan():
     goals = [translated_pose(mul(rotation([0, 0, 1], .30*u), target), p) for u in us]
     motions["tcp"] = cartesian(chain, goals, q0)
     validate_motion(chain, motions["tcp"], 1/RATE)
-    assert norm(sub(q_rot, motions["tcp"][-1])) < .01
+    if norm(sub(q_rot, motions["tcp"][-1])) >= .01:
+        raise ValueError("Unexpected IK branch change in TCP orientation example")
     # The TCP offset, model and target frame are shared by all geometry.
-    data = {"rate": RATE, "tcpOffset": TCP, "scenes": SCENES,
-            "motions": motions, "points": workspace(chain, 3500),
+    data = {"rate": RATE, "tcpOffset": TCP, "scenes": scenes,
+            "motions": motions, "points": workspace(chain, point_count),
             "trails": {k: [position(chain.fk(q)) for q in v] for k, v in motions.items()},
             "comparison": {k: [position(chain.fk(q)) for q in v] for k, v in paths.items()}}
-    OUT.mkdir(parents=True, exist_ok=True)
-    (OUT / "plan.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
-    print(OUT / "plan.json")
+    out.mkdir(parents=True, exist_ok=True)
+    (out / "plan.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
+    print(out / "plan.json")
     return data
 
 
+def read_timings(path):
+    durations = json.loads(path.read_text(encoding="utf-8"))
+    if set(durations) != {row[0] for row in SCENES}:
+        raise ValueError("Timing map must contain exactly the scene IDs from SCENES")
+    if any(type(ms) is not int or ms < 3000 for ms in durations.values()):
+        raise ValueError("Scene durations must be integer milliseconds, at least 3 s")
+    if sum(durations.values()) > 1_200_000:
+        raise ValueError("Runtime exceeds 20 min")
+    return [(id_, durations[id_]/1000, title, note) for id_, _, title, note in SCENES]
+
+
 if __name__ == "__main__":
-    make_plan()
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--timings", type=Path, help="Reviewed scene durations in milliseconds")
+    args = parser.parse_args()
+    make_plan(scenes=read_timings(args.timings) if args.timings else SCENES)
