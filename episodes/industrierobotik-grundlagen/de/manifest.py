@@ -69,6 +69,61 @@ def wrist_readout(q):
     )
 
 
+def review_annotations(scene_id, scene, notes, plan, duration):
+    beats = plan["visualReview"].get(scene_id, [])
+    if scene_id == "fk2r":
+        times = [row[0] for row in beats]
+        example = times[6]
+        scene["planarFK"] = {
+            "lengths": [1., .7],
+            "keyframes": [{"atMs": at, "qDeg": q} for at, q in (
+                (0, [22, 38]), (times[0], [22, 38]), (times[1], [34, 30]),
+                (times[2], [34, 49]), (times[5], [44, 35]), (example, [35, 55]),
+                (times[7], [35, 55]), (duration-1, [35, 55]),
+            )],
+            "steps": dict(zip(("q1Ms", "q2Ms", "xMs", "yMs", "sumMs"),
+                              (times[0], times[1], times[3], times[4], times[5]), strict=True)),
+        }
+        notes = notes[:1] + [annotation("Ebener 2R-Arm · Gliedlängen und Projektionen in Metern", 0, times[0])]
+    elif scene_id == "fk6r":
+        factors = ("A₁", "A₂", "A₃", "A₄", "A₅", "A₆")
+        clock = plan["fk6rFactorMs"]
+        notes = [notes[0], annotation("T₀,TCP  =  A₁ · A₂ · A₃ · A₄ · A₅ · A₆ · T₆,TCP", 0, duration,
+                                      y=8, style="formula")]
+        notes.extend(annotation(f"Aktiver Faktor · {factor}", first, last, y=13)
+                     for factor, (first, last) in zip(factors, pairwise(clock), strict=True))
+        notes.append(annotation("Fester Werkzeugfaktor · T₆,TCP", beats[8][0], beats[9][0], y=13))
+        beats = [[beats[3][0], beats[3][1]], *beats[4:]]
+        notes.append(annotation("A₁ bis A₆ · relative Übergänge der Modellkette", 0, beats[0][0]))
+    elif scene_id == "dh":
+        params = plan["dhParameters"]
+        given = [f"θ = {params['thetaDeg']}°", f"d = {params['dM']:.2f} m",
+                 f"a = {params['aM']:.2f} m", f"α = {params['alphaDeg']}°"]
+        notes = [notes[0], annotation("Generisches Beispiel · vorheriger Frame als Ghost", 0, duration),
+                 annotation("Aᵢ = Rz(θᵢ) · Tz(dᵢ) · Tx(aᵢ) · Rx(αᵢ)", 0, duration, y=8, style="formula")]
+        clock = [*plan["cues"]["dh"], beats[7][0]]
+        notes.extend(annotation(value.replace(".", ","), first, last, x=76, width=20, y=21, style="formula")
+                     for value, (first, last) in zip(given, pairwise(clock), strict=True))
+    elif scene_id == "dhchain":
+        offset, d, a, alpha = plan["abbDHRow"]
+        label = f"ABB, klassische DH-Zeile 3 · θ-Offset {math.degrees(offset):.0f}° · d {d:g} m · a {a:g} m · α {math.degrees(alpha):.0f}°"
+        notes.append(annotation(label.replace(".", ",").replace("-90", "−90"), 0, round(duration*.61), y=9))
+    elif scene_id == "tcp":
+        notes.append(annotation("Detail · Werkzeug und TCP", 0, duration, x=66, width=30, y=9))
+    elif scene_id == "singularity":
+        notes.append(annotation("Detail · Handgelenk", 0, duration, x=66, width=30, y=9))
+    if beats:
+        y = 93 if scene_id in {"singularity", "dh"} else 86
+        if y == 86:
+            if scene_id == "finale":
+                notes[1] = annotation("Greifaufgabe · von der Zielpose zur Bewegung", 0, beats[0][0])
+            elif scene_id not in {"fk2r", "fk6r"} and notes[1]["y"] == 86:
+                notes[1] = {**notes[1], "endMs": beats[0][0]}
+        notes.extend(annotation(label, first, last, y=y)
+                     for (first, label), (last, _) in pairwise([*beats, [duration, ""]]))
+    return notes
+
+
 def build_manifest(rows, comparison=None, asset_dir=None, plan=None):
     asset_dir = asset_dir or f"data/scene-assets/{ID}"
     motion_times = (plan or {}).get("motionTimes", {})
@@ -176,6 +231,8 @@ def build_manifest(rows, comparison=None, asset_dir=None, plan=None):
                 if id_ == "finale":
                     a = cues.get("finale", [round(ms*.55)])[0]
                     notes[1] = annotation("Zielpose → Bahnplanung → IK → Gelenksollwerte → Achsregelung", a, ms)
+            if (plan or {}).get("visualReview"):
+                notes = review_annotations(id_, scene, notes, plan, ms)
             scene["annotations"] = notes
         elif production:
             scene["subheading"] = "BSc Ingenieur-Informatik · Technische Hochschule Mittelhessen"
@@ -198,6 +255,7 @@ def main():
     parser.add_argument("--audio", help="Reviewed recording, repository-relative data/audio path")
     parser.add_argument("--captions", type=Path, help="Reviewed WhisperX caption JSON list")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--variant", default="review", help="Isolated audio review variant")
     parser.add_argument("--assets-dir", type=Path, help="Local scene-assets directory containing plan and GLBs")
     args = parser.parse_args()
     if (args.poc and args.reference) or ((args.poc or args.reference) and (args.audio or args.captions)):
@@ -241,7 +299,7 @@ def main():
             raise ValueError("Reviewed caption list required")
         if any(a["endMs"] > b["startMs"] for a, b in pairwise(captions)):
             raise ValueError("Overlapping caption cues")
-        manifest.update(variant="review", audio=args.audio, captions=captions)
+        manifest.update(variant=args.variant, audio=args.audio, captions=captions)
         print("Audio SHA-256:", hashlib.sha256(audio.read_bytes()).hexdigest())
     else:
         manifest["variant"] = "animatic"

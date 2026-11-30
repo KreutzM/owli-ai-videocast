@@ -193,11 +193,44 @@
                   "enum": [
                     "title",
                     "label",
-                    "note"
+                    "note",
+                    "formula"
                   ]
                 }
               },
               "description": "Timed technical graphics or labels. Times are relative to the scene and coordinates are percentages of the display area."
+            }
+          },
+          "planarFK": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["lengths", "keyframes", "steps"],
+            "properties": {
+              "lengths": {
+                "type": "array", "minItems": 2, "maxItems": 2,
+                "items": {"type": "number", "exclusiveMinimum": 0}
+              },
+              "keyframes": {
+                "type": "array", "minItems": 2,
+                "items": {
+                  "type": "object", "additionalProperties": false, "required": ["atMs", "qDeg"],
+                  "properties": {
+                    "atMs": {"type": "integer", "minimum": 0},
+                    "qDeg": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}
+                  }
+                }
+              },
+              "steps": {
+                "type": "object", "additionalProperties": false,
+                "required": ["q1Ms", "q2Ms", "xMs", "yMs", "sumMs"],
+                "properties": {
+                  "q1Ms": {"type": "integer", "minimum": 0},
+                  "q2Ms": {"type": "integer", "minimum": 0},
+                  "xMs": {"type": "integer", "minimum": 0},
+                  "yMs": {"type": "integer", "minimum": 0},
+                  "sumMs": {"type": "integer", "minimum": 0}
+                }
+              }
             }
           },
           "pathComparison": {

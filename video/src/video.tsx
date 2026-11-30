@@ -4,6 +4,7 @@ import {
   AbsoluteFill, Img, Sequence, interpolate,
   staticFile, useCurrentFrame, useVideoConfig
 } from "remotion";
+import {PlanarFK} from "./planar-fk";
 import {ModelScene} from "./model";
 import type {Scene, VideoManifest} from "./types";
 
@@ -25,6 +26,7 @@ type SceneContentProps = {scene: Scene; editorial: boolean; illustrationLabel: s
 const annotationStyles = {
   title: {fontSize: 106, fontWeight: 750, lineHeight: 1.01, letterSpacing: -4, textShadow: "0 4px 16px #07121d"},
   label: {fontSize: 38, fontWeight: 650, lineHeight: 1.18, background: "#102632f5", padding: "14px 20px"},
+  formula: {fontSize: 41, fontWeight: 700, lineHeight: 1.15, color: "#76DEEA"},
   note: {fontSize: 29, fontWeight: 570, lineHeight: 1.25, background: "#102632f5", padding: "10px 17px"},
 } satisfies Record<string, React.CSSProperties>;
 
@@ -40,7 +42,7 @@ const SceneAnnotations: React.FC<{scene: Scene}> = ({scene}) => {
       maxWidth: `${100 - annotation.x}%`, whiteSpace: "pre-line", borderRadius: 8,
       ...annotationStyles[annotation.style ?? "label"],
       ...(scene.layout === "teaching" ? {background: "transparent", padding: 0,
-        boxSizing: "border-box", fontSize: annotation.y < 5 ? 43 : annotation.y < 18 ? 31 : 29} : {}),
+        boxSizing: "border-box", fontSize: annotation.style === "formula" ? 39 : annotation.y < 5 ? 43 : annotation.y < 18 ? 31 : 29} : {}),
     }}>{annotation.text}</div>;
   });
 };
@@ -54,6 +56,8 @@ const SceneContent: React.FC<SceneContentProps> = ({scene, editorial, illustrati
   const scale = scene.motion === "slow-zoom"
     ? interpolate(frame, [0, Math.max(1, Math.ceil((scene.endMs - scene.startMs) * fps / 1000))], [1, 1.07], {extrapolateRight: "clamp"})
     : 1;
+
+  if (scene.planarFK) return <AbsoluteFill style={{background: "#132832"}}><PlanarFK diagram={scene.planarFK} /></AbsoluteFill>;
 
   if (scene.type === "model") return <ModelScene scene={scene} heightScale={heightScale} />;
 

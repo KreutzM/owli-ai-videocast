@@ -39,6 +39,18 @@ def load_episode(path: Path) -> dict:
                 raise ValueError("Invalid annotation timing: " + scene["id"])
             if annotation.get("width", 0) + annotation["x"] > 100:
                 raise ValueError("Annotation exceeds scene width: " + scene["id"])
+        if diagram := scene.get("planarFK"):
+            keyframes = diagram["keyframes"]
+            times = [keyframe["atMs"] for keyframe in keyframes]
+            steps = [diagram["steps"][key] for key in ("q1Ms", "q2Ms", "xMs", "yMs", "sumMs")]
+            span = scene["endMs"] - scene["startMs"]
+            if (scene.get("layout") != "teaching" or scene["type"] != "model"
+                    or times[0] != 0 or times[-1] >= span or steps[-1] >= span
+                    or any(a >= b for sequence in (times, steps) for a, b in pairwise(sequence))
+                    or not all(math.isfinite(value) for value in (
+                        *diagram["lengths"], *(q for frame in keyframes for q in frame["qDeg"])
+                    ))):
+                raise ValueError("Invalid planar FK geometry or clock: " + scene["id"])
         paths = scene.get("pathComparison", {})
         if motion := paths.get("motion"):
             times = motion["timesMs"]

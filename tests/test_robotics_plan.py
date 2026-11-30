@@ -192,3 +192,28 @@ def test_review_prepare_cannot_overwrite_final(tmp_path, monkeypatch):
     assert (root/f"video/public/generated/{slug}.review/audio.wav").read_bytes() == b"review-audio"
     assert (root/f"video/public/generated/{slug}.review/intro.glb").read_bytes() == b"review-model"
     assert {p: p.read_bytes() for p in final_files} == original
+
+
+def test_planar_fk_review_clocks(tmp_path):
+    review = runpy.run_path(str(Path(__file__).resolve().parents[1]
+                                / "episodes/industrierobotik-grundlagen/de/visual_review.py"))
+    beats = review["BEATS"]["fk2r"]
+    words = [{"text": token, "startMs": (i + 1) * 1000 + k * 50}
+             for i, (phrase, _) in enumerate(beats) for k, token in enumerate(phrase.split())]
+    aligned = review["align_visual_beats"]([("fk2r", 9, "", "")], words)
+    assert [time for time, _ in aligned["fk2r"]] == list(range(1000, 9000, 1000))
+    with pytest.raises(ValueError, match="Missing aligned visual beat"):
+        review["align_visual_beats"]([("fk2r", 9, "", "")], words[1:])
+    module = runpy.run_path(str(Path(__file__).resolve().parents[1]
+                                / "episodes/industrierobotik-grundlagen/de/manifest.py"))
+    manifest = module["build_manifest"]([("fk2r", 9, "2R", "Vorwärtskinematik")],
+                                        plan={"production": True, "visualReview": aligned})
+    target = tmp_path / "planar.json"
+    target.write_text(json.dumps(manifest), encoding="utf-8")
+    diagram = validation.load_episode(target)["scenes"][0]["planarFK"]
+    assert diagram["lengths"] == [1, .7]
+    assert diagram["keyframes"][-1]["qDeg"] == [35, 55]
+    manifest["scenes"][0]["planarFK"]["steps"]["yMs"] = 1
+    target.write_text(json.dumps(manifest), encoding="utf-8")
+    with pytest.raises(ValueError, match="Invalid planar FK geometry or clock"):
+        validation.load_episode(target)

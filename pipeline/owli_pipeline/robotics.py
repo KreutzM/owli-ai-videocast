@@ -146,14 +146,18 @@ def load_irb(path: Path, tcp_offset=0.0):
     return Chain(tuple(chain), mul(fixed, translation([0, 0, tcp_offset])))
 
 
+# (angle offset, d, a, alpha) for the versioned model's classical DH frames.
+IRB2400_DH = (
+    (0, .615, .1, -math.pi/2), (-math.pi/2, 0, .705, 0), (0, 0, .135, -math.pi/2),
+    (0, .755, 0, math.pi/2), (0, 0, 0, -math.pi/2), (0, .085, 0, 0),
+)
+
+
 def dh_frames(q):
     """Classical DH frames of the committed IRB model, expressed in the base."""
-    h = math.pi/2
-    rows = [(0, .615, .1, -h), (-h, 0, .705, 0), (0, 0, .135, -h),
-            (0, .755, 0, h), (0, 0, 0, -h), (0, .085, 0, 0)]
     t = eye()
     frames = []
-    for (offset, d, a, alpha), angle in zip(rows, q, strict=True):
+    for (offset, d, a, alpha), angle in zip(IRB2400_DH, q, strict=True):
         t = mul(t, mul(rotation([0, 0, 1], angle+offset),
                    mul(translation([0, 0, d]), mul(translation([a, 0, 0]), rotation([1, 0, 0], alpha)))))
         frames.append(t)

@@ -11,8 +11,15 @@ export type Scene = {
   motion?: "static" | "slow-zoom" | "pan-left";
   layout?: "full-bleed" | "teaching";
   pathComparison?: PathComparison;
+  planarFK?: PlanarFKData;
   annotations?: Annotation[];
   modelPlayback?: {startMs: number; endMs: number};
+};
+
+export type PlanarFKData = {
+  lengths: [number, number];
+  keyframes: {atMs: number; qDeg: [number, number]}[];
+  steps: {q1Ms: number; q2Ms: number; xMs: number; yMs: number; sumMs: number};
 };
 
 export type Movement = "ptp" | "lin" | "circ";
@@ -34,7 +41,7 @@ export type Annotation = {
   x: number;
   y: number;
   width?: number;
-  style?: "title" | "label" | "note";
+  style?: "title" | "label" | "note" | "formula";
 };
 
 export type Caption = {startMs: number; endMs: number; text: string};

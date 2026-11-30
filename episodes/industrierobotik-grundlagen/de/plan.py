@@ -9,6 +9,7 @@ from itertools import pairwise
 from pathlib import Path
 
 from owli_pipeline.robotics import (
+    IRB2400_DH,
     cartesian,
     dh_fk,
     dh_frames,
@@ -176,7 +177,7 @@ def pick_and_place(chain, seed):
                    "steps": steps}
 
 
-def motion_keyframes(chain, scenes, motions, cues=None):
+def motion_keyframes(chain, scenes, motions, cues=None, visual_review=None):
     """The exported GLB uses these exact float32 times, not the sampling rate."""
     result = {}
     for scene, seconds, *_ in scenes:
@@ -196,6 +197,10 @@ def motion_keyframes(chain, scenes, motions, cues=None):
                 for start, end in pairwise(axis_windows):
                     raw.extend((start + (end - start)*i/120)/1000 for i in range(120))
                 raw.append(axis_windows[-1]/1000)
+            elif visual_review and scene in {"fk6r", "tcp"}:
+                start = visual_review[scene][9 if scene == "fk6r" else 0][0]/1000
+                duration = min(9 if scene == "fk6r" else 11, seconds-start-.2)
+                raw = [0., *[start+duration*i/(len(poses)-2) for i in range(len(poses)-1)]]
             else:
                 raw = [duration*i/(len(poses)-1) for i in range(len(poses))]
             times = [struct.unpack("<f", struct.pack("<f", t))[0] for t in raw]
@@ -204,7 +209,7 @@ def motion_keyframes(chain, scenes, motions, cues=None):
     return result
 
 
-def make_plan(out=OUT, scenes=SCENES, point_count=3500, production=False, cues=None):
+def make_plan(out=OUT, scenes=SCENES, point_count=3500, production=False, cues=None, visual_review=None):
     cues = cues or {}
     chain = load_irb(MODEL, TCP)
     q0 = [0.25, -.25, .48, .2, .65, -.3]
@@ -271,6 +276,8 @@ def make_plan(out=OUT, scenes=SCENES, point_count=3500, production=False, cues=N
     goals = [translated_pose(mul(rotation([0, 0, 1], .30*u), target), p) for u in us]
     motions["tcp"] = cartesian(chain, goals, q0)
     validate_motion(chain, motions["tcp"], 1/RATE)
+    if visual_review:
+        motions["tcp"].insert(0, q0)
     if norm(sub(q_rot, motions["tcp"][-1])) >= .01:
         raise ValueError("Unexpected IK branch change in TCP orientation example")
     pick_poses, pick_scene = pick_and_place(chain, q0)
@@ -284,8 +291,12 @@ def make_plan(out=OUT, scenes=SCENES, point_count=3500, production=False, cues=N
     ):
         raise ValueError("Alternative wrist pose failed forward check")
     motions["ik6r"] = [q0, q0]
+    if visual_review:
+        q_elbow = q0.copy()
+        q_elbow[2] += .35
+        motions["fk6r"] = [q0, *ptp(q0, q_elbow, 121)]
     # Validate all actual scene timelines, including the three simultaneous robots.
-    times = motion_keyframes(chain, scenes, motions, cues)
+    times = motion_keyframes(chain, scenes, motions, cues, visual_review)
     fixtures = station_boxes(pick_scene["stations"])
     pick_scene["geometry"] = {
         "stations": {name: vars(box) for name, box in fixtures.items()},
@@ -305,6 +316,12 @@ def make_plan(out=OUT, scenes=SCENES, point_count=3500, production=False, cues=N
             "comparison": {k: [position(chain.fk(q)) for q in v] for k, v in paths.items()}}
     if production:
         data.update(production=True, cues=cues, dhFrames=dh_frames(q0), tcpFrame=target)
+    if visual_review:
+        data["visualReview"] = visual_review
+        data["dhParameters"] = {"thetaDeg": 35, "dM": .38, "aM": .65, "alphaDeg": 65}
+        data["abbDHRow"] = IRB2400_DH[2]
+        a, c, e, finish = (row[0] for row in visual_review["fk6r"][:4])
+        data["fk6rFactorMs"] = [a, (a+c)//2, c, (c+e)//2, e, (e+finish)//2, finish]
     out.mkdir(parents=True, exist_ok=True)
     (out / "plan.json").write_text(json.dumps(data, ensure_ascii=False), encoding="utf-8")
     print(out / "plan.json")
@@ -328,9 +345,17 @@ if __name__ == "__main__":
     parser.add_argument("--output-dir", type=Path, default=OUT)
     parser.add_argument("--production", action="store_true", help="Expanded production visualizations")
     parser.add_argument("--cues", type=Path, help="Aligned scene-relative choreography windows in milliseconds")
+    parser.add_argument("--visual-review", type=Path, help="Approved WhisperX word alignment for visual review beats")
     args = parser.parse_args()
     if args.cues and not args.production:
         parser.error("--cues requires --production")
     cues = json.loads(args.cues.read_text(encoding="utf-8")) if args.cues else None
-    make_plan(out=args.output_dir, scenes=read_timings(args.timings) if args.timings else SCENES,
-              production=args.production, cues=cues)
+    scenes = read_timings(args.timings) if args.timings else SCENES
+    visual_review = None
+    if args.visual_review:
+        if not (args.production and args.timings and args.cues):
+            parser.error("--visual-review requires --production, --timings and --cues")
+        from visual_review import align_visual_beats
+
+        visual_review = align_visual_beats(scenes, json.loads(args.visual_review.read_text(encoding="utf-8")))
+    make_plan(out=args.output_dir, scenes=scenes, production=args.production, cues=cues, visual_review=visual_review)
