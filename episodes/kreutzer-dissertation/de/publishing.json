@@ -1,0 +1,63 @@
+{
+  "version": 1,
+  "id": "kreutzer-dissertation",
+  "language": "de",
+  "variant": "inclulearn-dark-projektbranding",
+  "manifest": "varianten/inclulearn-dark-projektbranding/episode.json",
+  "project": "kreutzer-dissertation",
+  "title": "Millimeter war gestern – Wie Kameras die Robotermesstechnik präziser machen",
+  "description": "Wie kann ein Industrieroboter während der Fahrt präzise messen? Die Folge erklärt, wie drei Kameras an der Roboterhand mit ortsfesten Zielmarken die Position und Ausrichtung des Messkopfs bestimmen. Sie führt von der Bildmessung über Beleuchtung und Bewegungsunschärfe bis zur Kameraanordnung und Kalibrierung.\n\nIm Bild fährt ein Roboter mit einem Lichtschnittscanner über ein gestuftes Werkstück. Die Laserlinie folgt der Oberfläche. Eine schematische Darstellung zeigt, wie die gemessene Pose des Scanners hilft, die aufgenommenen Profile räumlich zusammenzuführen. Die Folge kennzeichnet den Versuchsaufbau und die Ergebnisse aus der Simulation.\n\nGrundlage: Michael Kreutzer, Entwurf, Simulation und Optimierung mehrkamerabasierter 6D-Pose-Messsysteme zur Verringerung der Positionsunsicherheit in der robotergestützten Koordinatenmesstechnik. Dissertation, Technische Universität Clausthal, 2016.\nVolltext: https://dokumente.ub.tu-clausthal.de/servlets/MCRFileNodeServlet/clausthal_derivate_00000042/Db112844.pdf\n\nDie Folge enthält KI-generierte Illustrationen, eine synthetisch gesprochene Förderansage und schematische 3D-Animationen. Robotermodell ABB IRB 2400: ROS-Industrial, Apache 2.0. https://github.com/ros-industrial/abb/tree/d14aa23e51ed6e57066b027c2422c6ea14c6c745/abb_irb2400_support\n\nDer Nachspann informiert über IncluLearn.ai an der Technischen Hochschule Mittelhessen. Für dieses Projekt weist die Tafel die Förderung aus Mitteln des Europäischen Fonds für regionale Entwicklung (EFRE) und des Landes Hessen sowie die Kofinanzierung durch die Europäische Union aus.\n\nWeitere Owli-AI-Podcasts: https://owli-ai.com/podcasts/",
+  "openingChapter": "Vorspann und Einstieg",
+  "chapterSceneIds": [
+    "zelle-soll-ist",
+    "dissertation",
+    "auge-in-hand",
+    "zielmarke-im-original",
+    "bildebene-im-raum",
+    "fertigung-realitaet",
+    "werkzeug-in-bewegung",
+    "bewegung-und-bildaenderung",
+    "anordnung-der-kameras",
+    "versuchsaufbau",
+    "intrinsisch-extrinsisch",
+    "fazit-messzelle",
+    "rechenzeit",
+    "schluss"
+  ],
+  "outroChapter": "Förderhinweis zu IncluLearn.ai",
+  "playlists": [
+    "owli-videocasts-de"
+  ],
+  "hashtags": [
+    "#Robotik",
+    "#Messtechnik",
+    "#Photogrammetrie"
+  ],
+  "fundingReview": "Der Nachspann ordnet EFRE, Land Hessen und EU-Kofinanzierung dem Projekt IncluLearn.ai zu. Die Beschreibung weist Michael Kreutzers Dissertation von 2016 als fachliche Grundlage aus. Vor Veröffentlichung die Förderzuordnung, die Verwendung der Fördertafel und die Partnernennung in der vorhandenen Förderansage redaktionell bestätigen.",
+  "aiGeneratedAudio": true,
+  "aiGeneratedIllustrations": true,
+  "alteredContentReview": "required",
+  "category": "science-and-technology",
+  "audience": "general",
+  "media": {
+    "video": {
+      "path": "data/renders/kreutzer-dissertation/Millimeter-war-gestern-DE-IncluLearn-Dark-Projektbranding.mp4",
+      "sha256": "119c9a8124816fb6f9de74ac2e12deac1d36b7bb17ce6d7a3f04553244503138"
+    },
+    "subtitles": {
+      "path": "data/renders/kreutzer-dissertation/Millimeter-war-gestern-DE-IncluLearn-Dark-Projektbranding.srt",
+      "sha256": "2c299509fc2166349ffb8222ab3709204c397f88fc15134c1b066315417de359"
+    }
+  },
+  "thumbnail": {
+    "projectName": "Millimeter",
+    "lines": [
+      "war gestern",
+      "Robotermesstechnik"
+    ],
+    "asset": "assets/approved/kreutzer-dissertation/01-messzelle.png",
+    "alt": "Ein orangefarbener Industrieroboter in einer eingehausten Messzelle.",
+    "label": "KI-Illustration",
+    "accent": "#5ce0bb"
+  }
+}
