@@ -1,6 +1,6 @@
 # Export · Millimeter war gestern
 
-Die [Fassung mit Roboterfahrt](varianten/roboterfahrt/roboterfahrt.md) ist der freigegebene Endstand. Die folgenden Angaben dokumentieren den ersten vollständigen Export.
+Die [Fassung mit Roboterfahrt](varianten/roboterfahrt/roboterfahrt.md) ist die freigegebene Grundlage. Die [Fassung mit IncluLearn.ai-Projektbranding im Dark Mode](varianten/inclulearn-dark-projektbranding/branding.md) ergänzt die dunklen Vor- und Nachspanntafeln und die Förderansage. Die folgenden Angaben dokumentieren den ersten vollständigen Export.
 
 Das Episodenmanifest enthält 87 aufeinanderfolgende Einstellungen, darunter 33 Three.js-Einstellungen. Es setzt die 51 Passagen des freigegebenen Storyboards anhand der Wortzeitmarken in Bildwechsel und technisch beschriftete Szenen um. Der Titel und die Quellenangabe stehen über dem Originalton. Der Abspann nennt die Universität Clausthal und die Technische Hochschule Mittelhessen als Entstehungskontext. Die Dissertation führt in ihrer Danksagung ein Stipendium der Johannes-Hübner-Stiftung Gießen für das Forschungsvorhaben an.
 

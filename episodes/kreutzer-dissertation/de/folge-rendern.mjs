@@ -15,12 +15,14 @@ const {bundle} = requireVideo("@remotion/bundler");
 const {selectComposition, renderFrames} = requireVideo("@remotion/renderer");
 const output = resolve("data/renders/kreutzer-dissertation");
 const original = resolve("data/audio/kreutzer-dissertation-de.m4a");
-const variants = ["bildkorrektur","messgeometrie","arbeitsabstand","roboterfahrt","inclulearn-dark"];
+const projectVariant = "inclulearn-dark-projektbranding";
+const variants = ["bildkorrektur","messgeometrie","arbeitsabstand","roboterfahrt","inclulearn-dark",projectVariant];
 const requested = variants.filter(name=>process.argv.includes("--"+name));
 assert(requested.length <= 1);
 const [variant = null] = requested;
-const previous = variants[variants.indexOf(variant)-1] ?? null;
-const variantLabel = variant === "inclulearn-dark" ? "IncluLearn-Dark"
+const previous = variant === projectVariant ? "roboterfahrt" : variants[variants.indexOf(variant)-1] ?? null;
+const variantLabel = variant === projectVariant ? "IncluLearn-Dark-Projektbranding"
+  : variant === "inclulearn-dark" ? "IncluLearn-Dark"
   : variant && variant[0].toUpperCase()+variant.slice(1);
 const stem = "Millimeter-war-gestern-DE" + (variantLabel ? "-"+variantLabel : "");
 const manifestPath = (name) => `data/manifests/kreutzer-dissertation-de${name ? "."+name : ""}.json`;
@@ -211,12 +213,18 @@ if (sample) {
   const target=resolve(output,exportStem+".mp4");
   const temporary=resolve(output,"arbeit",exportStem+".encoding.mp4");
   const duration = (exportFrames/fps).toFixed(9);
-  const durationFilter = `apad,atrim=duration=${duration}[program]`;
+  const exportOutroStart = exportFrames-(total-outroStart);
+  const narration = branding?.narration;
   const audioSamples = (frame)=>frame*sourceAudioRate/fps;
-  const audioGraph = preview
+  const podcastAudio = preview
     ? `[1:a]asplit=2[h][t];[h]atrim=end_sample=${audioSamples(previewHead)},asetpts=PTS-STARTPTS,adelay=${branding?.introMs}:all=1[head];`
-      + `[t]atrim=start_sample=${audioSamples(previewTail)},asetpts=PTS-STARTPTS[tail];[head][tail]concat=n=2:v=0:a=1,${durationFilter}`
-    : `[1:a]adelay=${branding?.introMs}:all=1,${durationFilter}`;
+      + `[t]atrim=start_sample=${audioSamples(previewTail)},asetpts=PTS-STARTPTS[tail];[head][tail]concat=n=2:v=0:a=1[podcast]`
+    : `[1:a]adelay=${branding?.introMs}:all=1[podcast]`;
+  const audioMix = narration
+    ? `[2:a]aresample=${sourceAudioRate},adelay=${audioSamples(exportOutroStart)}S:all=1[narration];`
+      + "[podcast][narration]amix=inputs=2:duration=longest:normalize=0,"
+    : "[podcast]";
+  const audioGraph = `${podcastAudio};${audioMix}apad,atrim=duration=${duration}[program]`;
   const audioArgs = branding
     ? ["-filter_complex",audioGraph,"-map","[program]","-c:a","aac","-b:a","160k"]
     : ["-map","1:a:0","-c:a","copy"];
@@ -224,7 +232,6 @@ if (sample) {
     "scale=in_range=pc:out_range=tv:in_color_matrix=bt601:out_color_matrix=bt709","format=yuv420p"];
   if (branding) {
     const frames = 6;
-    const exportOutroStart = exportFrames-(total-outroStart);
     for (const cut of [intro,exportOutroStart]) {
       for (const [type,start] of [["out",cut-frames],["in",cut]]) {
         filters.push(`fade=t=${type}:s=${start}:n=${frames}:color=0x081a2a:enable='between(n,${start},${start+frames-1})'`);
@@ -233,6 +240,7 @@ if (sample) {
   }
   const args=["-hide_banner","-nostdin","-v","error","-y","-stats_period","15","-progress","pipe:1",
     "-f","concat","-safe","0","-i",concat,"-i",original,
+    ...(narration ? ["-i",resolve(video,"public",narration)] : []),
     "-map","0:v:0",...audioArgs,"-map_metadata","-1","-map_chapters","-1",
     "-vf",filters.join(","),
     "-c:v","libx264","-preset","veryfast","-crf","16","-threads","8",
@@ -251,6 +259,9 @@ if (sample) {
       ? [{startMs:0,endMs:toMs(previewHead),offsetMs:toMs(intro)},
         {startMs:toMs(previewTail),endMs:inputProps.durationMs,offsetMs:toMs(intro+previewHead-previewTail)}]
       : [{startMs:0,endMs:inputProps.durationMs,offsetMs:toMs(intro)}];
+    if (narration) {
+      segments.push({source:"funding",startMs:0,endMs:toMs(total-outroStart),offsetMs:toMs(exportOutroStart)});
+    }
     await writeFile(resolve(output,"arbeit",exportStem+".tonsegmente.json"),JSON.stringify(segments,null,2)+"\n");
   }
   console.log(target);

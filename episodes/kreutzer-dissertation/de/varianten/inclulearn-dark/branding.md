@@ -1,5 +1,7 @@
 # Millimeter war gestern · IncluLearn.ai Dark Mode
 
+Die Fassung mit THM-Logo und gesprochener EFRE-Fördertafel ist separat dokumentiert. [IncluLearn.ai-Projektbranding im Dark Mode](../inclulearn-dark-projektbranding/branding.md)
+
 Die Variante verwendet die freigegebene Roboterfahrt als Grundlage. Der Podcast und die Szeneneinstellungen liegen auf derselben relativen Zeitachse. IncluLearn.ai ist die Projektmarke der Rahmung. Die Quellenzeile im Nachspann nennt Michael Kreutzer, das Jahr der Dissertation und die beiden Hochschulen. Der Nachspann enthält die Projektwebsite.
 
 | Zeit der vollständigen Fassung | Inhalt |
