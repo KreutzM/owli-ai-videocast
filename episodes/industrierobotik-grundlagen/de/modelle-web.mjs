@@ -2,6 +2,7 @@
 import * as T from "three";
 import {ColladaLoader} from "three/addons/loaders/ColladaLoader.js";
 import {GLTFExporter} from "three/addons/exporters/GLTFExporter.js";
+import {fitFraming} from "./framing.mjs";
 import {mergeGeometries} from "three/addons/utils/BufferGeometryUtils.js";
 
 let files, plan;
@@ -83,6 +84,7 @@ function stage(seconds, floor=true) {
     }
     cam.position.fromArray(positions[0]);cam.quaternion.fromArray(quats[0]);
     track(cam,"position",ts,positions);track(cam,"quaternion",ts,quats);
+    return cam;
   };
   if(floor){
     shape(new T.BoxGeometry(10,.04,7),C.floor,scene,[0,-.02,0]);
@@ -189,6 +191,7 @@ function animateRobot(w,r,id,seconds,comparison=false) {
       const color=plan.production&&id==="singularity"&&i===5?C.amber:C.cyan;
       w.rod(axis.map(x=>-extent*x),axis.map(x=>extent*x),.017,color,g);
       if(plan.production)w.label(g,`A${i+1}`,axis.map(x=>x*extent*1.25),color);
+      if(id==="singularity" && plan.visualReview)w.visibleDuring(g,0,plan.cues.singularity[0]/1000);
       if(id==="axes"){
         const boundaries=plan.cues?.axes;
         const start=boundaries?boundaries[i]/1000:i*duration/6;
@@ -237,9 +240,10 @@ function animateRobot(w,r,id,seconds,comparison=false) {
     block.position.fromArray(positions[0]);block.quaternion.fromArray(rotations[0]);
     w.track(block,"position",[...times,seconds+.1],[...positions,positions.at(-1)]);
     w.track(block,"quaternion",[...times,seconds+.1],[...rotations,rotations.at(-1)]);
+    r.cell=[block];
     for(const [name,{size:[x,y,z],center}] of Object.entries(geometry.stations)){
       const plate=name.endsWith("plate");
-      w.shape(new T.BoxGeometry(x,z,y),plate?0x849daa:0x30485b,w.scene,world(center));
+      r.cell.push(w.shape(new T.BoxGeometry(x,z,y),plate?0x849daa:0x30485b,w.scene,world(center)));
     }
   }
   if(id==="workspace"){
@@ -262,7 +266,7 @@ function animateRobot(w,r,id,seconds,comparison=false) {
 
 function productionRobotGraphics(w,r,id,seconds){
   if(["chain","fk6r"].includes(id)){
-    const split=(plan.cues?.chain?.[0]??seconds*180)/1000;
+    const split=(id==="fk6r" && plan.visualReview ? plan.visualReview.fk6r[0][0] : plan.cues?.chain?.[0]??seconds*180)/1000;
     for(const link of r.links.values()){
       for(const mesh of link.children.filter(child=>child.isMesh)){
         const faded=w.name(mesh.clone());
@@ -287,16 +291,50 @@ function productionRobotGraphics(w,r,id,seconds){
       }
     });
   }
+  if(id==="fk6r" && plan.visualReview){
+    const beats=plan.visualReview.fk6r.map(([at])=>at/1000);
+    const switchTimes=plan.fk6rFactorMs.map(at=>at/1000);
+    r.joints.forEach((joint,i)=>{
+      const marker=w.group(joint.pivot);
+      w.frame(marker,.24,true);
+      w.dot([0,0,0],C.amber,.049,marker);
+      w.visibleDuring(marker,switchTimes[i],switchTimes[i+1]);
+    });
+    const point=w.group(r.tcp);
+    w.frame(point,.27,true);
+    w.label(point,"TCP",[0,.13,.09],C.cyan);
+    w.visibleDuring(point,beats[8]);
+    const active=w.group(r.joints[2].pivot);
+    w.dot([0,0,0],C.amber,.053,active);
+    w.visibleDuring(active,beats[9],beats[10]);
+  }
+  if(id==="tcp" && plan.visualReview){
+    const point=w.group(w.scene);
+    const [x,y,z]=world(plan.trails.tcp[0]);
+    point.position.set(x,y,z);
+    w.dot([0,0,0],C.amber,.026,point);
+    w.line([[0,-.52,0],[0,0,0]],C.amber,point);
+    w.visibleDuring(point,plan.visualReview.tcp[0][0]/1000);
+  }
+  if(id==="singularity" && plan.visualReview){
+    const joint=r.joints[3], axis=joint.axis.toArray();
+    const common=w.group(joint.pivot);
+    w.rod(axis.map(x=>-.15*x),axis.map(x=>.89*x),.012,C.amber,common);
+    w.label(common,"A4 / A6",axis.map(x=>.94*x),C.amber);
+    r.axisGuide=common;
+    w.visibleDuring(common,plan.cues.singularity[0]/1000);
+  }
   if(id==="frames"){
-    const base=w.frame(r.base,.32,true);
+    const base=w.frame(r.base,plan.visualReview ? .40 : .32,true);
     w.label(base,"Welt / Basis",[.18,0,.14]);
-    w.visibleDuring(base,0,seconds*.47);
+    const beats=plan.visualReview?.frames?.map(([at])=>at/1000);
+    w.visibleDuring(base,0,beats?.[2]??seconds*.47);
     const shoulder=w.frame(r.joints[1].pivot,.24,true);
     w.label(shoulder,"A2",[0,.15,.12]);
-    w.visibleDuring(shoulder,seconds*.30,seconds*.69);
+    w.visibleDuring(shoulder,beats?.[2]??seconds*.30,beats?.[4]??seconds*.69);
     const tool=w.frame(r.tcp,.28,true);
     w.label(tool,"Werkzeug",[0,.11,.10]);
-    w.visibleDuring(tool,seconds*.55);
+    w.visibleDuring(tool,beats?.[3]??seconds*.55);
   }
   if(id==="tcp"){
     w.label(r.links.get("tool0"),"tool0",[0,.09,-.02]);
@@ -374,7 +412,7 @@ function wristAlternative(w, nominal, seconds) {
     const common=[[0,55,2.18,.54],[.44,55,2.18,.54]];
     w.camera(focus,2.18,false,[...common,[1,60,2.18,.54]]);
     w.camera(focus,2.18,false,[...common,[1,94,2.18,.54]]);
-    return;
+    return alternative;
   }
   const hidden=[.00001,.00001,.00001], shown=[1,1,1];
   for(const [name,link] of alternative.links){
@@ -469,15 +507,43 @@ function dh(w,seconds){
   base.rotation.x=-Math.PI/2;
   w.frame(base,.38,Boolean(plan.production));
   const moving=w.group(base);w.frame(moving,.38,Boolean(plan.production));w.dot([0,0,0],C.cyan,.035,moving);
-  const m=new T.Matrix4(),rz=new T.Matrix4().makeRotationZ(35*rad);
-  const stages=[new T.Matrix4(),rz.clone(),rz.clone().multiply(new T.Matrix4().makeTranslation(0,0,.38)),
-    rz.clone().multiply(new T.Matrix4().makeTranslation(0,0,.38)).multiply(new T.Matrix4().makeTranslation(.65,0,0))];
-  stages.push(stages.at(-1).clone().multiply(new T.Matrix4().makeRotationX(65*rad)));
+  const {thetaDeg=35,dM=.38,aM=.65,alphaDeg=65}=plan.dhParameters??{};
+  const m=new T.Matrix4(),rz=new T.Matrix4().makeRotationZ(thetaDeg*rad);
+  const stages=[new T.Matrix4(),rz.clone(),rz.clone().multiply(new T.Matrix4().makeTranslation(0,0,dM)),
+    rz.clone().multiply(new T.Matrix4().makeTranslation(0,0,dM)).multiply(new T.Matrix4().makeTranslation(aM,0,0))];
+  stages.push(stages.at(-1).clone().multiply(new T.Matrix4().makeRotationX(alphaDeg*rad)));
   const positions=[], rotations=[];
   for(const stage of stages){const p=new T.Vector3(),q=new T.Quaternion();m.copy(stage).decompose(p,q,new T.Vector3());
     positions.push(p.toArray());rotations.push(q.toArray());}
   w.line(positions,C.cyan,base);
   const dhCues=plan.cues?.dh;
+  if(plan.visualReview){
+    stages.slice(0,4).forEach((matrix,index)=>{
+      const start=dhCues[index]/1000, end=(dhCues[index+1]??seconds*1000)/1000;
+      const previous=w.group(base);
+      previous.applyMatrix4(matrix);
+      const ghost=w.frame(previous,.30);
+      ghost.traverse(mesh=>{
+        if(mesh.isMesh){mesh.material.transparent=true;mesh.material.opacity=.32;mesh.material.depthWrite=false;}
+      });
+      const graphic=w.group(previous);
+      if(index===0||index===3){
+        const arc=Array.from({length:29},(_,i)=>{
+          const angle=(index===0?thetaDeg:alphaDeg)*rad*i/28;
+          return index===0?[.61*Math.cos(angle),.61*Math.sin(angle),0]
+            :[0,.54*Math.cos(angle),.54*Math.sin(angle)];
+        });
+        w.line(arc,C.amber,graphic);
+        w.dot(arc.at(-1),C.amber,.028,graphic);
+      }else{
+        const endpoint=index===1?[0,0,dM]:[aM,0,0];
+        w.rod([0,0,0],endpoint,.015,C.amber,graphic);
+        const tip=w.shape(new T.ConeGeometry(.035,.07,12),C.amber,graphic,endpoint,true);
+        tip.quaternion.setFromUnitVectors(V([0,1,0]),V(endpoint).normalize());
+      }
+      w.visibleDuring(previous,start,end);
+    });
+  }
   if(dhCues){
     const times=[0], p=[positions[0]], q=[rotations[0]];
     dhCues.forEach((ms,index)=>{
@@ -493,52 +559,112 @@ function dh(w,seconds){
     w.track(moving,"position",times,[...positions,positions.at(-1)]);
     w.track(moving,"quaternion",times,[...rotations,rotations.at(-1)]);
   }
-  w.camera([-.23,.98,-.08],2.12,false,[[0,45,2.12,.68],[.48,53,2.06,.73],[1,62,2.14,.7]]);
+  if(plan.visualReview){
+    const first=dhCues[0]/(seconds*1000);
+    w.camera([-.30,.80,-.08],2.12,false,[[0,42,1.18,.43],[first-.045,49,1.28,.47],
+      [first+.02,52,1.99,.70],[.55,55,2.08,.72],[1,62,2.14,.70]]);
+  }else w.camera([-.23,.98,-.08],2.12,false,[[0,45,2.12,.68],[.48,53,2.06,.73],[1,62,2.14,.7]]);
+  return base;
 }
+
+const wristMeshes = r => ["link_4", "link_5", "link_6", "tool0"]
+  .flatMap(name => r.links.get(name).children.filter(child => child.isMesh));
 
 window.exportTeachingScene=async(id)=>{
   const [,seconds]=plan.scenes.find(s=>s[0]===id);
+  const review = Boolean(plan.visualReview);
   const w=stage(seconds,!(plan.production&&["ik2r","fk2r","dh"].includes(id)));
+  let subjects, mode="single";
   if(id==="fk2r"||id==="ik2r")planar(w,id,seconds);
-  else if(id==="dh")dh(w,seconds);
+  else if(id==="dh"){
+    const diagram=dh(w,seconds);
+    if(review) subjects=[{roots:[diagram],kind:"DH-Triaden und Vektoren",margin:.86}];
+  }
   else if(id==="trajectory"){
+    const robots=[];
     for(const [i,name] of ["ptp","lin","circ"].entries()){
       const r=robot(w);
       animateRobot(w,r,name,seconds,true);
-      // Translate entire model after the independent FK comparison, keeping its local axes.
-      const offset=(i-1)*2.5;
+      const offset=review?0:(i-1)*2.5;
       r.base.position.x=offset;
       const trail=plan.trails[name].map(p=>{const v=world(p);v[0]+=offset;return v;});
-      w.line(trail,[C.white,C.cyan,C.amber][i]);
-      w.dot(trail[0],C.white,.025);w.dot(trail.at(-1),C.amber,.025);
+      const panel=w.group(w.scene);
+      if(review){
+        panel.userData.view=i+1;
+        panel.add(r.base);
+      }
+      const color=[C.white,C.cyan,C.amber][i];
+      w.line(trail,color,panel);
+      w.dot(trail[0],C.white,.025,panel);w.dot(trail.at(-1),C.amber,.025,panel);
+      robots.push(panel);
     }
-    w.camera([.4,.85,0],6.9,true);
+    if(review){
+      mode="triple";w.scene.userData.panelLayout=mode;
+      subjects=robots.map((root,i)=>({roots:[root],kind:["PTP","LIN","CIRC"][i],margin:.86}));
+      robots.forEach(()=>w.camera([.36,.74,0],3.7,false,[[0,48,3.7,.74],[1,60,3.7,.82]]));
+    }else w.camera([.4,.85,0],6.9,true);
   }
   else{
     const pick=["intro","finale"].includes(id);
     const r=robot(w,!pick);
     animateRobot(w,r,id,seconds);
     if(plan.production)productionRobotGraphics(w,r,id,seconds);
+    if(review && id!=="workspace") subjects=[{roots:[r.base],kind:"Totale",margin:.90}];
     if(pick){
-      w.camera([.36,.87,0],3.6,false,[[0,59,3.85,1.05],[.27,55,3.56,.93],
+      w.camera(review?[.36,.73,0]:[.36,.87,0],3.6,false,[[0,59,3.85,1.05],[.27,55,3.56,.93],
         [.54,51,3.31,.9],[.78,48,3.3,1.0],[1,46,3.56,1.15]]);
       w.camera([.78,1.09,0],1.25,false,[[0,18,1.28,.42],[.45,20,1.24,.40],
         [1,24,1.26,.40]]);
+      if(review){
+        mode="inset";
+        subjects[0].roots.push(...r.cell);
+        subjects.push({roots:[r.cell[0],r.links.get("tool0")],kind:"Greifdetail · Werkstück und Greifer",margin:.82});
+      }
     }else if(id==="ik6r"){
-      wristAlternative(w,r,seconds);
-      if(plan.wristView!=="split"){
+      const alternative=wristAlternative(w,r,seconds);
+      if(review){
+        mode="split";
+        subjects=[r,alternative].map((arm,i)=>({roots:wristMeshes(arm),kind:`Handgelenk ${i+1}`,margin:.87}));
+      }else if(plan.wristView!=="split"){
         const [x,y,z]=world(plan.trails.ik6r[0]);
         w.camera([x-.26,y-.09,z],2.05,false,[[0,52,2.35,.71],[.48,64,1.96,.76],[1,76,2.03,.83]]);
       }
+    }else if(review&&["tcp","singularity"].includes(id)){
+      const [x,y,z]=world(plan.trails[id][0]);
+      mode="inset";
+      w.scene.userData.detailLabels=true;
+      w.camera([.28,.72,0],3.25,false,[[0,48,3.25,.78],[.52,57,3.25,.72],[1,67,3.25,.85]]);
+      w.camera([x-.25,y-.06,z],1.8,false,[[0,46,1.8,.40],[.55,53,1.8,.55],[1,66,1.8,.42]]);
+      const detail=wristMeshes(r);
+      if(r.axisGuide)detail.push(r.axisGuide);
+      subjects.push({roots:detail,kind:"Werkzeugdetail",margin:.88});
     }else if(plan.production&&["tcp","singularity"].includes(id)){
       const [x,y,z]=world(plan.trails[id][0]);
       w.camera([x-.33,y-.25,z],2.44,false,[[0,46,2.72,.63],[.52,62,2.34,.73],[1,72,2.49,.76]]);
     }else if(plan.production&&["ptp","lin","circ"].includes(id)){
       const [x,y,z]=world(plan.trails[id][0]);
       w.camera([x*.53,(y+.9)/2,z*.35],3.55,false,[[0,48,3.62,.94],[.45,55,3.36,1.23],[1,62,3.41,1.02]]);
+    }else if(review&&id!=="workspace"){
+      const focus = id==="fk6r" ? [.29,.73,0] : [.21,.72,0];
+      w.camera(focus,3.25,false,[[0,41,3.25,.70],[.32,58,3.25,.82],[.66,47,3.25,.69],[1,62,3.25,.86]]);
     }else{
       w.camera([0,.85,0],id==="workspace"?5.2:id==="axes"?3.25:3.65);
     }
+  }
+  if(review){
+    w.scene.userData.studioLight=true;
+    if(!["fk2r","ik2r","dh"].includes(id)){
+      for(const [i,radius] of [.37,.29,.21].entries()){
+        const contact=w.shape(new T.CircleGeometry(radius,36),0x07121b,w.scene,[0,.002+i*.0001,0],true);
+        contact.rotateX(-Math.PI/2);
+        contact.material.transparent=true;contact.material.opacity=.18;contact.material.depthWrite=false;
+      }
+    }
+  }
+  if(subjects){
+    const comparison=["ptp","lin","circ","trajectory"].includes(id);
+    const clock=Object.values(plan.motionTimes[id]??{}).flat();
+    w.scene.userData.framing=fitFraming(w,seconds,mode,comparison,subjects,clock);
   }
   const clip=new T.AnimationClip("Lehrszene",-1,w.tracks);
   const buffer=await new GLTFExporter().parseAsync(w.scene,{binary:true,animations:[clip]});

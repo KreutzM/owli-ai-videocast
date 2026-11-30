@@ -3,6 +3,7 @@ import {AbsoluteFill, cancelRender, continueRender, delayRender, staticFile, use
 import * as THREE from "three";
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
 import type {Scene} from "./types";
+import {modelPanels, modelViewportHeight, panelAspect} from "./model-panels";
 import {PathComparisonPanel} from "./path-comparison";
 
 export const ModelScene: React.FC<{scene: Scene; heightScale: number}> = ({scene, heightScale}) => {
@@ -12,7 +13,7 @@ export const ModelScene: React.FC<{scene: Scene; heightScale: number}> = ({scene
   const frame = useCurrentFrame();
   const {width, height, fps} = useVideoConfig();
   const teaching = scene.layout === "teaching";
-  const viewportHeight = Math.round(height * heightScale * (teaching ? (scene.pathComparison ? .43 : .66) : 1));
+  const viewportHeight = teaching ? modelViewportHeight(height, heightScale, Boolean(scene.pathComparison)) : Math.round(height * heightScale);
   const playback = scene.modelPlayback;
   const time = playback ? Math.min(playback.endMs, playback.startMs + frame * 1000 / fps) / 1000 : frame / fps;
   const currentTime = useRef(time);
@@ -38,40 +39,29 @@ export const ModelScene: React.FC<{scene: Scene; heightScale: number}> = ({scene
         });
       };
       if (disposed) { release(); return; }
-      const camera = gltf.cameras[0];
-      if (!(camera instanceof THREE.PerspectiveCamera)) {
-        cancelRender(new Error("3D asset requires a perspective camera"));
+      const mode = !teaching || gltf.cameras.length < 2 ? "single"
+        : root.userData.panelLayout === "triple" ? "triple"
+        : root.userData.splitView === true ? "split" : "inset";
+      const boxes = modelPanels(width, viewportHeight, mode);
+      const cameras = gltf.cameras.slice(0, boxes.length)
+        .filter(camera => camera instanceof THREE.PerspectiveCamera);
+      if (cameras.length !== boxes.length) {
+        cancelRender(new Error("3D asset requires a perspective camera for every panel"));
         return;
       }
-      const candidate = gltf.cameras[1];
-      const detail = teaching && candidate instanceof THREE.PerspectiveCamera ? candidate : undefined;
-      const split = detail && root.userData.splitView === true;
-      const mainBox = split
-        ? {x: Math.round(width * .04), y: Math.round(viewportHeight * .04),
-            width: Math.round(width * .45), height: Math.round(viewportHeight * .92)}
-        : {x: 0, y: 0, width: detail ? Math.round(width * .66) : width, height: viewportHeight};
-      const detailBox = split ? {...mainBox, x: Math.round(width * .51)} : {
-        x: Math.round(width * .661), y: Math.round(viewportHeight * .115),
-        width: Math.round(width * .299), height: Math.round(viewportHeight * .77),
-      };
-      if (split) {
-        // Only the identified subject groups are view-specific. The floor and lights are shared.
-        root.traverse((node) => {
+      if (mode === "split" || mode === "triple") {
+        root.traverse(node => {
           const view = node.userData.view;
-          if (view === "left" || view === "right") {
-            node.traverse(child => child.layers.set(view === "left" ? 1 : 2));
-          }
+          const layer = mode === "split" ? ["left", "right"].indexOf(view) + 1 : Number(view);
+          if (layer >= 1 && layer <= cameras.length) node.traverse(child => child.layers.set(layer));
         });
-        camera.layers.enable(1);
-        detail.layers.enable(2);
+        cameras.forEach((camera, i) => camera.layers.enable(i + 1));
       }
-      camera.aspect = (mainBox.width - (split ? 4 : 0)) / (mainBox.height - (split ? 4 : 0));
-      camera.updateProjectionMatrix();
-      if (detail) {
-        detail.aspect = (detailBox.width - 4) / (detailBox.height - 4);
-        detail.updateProjectionMatrix();
-      }
-      const anchors: {node: THREE.Object3D; element: HTMLSpanElement}[] = [];
+      cameras.forEach((camera, i) => {
+        camera.aspect = panelAspect(boxes[i]);
+        camera.updateProjectionMatrix();
+      });
+      const anchors: {node: THREE.Object3D; element: HTMLSpanElement; panel?: number; halfWidth: number}[] = [];
       root.traverse(node => {
         const label = node.userData.projectedLabel as {text?: string; color?: string} | undefined;
         if (!label?.text || !labels.current) return;
@@ -83,7 +73,13 @@ export const ModelScene: React.FC<{scene: Scene; heightScale: number}> = ({scene
           fontSize: "22px", fontWeight: "700", whiteSpace: "nowrap",
         });
         labels.current.append(element);
-        anchors.push({node, element});
+        const halfWidth = element.offsetWidth / 2 + 3;
+        anchors.push({node, element, halfWidth});
+        if (mode === "inset" && root.userData.detailLabels === true) {
+          const detail = element.cloneNode(true) as HTMLSpanElement;
+          labels.current.append(detail);
+          anchors.push({node, element: detail, panel: 1, halfWidth});
+        }
       });
       const disposeScene = release;
       release = () => {
@@ -93,12 +89,12 @@ export const ModelScene: React.FC<{scene: Scene; heightScale: number}> = ({scene
       const scale = new THREE.Vector3(), point = new THREE.Vector3();
       const positionLabels = () => {
         const placed: {text: string; x: number; y: number; halfWidth: number}[] = [];
-        for (const {node, element} of anchors) {
-          const onRight = split && node.layers.isEnabled(2);
-          const view = onRight ? detail : camera;
-          const box = onRight ? detailBox : mainBox;
+        for (const {node, element, panel, halfWidth} of anchors) {
+          const index = panel ?? Math.max(0, boxes.findIndex((_, i) => node.layers.isEnabled(i + 1)));
+          const view = cameras[index];
+          const box = boxes[index];
           node.getWorldScale(scale);
-          node.getWorldPosition(point).project(view ?? camera);
+          node.getWorldPosition(point).project(view);
           const inside = scale.lengthSq() > .1 && Math.abs(point.x) < .94
             && Math.abs(point.y) < .92 && Math.abs(point.z) < 1;
           if (!inside) {
@@ -106,13 +102,13 @@ export const ModelScene: React.FC<{scene: Scene; heightScale: number}> = ({scene
             continue;
           }
           const text = element.textContent ?? "";
-          const halfWidth = text.length * 6 + 7;
           const x = box.x + box.width * (1 + point.x) / 2;
           const top = viewportHeight - box.y - box.height;
           const y = top + box.height * (1 - point.y) / 2;
           const offsets = placed.some(p => p.text === text && Math.hypot(p.x-x, p.y-y) < 32)
             ? [] : [0, -28, 28, -56, 56];
-          const offset = offsets.find(shift => y + shift > top + 13 && y + shift < top + box.height - 13
+          const offset = offsets.find(shift => x - halfWidth >= box.x + 3 && x + halfWidth <= box.x + box.width - 3
+            && y + shift > top + 13 && y + shift < top + box.height - 13
             && placed.every(p => Math.abs(y + shift - p.y) >= 27 || Math.abs(x - p.x) > halfWidth + p.halfWidth));
           element.style.display = offset === undefined ? "none" : "block";
           if (offset === undefined) continue;
@@ -122,14 +118,20 @@ export const ModelScene: React.FC<{scene: Scene; heightScale: number}> = ({scene
           element.style.transform = "translate(-50%, -50%)";
         }
       };
-      root.add(new THREE.HemisphereLight(0xfff6df, 0x598494, 2.1));
-      const light = new THREE.DirectionalLight(0xffedcb, 2.3);
+      const studio = root.userData.studioLight === true;
+      root.add(new THREE.HemisphereLight(0xfff6df, 0x598494, studio ? 1.65 : 2.1));
+      const light = new THREE.DirectionalLight(0xffedcb, studio ? 2.65 : 2.3);
       light.position.set(-3, 8, 6);
       root.add(light);
+      if (studio) {
+        const rim = new THREE.DirectionalLight(0x9edbff, 1.35);
+        rim.position.set(1, 4, -5);
+        root.add(rim);
+      }
       const mixer = new THREE.AnimationMixer(root);
       for (const clip of gltf.animations) mixer.clipAction(clip).play();
-      const renderPanel = (view: THREE.Camera, box: typeof mainBox, border: boolean) => {
-        const {x, y, width, height} = box;
+      const renderPanel = (view: THREE.Camera, box: typeof boxes[number]) => {
+        const {x, y, width, height, border} = box;
         const pad = border ? 2 : 0;
         if (border) {
           renderer.setClearColor(0x587487);
@@ -143,8 +145,8 @@ export const ModelScene: React.FC<{scene: Scene; heightScale: number}> = ({scene
       };
       draw.current = (seconds) => {
         mixer.setTime(seconds);
-        if (!detail) {
-          renderer.render(root, camera);
+        if (cameras.length === 1) {
+          renderer.render(root, cameras[0]);
           positionLabels();
           return;
         }
@@ -152,8 +154,7 @@ export const ModelScene: React.FC<{scene: Scene; heightScale: number}> = ({scene
         renderer.setClearColor(0x132832);
         renderer.clear();
         renderer.setScissorTest(true);
-        renderPanel(camera, mainBox, Boolean(split));
-        renderPanel(detail, detailBox, true);
+        cameras.forEach((camera, i) => renderPanel(camera, boxes[i]));
         positionLabels();
       };
       draw.current(currentTime.current);
