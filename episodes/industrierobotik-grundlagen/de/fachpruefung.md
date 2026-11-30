@@ -78,7 +78,7 @@ Der lokale Ausgabeordner des Demonstrators enthält `kontaktbogen.jpg`, `schnitt
 
 ## Zuspielung und Barrierefreiheit
 
-Die Vorschau nutzt die isolierte Variante `review-barrierearm`. Das Lehrlayout reserviert am unteren Bildrand 16 Prozent für optional zugeschaltete SRT. Damit stehen die Beschriftungen und die Untertitel in unterschiedlichen Bildbereichen. In den Renderstichproben zeigen sich die Matrixblöcke, die absoluten Handgelenkwinkel sowie die Diagrammwerte oberhalb der Untertitel. Der Untertitelabstand gilt für die geprüfte zweizeilige Darstellung. Player können Text anders positionieren oder skalieren.
+Die Vorschau nutzt die isolierte Variante `review-barrierearm`. Das Lehrlayout reserviert am unteren Bildrand 16 Prozent für die optional zugeschalteten Untertitel. In den Renderstichproben bleiben die Matrixblöcke, die Gelenkwinkel der beiden Handgelenkstellungen und die Diagrammwerte oberhalb der Untertitel sichtbar. Der Untertitelabstand gilt für die geprüfte zweizeilige Darstellung. Player können Text anders positionieren oder skalieren.
 
 ## Prüfprotokoll der vollständigen MP4
 
