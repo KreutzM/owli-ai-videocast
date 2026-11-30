@@ -36,7 +36,7 @@ for idx in "${!parts[@]}"; do
   npx --no-install remotion render src/index.ts OwliPodcast "../$OUT/teile/teil-$((idx+1)).mp4" --props=../data/manifests/industrierobotik-grundlagen-de.review-barrierearm.json --fps=15 --duration=17550 --frames="${parts[$idx]}" --scale=0.6666666666666666 --concurrency=5 --codec=h264 --x264-preset=fast --muted --gl=swangle --browser-executable="$REMOTION_BROWSER_EXECUTABLE"
 done
 printf "file 'teil-%s.mp4'\n" 1 2 3 4 5 > "../$OUT/teile/concat.txt"
-ffmpeg -v error -n -safe 0 -f concat -i "../$OUT/teile/concat.txt" -i "../$MIX/Industrierobotik-Charon-DE-Review.wav" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 128k -movflags +faststart "../$OUT/Industrierobotik-Vorschau-Charon-DE.mp4"
+ffmpeg -v error -n -safe 0 -f concat -i "../$OUT/teile/concat.txt" -i "../$MIX/Industrierobotik-Charon-DE-Review.wav" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 128k -movflags +faststart "../$OUT/Industrierobotik-Vorschau-Charon.mp4"
 ```
 
 Für eine neue Iteration eignen sich eigene Ausgabeordner. Das freigegebene Quellaudio, die stumme Demonstrator-MP4 und die zugehörigen Veröffentlichungsdateien bleiben bei der Prüfung separat.

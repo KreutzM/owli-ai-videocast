@@ -1,4 +1,4 @@
-# Fach- und Produktionsprüfung · erster Freigabepunkt
+# Fach- und Produktionsprüfung · Vollvorschau
 
 Geprüfte Ausgangsbasis ist `main` bei `b3edb05` (PR #41). Sprechertext, redaktionelle Zeitmarken, Storyboard und Bildkonzept wurden im Gespräch für den Stand `9c412ad` in PR #42 freigegeben. Danach erteilte die Freigabe zum Stand `13be239` die visuelle Zustimmung für den 75-Sekunden-Demonstrator und für Charon als TTS-Stimme.
 
@@ -14,7 +14,7 @@ Geprüfte Ausgangsbasis ist `main` bei `b3edb05` (PR #41). Sprechertext, redakti
 | PTP, LIN und CIRC | 241 Stützstellen pro Pfad, gemeinsamer Endpunktabstand etwa 600 mm. LIN und CIRC prüfen Position und Orientierung an jedem Ziel, CIRC zusätzlich Radius und Ebene im Regressionstest. Die aus FK-Punkten berechneten maximalen 3D-Abstände zum LIN-Segment betragen im Vergleich 53,46 mm, 0,00182 mm und 300,00 mm. Die Draufsichten verwenden einen gemeinsamen Maßstab. |
 | Winkel und Geschwindigkeit | Die Float32-Zeitwerte des Plans werden in Three.js für den tatsächlichen Export verwendet und erneut gegen die Winkel- und Geschwindigkeitsgrenzen der geladenen URDF geprüft. Zu kurze Szenen fallen explizit durch. Die A1–A6-Anzeige der Referenz aktualisiert sich viermal pro Sekunde und verwendet die Winkelinterpolation und die lokale Intervallgeschwindigkeit des Plans. |
 | Arbeitsstand | Gesperrte Python- und Node-Umgebungen auf Ubuntu 24.04, Ryzen 5 5600G. Grundstand mit 42 pytest-Tests, Ruff, TypeScript und beiden Smoke-Renders erfolgreich. Produktionsstand mit 43 pytest-Tests sowie Regressionsprüfungen für Radius, Handgelenkalternative und Textbänder. Zwei unabhängige Exporte liefern einen bytegleichen Plan und 19 bytegleiche GLBs. Aus jeder der 20 Szenen wurde ein technisches Still gerendert und auf erkennbare Bildausgabe geprüft. |
-| Timing | 20 Szenen und 1.170.000 ms redaktionelle Dauer. Der Einsprechtext umfasst 2.220 Wörter ohne Regieanweisungen. Bei etwa 145 Wörtern pro Minute bleiben insgesamt rund vier Minuten für kurze Pausen und visuelle Vertiefung. Die beiden dichtesten kurzen Abschnitte sind der 45-s-Einstieg und das 45-s-Kapitel zu den Gelenkgrenzen. Die reale Sprachdauer wird beim Einsprechen und Alignment geprüft. |
+| Timing | 20 Szenen und 1.170.000 ms einschließlich Titelsequenz und Abschlusskarte. Der Einsprechtext umfasst 2.220 Wörter ohne Regieanweisungen. Die Pausen und die innere Choreografie der Szenen folgen der aufgenommenen und ausgerichteten Narration. |
 
 ## Geometrische Prüfung Pick-and-Place
 
@@ -41,13 +41,13 @@ Diese Befunde gelten für die aufgelisteten Paargruppen an den abgetasteten Pose
 | #31 | Fachfreigabe für 20 Szenen und Abgleich mit der tatsächlichen Narration. Gesamtzeit 19:30 | Menschliche Kontrolle der wissenschaftlichen Verständlichkeit im vollständigen Video |
 | #32 | Versioniertes Modell mit Lizenz, URDF, DAE und STL. Lokaler Import und Export ohne Download geprüft | Marken- und institutionelle Freigabe, gegebenenfalls weitere Wiederverwendung des Importcodes |
 | #33 | FK/DH/Jacobi/IK inkl. voller Pose bei gleichem Ziel und unterschiedlichem Handgelenk validiert | Endgültige Bildprüfung der Singularitäts- und Frame-Erklärung |
-| #34 | Geprüfte Pfade, Keyframe-Zeiten, Punktwolke und lokale Abstandsuntergrenzen | Vollständige Gelenkwinkel- und Geschwindigkeitsdiagramme sowie Prüfung der sichtbaren Endfassung |
+| #34 | Geprüfte Pfade, Keyframe-Zeiten, Punktwolke und lokale Abstandsuntergrenzen. Gemeinsame Skalen und laufender Zeitcursor für die A1-Winkel- und Geschwindigkeitskurven in PTP, LIN und CIRC | Prüfung der sichtbaren Endfassung |
 | #35 | 75-Sekunden-Demonstrator gerendert, gemessen und visuell freigegeben | Integrierte Sichtung der Vollfassung |
 | #36 | Greifmotive mit Totale und Nahansicht, A1–A6 an gesprochenen Achsennamen verankert. Kettenansicht, projizierte Bezugssysteme, Stichprobenwolke und A1-Modellgrenze | Freigabe von Bild und Fachbeschriftungen in der vollständigen Vorschau |
 | #37 | 2R-Projektion und zwei IK-Lösungen mit Reichweitenring, alternative Handgelenkstellungen, Singularität und zeitcodierte DH-Operationen. DH- und URDF-Frames getrennt dargestellt | Vorschaufreigabe der fachlichen Vermittlung und Lesbarkeit |
 | #38 | PTP/LIN/CIRC einzeln und im Maßstabsvergleich, A1-Diagramme mit Zeitcursor, Greifphasen und Steuerungskette | Vorschaufreigabe der zeitlichen Dramaturgie |
 | #39 | Freigegebene Charon-Stimme über OpenRouter, 57 WAV-Passagen, WhisperX-Zeitmarken und separate überprüfte SRT | Hör- und Untertitelfreigabe in der vollständigen Vorschau |
-| #40 | Tests, Renderproben und reproduzierbare lokale Produktion | Vollständige Vorschau mit Originalnarration, Exportfreigabe, Packaging und endgültige Sichtprüfung |
+| #40 | Vollständige lokale Charon-Vorschau, separate SRT, FFprobe, Bild- und Tonprüfungen, Tests und Render-Smoke | Menschliche Vorschau- und Exportfreigabe, Publishing-Paket und endgültige Sichtprüfung |
 
 ## Modellabgleich für den Demonstrator
 
@@ -66,7 +66,7 @@ Die Zeitstempel aller 18 Gelenkspuren der Vergleichs-GLB wurden aus der Datei au
 | Lokales QA | 43 pytest-Tests, Ruff, TypeScript und beide Render-Smoke-Tests bestanden. Der erweiterte 3D-Smoke-Test rendert sowohl die Bahn- als auch die Gelenkdiagramme. |
 | SHA-256 | `30ba4154e86bab9755396d3c17c379a585d8147afcb1b31c8463c95bb44c5222` |
 
-Der lokale Ausgabeordner enthält `kontaktbogen.jpg`, `schnittpruefung.jpg`, `ffprobe.json`, `modellabgleich.json`, `render-ressourcen.txt` und `SHA256SUMS`. Die visuellen Prüfungen beziehen sich auf die fünf Demonstratorszenen. Die geplante Gesamtfolge und die Synchronisierung mit der Sprecherstimme werden in den folgenden Phasen geprüft.
+Der lokale Ausgabeordner des Demonstrators enthält `kontaktbogen.jpg`, `schnittpruefung.jpg`, `ffprobe.json`, `modellabgleich.json`, `render-ressourcen.txt` und `SHA256SUMS`. Diese Prüfungen beziehen sich auf die fünf Demonstratorszenen.
 
 ## Narration und Untertitel der Vollvorschau
 
@@ -76,10 +76,24 @@ Der lokale Ausgabeordner enthält `kontaktbogen.jpg`, `schnittpruefung.jpg`, `ff
 - Die 257 SRT-Cues enthalten alle 2.220 Wörter in der freigegebenen Reihenfolge. Die Textzeilen sind auf zwei Zeilen mit je höchstens 42 Zeichen verteilt. Jede Einblendung dauert mindestens 0,9 s. Die Cues überlappen nicht. Der Median der Lesedichte liegt bei 17,6 Zeichen pro Sekunde. Drei Cues liegen wegen dicht gesprochener Passagen etwas über 22 Zeichen pro Sekunde.
 - Die Gesamtzeit von 19:30 blieb erhalten. Der Abschnittswechsel von DH zu DH/URDF liegt nach der Audioanpassung bei 14:42,820. Die DH-Operationen und die A1–A6-Schritte folgen den ausgerichteten Wortanfängen. Die Singularitätsmarke erscheint bei der gesprochenen Stelle zur gemeinsamen Achsgeraden.
 
-## Prüfmaterial am ersten Freigabepunkt
+## Zuspielung und Barrierefreiheit
 
-- [Sprechertext](sprechertext.md) und [Storyboard](storyboard.md) folgen denselben 20 Szenen-IDs.
-- [Produktionsanleitung](README.md) beschreibt Referenzstills, Testclip und die vorbereitete 75-s-Fassung.
-- Die Referenzprüfung bestätigte den sichtbaren Sockel in der Greiftotalen, erkennbare Backen und Werkstück in der Nahansicht sowie unterscheidbare Bahnen. Der anschließende Demonstrator setzt die Empfehlung einer getrennten Handgelenkansicht und des Zeitcursors für A1 um. X-/Y-/Z-Labels und die erweiterten Gelenkdiagramme der übrigen Szenen gehören zur Vollproduktion.
-- Für eine fachliche Freigabe besonders prüfen: Notation von T, Wortwahl bei dexterem Arbeitsraum, der didaktische Wechsel zwischen 2R-Zielpunkt und vollständiger 6R-Pose sowie die Angabe der Modellgrenzen.
-- Vorschlag für die Aufnahme ist eine menschliche Lehrstimme mit gezielten Formelpausen. Ziel ist zunächst eine kurze Sprechprobe für die dichten Passagen im Einstieg und die Umkehr der Kinematik. Die Entscheidung gehört zur Freigabe.
+Die Vorschau nutzt die isolierte Variante `review-barrierearm`. Das Lehrlayout reserviert am unteren Bildrand 16 Prozent für optional zugeschaltete SRT. Damit stehen die Beschriftungen und die Untertitel in unterschiedlichen Bildbereichen. In den Renderstichproben zeigen sich die Matrixblöcke, die absoluten Handgelenkwinkel sowie die Diagrammwerte oberhalb der Untertitel. Der Untertitelabstand gilt für die geprüfte zweizeilige Darstellung. Player können Text anders positionieren oder skalieren.
+
+## Prüfprotokoll der vollständigen MP4
+
+Das lokale Prüfmaterial liegt in `data/renders/industrierobotik-grundlagen/review-charon-2/`. `Industrierobotik-Vorschau-Charon.mp4` und die gleichnamige SRT bilden den nächsten menschlichen Freigabepunkt. `teile/Industrierobotik-Animatic-ohne-Ton.mp4` enthält dieselben 20 Szenen ohne Narration.
+
+| Prüfung | Befund |
+| --- | --- |
+| Container und Laufzeit | FFprobe meldet exakt 1.170,000 s und 17.550 Bilder. Eine H.264-Bildspur in 1280 × 720 bei 15 fps und eine AAC-Tonspur mit 24 kHz mono, beide ab 0,000 s. Der MP4-Container enthält keine Untertitelspur. Die Vorschau rendert die Fachbeschriftungen und lässt die Sprachuntertitel als separate SRT. |
+| Renderleistung | Fünf Renderabschnitte mit Chromium/`swangle` und fünf parallelen Renderseiten. Die Summe der fünf mit `/usr/bin/time -v` erfassten Wandzeiten beträgt 28:39,57 min. Der höchste gemessene RSS beträgt 955.108 KiB pro Renderaufruf. Die Messung summiert die Browserprozesse nicht. Die MP4 umfasst 127.099.185 Byte. |
+| Vollständige Dekodierung | FFmpeg dekodierte beide Spuren fehlerfrei. FFprobe und Hashes sind in `ffprobe.json` und `SHA256SUMS` dokumentiert. |
+| Bildprüfung | Aus der fertigen MP4 wurden Stichproben aller 20 Szenen und die Bilder unmittelbar vor und nach allen 19 Szenengrenzen kontrolliert. `Kontaktbogen-aus-Vorschau.jpg` und die zwei Schnittbögen sichern den Nachweis. Zusätzliche Vollbildproben zeigen Matrix, IK, DH, Bahndiagramme und das Greif-Finale. |
+| Synchronisation | Für jede der 20 Szenen wurde eine hörbare Sekunde aus dem dekodierten AAC mit dem gemasterten WAV korreliert. Maximaler Versatz 0 Samples auf dem 24-kHz-Raster, kleinster Korrelationskoeffizient 0,999785. Details in `synchronpruefung.json`. Die Wortanker der Bildanimationen stehen im [Storyboard](storyboard.md#wortanker-der-charon-vorschau). |
+| Untertitelansicht | Bei 14 Zweizeilern wurde die separate SRT lokal auf Bilder der fertigen MP4 gelegt. Der Pixelvergleich ergab in allen 14 Stichproben einen unveränderten Lehrbereich. `untertitel-layoutpruefung.json` und fünf Vollbildproben dokumentieren den Test. |
+| Reproduzierbarkeit und Tests | Szenenplan und alle 19 aktualisierten GLBs aus einem zweiten unabhängigen Lauf sind byteidentisch. Manifestvalidierung, 43 pytest-Tests, Ruff, TypeScript und beide Render-Smoke-Tests sind lokal erfolgreich. Der 3D-Smoke-Test prüft auch den freien Untertitelbereich. |
+| SHA-256 · MP4 | `c17696e9f28f5edfa3bd7ae6254950c36e8917cea3684affa0ff9875f96200fc` |
+| SHA-256 · SRT | `99f406052eda780c9d1cfb6d63bc77ce9c12af82af47d8706c64228ac224803a` |
+
+Die redaktionellen Lehrpausen reichen in der aktuellen Mischung bis rund elf Sekunden. Die Vorschaufreigabe umfasst auch deren Wirkung und die Aussprache der Fachbegriffe.
