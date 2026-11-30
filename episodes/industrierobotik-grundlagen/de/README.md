@@ -1,6 +1,40 @@
 # Lehrvideo Industrierobotik – Produktionsanleitung
 
-Der [Sprechertext](sprechertext.md), das [Storyboard](storyboard.md) und die Bildreferenzen stehen zur ersten Freigabe. Der [Masterplan](MASTERPLAN.md) beschreibt die Lernziele. Die [Fachprüfung](fachpruefung.md) dokumentiert Modellnachweise und offene Abnahmen.
+Der [Sprechertext](sprechertext.md), das [Storyboard](storyboard.md), das redaktionelle Timing und das Bildkonzept sind fachlich freigegeben. Der [Masterplan](MASTERPLAN.md) beschreibt die Lernziele. Die [Fachprüfung](fachpruefung.md) protokolliert die Freigabe und die noch ausstehenden Abnahmen.
+
+## Demonstrator zur visuellen Freigabe
+
+Die stumme 75-Sekunden-Fassung liegt lokal unter `data/renders/industrierobotik-grundlagen/demonstrator-1/Industrierobotik-Demonstrator-75s.mp4`. Die fünf Szenen verwenden dieselbe Modell- und Rendering-Pipeline wie die geplante Folge.
+
+| Zeit | Bildschwerpunkt |
+| --- | --- |
+| 00:00–00:20 | Pick-and-Place in Totale und synchroner Nahansicht |
+| 00:20–00:35 | Sechs isolierte Gelenkdrehungen mit Winkel und Intervallgeschwindigkeit |
+| 00:35–00:47 | Zwei gültige Handgelenkstellungen, eine TCP-Pose. Die rechte Kamera wechselt nach der gemeinsamen Perspektive in eine zweite Blickrichtung. |
+| 00:47–01:00 | Vier Schritte der klassischen DH-Transformation |
+| 01:00–01:15 | PTP/LIN/CIRC in maßstäblichen Draufsichten mit TCP-Markern. Ab 01:06 zeigen die Panels Winkel und Winkelgeschwindigkeit von A1 mit Zeitcursor. |
+
+Die Diagramme verwenden gemeinsame Achsenskalierungen für alle drei Bewegungsarten. Winkel kommen aus den Gelenk-Keyframes. Die Geschwindigkeitskurven zeigen die abschnittsweise Änderung `Δq / Δt` an den exportierten Float32-Zeitwerten. Nach dem Ende der Gelenkbewegung hält der Zeitcursor am letzten Zeitpunkt. Die TCP-Marker in der Draufsicht interpolieren die berechneten kartesischen Stützstellen.
+
+Reproduktion aus dem Repository-Stamm. Für weitere Versionen eigene Asset-, Varianten- und Ausgabeordner wählen:
+
+```bash
+export REMOTION_BROWSER_EXECUTABLE="$(command -v chromium)"
+EPISODE=episodes/industrierobotik-grundlagen/de
+ASSETS=data/scene-assets/industrierobotik-demonstrator-1
+OUTPUT=data/renders/industrierobotik-grundlagen/demonstrator-1
+mkdir -p "$OUTPUT"
+uv run --locked python "$EPISODE/plan.py" --timings "$EPISODE/timings.referenz.json" --output-dir "$ASSETS"
+for scene in intro axes ik6r dh trajectory; do
+  ROBOTIK_OUT="$ASSETS" ROBOTIK_SCENE="$scene" node "$EPISODE/modelle.mjs"
+done
+uv run --locked python "$EPISODE/manifest.py" --reference --assets-dir "$ASSETS"
+jq '.variant = "demonstrator"' "$ASSETS/episode-referenz.json" > "$ASSETS/episode-demonstrator.json"
+uv run --locked owli validate "$ASSETS/episode-demonstrator.json"
+uv run --locked owli prepare "$ASSETS/episode-demonstrator.json"
+cd video
+/usr/bin/time -v -o "../$OUTPUT/render-ressourcen.txt" npx --no-install remotion render src/index.ts OwliPodcast "../$OUTPUT/Industrierobotik-Demonstrator-75s.mp4" --props=../data/manifests/industrierobotik-grundlagen-de.demonstrator.json --codec=h264 --concurrency=3 --gl=swangle --browser-executable="$REMOTION_BROWSER_EXECUTABLE"
+```
 
 ## Referenz zum ersten Freigabepunkt
 
@@ -25,7 +59,7 @@ npx --no-install remotion still src/index.ts OwliPodcast "../$OUTPUT/transfer.pn
 npx --no-install remotion render src/index.ts OwliPodcast "../$OUTPUT/greifclip.mp4" --frames=0-479 --scale=0.6666666666666666 --concurrency=3 --codec=h264 --props=../data/manifests/industrierobotik-grundlagen-de.referenz.json --gl=swangle --browser-executable="$REMOTION_BROWSER_EXECUTABLE"
 ```
 
-Weitere Still-Frames sind 140 für das Anheben, 755 für A3, 1310 für die Handgelenkalternative, 1725 für DH und 1980 für den Bahnvergleich. Nach Fachfreigabe steht die vollständige 75-s-Fassung getrennt von der 19:30-Produktion an. Die Vorschau mit echter Narration verwendet später die isolierte Review-Variante.
+Weitere Still-Frames des ersten Zwischenstands sind 140 für das Anheben, 755 für A3, 1310 für die Handgelenkalternative, 1725 für DH und 1980 für den Bahnvergleich. Dessen Ausgaben bleiben für die Nachvollziehbarkeit erhalten. Die Vorschau mit echter Narration verwendet später die isolierte Review-Variante.
 
 ## Technische Basis
 

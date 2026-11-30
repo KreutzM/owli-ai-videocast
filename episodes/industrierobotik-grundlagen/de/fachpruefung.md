@@ -1,6 +1,6 @@
 # Fach- und Produktionsprüfung · erster Freigabepunkt
 
-Geprüfte Ausgangsbasis ist `main` bei `b3edb05` (PR #41). Der Produktionsbranch enthält den fachlichen Entwurf und die Referenzgestaltung. Das freigegebene Lehrvideo entsteht erst nach den vier Freigabepunkten.
+Geprüfte Ausgangsbasis ist `main` bei `b3edb05` (PR #41). Sprechertext, redaktionelle Zeitmarken, Storyboard und Bildkonzept wurden im Gespräch für den Stand `9c412ad` in PR #42 freigegeben. Die visuelle Freigabe betrifft den neuen 75-Sekunden-Demonstrator.
 
 ## Nachweise
 
@@ -37,22 +37,41 @@ Diese Befunde gelten für die aufgelisteten Paargruppen an den abgetasteten Pose
 
 | Issue | Erreicht | Offen für die Abnahme |
 | --- | --- | --- |
-| #30 | Fachentwurf und reproduzierbare Referenzproduktion | Freigaben, vollständige Lehrfolge und Exportprüfung |
-| #31 | 20 Szenen mit Lernziel, Text, Regie und Nachweis. Zeitbudget innerhalb der Obergrenze | Fachfreigabe mit Dozenten |
+| #30 | Fachfreigabe und reproduzierbare Referenzproduktion | Visuelle Freigabe des Demonstrators, vollständige Lehrfolge und Exportprüfung |
+| #31 | Fachfreigabe für 20 Szenen mit Lernziel, Text, Regie und Nachweis. Zeitbudget innerhalb der Obergrenze | Spätere Anpassung der redaktionellen Zeitmarken an die Aufnahme |
 | #32 | Versioniertes Modell mit Lizenz, URDF, DAE und STL. Lokaler Import und Export ohne Download geprüft | Marken- und institutionelle Freigabe, gegebenenfalls weitere Wiederverwendung des Importcodes |
 | #33 | FK/DH/Jacobi/IK inkl. voller Pose bei gleichem Ziel und unterschiedlichem Handgelenk validiert | Endgültige Bildprüfung der Singularitäts- und Frame-Erklärung |
 | #34 | Geprüfte Pfade, Keyframe-Zeiten, Punktwolke und lokale Abstandsuntergrenzen | Vollständige Gelenkwinkel- und Geschwindigkeitsdiagramme sowie Prüfung der sichtbaren Endfassung |
-| #35 | Aktualisierte Referenzstills und Bewegungstest, 75-s-Zeitachse durch Remotion vorbereitbar | Vollständiger hochwertiger Demonstrator und visuelle Freigabe |
+| #35 | 75-s-Zeitachse mit fünf gerenderten Bildschwerpunkten und reproduzierbarem Benchmark | Visuelle Freigabe des Demonstrators |
 | #36 | Greifmotive mit Totale und Nahansicht, Datenanzeige zu A1–A6 | Ausarbeitung von Kette, Frame-Labels, Workspace und Grenzen nach Freigabe |
-| #37 | Validierte alternative 6R-Pose und DH-Operationsentwurf gerendert | Geplante 2R-/6R-Fallbeispiele, beschriftete DH- und URDF-Frames sowie redaktioneller Abgleich |
-| #38 | Maßstabsgleicher PTP/LIN/CIRC-Vergleich und Greifphasen in der Referenz | Kurven mit Zeitcursor und endgültige Fassung der Steuerungskette |
-| #39 | Einsprechtext vorgelegt, redaktionelle Zeitachse und Erklärpausen dokumentiert | Textfreigabe, Stimmentscheidung, Aufnahme, WhisperX und geprüfte SRT |
+| #37 | Zwei gültige 6R-Handgelenkstellungen bei gleicher voller TCP-Pose mit gemeinsamem und wechselndem Blickwinkel. DH-Operationsentwurf gerendert | Geplante 2R-/6R-Fallbeispiele, beschriftete DH- und URDF-Frames sowie redaktioneller Abgleich |
+| #38 | Maßstabsgleicher PTP/LIN/CIRC-Vergleich und A1-Diagramme mit Zeitcursor im Demonstrator | Übertragung auf die übrigen Szenen und endgültige Fassung der Steuerungskette |
+| #39 | Einsprechtext freigegeben, redaktionelle Zeitachse und Erklärpausen dokumentiert | Stimmentscheidung, Aufnahme, WhisperX und geprüfte SRT |
 | #40 | Tests, Renderproben und reproduzierbare lokale Produktion | Vollständige Vorschau mit Originalnarration, Exportfreigabe, Packaging und endgültige Sichtprüfung |
 
-## Prüfmaterial am Freigabepunkt
+## Modellabgleich für den Demonstrator
+
+Die beiden exportierten Kameraansichten verwenden getrennte Rendergruppen. Die TCP-Transformationen der zwei 6R-Winkelvektoren unterscheiden sich im Modell um höchstens 3,1 · 10⁻¹⁶ je Matrixeintrag. Die identische Startperspektive und die Winkelbeschriftung erlauben einen direkten Vergleich, die zweite Blickrichtung zeigt die Geometrie des Handgelenks aus einem anderen Winkel.
+
+Die Zeitstempel aller 18 Gelenkspuren der Vergleichs-GLB wurden aus der Datei ausgelesen. Sie stimmen mit dem validierten Float32-Plan überein. Der Rückvergleich der drei A1-Kurven mit den tatsächlichen Quaternionen der GLB ergibt maximal 2,4 · 10⁻⁶ Grad für die Winkel und 7,0 · 10⁻⁵ Grad pro Sekunde für die Intervallgeschwindigkeit. Das sind Differenzen zwischen numerischen Darstellungen desselben Rechenmodells.
+
+## Gerenderter Demonstrator und Sichtprüfung
+
+| Prüfung | Ergebnis |
+| --- | --- |
+| Laufzeit und Spuren | FFprobe meldet 75,000 s, 2.250 Bilder, 1920 × 1080 bei 30 fps und genau eine H.264-Bildspur. Der Demonstrator ist stumm. |
+| Renderleistung | Ubuntu 24.04, Ryzen 5 5600G, Chromium/`swangle` und drei parallele Renderseiten. `/usr/bin/time -v` meldet 3:53,91 min und eine maximale Resident-Set-Größe von 1.016.636 KiB für den gemessenen Aufruf. Der RSS-Wert summiert die Browserprozesse nicht. Dateigröße 27.874.120 Byte. |
+| Technische Sichtung | Die komplette Datei wurde mit FFmpeg dekodiert. Aus dem MP4 wurden Bilder unmittelbar vor und nach den Szenengrenzen bei 00:20, 00:35, 00:47 und 01:00 sowie dem Diagrammwechsel bei 01:06 extrahiert und visuell geprüft. |
+| Motive | In den Greifstichproben bleiben Sockel, Backen und Werkstück sichtbar. Konfiguration A und B sind getrennt und beschriftet, der Beginn zeigt dieselbe Kameraperspektive. DH zeigt jeweils die aktuelle Operation. Die PTP-, LIN- und CIRC-Ansichten sowie Winkel- und Geschwindigkeitskurven tragen gemeinsame Skalen und einen laufenden Marker. |
+| Lokales QA | 43 pytest-Tests, Ruff, TypeScript und beide Render-Smoke-Tests bestanden. Der erweiterte 3D-Smoke-Test rendert sowohl die Bahn- als auch die Gelenkdiagramme. |
+| SHA-256 | `30ba4154e86bab9755396d3c17c379a585d8147afcb1b31c8463c95bb44c5222` |
+
+Der lokale Ausgabeordner enthält `kontaktbogen.jpg`, `schnittpruefung.jpg`, `ffprobe.json`, `modellabgleich.json`, `render-ressourcen.txt` und `SHA256SUMS`. Die visuellen Prüfungen beziehen sich auf die fünf Demonstratorszenen. Die geplante Gesamtfolge und die Synchronisierung mit der Sprecherstimme werden in den folgenden Phasen geprüft.
+
+## Prüfmaterial am ersten Freigabepunkt
 
 - [Sprechertext](sprechertext.md) und [Storyboard](storyboard.md) folgen denselben 20 Szenen-IDs.
 - [Produktionsanleitung](README.md) beschreibt Referenzstills, Testclip und die vorbereitete 75-s-Fassung.
-- Die Referenzprüfung bestätigte den sichtbaren Sockel in der Greiftotalen, klar erkennbare Backen und Werkstück in der Nahansicht sowie unterscheidbare Bahnen. Die abschließende Gestaltung des IK-Vergleichs braucht eine deutlicher isolierte zweite Handgelenkansicht. Zusätzlich bleiben X-/Y-/Z-Labels und Gelenkplots mit Zeitcursor als nächste didaktische Bausteine offen.
+- Die Referenzprüfung bestätigte den sichtbaren Sockel in der Greiftotalen, erkennbare Backen und Werkstück in der Nahansicht sowie unterscheidbare Bahnen. Der anschließende Demonstrator setzt die Empfehlung einer getrennten Handgelenkansicht und des Zeitcursors für A1 um. X-/Y-/Z-Labels und die erweiterten Gelenkdiagramme der übrigen Szenen gehören zur Vollproduktion.
 - Für eine fachliche Freigabe besonders prüfen: Notation von T, Wortwahl bei dexterem Arbeitsraum, der didaktische Wechsel zwischen 2R-Zielpunkt und vollständiger 6R-Pose sowie die Angabe der Modellgrenzen.
 - Vorschlag für die Aufnahme ist eine menschliche Lehrstimme mit gezielten Formelpausen. Ziel ist zunächst eine kurze Sprechprobe für die dichten Passagen im Einstieg und die Umkehr der Kinematik. Die Entscheidung gehört zur Freigabe.

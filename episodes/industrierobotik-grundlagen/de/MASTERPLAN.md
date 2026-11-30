@@ -56,4 +56,4 @@ Aᵢ = Rz(qᵢ + Offsetᵢ) Tz(dᵢ) Tx(aᵢ) Rx(αᵢ). Frame 6 → tool0 = Rz(
 
 ## Freigabestatus
 
-Der 19:30-Plan und die Regie liegen zur Fachfreigabe vor. Die Visualisierungen sind Referenzproduktion. Die [Fachprüfung](fachpruefung.md) protokolliert die Nachweise und offenen Abnahmen. Die [Produktionsanleitung](README.md) verknüpft die reproduzierbaren Ausgaben.
+Die Fachfreigabe für Sprechertext, redaktionelle Zeitmarken, Storyboard und Bildkonzept wurde im Gespräch zum Stand `9c412ad` in PR #42 erteilt. Der 75-Sekunden-Demonstrator ist der nächste Freigabepunkt. Die [Fachprüfung](fachpruefung.md) protokolliert die Nachweise und offenen Abnahmen. Die [Produktionsanleitung](README.md) verknüpft die reproduzierbaren Ausgaben.
