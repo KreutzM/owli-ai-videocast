@@ -22,6 +22,27 @@ const fullScreen: React.CSSProperties = {
 
 type SceneContentProps = {scene: Scene; editorial: boolean; illustrationLabel: string};
 
+const annotationStyles = {
+  title: {fontSize: 106, fontWeight: 750, lineHeight: 1.01, letterSpacing: -4, textShadow: "0 4px 16px #07121d"},
+  label: {fontSize: 38, fontWeight: 650, lineHeight: 1.18, background: "#102632f5", padding: "14px 20px"},
+  note: {fontSize: 29, fontWeight: 570, lineHeight: 1.25, background: "#102632f5", padding: "10px 17px"},
+} satisfies Record<string, React.CSSProperties>;
+
+const SceneAnnotations: React.FC<{scene: Scene}> = ({scene}) => {
+  const frame = useCurrentFrame();
+  const {fps} = useVideoConfig();
+  const now = (frame + Math.ceil(scene.startMs * fps / 1000)) * 1000 / fps - scene.startMs;
+  return (scene.annotations ?? []).map((annotation, index) => {
+    if (now < annotation.startMs || now >= annotation.endMs) return null;
+    return <div key={index} style={{
+      position: "absolute", left: `${annotation.x}%`, top: `${annotation.y}%`,
+      width: annotation.width === undefined ? undefined : `${annotation.width}%`,
+      maxWidth: `${100 - annotation.x}%`, whiteSpace: "pre-line", borderRadius: 8,
+      ...annotationStyles[annotation.style ?? "label"],
+    }}>{annotation.text}</div>;
+  });
+};
+
 const SceneContent: React.FC<SceneContentProps> = ({scene, editorial, illustrationLabel}) => {
   const frame = useCurrentFrame();
   const {fps} = useVideoConfig();
@@ -33,6 +54,17 @@ const SceneContent: React.FC<SceneContentProps> = ({scene, editorial, illustrati
     : 1;
 
   if (scene.type === "model") return <ModelScene scene={scene} />;
+
+  if (scene.layout === "full-bleed" && scene.asset) {
+    return (
+      <AbsoluteFill style={{...fullScreen, overflow: "hidden", opacity: fadeOut}}>
+        <Img src={staticFile(scene.asset)} style={{width: "100%", height: "100%", objectFit: scene.type === "diagram" ? "contain" : "cover", transform: `scale(${scale})`}} />
+        {scene.illustration && <div style={{
+          position: "absolute", right: "4.5%", bottom: "6%", ...annotationStyles.note,
+        }}>{illustrationLabel}</div>}
+      </AbsoluteFill>
+    );
+  }
 
   if (editorial && scene.asset) {
     if (scene.type === "diagram") {
@@ -119,6 +151,7 @@ export const PodcastVideo: React.FC<VideoManifest> = (props) => {
           <Sequence key={scene.id} from={from} durationInFrames={until - from}>
             <AbsoluteFill style={{height: props.reserveSubtitleSpace ? "84%" : "100%"}}>
               <SceneContent scene={scene} editorial={props.presentation === "editorial"} illustrationLabel={illustrationLabel} />
+              {scene.annotations && <SceneAnnotations scene={scene} />}
             </AbsoluteFill>
           </Sequence>
         );

@@ -9,7 +9,8 @@ export const ModelScene: React.FC<{scene: Scene}> = ({scene}) => {
   const draw = useRef<(time: number) => void>(() => {});
   const frame = useCurrentFrame();
   const {width, height, fps} = useVideoConfig();
-  const time = frame / fps;
+  const playback = scene.modelPlayback;
+  const time = playback ? Math.min(playback.endMs, playback.startMs + frame * 1000 / fps) / 1000 : frame / fps;
   const currentTime = useRef(time);
   currentTime.current = time;
 
@@ -63,9 +64,9 @@ export const ModelScene: React.FC<{scene: Scene}> = ({scene}) => {
   useLayoutEffect(() => { draw.current(time); }, [time]);
   return <AbsoluteFill style={{background: "#132832", color: "#fff", fontFamily: "DejaVu Sans, sans-serif"}}>
     <canvas ref={canvas} style={{width: "100%", height: "100%"}}/>
-    <div style={{position: "absolute", top: 44, left: 64, right: 64}}>
+    {scene.layout !== "full-bleed" && <div style={{position: "absolute", top: 44, left: 64, right: 64}}>
       <strong style={{background: "#132832ed", padding: "8px 16px", fontSize: 52}}>{scene.heading}</strong>
-    </div>
-    {scene.subheading && <div style={{position: "absolute", bottom: 40, left: 64, background: "#132832ed", padding: "10px 16px", fontSize: 32}}>{scene.subheading}</div>}
+    </div>}
+    {scene.layout !== "full-bleed" && scene.subheading && <div style={{position: "absolute", bottom: 40, left: 64, background: "#132832ed", padding: "10px 16px", fontSize: 32}}>{scene.subheading}</div>}
   </AbsoluteFill>;
 };

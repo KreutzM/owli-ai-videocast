@@ -29,6 +29,14 @@ def load_episode(path: Path) -> dict:
             raise ValueError("Scene has non-positive duration: " + scene["id"])
         if scene["endMs"] > duration:
             raise ValueError("Scene exceeds episode duration: " + scene["id"])
+        playback = scene.get("modelPlayback")
+        if playback is not None and (scene["type"] != "model" or playback["startMs"] > playback["endMs"]):
+            raise ValueError("Invalid model playback: " + scene["id"])
+        for annotation in scene.get("annotations", []):
+            if not annotation["startMs"] < annotation["endMs"] <= scene["endMs"] - scene["startMs"]:
+                raise ValueError("Invalid annotation timing: " + scene["id"])
+            if annotation.get("width", 0) + annotation["x"] > 100:
+                raise ValueError("Annotation exceeds scene width: " + scene["id"])
     for caption in data.get("captions", []):
         if caption["endMs"] <= caption["startMs"]:
             raise ValueError("Caption has non-positive duration")
@@ -44,7 +52,7 @@ def resolve_asset(relative: str) -> Path:
         raise ValueError("Unsafe source path: " + relative)
     candidate = (ROOT / clean).resolve()
     approved_roots = [(ROOT / "assets" / "approved").resolve(), (ROOT / "data" / "audio").resolve()]
-    if candidate.suffix == ".glb":
+    if candidate.suffix in {".glb", ".svg"}:
         approved_roots.append((ROOT / "data/scene-assets").resolve())
     if not any(candidate.is_relative_to(folder) for folder in approved_roots):
         raise ValueError("Assets must live in assets/approved/ or data/audio/: " + relative)
