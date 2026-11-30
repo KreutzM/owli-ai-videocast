@@ -270,3 +270,34 @@ def planar_ik(x, y, l1=1., l2=.7):
     a = math.acos(max(-1., min(1., c)))
     return [(math.atan2(y, x)-math.atan2(l2*math.sin(q), l1+l2*math.cos(q)), q)
             for q in (a, -a)]
+
+
+def validate_keyframes(chain, poses, times, context="motion"):
+    """Validate joint limits and actual GLB SLERP segment speeds (radians/second).
+
+    Each adjacent sample must move by less than pi: otherwise quaternion
+    shortest-arc interpolation would not reproduce the specified joint motion.
+    """
+    if len(poses) != len(times) or len(times) < 2:
+        raise ValueError(f"{context}: keyframe count mismatch")
+    if not all(math.isfinite(t) for t in times) or times[0] != 0:
+        raise ValueError(f"{context}: invalid keyframe times")
+    if not all(chain.valid(q) for q in poses):
+        raise ValueError(f"{context}: joint limits exceeded")
+    for frame, ((a, b), (ta, tb)) in enumerate(
+        zip(pairwise(poses), pairwise(times), strict=True), start=1
+    ):
+        dt = tb-ta
+        if dt <= 0:
+            raise ValueError(f"{context}: non-increasing keyframe times")
+        for x, y, j in zip(a, b, chain.joints, strict=True):
+            delta = abs(x-y)
+            if delta >= math.pi:
+                raise ValueError(f"{context}: {j.name} keyframe rotation >= pi")
+            speed = delta/dt
+            if speed > j.velocity+1e-8:
+                raise ValueError(
+                    f"{context}: {j.name} at keyframe {frame}: "
+                    f"{speed:.4f} rad/s > {j.velocity:.4f} rad/s "
+                    f"({speed/j.velocity:.1%}); increase scene duration"
+                )

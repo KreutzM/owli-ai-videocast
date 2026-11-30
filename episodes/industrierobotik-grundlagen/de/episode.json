@@ -21,7 +21,8 @@
       "modelPlayback": {
         "startMs": 0,
         "endMs": 44999
-      }
+      },
+      "layout": "teaching"
     },
     {
       "id": "axes",
@@ -34,7 +35,8 @@
       "modelPlayback": {
         "startMs": 0,
         "endMs": 84999
-      }
+      },
+      "layout": "teaching"
     },
     {
       "id": "chain",
@@ -47,7 +49,8 @@
       "modelPlayback": {
         "startMs": 0,
         "endMs": 49999
-      }
+      },
+      "layout": "teaching"
     },
     {
       "id": "frames",
@@ -60,7 +63,8 @@
       "modelPlayback": {
         "startMs": 0,
         "endMs": 64999
-      }
+      },
+      "layout": "teaching"
     },
     {
       "id": "tcp",
@@ -73,7 +77,8 @@
       "modelPlayback": {
         "startMs": 0,
         "endMs": 54999
-      }
+      },
+      "layout": "teaching"
     },
     {
       "id": "workspace",
@@ -86,7 +91,8 @@
       "modelPlayback": {
         "startMs": 0,
         "endMs": 74999
-      }
+      },
+      "layout": "teaching"
     },
     {
       "id": "limits",
@@ -99,7 +105,8 @@
       "modelPlayback": {
         "startMs": 0,
         "endMs": 44999
-      }
+      },
+      "layout": "teaching"
     },
     {
       "id": "fk2r",
@@ -112,7 +119,8 @@
       "modelPlayback": {
         "startMs": 0,
         "endMs": 84999
-      }
+      },
+      "layout": "teaching"
     },
     {
       "id": "fk6r",
@@ -125,7 +133,8 @@
       "modelPlayback": {
         "startMs": 0,
         "endMs": 94999
-      }
+      },
+      "layout": "teaching"
     },
     {
       "id": "ik2r",
@@ -138,7 +147,8 @@
       "modelPlayback": {
         "startMs": 0,
         "endMs": 69999
-      }
+      },
+      "layout": "teaching"
     },
     {
       "id": "ik6r",
@@ -151,7 +161,8 @@
       "modelPlayback": {
         "startMs": 0,
         "endMs": 64999
-      }
+      },
+      "layout": "teaching"
     },
     {
       "id": "singularity",
@@ -164,7 +175,8 @@
       "modelPlayback": {
         "startMs": 0,
         "endMs": 44999
-      }
+      },
+      "layout": "teaching"
     },
     {
       "id": "dh",
@@ -177,7 +189,8 @@
       "modelPlayback": {
         "startMs": 0,
         "endMs": 104999
-      }
+      },
+      "layout": "teaching"
     },
     {
       "id": "dhchain",
@@ -190,7 +203,8 @@
       "modelPlayback": {
         "startMs": 0,
         "endMs": 44999
-      }
+      },
+      "layout": "teaching"
     },
     {
       "id": "ptp",
@@ -203,7 +217,8 @@
       "modelPlayback": {
         "startMs": 0,
         "endMs": 54999
-      }
+      },
+      "layout": "teaching"
     },
     {
       "id": "lin",
@@ -216,7 +231,8 @@
       "modelPlayback": {
         "startMs": 0,
         "endMs": 54999
-      }
+      },
+      "layout": "teaching"
     },
     {
       "id": "circ",
@@ -229,7 +245,8 @@
       "modelPlayback": {
         "startMs": 0,
         "endMs": 54999
-      }
+      },
+      "layout": "teaching"
     },
     {
       "id": "trajectory",
@@ -242,7 +259,8 @@
       "modelPlayback": {
         "startMs": 0,
         "endMs": 14999
-      }
+      },
+      "layout": "teaching"
     },
     {
       "id": "finale",
@@ -255,7 +273,8 @@
       "modelPlayback": {
         "startMs": 0,
         "endMs": 44999
-      }
+      },
+      "layout": "teaching"
     },
     {
       "id": "outro",

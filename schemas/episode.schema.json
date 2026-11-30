@@ -107,16 +107,28 @@
             "type": "boolean"
           },
           "layout": {
-            "const": "full-bleed",
-            "description": "Use the asset as a full-screen composition instead of a surrounding template."
+            "enum": [
+              "full-bleed",
+              "teaching"
+            ],
+            "description": "Full-screen asset or reserved header/footer bands for model teaching scenes."
           },
           "modelPlayback": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["startMs", "endMs"],
+            "required": [
+              "startMs",
+              "endMs"
+            ],
             "properties": {
-              "startMs": {"type": "integer", "minimum": 0},
-              "endMs": {"type": "integer", "minimum": 0}
+              "startMs": {
+                "type": "integer",
+                "minimum": 0
+              },
+              "endMs": {
+                "type": "integer",
+                "minimum": 0
+              }
             },
             "description": "Optional trim in the model animation's own clock. Hold the last pose when the scene outlasts the trim."
           },
@@ -125,17 +137,97 @@
             "items": {
               "type": "object",
               "additionalProperties": false,
-              "required": ["text", "startMs", "endMs", "x", "y"],
+              "required": [
+                "text",
+                "startMs",
+                "endMs",
+                "x",
+                "y"
+              ],
               "properties": {
-                "text": {"type": "string", "minLength": 1},
-                "startMs": {"type": "integer", "minimum": 0},
-                "endMs": {"type": "integer", "minimum": 1},
-                "x": {"type": "number", "minimum": 0, "exclusiveMaximum": 100},
-                "y": {"type": "number", "minimum": 0, "exclusiveMaximum": 100},
-                "width": {"type": "number", "exclusiveMinimum": 0, "maximum": 100},
-                "style": {"enum": ["title", "label", "note"]}
+                "text": {
+                  "type": "string",
+                  "minLength": 1
+                },
+                "startMs": {
+                  "type": "integer",
+                  "minimum": 0
+                },
+                "endMs": {
+                  "type": "integer",
+                  "minimum": 1
+                },
+                "x": {
+                  "type": "number",
+                  "minimum": 0,
+                  "exclusiveMaximum": 100
+                },
+                "y": {
+                  "type": "number",
+                  "minimum": 0,
+                  "exclusiveMaximum": 100
+                },
+                "width": {
+                  "type": "number",
+                  "exclusiveMinimum": 0,
+                  "maximum": 100
+                },
+                "style": {
+                  "enum": [
+                    "title",
+                    "label",
+                    "note"
+                  ]
+                }
               },
               "description": "Timed technical graphics or labels. Times are relative to the scene and coordinates are percentages of the display area."
+            }
+          },
+          "pathComparison": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "ptp",
+              "lin",
+              "circ"
+            ],
+            "properties": {
+              "ptp": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              "lin": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              },
+              "circ": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "array",
+                  "minItems": 3,
+                  "maxItems": 3,
+                  "items": {
+                    "type": "number"
+                  }
+                }
+              }
             }
           }
         },
@@ -166,6 +258,45 @@
             },
             "then": {
               "properties": {}
+            }
+          },
+          {
+            "if": {
+              "properties": {
+                "layout": {
+                  "const": "teaching"
+                }
+              },
+              "required": [
+                "layout"
+              ]
+            },
+            "then": {
+              "properties": {
+                "type": {
+                  "const": "model"
+                }
+              }
+            }
+          },
+          {
+            "if": {
+              "required": [
+                "pathComparison"
+              ]
+            },
+            "then": {
+              "required": [
+                "layout"
+              ],
+              "properties": {
+                "layout": {
+                  "const": "teaching"
+                },
+                "type": {
+                  "const": "model"
+                }
+              }
             }
           }
         ]

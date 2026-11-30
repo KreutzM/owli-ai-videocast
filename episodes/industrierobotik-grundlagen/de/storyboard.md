@@ -34,3 +34,7 @@ Ziel: 19:30 min einschließlich integrierter Titel-/Schlussszene. Die Bildzeit i
 - 6R: numerische Trajektorie und feste TCP-Orientierung bzw. Rotation um einen festen TCP. TCP-Offset 0,12 m ist didaktisch gesetzt, keine Herstellerangabe. DH-Beispiel zeigt allgemeine vier Transformationen, DH-Kette am ABB separat numerisch vergleichen.
 - Workspace: 3500 deterministisch gezogene Gelenkvektoren, ausschließlich Positionsarbeitsraum ohne Kollisionsprüfung. Keine Hüllfläche oder dexteren Arbeitsraum behaupten.
 - PTP/LIN/CIRC: drei einzelne Szenen plus gleichzeitiger Vergleich der drei identischen Modelle. Gleiche Endposen; CIRC zusätzlich Zwischenpunkt; geplante Zeitlupe ohne Behauptung über Herstellerregler. Gelenkwinkelplots, dynamische numerische Labels und weitere Schnitte sind für den finalen Schliff offen.
+
+## Review-Verbesserung
+
+Text steht in reservierten Kopf- und Fußbändern statt vor dem Roboter. PTP/LIN/CIRC verwenden gemeinsame Endpunkte mit 0,60 m Abstand; der Dreifachvergleich ergänzt maßstabsgleiche XY-Draufsichten der berechneten Bahnen und den maximalen räumlichen Abstand zum LIN-Segment. Keine überzeichneten Kurven.

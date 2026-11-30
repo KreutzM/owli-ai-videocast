@@ -4,11 +4,12 @@ from __future__ import annotations
 import argparse
 import json
 import math
+import struct
 from pathlib import Path
 
 from owli_pipeline.robotics import (
     cartesian, dh_fk, ik, load_irb, mul, norm, position, ptp, rotation, smooth, sub,
-    translated_pose, validate_motion, workspace,
+    translated_pose, validate_keyframes, validate_motion, workspace,
 )
 
 ROOT = Path(__file__).resolve().parents[3]
@@ -92,6 +93,25 @@ def pick_and_place(chain, seed):
                    "stations": [pick, place], "graspFrame": 90, "releaseFrame": 300}
 
 
+def motion_keyframes(chain, scenes, motions):
+    """The exported GLB uses these exact float32 times, not the sampling rate."""
+    result = {}
+    for scene, seconds, *_ in scenes:
+        if scene in {"fk2r", "ik2r", "dh", "outro"}:
+            continue
+        names = ("ptp", "lin", "circ") if scene == "trajectory" else (scene,)
+        result[scene] = {}
+        for name in names:
+            poses = motions.get(name, motions["chain"])
+            duration = seconds*.85 if scene == "axes" else min(seconds*.8, 24)
+            # glTF animation inputs are float32. Validate that representation.
+            times = [struct.unpack("<f", struct.pack("<f", duration*i/(len(poses)-1)))[0]
+                     for i in range(len(poses))]
+            validate_keyframes(chain, poses, times, f"{scene}/{name}")
+            result[scene][name] = times
+    return result
+
+
 def make_plan(out=OUT, scenes=SCENES, point_count=3500):
     chain = load_irb(MODEL, TCP)
     q0 = [0.25, -.25, .48, .2, .65, -.3]
@@ -99,8 +119,9 @@ def make_plan(out=OUT, scenes=SCENES, point_count=3500):
     p = position(target)
     count = 241
     us = [smooth(i/(count-1)) for i in range(count)]
-    # A small nearby circle in the XY plane; same endpoints and fixed orientation.
-    radius = .045
+    # Common endpoints 0.60 m apart, circle in XY; fixed orientation.
+    # Wider movement exposes PTP curvature without distorting the geometry.
+    radius = .30
     start = [p[0], p[1]-radius, p[2]]
     end = [p[0], p[1]+radius, p[2]]
     a = ik(chain, translated_pose(target, start), q0)
@@ -151,9 +172,11 @@ def make_plan(out=OUT, scenes=SCENES, point_count=3500):
         raise ValueError("Unexpected IK branch change in TCP orientation example")
     pick_poses, pick_scene = pick_and_place(chain, q0)
     motions["intro"] = motions["finale"] = pick_poses
+    # Validate all actual scene timelines, including the three simultaneous robots.
+    times = motion_keyframes(chain, scenes, motions)
     # The TCP offset, model and target frame are shared by all geometry.
     data = {"rate": RATE, "tcpOffset": TCP, "scenes": scenes,
-            "motions": motions, "pickScene": pick_scene, "points": workspace(chain, point_count),
+            "motions": motions, "motionTimes": times, "pickScene": pick_scene, "points": workspace(chain, point_count),
             "trails": {k: [position(chain.fk(q)) for q in v] for k, v in motions.items()},
             "comparison": {k: [position(chain.fk(q)) for q in v] for k, v in paths.items()}}
     out.mkdir(parents=True, exist_ok=True)

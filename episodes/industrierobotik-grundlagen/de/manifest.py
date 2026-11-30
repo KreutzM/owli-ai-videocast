@@ -14,11 +14,11 @@ ASSETS = ROOT / "data/scene-assets" / ID
 TITLE = "Industrierobotik – Von sechs Achsen zur Bewegung"
 
 
-def annotation(text, start, end, x=4, y=75, width=92, style="note"):
+def annotation(text, start, end, x=4, y=86, width=92, style="note"):
     return dict(text=text, startMs=start, endMs=end, x=x, y=y, width=width, style=style)
 
 
-def build_manifest(rows):
+def build_manifest(rows, comparison=None):
     scenes = []
     start = 0
     for id_, seconds, heading, note in rows:
@@ -26,31 +26,33 @@ def build_manifest(rows):
         scene = dict(id=id_, type="model" if id_ != "outro" else "title",
                      startMs=start, endMs=start+ms, heading=heading, subheading=note)
         if id_ != "outro":
-            scene.update(asset=f"data/scene-assets/{ID}/{id_}.glb", layout="full-bleed",
+            scene.update(asset=f"data/scene-assets/{ID}/{id_}.glb", layout="teaching",
                          modelPlayback=dict(startMs=0, endMs=ms-1))
-            notes = [annotation(heading, 0, ms, y=4, style="label"), annotation(note, 0, ms)]
+            notes = [annotation(heading, 0, ms, y=2, style="label"), annotation(note, 0, ms)]
             if id_ == "axes":
                 names = ["A1 – Basis", "A2 – Schulter", "A3 – Ellbogen",
                          "A4 – Unterarm", "A5 – Handgelenk", "A6 – Flansch"]
                 for i, name in enumerate(names):
                     a, b = round(ms*.85*i/6), round(ms*.85*(i+1)/6)
-                    notes.append(annotation(name, a, b, y=15, width=45, style="label"))
+                    notes.append(annotation(name, a, b, y=9, width=45, style="label"))
             if id_ == "dh":
                 for i, name in enumerate(["θᵢ: Rz", "dᵢ: Tz", "aᵢ: Tx", "αᵢ: Rx"]):
                     notes.append(annotation(name, round(ms*i/5), round(ms*(i+1)/5),
-                                            y=15, width=40, style="label"))
+                                            y=9, width=40, style="label"))
             if id_ == "fk2r":
-                notes.append(annotation("y = L₁ sin q₁ + L₂ sin(q₁+q₂)", 0, ms, y=66))
+                notes.append(annotation("y = L₁ sin q₁ + L₂ sin(q₁+q₂)", 0, ms, y=92))
             if id_ == "fk6r":
-                notes.append(annotation("q → T(q)", 0, ms, y=15, width=25, style="label"))
+                notes.append(annotation("q → T(q)", 0, ms, y=9, width=25, style="label"))
             if id_ == "workspace":
-                notes.append(annotation("3 500 Stichproben · TCP-Offset 0,12 m", 0, ms, y=15))
+                notes.append(annotation("3 500 Stichproben · TCP-Offset 0,12 m", 0, ms, y=9))
             if id_ == "singularity":
                 notes.append(annotation("q₅ = 0: Achsen A4 und A6 koaxial", round(ms*.8), ms,
-                                        y=15, width=70))
+                                        y=9, width=70))
             if id_ == "trajectory":
-                for x, label in [(6, "PTP"), (39, "LIN"), (72, "CIRC")]:
-                    notes.append(annotation(label, 0, ms, x=x, y=15, width=23, style="label"))
+                if comparison is not None:
+                    scene["pathComparison"] = comparison
+                notes.append(annotation("Gleiche Start- und Zielpose · gleiche räumliche Skala",
+                                        0, ms, y=9))
             if id_ in ("intro", "finale"):
                 notes.append(annotation("Geometrische Greifanimation · keine Kontaktsimulation",
                                         0, ms, y=66))
@@ -75,8 +77,8 @@ def main():
         parser.error("PoC is deliberately silent")
     if bool(args.audio) != bool(args.captions):
         parser.error("Reviewed audio and captions are required together")
-    rows = json.loads((ASSETS/"plan.json").read_text(encoding="utf-8"))["scenes"]
-    manifest = build_manifest(rows)
+    plan = json.loads((ASSETS/"plan.json").read_text(encoding="utf-8"))
+    manifest = build_manifest(plan["scenes"], plan["comparison"])
     if args.poc:
         by_id = {s["id"]: s for s in manifest["scenes"]}
         scenes = []
@@ -104,7 +106,7 @@ def main():
             raise ValueError("Reviewed caption list required")
         if any(a["endMs"] > b["startMs"] for a, b in zip(captions, captions[1:])):
             raise ValueError("Overlapping caption cues")
-        manifest.update(audio=args.audio, captions=captions)
+        manifest.update(variant="review", audio=args.audio, captions=captions)
         print("Audio SHA-256:", hashlib.sha256(audio.read_bytes()).hexdigest())
     else:
         manifest["variant"] = "animatic"

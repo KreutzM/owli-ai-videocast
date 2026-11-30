@@ -9,7 +9,8 @@ export type Scene = {
   illustration?: boolean;
   fadeOutMs?: number;
   motion?: "static" | "slow-zoom" | "pan-left";
-  layout?: "full-bleed";
+  layout?: "full-bleed" | "teaching";
+  pathComparison?: {ptp: number[][]; lin: number[][]; circ: number[][]};
   annotations?: Annotation[];
   modelPlayback?: {startMs: number; endMs: number};
 };

@@ -101,7 +101,10 @@ function robot(w) {
     pivot.add(child);
     if(j.getAttribute("type")==="revolute"){
       const id=j.getAttribute("name"), axis=V(triple(j.querySelector("axis"),"xyz")).normalize();
-      joints.push({id,child,axis,pivot});pivots.push(pivot);
+      const lim=j.querySelector("limit");
+      const limits=["lower","upper","velocity"].map(k=>Number(lim?.getAttribute(k)));
+      if(!limits.every(Number.isFinite)||limits[2]<=0)throw Error("Invalid URDF limits: "+id);
+      joints.push({id,child,axis,pivot,limits});pivots.push(pivot);
     }
   }
   joints.sort((a,b)=>a.id.localeCompare(b.id));
@@ -115,8 +118,27 @@ function robot(w) {
 
 function animateRobot(w,r,id,seconds,comparison=false) {
   const poses=plan.motions[id]??plan.motions.chain;
-  const duration=id==="axes"?seconds*.85:Math.min(seconds*.8,24);
-  const times=poses.map((_,i)=>duration*i/Math.max(1,poses.length-1));
+  const sceneId=comparison?"trajectory":id;
+  const times=plan.motionTimes?.[sceneId]?.[id]?.map(Math.fround);
+  if(!times||times.length!==poses.length||times[0]!==0||times.length<2)
+    throw Error("Missing validated keyframe times: "+sceneId+"/"+id+"; regenerate plan.py");
+  const duration=times.at(-1);
+  if(!(duration>0&&duration<seconds))throw Error("Keyframes exceed scene: "+sceneId);
+  // Recheck the exact exported times and the URDF read by the renderer.
+  for(let k=0;k<poses.length;k++){
+    const dt=k?times[k]-times[k-1]:1;
+    if(!(Number.isFinite(times[k])&&dt>0)||poses[k].length!==r.joints.length)
+      throw Error("Invalid keyframe: "+sceneId+"/"+id+" "+k);
+    for(const [i,j] of r.joints.entries()){
+      const [lower,upper,velocity]=j.limits, q=poses[k][i];
+      if(!Number.isFinite(q)||q<lower||q>upper)throw Error("Joint limit: "+sceneId+"/"+j.id);
+      if(k){
+        const delta=Math.abs(q-poses[k-1][i]);
+        if(delta>=Math.PI||delta/dt>velocity+1e-8)
+          throw Error("Joint velocity/keyframe arc: "+sceneId+"/"+id+" "+j.id+" frame "+k);
+      }
+    }
+  }
   for(const [i,j] of r.joints.entries()){
     const values=poses.map(q=>new T.Quaternion().setFromAxisAngle(j.axis,q[i]).toArray());
     j.child.quaternion.fromArray(values[0]);
@@ -265,7 +287,7 @@ window.exportTeachingScene=async(id)=>{
       w.line(trail,[C.white,C.cyan,C.amber][i]);
       w.dot(trail[0],C.white,.025);w.dot(trail.at(-1),C.amber,.025);
     }
-    w.camera([.4,.85,0],7.8,true);
+    w.camera([.4,.85,0],6.9,true);
   }
   else{
     const r=robot(w);animateRobot(w,r,id,seconds);
