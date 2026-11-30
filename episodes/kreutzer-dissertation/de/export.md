@@ -14,7 +14,7 @@ Die separate SRT übernimmt die freigegebenen Wörter, setzt deutschsprachige Un
 
 ## Reproduzieren
 
-Aus dem Repository-Stamm ausführen. Erwartet werden die ursprünglichen lokalen URDF- und DAE-Dateien unter `data/Dissertationen/Kreutzer/models/irb2400/`, eine unveränderte Kopie des Originaltons unter `data/audio/kreutzer-dissertation-de.m4a` sowie die per SHA-256 abgesicherte, freigegebene Wortausrichtung unter `data/alignment/kreutzer-dissertation-de/kreutzer-dissertation.json`.
+Aus dem Repository-Stamm ausführen. Das Skript lädt URDF und DAE-Dateien standardmäßig aus dem [ABB-IRB-2400-Modell](../../../assets/models/abb-irb2400/README.md). Lokal werden der Originalton unter `data/audio/kreutzer-dissertation-de.m4a` und die per SHA-256 abgesicherte, freigegebene Wortausrichtung unter `data/alignment/kreutzer-dissertation-de/kreutzer-dissertation.json` erwartet.
 
 ```bash
 REMOTION_BROWSER_EXECUTABLE=/usr/local/bin/chromium node episodes/kreutzer-dissertation/de/modelle.mjs

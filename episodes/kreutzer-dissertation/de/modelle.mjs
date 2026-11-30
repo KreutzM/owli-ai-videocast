@@ -20,7 +20,7 @@ const variant = process.argv.includes("--roboterfahrt") ? "roboterfahrt"
   : process.argv.includes("--messgeometrie") ? "messgeometrie"
   : process.argv.includes("--bildkorrektur") ? "bildkorrektur" : "original";
 const sourceArg = process.argv.slice(2).find(argument => !argument.startsWith("--"));
-const source = resolve(sourceArg ?? "data/Dissertationen/Kreutzer/models/irb2400");
+const source = resolve(sourceArg ?? "assets/models/abb-irb2400");
 const meshes = (await readdir(join(source,"meshes"))).filter(entry => entry.endsWith(".dae")).sort();
 const files = await Promise.all(["abb-irb2400.urdf", ...meshes.map(entry => "meshes/" + entry)]
   .map(async name => [name, await readFile(join(source,name),"utf8")]));

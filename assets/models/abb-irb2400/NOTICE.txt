@@ -1,0 +1,14 @@
+ABB IRB 2400
+
+Built by:   ABB
+Licence:    Apache-2.0
+Source:     https://github.com/ros-industrial/abb/tree/d14aa23e51ed6e57066b027c2422c6ea14c6c745/abb_irb2400_support
+Commit:     d14aa23e51ed6e57066b027c2422c6ea14c6c745
+Collection: ros-industrial/abb
+Packaged:   2026-11-14 by urdfbase.com/models/abb-irb2400/
+
+This folder holds the model written as URDF, with mesh paths rewritten to
+meshes/ so they resolve wherever the folder is opened. The original files, with
+the paths their authors wrote, are at the source above.
+
+The robot belongs to the people who built it. Credit the source, not this site.
