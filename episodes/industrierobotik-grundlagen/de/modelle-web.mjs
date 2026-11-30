@@ -546,7 +546,8 @@ function dhOperationViews(w,base,stages,moving,seconds,parameters,cues){
     const end=v.map(component=>component*.68);
     const color=[C.x,C.y,C.z][i];
     arrow(moving,[0,0,0],end,color,.015);
-    w.label(moving,"XYZ"[i],v.map(component=>component*.827),color,{fontSize:29});
+    w.label(moving,"XYZ"[i],v.map(component=>component*.827),color,
+      {fontSize:29,required:true,screenOffset:[0,0]});
   });
   w.dot([0,0,0],C.cyan,.039,moving);
   const {thetaDeg,dM,aM,alphaDeg}=parameters;
