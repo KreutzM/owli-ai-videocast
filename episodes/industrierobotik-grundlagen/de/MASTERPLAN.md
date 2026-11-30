@@ -56,4 +56,4 @@ Aᵢ = Rz(qᵢ + Offsetᵢ) Tz(dᵢ) Tx(aᵢ) Rx(αᵢ). Frame 6 → tool0 = Rz(
 
 ## Freigabestatus
 
-Die Fachfreigabe für Sprechertext, redaktionelle Zeitmarken, Storyboard und Bildkonzept wurde im Gespräch zum Stand `9c412ad` in PR #42 erteilt. Der 75-Sekunden-Demonstrator ist der nächste Freigabepunkt. Die [Fachprüfung](fachpruefung.md) protokolliert die Nachweise und offenen Abnahmen. Die [Produktionsanleitung](README.md) verknüpft die reproduzierbaren Ausgaben.
+Die Fachfreigabe für Sprechertext, redaktionelle Zeitmarken, Storyboard und Bildkonzept wurde im Gespräch zum Stand `9c412ad` in PR #42 erteilt. Anschließend wurden der 75-Sekunden-Demonstrator zum Stand `13be239` und Charon als synthetische Sprecherstimme freigegeben. Die Freigabe der vollständigen Vorschau umfasst das Bild, die Narration und die separate SRT. Die [Fachprüfung](fachpruefung.md) dokumentiert die Nachweise. Die [Produktionsanleitung](README.md) verknüpft die reproduzierbaren Ausgaben.

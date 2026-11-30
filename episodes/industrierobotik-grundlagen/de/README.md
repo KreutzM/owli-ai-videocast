@@ -1,6 +1,44 @@
 # Lehrvideo Industrierobotik – Produktionsanleitung
 
-Der [Sprechertext](sprechertext.md), das [Storyboard](storyboard.md), das redaktionelle Timing und das Bildkonzept sind fachlich freigegeben. Der [Masterplan](MASTERPLAN.md) beschreibt die Lernziele. Die [Fachprüfung](fachpruefung.md) protokolliert die Freigabe und die noch ausstehenden Abnahmen.
+Der [Sprechertext](sprechertext.md), das [Storyboard](storyboard.md), das redaktionelle Timing, das Bildkonzept und der 75-Sekunden-Demonstrator sind freigegeben. Für die Narration ist Google Charon freigegeben. Der [Masterplan](MASTERPLAN.md) beschreibt die Lernziele und die [Fachprüfung](fachpruefung.md) protokolliert die Abnahmen.
+
+## Vollständige Vorschau mit Charon
+
+Die isolierte Fassung `review` dauert 19:30. Im lokalen Ordner `data/renders/industrierobotik-grundlagen/review-charon-1/` liegen die Vorschau, die separate deutsche SRT und die Bild- und Tonprüfungen. Die Vorschau nutzt 1280 × 720 Pixel bei 15 fps. Der niedrigere Bildtakt verkürzt den lokalen Software-Render. Der freizugebende Endexport behält die Zielvorgaben 1920 × 1080 und 30 fps.
+
+Die WAV-Dateien für die 57 Passagen kamen aus dem OpenRouter-Workflow von `../pes-lehrvideos` mit `google/gemini-3.8-flash-tts` und Charon. `narration.py` zerlegt den freigegebenen Sprechertext, überspringt schriftliche Regieanweisungen und baut die geprüften WAV-Passagen mit Lehrpausen zusammen. Die Audioquelle bleibt lokal mit Manifest und Hashes erhalten. [OpenRouter-Modell](https://openrouter.ai/google/gemini-3.8-flash-tts)
+
+Reproduktion mit den vorhandenen WAV-Caches. Die Befehle laufen aus dem Repository-Stamm:
+
+```bash
+export REMOTION_BROWSER_EXECUTABLE="$(command -v chromium)"
+export TORCH_HOME="$PWD/data/models/torch" NLTK_DATA="$PWD/data/models/nltk" HF_HUB_OFFLINE=1
+EP=episodes/industrierobotik-grundlagen/de
+SOURCE=data/audio/industrierobotik-charon-1
+MIX="$SOURCE/abmischung-2"
+ASSETS=data/scene-assets/industrierobotik-review-charon-2
+OUT=data/renders/industrierobotik-grundlagen/review-charon-1
+mkdir -p "$MIX" "$OUT/teile"
+uv run --locked python "$EP/narration.py" "$SOURCE" --assemble "$MIX/Industrierobotik-Charon-DE.wav"
+uv run --locked owli align "$MIX/Industrierobotik-Charon-DE.wav" "$MIX/corrected.json" --language de
+uv run --locked python "$EP/narration.py" "$MIX" --cues
+uv run --locked python "$EP/narration.py" "$MIX" --subtitles "$OUT/Industrierobotik-Vorschau-Charon.srt"
+ffmpeg -v error -n -i "$MIX/Industrierobotik-Charon-DE.wav" -af 'volume=0.3dB,alimiter=limit=0.7499:attack=5:release=45:level=false:latency=true' -ar 24000 -ac 1 -c:a pcm_s16le "$MIX/Industrierobotik-Charon-DE-Review.wav"
+uv run --locked python "$EP/plan.py" --production --timings "$MIX/timings.json" --cues "$MIX/cues.json" --output-dir "$ASSETS"
+ROBOTIK_OUT="$ASSETS" node "$EP/modelle.mjs"
+uv run --locked python "$EP/manifest.py" --assets-dir "$ASSETS" --audio "$MIX/Industrierobotik-Charon-DE-Review.wav" --captions "$MIX/review-captions.json"
+uv run --locked owli validate "$ASSETS/episode-review.json"
+uv run --locked owli prepare "$ASSETS/episode-review.json"
+cd video
+parts=(0-2699 2700-6299 6300-10049 10050-13949 13950-17549)
+for idx in "${!parts[@]}"; do
+  npx --no-install remotion render src/index.ts OwliPodcast "../$OUT/teile/teil-$((idx+1)).mp4" --props=../data/manifests/industrierobotik-grundlagen-de.review.json --fps=15 --duration=17550 --frames="${parts[$idx]}" --scale=0.6666666666666666 --concurrency=5 --codec=h264 --x264-preset=fast --muted --gl=swangle --browser-executable="$REMOTION_BROWSER_EXECUTABLE"
+done
+printf "file 'teil-%s.mp4'\n" 1 2 3 4 5 > "../$OUT/teile/concat.txt"
+ffmpeg -v error -n -safe 0 -f concat -i "../$OUT/teile/concat.txt" -i "../$MIX/Industrierobotik-Charon-DE-Review.wav" -map 0:v:0 -map 1:a:0 -c:v copy -c:a aac -b:a 128k -movflags +faststart "../$OUT/Industrierobotik-Vorschau-Charon-DE.mp4"
+```
+
+Für eine neue Iteration eignen sich eigene Ausgabeordner. Das freigegebene Quellaudio, die stumme Demonstrator-MP4 und die zugehörigen Veröffentlichungsdateien bleiben bei der Prüfung separat.
 
 ## Demonstrator zur visuellen Freigabe
 

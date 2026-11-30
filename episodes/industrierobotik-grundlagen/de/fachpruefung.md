@@ -1,6 +1,6 @@
 # Fach- und Produktionsprüfung · erster Freigabepunkt
 
-Geprüfte Ausgangsbasis ist `main` bei `b3edb05` (PR #41). Sprechertext, redaktionelle Zeitmarken, Storyboard und Bildkonzept wurden im Gespräch für den Stand `9c412ad` in PR #42 freigegeben. Die visuelle Freigabe betrifft den neuen 75-Sekunden-Demonstrator.
+Geprüfte Ausgangsbasis ist `main` bei `b3edb05` (PR #41). Sprechertext, redaktionelle Zeitmarken, Storyboard und Bildkonzept wurden im Gespräch für den Stand `9c412ad` in PR #42 freigegeben. Danach erteilte die Freigabe zum Stand `13be239` die visuelle Zustimmung für den 75-Sekunden-Demonstrator und für Charon als TTS-Stimme.
 
 ## Nachweise
 
@@ -37,16 +37,16 @@ Diese Befunde gelten für die aufgelisteten Paargruppen an den abgetasteten Pose
 
 | Issue | Erreicht | Offen für die Abnahme |
 | --- | --- | --- |
-| #30 | Fachfreigabe und reproduzierbare Referenzproduktion | Visuelle Freigabe des Demonstrators, vollständige Lehrfolge und Exportprüfung |
-| #31 | Fachfreigabe für 20 Szenen mit Lernziel, Text, Regie und Nachweis. Zeitbudget innerhalb der Obergrenze | Spätere Anpassung der redaktionellen Zeitmarken an die Aufnahme |
+| #30 | Fach- und visuelle Demonstratorfreigabe, vollständige lokale Szenenfassung und Charon-Narration | Vorschau- und Exportfreigabe |
+| #31 | Fachfreigabe für 20 Szenen und Abgleich mit der tatsächlichen Narration. Gesamtzeit 19:30 | Menschliche Kontrolle der wissenschaftlichen Verständlichkeit im vollständigen Video |
 | #32 | Versioniertes Modell mit Lizenz, URDF, DAE und STL. Lokaler Import und Export ohne Download geprüft | Marken- und institutionelle Freigabe, gegebenenfalls weitere Wiederverwendung des Importcodes |
 | #33 | FK/DH/Jacobi/IK inkl. voller Pose bei gleichem Ziel und unterschiedlichem Handgelenk validiert | Endgültige Bildprüfung der Singularitäts- und Frame-Erklärung |
 | #34 | Geprüfte Pfade, Keyframe-Zeiten, Punktwolke und lokale Abstandsuntergrenzen | Vollständige Gelenkwinkel- und Geschwindigkeitsdiagramme sowie Prüfung der sichtbaren Endfassung |
-| #35 | 75-s-Zeitachse mit fünf gerenderten Bildschwerpunkten und reproduzierbarem Benchmark | Visuelle Freigabe des Demonstrators |
-| #36 | Greifmotive mit Totale und Nahansicht, Datenanzeige zu A1–A6 | Ausarbeitung von Kette, Frame-Labels, Workspace und Grenzen nach Freigabe |
-| #37 | Zwei gültige 6R-Handgelenkstellungen bei gleicher voller TCP-Pose mit gemeinsamem und wechselndem Blickwinkel. DH-Operationsentwurf gerendert | Geplante 2R-/6R-Fallbeispiele, beschriftete DH- und URDF-Frames sowie redaktioneller Abgleich |
-| #38 | Maßstabsgleicher PTP/LIN/CIRC-Vergleich und A1-Diagramme mit Zeitcursor im Demonstrator | Übertragung auf die übrigen Szenen und endgültige Fassung der Steuerungskette |
-| #39 | Einsprechtext freigegeben, redaktionelle Zeitachse und Erklärpausen dokumentiert | Stimmentscheidung, Aufnahme, WhisperX und geprüfte SRT |
+| #35 | 75-Sekunden-Demonstrator gerendert, gemessen und visuell freigegeben | Integrierte Sichtung der Vollfassung |
+| #36 | Greifmotive mit Totale und Nahansicht, A1–A6 an gesprochenen Achsennamen verankert. Kettenansicht, projizierte Bezugssysteme, Stichprobenwolke und A1-Modellgrenze | Freigabe von Bild und Fachbeschriftungen in der vollständigen Vorschau |
+| #37 | 2R-Projektion und zwei IK-Lösungen mit Reichweitenring, alternative Handgelenkstellungen, Singularität und zeitcodierte DH-Operationen. DH- und URDF-Frames getrennt dargestellt | Vorschaufreigabe der fachlichen Vermittlung und Lesbarkeit |
+| #38 | PTP/LIN/CIRC einzeln und im Maßstabsvergleich, A1-Diagramme mit Zeitcursor, Greifphasen und Steuerungskette | Vorschaufreigabe der zeitlichen Dramaturgie |
+| #39 | Freigegebene Charon-Stimme über OpenRouter, 57 WAV-Passagen, WhisperX-Zeitmarken und separate überprüfte SRT | Hör- und Untertitelfreigabe in der vollständigen Vorschau |
 | #40 | Tests, Renderproben und reproduzierbare lokale Produktion | Vollständige Vorschau mit Originalnarration, Exportfreigabe, Packaging und endgültige Sichtprüfung |
 
 ## Modellabgleich für den Demonstrator
@@ -67,6 +67,14 @@ Die Zeitstempel aller 18 Gelenkspuren der Vergleichs-GLB wurden aus der Datei au
 | SHA-256 | `30ba4154e86bab9755396d3c17c379a585d8147afcb1b31c8463c95bb44c5222` |
 
 Der lokale Ausgabeordner enthält `kontaktbogen.jpg`, `schnittpruefung.jpg`, `ffprobe.json`, `modellabgleich.json`, `render-ressourcen.txt` und `SHA256SUMS`. Die visuellen Prüfungen beziehen sich auf die fünf Demonstratorszenen. Die geplante Gesamtfolge und die Synchronisierung mit der Sprecherstimme werden in den folgenden Phasen geprüft.
+
+## Narration und Untertitel der Vollvorschau
+
+- Anbieter und Modell wurden im TTS-Manifest pro Passage verifiziert. Charon, `google/gemini-3.8-flash-tts` über OpenRouter. Alle 57 Passagen liegen separat als PCM-WAV mit 24 kHz und einem Kanal vor. Die Charon-Audiofreigabe schließt den TTS-Aufruf ein, die Veröffentlichung ist ein separater Freigabepunkt.
+- Die Abmischung verwendet das unveränderte Sprechtempo aus den WAV-Passagen und verteilt Pausen auf die Regieabschnitte. WhisperX hat die 2.220 Wörter am freigegebenen Text ausgerichtet. Eine unabhängige ASR-Kontrolle der Aufnahmen ergab im Tokenvergleich 96,4 Prozent Übereinstimmung vor der Normalisierung von Zahlen, Einheiten und Zusammenschreibungen. Die SRT übernimmt die freigegebene Schreibweise, etwa Denavit–Hartenberg und TCP.
+- Das gemasterte Review-WAV dauert 1.170,000 s. Integrierte Lautheit −18,3 LUFS und True Peak −1,0 dBTP. SHA-256 `34813cbc4188a6ae4d4f8a1742f50b2e1a204e8c1b30ba47b3a803cfd42505bd`.
+- Die 257 SRT-Cues enthalten alle 2.220 Wörter in der freigegebenen Reihenfolge. Die Textzeilen sind auf zwei Zeilen mit je höchstens 42 Zeichen verteilt. Jede Einblendung dauert mindestens 0,9 s. Die Cues überlappen nicht. Der Median der Lesedichte liegt bei 17,6 Zeichen pro Sekunde. Drei Cues liegen wegen dicht gesprochener Passagen etwas über 22 Zeichen pro Sekunde.
+- Die Gesamtzeit von 19:30 blieb erhalten. Der Abschnittswechsel von DH zu DH/URDF liegt nach der Audioanpassung bei 14:42,820. Die DH-Operationen und die A1–A6-Schritte folgen den ausgerichteten Wortanfängen. Die Singularitätsmarke erscheint bei der gesprochenen Stelle zur gemeinsamen Achsgeraden.
 
 ## Prüfmaterial am ersten Freigabepunkt
 
