@@ -18,7 +18,8 @@ def annotation(text, start, end, x=4, y=86, width=92, style="note"):
     return dict(text=text, startMs=start, endMs=end, x=x, y=y, width=width, style=style)
 
 
-def build_manifest(rows, comparison=None):
+def build_manifest(rows, comparison=None, asset_dir=None):
+    asset_dir = asset_dir or f"data/scene-assets/{ID}"
     scenes = []
     start = 0
     for id_, seconds, heading, note in rows:
@@ -26,7 +27,7 @@ def build_manifest(rows, comparison=None):
         scene = dict(id=id_, type="model" if id_ != "outro" else "title",
                      startMs=start, endMs=start+ms, heading=heading, subheading=note)
         if id_ != "outro":
-            scene.update(asset=f"data/scene-assets/{ID}/{id_}.glb", layout="teaching",
+            scene.update(asset=f"{asset_dir}/{id_}.glb", layout="teaching",
                          modelPlayback=dict(startMs=0, endMs=ms-1))
             notes = [annotation(heading, 0, ms, y=2, style="label"), annotation(note, 0, ms)]
             if id_ == "axes":
@@ -72,13 +73,17 @@ def main():
     parser.add_argument("--audio", help="Reviewed recording, repository-relative data/audio path")
     parser.add_argument("--captions", type=Path, help="Reviewed WhisperX caption JSON list")
     parser.add_argument("--output", type=Path)
+    parser.add_argument("--assets-dir", type=Path, help="Local scene-assets directory containing plan and GLBs")
     args = parser.parse_args()
     if args.poc and (args.audio or args.captions):
         parser.error("PoC is deliberately silent")
     if bool(args.audio) != bool(args.captions):
         parser.error("Reviewed audio and captions are required together")
-    plan = json.loads((ASSETS/"plan.json").read_text(encoding="utf-8"))
-    manifest = build_manifest(plan["scenes"], plan["comparison"])
+    source = (args.assets_dir or ASSETS).resolve()
+    if not source.is_relative_to((ROOT/"data/scene-assets").resolve()):
+        parser.error("--assets-dir must be under data/scene-assets")
+    plan = json.loads((source/"plan.json").read_text(encoding="utf-8"))
+    manifest = build_manifest(plan["scenes"], plan["comparison"], source.relative_to(ROOT).as_posix())
     if args.poc:
         by_id = {s["id"]: s for s in manifest["scenes"]}
         scenes = []
@@ -113,7 +118,7 @@ def main():
     for scene in manifest["scenes"]:
         if scene.get("asset"):
             resolve_asset(scene["asset"])
-    output = args.output or ASSETS/("episode-poc.json" if args.poc else
+    output = args.output or source/("episode-poc.json" if args.poc else
                                    "episode-review.json" if args.audio else "episode-animatic.json")
     output.parent.mkdir(parents=True, exist_ok=True)
     output.write_text(json.dumps(manifest, ensure_ascii=False, indent=2)+"\n", encoding="utf-8")

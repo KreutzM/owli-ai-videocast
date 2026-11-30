@@ -35,12 +35,13 @@ Props: `data/manifests/industrierobotik-grundlagen-de.animatic.json`. In Remotio
 2. `timings.example.json` lokal kopieren, pro Szene tatsächliche Dauer in ganzzahligen ms aus der überprüften Aufnahme einsetzen. Summe max. 1 200 000 ms, inklusive Intro/Outro, und auf ±33 ms gleich der Audiodauer. Die nominelle Mindestdauer von 3 s ist keine physikalische Freigabe: Der Plan prüft die tatsächlichen float32-Keyframe-Zeiten für jede Gelenkbewegung, einschließlich aller drei Roboter in der Vergleichsszene. Zu kurze Szenen werden mit Szene, Gelenk und Geschwindigkeit abgewiesen; Timings verlängern. Alte GLBs und Pläne neu erzeugen. Keine automatische lineare Streckung des Tons.
 3. Mit den überprüften Timings Szenen neu generieren, GLBs neu exportieren und Reviewmanifest erzeugen:
 ```bash
-uv run --locked python episodes/industrierobotik-grundlagen/de/plan.py --timings data/robotik-timings.json
-node episodes/industrierobotik-grundlagen/de/modelle.mjs
-uv run --locked python episodes/industrierobotik-grundlagen/de/manifest.py --audio data/audio/industrierobotik-grundlagen-de.wav --captions data/alignment/industrierobotik-grundlagen-de/corrected.words.captions.json
-uv run --locked owli prepare data/scene-assets/industrierobotik-grundlagen/episode-review.json
+REVIEW_ASSETS=data/scene-assets/industrierobotik-grundlagen-review
+uv run --locked python episodes/industrierobotik-grundlagen/de/plan.py --timings data/robotik-timings.json --output-dir "$REVIEW_ASSETS"
+ROBOTIK_OUT="$REVIEW_ASSETS" node episodes/industrierobotik-grundlagen/de/modelle.mjs
+uv run --locked python episodes/industrierobotik-grundlagen/de/manifest.py --assets-dir "$REVIEW_ASSETS" --audio data/audio/industrierobotik-grundlagen-de.wav --captions data/alignment/industrierobotik-grundlagen-de/corrected.words.captions.json
+uv run --locked owli prepare "$REVIEW_ASSETS/episode-review.json"
 ```
-4. Review-Props: `data/manifests/industrierobotik-grundlagen-de.review.json`, Medien: `video/public/generated/industrierobotik-grundlagen-de.review/`, SRT: `data/captions/industrierobotik-grundlagen-de.review.srt`. Den Review-Render als `industrierobotik-review.mp4` ausgeben. Die unqualifizierten finalen Ausgaben bleiben unangetastet. Kurze Vorschau mit echtem Ton, Bildwechsel und SRT kontrollieren. **Erst nach ausdrücklicher Freigabe** Reviewmanifest in den Episodenordner übernehmen, `variant: "review"` bewusst entfernen, die referenzierten GLB-/Audioquellen archivieren bzw. gegen die freigegebenen Hashes prüfen, finale Render-Props erneut vorbereiten und expliziten Ausgabeort wählen:
+4. Review-Props: `data/manifests/industrierobotik-grundlagen-de.review.json`, Medien: `video/public/generated/industrierobotik-grundlagen-de.review/`, SRT: `data/captions/industrierobotik-grundlagen-de.review.srt`. Den Review-Render als `industrierobotik-review.mp4` ausgeben. Die unqualifizierten finalen Ausgaben bleiben unangetastet. Kurze Vorschau mit echtem Ton, Bildwechsel und SRT kontrollieren. **Erst nach ausdrücklicher Freigabe** Reviewmanifest in den Episodenordner übernehmen, `variant: "review"` bewusst entfernen, die referenzierten GLB-/Audioquellen in einen unveränderlichen freigegebenen lokalen Assetstand kopieren (Asset-Pfade im Manifest aktualisieren; keine Review-Dateien referenzieren), Hashes prüfen, finale Render-Props erneut vorbereiten und expliziten Ausgabeort wählen:
 ```bash
 cd video
 npx --no-install remotion render src/index.ts OwliPodcast ../data/renders/industrierobotik-grundlagen/industrierobotik-de.mp4 --props=../data/manifests/industrierobotik-grundlagen-de.json --codec=h264 --concurrency=2 --gl=swangle
