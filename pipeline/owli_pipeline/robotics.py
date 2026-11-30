@@ -8,6 +8,7 @@ import math
 import random
 import xml.etree.ElementTree as ET
 from dataclasses import dataclass
+from itertools import pairwise
 from pathlib import Path
 
 
@@ -253,7 +254,7 @@ def workspace(chain, count=2500, seed=2400):
 def validate_motion(chain, poses, dt):
     if dt <= 0 or not poses or not all(chain.valid(q) for q in poses):
         raise ValueError("Invalid sample time or joint limits")
-    for a, b in zip(poses, poses[1:]):
+    for a, b in pairwise(poses):
         if any(abs(x-y)/dt > j.velocity+1e-8 for x, y, j in zip(a, b, chain.joints, strict=True)):
             raise ValueError("Joint velocity exceeded")
 

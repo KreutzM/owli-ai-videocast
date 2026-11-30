@@ -1,12 +1,22 @@
-from pathlib import Path
 import math
 import random
+from pathlib import Path
 
 import pytest
-
 from owli_pipeline.robotics import (
-    dh_fk, ik, load_irb, norm, orientation_error, planar_fk, planar_ik,
-    position, ptp, sub, translated_pose, validate_motion, workspace,
+    dh_fk,
+    ik,
+    load_irb,
+    norm,
+    orientation_error,
+    planar_fk,
+    planar_ik,
+    position,
+    ptp,
+    sub,
+    translated_pose,
+    validate_motion,
+    workspace,
 )
 
 MODEL = Path(__file__).resolve().parents[1] / "assets/models/abb-irb2400/abb-irb2400.urdf"
