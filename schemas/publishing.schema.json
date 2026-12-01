@@ -126,6 +126,9 @@
         },
         "subtitles": {
           "$ref": "#/$defs/localMedia"
+        },
+        "thumbnail": {
+          "$ref": "#/$defs/localMedia"
         }
       }
     },

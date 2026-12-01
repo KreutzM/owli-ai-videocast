@@ -30,7 +30,9 @@ for metadata in episodes/*/*/publishing.json; do
 done
 ~~~
 
-Mit `--video` und `--subtitles` lassen sich die zugeordneten Dateien von einem anderen Speicherort lesen. Ihre Prüfsummen müssen zur gewählten Fassung passen. `--thumbnail` akzeptiert ein vorhandenes PNG oder JPEG im Verhältnis 16:9 ab 640 Pixel Breite.
+Mit `--video`, `--subtitles` und `--thumbnail` lassen sich die zugeordneten Medien von einem anderen Speicherort lesen. Ihre Prüfsummen müssen zur gewählten Fassung passen. Ein fertiges Thumbnail lässt sich unter `media.thumbnail` mit Pfad innerhalb von `data/` und SHA-256 hinterlegen. Der Builder akzeptiert PNG oder JPEG im Verhältnis 16:9 ab 640 Pixel Breite. Für Folgen mit einem `thumbnail`-Design rendert der Builder das Motiv wie bisher in Remotion.
+
+Für bereits gerenderte Folgen kann `owli_pipeline.postbranding.join_branding` kompatible H.264-Segmente zusammenfügen. Die Funktion vergleicht Codec, Profil, Pixelformat, Pegelbereich, Auflösung, Bildrate, Zeitbasis und die erwartete Dauer in Frames. Sie übernimmt das Bild per Stream-Copy und baut aus dem Sprachmaster und der vorhandenen Förderansage eine AAC-Spur mit Pausen. Die Folge [Industrierobotik](../episodes/industrierobotik-grundlagen/de/publishing-branding.md) zeigt den Ablauf von den in Remotion gerenderten Tafeln bis zum Paket und zum Nachweis des exakten Versatzes anhand der H.264-Paketdaten.
 
 Das Remotion-Layout rendert 1280 × 720 JPEG. Es kombiniert den Owli-AI-Serientitel und das Sprachkürzel mit redaktionell gewähltem Text, einer Projektfarbe und einem Motiv aus der bereits freigegebenen Bildfolge. Die verwendeten KI-Illustrationen sind auf Deutsch oder Englisch gekennzeichnet. Die Metadaten hinterlegen ihre Motivbeschreibungen. Die drei Motive sind in den Bildprotokollen für WayBuddy (Gehweg), AHRUS (Innenflur) und IncluLearn.ai (Braillezeile) dokumentiert.
 
