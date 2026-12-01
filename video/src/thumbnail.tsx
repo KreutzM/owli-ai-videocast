@@ -3,6 +3,7 @@ import {AbsoluteFill, Img} from "remotion";
 
 export type ThumbnailProps = {
   projectName: string;
+  projectNameFontSize?: number;
   lines: string[];
   series: string;
   languageLabel: string;
@@ -26,7 +27,7 @@ export const thumbnailDefaults: ThumbnailProps = {
 };
 
 export const Thumbnail: React.FC<ThumbnailProps> = ({
-  projectName, lines, series, languageLabel, artwork, artworkAlt, artworkLabel, contain, accent,
+  projectName, projectNameFontSize = 73, lines, series, languageLabel, artwork, artworkAlt, artworkLabel, contain, accent,
 }) => (
   <AbsoluteFill style={{backgroundColor: "#102638", color: "#fff9ef", fontFamily: "DejaVu Sans, sans-serif"}}>
     <div style={{position: "absolute", top: 56, left: 64, display: "flex", gap: 16, alignItems: "center"}}>
@@ -37,7 +38,7 @@ export const Thumbnail: React.FC<ThumbnailProps> = ({
       position: "absolute", top: 176, left: 64, width: 572, height: 360,
       display: "flex", flexDirection: "column", justifyContent: "center", gap: 22,
     }}>
-      <div style={{fontSize: 73, fontWeight: 700, letterSpacing: -3.5, lineHeight: 1.06}}>{projectName}</div>
+      <div style={{fontSize: projectNameFontSize, fontWeight: 700, letterSpacing: -3.5, lineHeight: 1.06}}>{projectName}</div>
       <div style={{fontSize: 48, lineHeight: 1.2, fontWeight: 600}}>
         {lines.map((line) => <div key={line}>{line}</div>)}
       </div>

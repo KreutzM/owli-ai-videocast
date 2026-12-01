@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "industrierobotik-grundlagen",
+  "language": "de",
+  "manifest": "publishing-projektbranding-episode.json",
+  "project": "industrierobotik",
+  "title": "Industrierobotik – Von sechs Achsen zur Bewegung",
+  "description": "Wie entsteht aus sechs Drehachsen eine Roboterbewegung? Dieses Lehrvideo für den Bachelorstudiengang Ingenieur-Informatik an der Technischen Hochschule Mittelhessen erklärt anhand einer Pick-and-Place-Aufgabe Koordinatensysteme, Pose und TCP, Vorwärts- und inverse Kinematik, Denavit-Hartenberg und die Bewegungsarten PTP, LIN und CIRC.\n\nDie 3D-Animationen verwenden das ABB IRB 2400 Modell von ROS-Industrial unter Apache 2.0. https://github.com/ros-industrial/abb/tree/d14aa23e51ed6e57066b027c2422c6ea14c6c745/abb_irb2400_support\n\nDie deutschsprachige Narration wurde mit Google Charon synthetisch erzeugt. Die Modellrechnung ist eine geometrische Lehrsimulation.\n\nDer Abspann informiert über die Förderung des Projekts IncluLearn.ai durch EFRE und das Land Hessen sowie die Kofinanzierung durch die Europäische Union.\n\nFachquellen: Kevin M. Lynch und Frank C. Park, Modern Robotics: Mechanics, Planning, and Control (2017), https://modernrobotics.northwestern.edu/; J. Denavit und R. S. Hartenberg, A Kinematic Notation for Lower-Pair Mechanisms Based on Matrices (1955), https://doi.org/10.1115/1.4011045.",
+  "openingChapter": "Vorspann und Einstieg",
+  "chapterSceneIds": [
+    "axes",
+    "frames",
+    "workspace",
+    "fk2r",
+    "ik2r",
+    "dh",
+    "ptp",
+    "finale"
+  ],
+  "playlists": [
+    "Ingenieur-Informatik – Robotik"
+  ],
+  "hashtags": [
+    "#Industrierobotik",
+    "#Ingenieurinformatik",
+    "#Robotik"
+  ],
+  "fundingReview": "IncluLearn.ai-Projektzuordnung und THM-Logo durch den Auftraggeber bestätigt. Der Förderhinweis bezieht sich auf das Projekt IncluLearn.ai.",
+  "aiGeneratedAudio": true,
+  "aiGeneratedIllustrations": false,
+  "alteredContentReview": "required",
+  "category": "science-and-technology",
+  "audience": "general",
+  "variant": "publishing-projektbranding",
+  "outroChapter": "Förderhinweis zu IncluLearn.ai",
+  "media": {
+    "video": {
+      "path": "data/renders/industrierobotik-grundlagen/publishing/Industrierobotik-Publishing-DE.mp4",
+      "sha256": "0f592324d22c91a1537784b984ee7c4b538de5cf23a8cb67bc9298e93f4c0939"
+    },
+    "subtitles": {
+      "path": "data/renders/industrierobotik-grundlagen/publishing/Industrierobotik-Publishing-DE.srt",
+      "sha256": "df1472d2237215b08e3bba5eb09cbd962a06dd01e25c172992024f3fc5e28ce7"
+    },
+    "thumbnail": {
+      "path": "data/renders/industrierobotik-grundlagen/publishing/thumbnail.jpg",
+      "sha256": "2ef827102cb1170bdd1a047ca65d7546d731d9d2f3d528723606f8efc78c4d24"
+    }
+  }
+}
