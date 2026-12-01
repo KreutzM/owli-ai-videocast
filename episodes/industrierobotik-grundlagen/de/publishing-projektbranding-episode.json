@@ -1,0 +1,201 @@
+{
+  "version": 1,
+  "id": "industrierobotik-grundlagen",
+  "language": "de",
+  "title": "Industrierobotik – Von sechs Achsen zur Bewegung",
+  "durationMs": 1170000,
+  "audio": null,
+  "burnCaptions": false,
+  "reserveSubtitleSpace": true,
+  "presentation": "editorial",
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "model",
+      "startMs": 0,
+      "endMs": 45000,
+      "heading": "Von sechs Achsen zur Bewegung",
+      "subheading": "Wie wird aus einer Zielpose eine Roboterbewegung?",
+      "asset": "data/scene-assets/industrierobotik-review-final/intro.glb"
+    },
+    {
+      "id": "axes",
+      "type": "model",
+      "startMs": 45000,
+      "endMs": 130000,
+      "heading": "Sechs Drehgelenke",
+      "subheading": "A1 Basis · A2 Schulter · A3 Ellbogen · A4–A6 Handgelenk",
+      "asset": "data/scene-assets/industrierobotik-review-final/axes.glb"
+    },
+    {
+      "id": "chain",
+      "type": "model",
+      "startMs": 130000,
+      "endMs": 180000,
+      "heading": "Kinematische Kette",
+      "subheading": "Starre Glieder und Drehgelenke",
+      "asset": "data/scene-assets/industrierobotik-review-final/chain.glb"
+    },
+    {
+      "id": "frames",
+      "type": "model",
+      "startMs": 180000,
+      "endMs": 245000,
+      "heading": "Koordinatensysteme",
+      "subheading": "Basis · Gelenke · Werkzeug",
+      "asset": "data/scene-assets/industrierobotik-review-final/frames.glb"
+    },
+    {
+      "id": "tcp",
+      "type": "model",
+      "startMs": 245000,
+      "endMs": 300000,
+      "heading": "Position und Orientierung",
+      "subheading": "TCP: Werkzeugmittelpunkt",
+      "asset": "data/scene-assets/industrierobotik-review-final/tcp.glb"
+    },
+    {
+      "id": "workspace",
+      "type": "model",
+      "startMs": 300000,
+      "endMs": 375000,
+      "heading": "Erreichbarer Arbeitsraum",
+      "subheading": "Numerische Stichprobe · ohne Kollisionsprüfung",
+      "asset": "data/scene-assets/industrierobotik-review-final/workspace.glb"
+    },
+    {
+      "id": "limits",
+      "type": "model",
+      "startMs": 375000,
+      "endMs": 420000,
+      "heading": "Gelenkgrenzen und Erreichbarkeit",
+      "subheading": "Position erreichbar ≠ jede Orientierung erreichbar",
+      "asset": "data/scene-assets/industrierobotik-review-final/limits.glb"
+    },
+    {
+      "id": "fk2r",
+      "type": "model",
+      "startMs": 420000,
+      "endMs": 505000,
+      "heading": "Vorwärtskinematik: 2R",
+      "subheading": "x = L₁ cos q₁ + L₂ cos(q₁+q₂)",
+      "asset": "data/scene-assets/industrierobotik-review-final/fk2r.glb"
+    },
+    {
+      "id": "fk6r",
+      "type": "model",
+      "startMs": 505000,
+      "endMs": 600000,
+      "heading": "Vorwärtskinematik: 6R",
+      "subheading": "T₀,TCP = A₁ · … · A₆ · T₆,TCP",
+      "asset": "data/scene-assets/industrierobotik-review-final/fk6r.glb"
+    },
+    {
+      "id": "ik2r",
+      "type": "model",
+      "startMs": 600000,
+      "endMs": 670000,
+      "heading": "Inverse Kinematik",
+      "subheading": "Ein Zielpunkt, zwei Gelenkkonfigurationen (2R)",
+      "asset": "data/scene-assets/industrierobotik-review-final/ik2r.glb"
+    },
+    {
+      "id": "ik6r",
+      "type": "model",
+      "startMs": 670000,
+      "endMs": 735000,
+      "heading": "Von der Zielpose zu Gelenkwinkeln",
+      "subheading": "Numerische IK · Startwert und Gelenkgrenzen",
+      "asset": "data/scene-assets/industrierobotik-review-final/ik6r.glb"
+    },
+    {
+      "id": "singularity",
+      "type": "model",
+      "startMs": 735000,
+      "endMs": 780000,
+      "heading": "Singularitäten",
+      "subheading": "Rangverlust der Jacobi-Matrix",
+      "asset": "data/scene-assets/industrierobotik-review-final/singularity.glb"
+    },
+    {
+      "id": "dh",
+      "type": "model",
+      "startMs": 780000,
+      "endMs": 882820,
+      "heading": "Denavit–Hartenberg",
+      "subheading": "Rz(θᵢ) · Tz(dᵢ) · Tx(aᵢ) · Rx(αᵢ)",
+      "asset": "data/scene-assets/industrierobotik-review-final/dh.glb"
+    },
+    {
+      "id": "dhchain",
+      "type": "model",
+      "startMs": 882820,
+      "endMs": 930000,
+      "heading": "DH- und URDF-Modell",
+      "subheading": "Gleiche TCP-Pose, unterschiedliche Zwischenframes",
+      "asset": "data/scene-assets/industrierobotik-review-final/dhchain.glb"
+    },
+    {
+      "id": "ptp",
+      "type": "model",
+      "startMs": 930000,
+      "endMs": 985000,
+      "heading": "PTP: Gelenkinterpolation",
+      "subheading": "Die TCP-Bahn ist nicht im Voraus geometrisch festgelegt",
+      "asset": "data/scene-assets/industrierobotik-review-final/ptp.glb"
+    },
+    {
+      "id": "lin",
+      "type": "model",
+      "startMs": 985000,
+      "endMs": 1040000,
+      "heading": "LIN: Gerade TCP-Bahn",
+      "subheading": "Kartesischer Sollpfad → inverse Kinematik",
+      "asset": "data/scene-assets/industrierobotik-review-final/lin.glb"
+    },
+    {
+      "id": "circ",
+      "type": "model",
+      "startMs": 1040000,
+      "endMs": 1095000,
+      "heading": "CIRC: Kreisbahn",
+      "subheading": "Start · Zwischenpunkt · Ziel",
+      "asset": "data/scene-assets/industrierobotik-review-final/circ.glb"
+    },
+    {
+      "id": "trajectory",
+      "type": "model",
+      "startMs": 1095000,
+      "endMs": 1110000,
+      "heading": "Bahn und Trajektorie",
+      "subheading": "Geometrischer Pfad + Zeitparametrisierung",
+      "asset": "data/scene-assets/industrierobotik-review-final/trajectory.glb"
+    },
+    {
+      "id": "finale",
+      "type": "model",
+      "startMs": 1110000,
+      "endMs": 1155000,
+      "heading": "Von der Aufgabe zur Bewegung",
+      "subheading": "Planung → IK → Trajektorie → Achsregelung",
+      "asset": "data/scene-assets/industrierobotik-review-final/finale.glb"
+    },
+    {
+      "id": "outro",
+      "type": "title",
+      "startMs": 1155000,
+      "endMs": 1170000,
+      "heading": "Industrierobotik · Grundlagen",
+      "subheading": "BSc Ingenieur-Informatik · Technische Hochschule Mittelhessen"
+    }
+  ],
+  "variant": "publishing-projektbranding",
+  "branding": {
+    "intro": "data/scene-assets/industrierobotik-publishing/vorspann.svg",
+    "outro": "data/scene-assets/industrierobotik-publishing/nachspann.svg",
+    "introMs": 5000,
+    "pauseBeforeOutroMs": 2000,
+    "outroMs": 38000,
+    "narration": "assets/approved/inclulearn-branding/foerderhinweis.wav"
+  }
+}
