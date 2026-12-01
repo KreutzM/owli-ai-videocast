@@ -7,14 +7,17 @@ from owli_pipeline import publishing
 from owli_pipeline.validation import ROOT
 
 
-def test_all_six_publication_drafts():
+def test_publication_drafts():
     paths = sorted((ROOT / "episodes").glob("*/*/publishing.json"))
     assert len(paths) >= 6
     for path in paths:
         metadata, episode, _ = publishing.load_publication(path)
         assert publishing.chapters(episode, metadata).startswith("00:00 ")
-        assert set(metadata["media"]) == {"video", "subtitles"}
-        assert metadata["thumbnail"]["asset"].startswith("assets/approved/")
+        assert {"video", "subtitles"} <= metadata["media"].keys()
+        if "thumbnail" in metadata["media"]:
+            assert Path(metadata["media"]["thumbnail"]["path"]).suffix in {".jpg", ".jpeg", ".png"}
+        else:
+            assert metadata["thumbnail"]["asset"].startswith("assets/approved/")
 
 
 def test_chapters_use_render_frame_offsets():
@@ -64,6 +67,19 @@ def test_package_checks_hashes_and_refuses_to_overwrite(tmp_path, monkeypatch):
         assert publishing._digest(output / file) == digest
     with pytest.raises(ValueError, match="already exists"):
         publishing.prepare_publication(metadata_path, video, srt, None, output)
+
+    artwork = tmp_path / "data/approved-frame.jpg"
+    artwork.parent.mkdir()
+    artwork.write_bytes(b"episode frame")
+    metadata["media"]["thumbnail"] = {"path": "data/approved-frame.jpg", "sha256": "0" * 64}
+    monkeypatch.setattr(publishing, "ROOT", tmp_path)
+    pinned_output = tmp_path / "pinned"
+    with pytest.raises(ValueError, match="SHA-256 mismatch for assigned thumbnail"):
+        publishing.prepare_publication(metadata_path, video, srt, None, pinned_output)
+    assert not pinned_output.exists()
+    metadata["media"]["thumbnail"]["sha256"] = publishing._digest(artwork)
+    publishing.prepare_publication(metadata_path, video, srt, None, pinned_output)
+    assert (pinned_output / "thumbnail.jpg").read_bytes() == artwork.read_bytes()
 
 
 @pytest.mark.parametrize("text", [
