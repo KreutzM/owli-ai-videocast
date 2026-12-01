@@ -3,54 +3,17 @@ import {AbsoluteFill, cancelRender, continueRender, delayRender, staticFile, use
 import * as THREE from "three";
 import {GLTFLoader} from "three/addons/loaders/GLTFLoader.js";
 import type {Scene} from "./types";
+import {modelPanels, modelViewportHeight, panelAspect} from "./model-panels";
+import {PathComparisonPanel} from "./path-comparison";
 
-// Plan view (URDF XY) using one common physical scale, no exaggerated curve.
-// The numeric label reports the maximum *3D* distance to the finite LIN segment.
-const PathComparison: React.FC<{paths: NonNullable<Scene["pathComparison"]>}> = ({paths}) => {
-  const keys = ["ptp", "lin", "circ"] as const;
-  const colors = ["#F5FAFF", "#68DCE5", "#FFC979"];
-  const start = paths.lin[0], end = paths.lin[paths.lin.length - 1];
-  const chord = end.map((v, i) => v - start[i]);
-  const length2 = chord.reduce((sum, v) => sum + v*v, 0);
-  const distance = (p: number[]) => {
-    const t = Math.max(0, Math.min(1, p.reduce((sum, v, i) => sum + (v-start[i])*chord[i], 0)/length2));
-    return Math.hypot(...p.map((v, i) => v - start[i] - t*chord[i]));
-  };
-  const all = keys.flatMap(k => paths[k]);
-  // x on the vertical screen axis; y horizontal. Both axes have equal scale.
-  const extentX = Math.max(...all.map(p => p[0])) - Math.min(...all.map(p => p[0]));
-  const extentY = Math.max(...all.map(p => p[1])) - Math.min(...all.map(p => p[1]));
-  const scale = Math.min(125/Math.max(extentX, 1e-6), 500/Math.max(extentY, 1e-6));
-  const midX = (Math.max(...all.map(p => p[0]))+Math.min(...all.map(p => p[0])))/2;
-  const midY = (Math.max(...all.map(p => p[1]))+Math.min(...all.map(p => p[1])))/2;
-  const point = (p: number[]) => [290+(p[1]-midY)*scale, 106-(p[0]-midX)*scale];
-  const points = (p: number[][]) => p.map(v => point(v).join(",")).join(" ");
-  const a = point(start), b = point(end);
-  return <div style={{position:"absolute", top:"61%", height:"23%", left:"3%", right:"3%", display:"flex", gap:16}}>
-    {keys.map((key, index) => {
-      const deviation = Math.max(...paths[key].map(distance))*1000;
-      return <svg key={key} viewBox="0 0 580 235" style={{width:"33.33%", height:"100%", background:"#102632", borderRadius:8}}>
-        <text x="20" y="28" fill={colors[index]} fontSize="27" fontWeight="bold">{key.toUpperCase()}</text>
-        <text x="560" y="28" fill="#A5B7C7" fontSize="20" textAnchor="end">Draufsicht XY</text>
-        <line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke="#8195A1" strokeWidth="2" strokeDasharray="7 6"/>
-        <polyline points={points(paths[key])} fill="none" stroke={colors[index]} strokeWidth="5" strokeLinejoin="round"/>
-        <circle cx={a[0]} cy={a[1]} r="6" fill="#F5FAFF"/>
-        <circle cx={b[0]} cy={b[1]} r="6" fill="#FFC979"/>
-        <line x1="20" y1="191" x2={20+.1*scale} y2="191" stroke="#A5B7C7" strokeWidth="3"/>
-        <text x="20" y="216" fill="#A5B7C7" fontSize="18">100 mm</text>
-        <text x="560" y="216" textAnchor="end" fill="#F5FAFF" fontSize="22">Max. 3D-Abstand: {deviation < .01 ? "< 0,01" : deviation.toFixed(1).replace(".", ",")} mm</text>
-      </svg>;
-    })}
-  </div>;
-};
-
-export const ModelScene: React.FC<{scene: Scene}> = ({scene}) => {
+export const ModelScene: React.FC<{scene: Scene; heightScale: number}> = ({scene, heightScale}) => {
   const canvas = useRef<HTMLCanvasElement>(null);
+  const labels = useRef<HTMLDivElement>(null);
   const draw = useRef<(time: number) => void>(() => {});
   const frame = useCurrentFrame();
   const {width, height, fps} = useVideoConfig();
   const teaching = scene.layout === "teaching";
-  const viewportHeight = teaching ? Math.round(height * (scene.pathComparison ? .43 : .66)) : height;
+  const viewportHeight = teaching ? modelViewportHeight(height, heightScale, Boolean(scene.pathComparison)) : Math.round(height * heightScale);
   const playback = scene.modelPlayback;
   const time = playback ? Math.min(playback.endMs, playback.startMs + frame * 1000 / fps) / 1000 : frame / fps;
   const currentTime = useRef(time);
@@ -61,35 +24,161 @@ export const ModelScene: React.FC<{scene: Scene}> = ({scene}) => {
     let disposed = false;
     let release = () => {};
     const renderer = new THREE.WebGLRenderer({canvas: canvas.current!, antialias: true, preserveDrawingBuffer: true});
+    // Lower-rate review exports use a smaller framebuffer, while the layout stays in composition pixels.
+    if (fps < 24) renderer.setPixelRatio(2 / 3);
     renderer.setSize(width, viewportHeight, false);
     renderer.setClearColor(0x132832);
     new GLTFLoader().load(staticFile(scene.asset!), (gltf) => {
       const root = gltf.scene;
       release = () => {
         root.traverse((object) => {
-          if (object instanceof THREE.Mesh) {
+          if (object instanceof THREE.Mesh || object instanceof THREE.Line) {
             object.geometry.dispose();
             for (const material of [object.material].flat()) material.dispose();
           }
         });
       };
       if (disposed) { release(); return; }
-      const camera = gltf.cameras[0];
-      if (!(camera instanceof THREE.PerspectiveCamera)) {
-        cancelRender(new Error("3D asset requires a perspective camera"));
+      root.traverse(object => {
+        if (object instanceof THREE.Mesh && object.userData.lessonOverlay === true) {
+          for (const material of [object.material].flat()) {
+            material.depthTest = false;
+            material.depthWrite = false;
+          }
+          object.renderOrder = 30;
+        }
+      });
+      const mode = !teaching || gltf.cameras.length < 2 ? "single"
+        : root.userData.panelLayout === "triple" ? "triple"
+        : root.userData.splitView === true ? "split" : "inset";
+      const boxes = modelPanels(width, viewportHeight, mode);
+      const cameras = gltf.cameras.slice(0, boxes.length)
+        .filter(camera => camera instanceof THREE.PerspectiveCamera);
+      if (cameras.length !== boxes.length) {
+        cancelRender(new Error("3D asset requires a perspective camera for every panel"));
         return;
       }
-      camera.aspect = width / viewportHeight;
-      camera.updateProjectionMatrix();
-      root.add(new THREE.HemisphereLight(0xfff6df, 0x598494, 2.1));
-      const light = new THREE.DirectionalLight(0xffedcb, 2.3);
+      if (mode === "split" || mode === "triple") {
+        root.traverse(node => {
+          const view = node.userData.view;
+          const layer = mode === "split" ? ["left", "right"].indexOf(view) + 1 : Number(view);
+          if (layer >= 1 && layer <= cameras.length) node.traverse(child => child.layers.set(layer));
+        });
+        cameras.forEach((camera, i) => camera.layers.enable(i + 1));
+      }
+      cameras.forEach((camera, i) => {
+        camera.aspect = panelAspect(boxes[i]);
+        camera.updateProjectionMatrix();
+      });
+      const anchors: {node: THREE.Object3D; element: HTMLSpanElement; panel?: number; halfWidth: number;
+        halfHeight: number; required?: boolean; below?: boolean; screenOffset?: [number, number]}[] = [];
+      root.traverse(node => {
+        const label = node.userData.projectedLabel as
+          {text?: string; color?: string; required?: boolean; below?: boolean; fontSize?: number;
+            screenOffset?: [number, number]} | undefined;
+        if (!label?.text || !labels.current) return;
+        const element = document.createElement("span");
+        element.textContent = label.text;
+        Object.assign(element.style, {
+          position: "absolute", padding: "2px 5px", borderRadius: "4px",
+          color: label.color ?? "#F5FAFF", background: "#101e2be6",
+          fontSize: (label.fontSize ?? 22) + "px", fontWeight: "700", whiteSpace: "nowrap",
+        });
+        labels.current.append(element);
+        const anchor = {node, element, halfWidth: element.offsetWidth / 2 + 3,
+          halfHeight: element.offsetHeight / 2 + 2, required: label.required, below: label.below, screenOffset: label.screenOffset};
+        anchors.push(anchor);
+        if (mode === "inset" && root.userData.detailLabels === true) {
+          const detail = element.cloneNode(true) as HTMLSpanElement;
+          labels.current.append(detail);
+          anchors.push({...anchor, element: detail, panel: 1});
+        }
+      });
+      anchors.sort((a, b) => Number(Boolean(b.required)) - Number(Boolean(a.required)));
+      const advancedLabels = anchors.some(anchor => anchor.required);
+      const disposeScene = release;
+      release = () => {
+        anchors.forEach(anchor => anchor.element.remove());
+        disposeScene();
+      };
+      const scale = new THREE.Vector3(), point = new THREE.Vector3();
+      const positionLabels = () => {
+        const placed: {text: string; x: number; y: number; halfWidth: number; halfHeight: number}[] = [];
+        for (const {node, element, panel, halfWidth, halfHeight, required, below, screenOffset} of anchors) {
+          const index = panel ?? Math.max(0, boxes.findIndex((_, i) => node.layers.isEnabled(i + 1)));
+          const view = cameras[index];
+          const box = boxes[index];
+          node.getWorldScale(scale);
+          node.getWorldPosition(point).project(view);
+          const inside = scale.lengthSq() > .1 && Math.abs(point.z) < 1
+            && (required || (Math.abs(point.x) < .94 && Math.abs(point.y) < .92));
+          if (!inside) {
+            element.style.display = "none";
+            continue;
+          }
+          const text = element.textContent ?? "";
+          let x = box.x + box.width * (1 + point.x) / 2;
+          const top = viewportHeight - box.y - box.height;
+          let y = top + box.height * (1 - point.y) / 2;
+          const pad = 4;
+          if (required) {
+            const [dx, dy] = screenOffset ?? [0, below ? 42 : -35];
+            x = Math.max(box.x + halfWidth + pad, Math.min(box.x + box.width - halfWidth - pad, x + dx));
+            y = Math.max(top + halfHeight + pad, Math.min(top + box.height - halfHeight - pad, y + dy));
+          }
+          const offsets = placed.some(p => p.text === text && Math.hypot(p.x-x, p.y-y) < 32)
+            ? [] : advancedLabels ? [0, -32, 32, -64, 64] : [0, -28, 28, -56, 56];
+          const verticalPadding = advancedLabels ? halfHeight + 3 : 13;
+          const offset = offsets.find(shift => x - halfWidth >= box.x + 3 && x + halfWidth <= box.x + box.width - 3
+            && y + shift > top + verticalPadding && y + shift < top + box.height - verticalPadding
+            && placed.every(p => Math.abs(y + shift - p.y) >= (advancedLabels ? halfHeight + p.halfHeight : 27)
+              || Math.abs(x - p.x) > halfWidth + p.halfWidth));
+          element.style.display = offset === undefined ? "none" : "block";
+          if (offset === undefined) continue;
+          placed.push({text, x, y: y + offset, halfWidth, halfHeight});
+          element.style.left = `${x}px`;
+          element.style.top = `${y + offset}px`;
+          element.style.transform = "translate(-50%, -50%)";
+        }
+      };
+      const studio = root.userData.studioLight === true;
+      root.add(new THREE.HemisphereLight(0xfff6df, 0x598494, studio ? 1.65 : 2.1));
+      const light = new THREE.DirectionalLight(0xffedcb, studio ? 2.65 : 2.3);
       light.position.set(-3, 8, 6);
       root.add(light);
+      if (studio) {
+        const rim = new THREE.DirectionalLight(0x9edbff, 1.35);
+        rim.position.set(1, 4, -5);
+        root.add(rim);
+      }
       const mixer = new THREE.AnimationMixer(root);
       for (const clip of gltf.animations) mixer.clipAction(clip).play();
+      const renderPanel = (view: THREE.Camera, box: typeof boxes[number]) => {
+        const {x, y, width, height, border} = box;
+        const pad = border ? 2 : 0;
+        if (border) {
+          renderer.setClearColor(0x587487);
+          renderer.setScissor(x, y, width, height);
+          renderer.clear();
+        }
+        renderer.setViewport(x + pad, y + pad, width - 2 * pad, height - 2 * pad);
+        renderer.setScissor(x + pad, y + pad, width - 2 * pad, height - 2 * pad);
+        renderer.setClearColor(border ? 0x101e2b : 0x132832);
+        renderer.render(root, view);
+      };
       draw.current = (seconds) => {
         mixer.setTime(seconds);
-        renderer.render(root, camera);
+        if (cameras.length === 1) {
+          renderer.render(root, cameras[0]);
+          positionLabels();
+          return;
+        }
+        renderer.setScissorTest(false);
+        renderer.setClearColor(0x132832);
+        renderer.clear();
+        renderer.setScissorTest(true);
+        cameras.forEach((camera, i) => renderPanel(camera, boxes[i]));
+        positionLabels();
       };
       draw.current(currentTime.current);
       continueRender(handle);
@@ -102,12 +191,14 @@ export const ModelScene: React.FC<{scene: Scene}> = ({scene}) => {
       renderer.dispose();
       renderer.forceContextLoss();
     };
-  }, [scene.asset, width, viewportHeight]);
+  }, [scene.asset, teaching, width, viewportHeight, fps]);
   useLayoutEffect(() => { draw.current(time); }, [time]);
   return <AbsoluteFill style={{background: "#132832", color: "#fff", fontFamily: "DejaVu Sans, sans-serif"}}>
     <canvas ref={canvas} style={{position:"absolute", top: teaching ? "18%" : 0,
       width: "100%", height: teaching ? (scene.pathComparison ? "43%" : "66%") : "100%"}}/>
-    {scene.pathComparison && <PathComparison paths={scene.pathComparison}/>}
+    <div ref={labels} style={{position:"absolute", top: teaching ? "18%" : 0,
+      width: "100%", height: viewportHeight, overflow: "hidden", pointerEvents: "none"}}/>
+    {scene.pathComparison && <PathComparisonPanel paths={scene.pathComparison} timeMs={time * 1000}/>}
     {!teaching && scene.layout !== "full-bleed" && <div style={{position: "absolute", top: 44, left: 64, right: 64}}>
       <strong style={{background: "#132832ed", padding: "8px 16px", fontSize: 52}}>{scene.heading}</strong>
     </div>}

@@ -3,6 +3,23 @@
   "title": "Owli-AI episode manifest v1",
   "type": "object",
   "additionalProperties": false,
+  "$defs": {
+    "comparisonTraces": {
+      "type": "object",
+      "additionalProperties": false,
+      "required": ["ptp", "lin", "circ"],
+      "properties": {
+        "ptp": {"$ref": "#/$defs/traceSamples"},
+        "lin": {"$ref": "#/$defs/traceSamples"},
+        "circ": {"$ref": "#/$defs/traceSamples"}
+      }
+    },
+    "traceSamples": {
+      "type": "array",
+      "minItems": 1,
+      "items": {"type": "number"}
+    }
+  },
   "required": [
     "version",
     "id",
@@ -176,11 +193,63 @@
                   "enum": [
                     "title",
                     "label",
-                    "note"
+                    "note",
+                    "formula"
                   ]
                 }
               },
               "description": "Timed technical graphics or labels. Times are relative to the scene and coordinates are percentages of the display area."
+            }
+          },
+          "transformProduct": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["left", "factors", "accent", "highlights"],
+            "properties": {
+              "left": {"type": "string", "minLength": 1},
+              "factors": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 1}},
+              "accent": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
+              "highlights": {"type": "array", "items": {
+                "type": "object", "additionalProperties": false,
+                "required": ["startMs", "endMs", "factor"],
+                "properties": {
+                  "startMs": {"type": "integer", "minimum": 0},
+                  "endMs": {"type": "integer", "minimum": 1},
+                  "factor": {"type": "integer", "minimum": 0}
+                }
+              }}
+            }
+          },
+          "planarFK": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": ["lengths", "keyframes", "steps"],
+            "properties": {
+              "lengths": {
+                "type": "array", "minItems": 2, "maxItems": 2,
+                "items": {"type": "number", "exclusiveMinimum": 0}
+              },
+              "keyframes": {
+                "type": "array", "minItems": 2,
+                "items": {
+                  "type": "object", "additionalProperties": false, "required": ["atMs", "qDeg"],
+                  "properties": {
+                    "atMs": {"type": "integer", "minimum": 0},
+                    "qDeg": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}
+                  }
+                }
+              },
+              "steps": {
+                "type": "object", "additionalProperties": false,
+                "required": ["q1Ms", "q2Ms", "xMs", "yMs", "sumMs"],
+                "properties": {
+                  "q1Ms": {"type": "integer", "minimum": 0},
+                  "q2Ms": {"type": "integer", "minimum": 0},
+                  "xMs": {"type": "integer", "minimum": 0},
+                  "yMs": {"type": "integer", "minimum": 0},
+                  "sumMs": {"type": "integer", "minimum": 0}
+                }
+              }
             }
           },
           "pathComparison": {
@@ -227,7 +296,25 @@
                     "type": "number"
                   }
                 }
-              }
+              },
+              "motion": {
+                "type": "object",
+                "additionalProperties": false,
+                "required": ["joint", "showFromMs", "timesMs", "angleDeg", "speedDegPerS"],
+                "description": "Shared model-clock samples for joint angles and the speed on each following interval.",
+                "properties": {
+                  "joint": {"type": "string", "minLength": 1},
+                  "showFromMs": {"type": "integer", "minimum": 0},
+                  "timesMs": {
+                    "type": "array",
+                    "minItems": 2,
+                    "items": {"type": "integer", "minimum": 0}
+                  },
+                  "angleDeg": {"$ref": "#/$defs/comparisonTraces"},
+                  "speedDegPerS": {"$ref": "#/$defs/comparisonTraces"}
+                }
+              },
+              "only": {"enum": ["ptp", "lin", "circ"]}
             }
           }
         },

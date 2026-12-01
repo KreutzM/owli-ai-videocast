@@ -3,6 +3,8 @@
 from __future__ import annotations
 
 import json
+import math
+from itertools import pairwise
 from pathlib import Path
 
 from jsonschema import Draft202012Validator
@@ -37,6 +39,37 @@ def load_episode(path: Path) -> dict:
                 raise ValueError("Invalid annotation timing: " + scene["id"])
             if annotation.get("width", 0) + annotation["x"] > 100:
                 raise ValueError("Annotation exceeds scene width: " + scene["id"])
+        if product := scene.get("transformProduct"):
+            end = 0
+            for beat in product["highlights"]:
+                if (not end <= beat["startMs"] < beat["endMs"] <= scene["endMs"] - scene["startMs"]
+                        or beat["factor"] >= len(product["factors"])):
+                    raise ValueError("Invalid transform product highlights: " + scene["id"])
+                end = beat["endMs"]
+        if diagram := scene.get("planarFK"):
+            keyframes = diagram["keyframes"]
+            times = [keyframe["atMs"] for keyframe in keyframes]
+            steps = [diagram["steps"][key] for key in ("q1Ms", "q2Ms", "xMs", "yMs", "sumMs")]
+            span = scene["endMs"] - scene["startMs"]
+            if (scene.get("layout") != "teaching" or scene["type"] != "model"
+                    or times[0] != 0 or times[-1] >= span or steps[-1] >= span
+                    or any(a >= b for sequence in (times, steps) for a, b in pairwise(sequence))
+                    or not all(math.isfinite(value) for value in (
+                        *diagram["lengths"], *(q for frame in keyframes for q in frame["qDeg"])
+                    ))):
+                raise ValueError("Invalid planar FK geometry or clock: " + scene["id"])
+        paths = scene.get("pathComparison", {})
+        if motion := paths.get("motion"):
+            times = motion["timesMs"]
+            if times[0] != 0 or any(a >= b for a, b in pairwise(times)):
+                raise ValueError("Invalid motion comparison clock: " + scene["id"])
+            for name in ("ptp", "lin", "circ"):
+                angles = motion["angleDeg"][name]
+                speeds = motion["speedDegPerS"][name]
+                if (len(paths[name]) != len(times) or len(angles) != len(times)
+                        or len(speeds) != len(times) - 1
+                        or not all(math.isfinite(value) for value in (*angles, *speeds))):
+                    raise ValueError("Invalid motion comparison samples: " + scene["id"])
     for caption in data.get("captions", []):
         if caption["endMs"] <= caption["startMs"]:
             raise ValueError("Caption has non-positive duration")

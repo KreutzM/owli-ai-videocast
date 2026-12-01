@@ -10,10 +10,37 @@ export type Scene = {
   fadeOutMs?: number;
   motion?: "static" | "slow-zoom" | "pan-left";
   layout?: "full-bleed" | "teaching";
-  pathComparison?: {ptp: number[][]; lin: number[][]; circ: number[][]};
+  pathComparison?: PathComparison;
+  planarFK?: PlanarFKData;
+  transformProduct?: TransformProductData;
   annotations?: Annotation[];
   modelPlayback?: {startMs: number; endMs: number};
 };
+
+export type TransformProductData = {
+  left: string;
+  factors: string[];
+  accent: string;
+  highlights: {startMs: number; endMs: number; factor: number}[];
+};
+
+export type PlanarFKData = {
+  lengths: [number, number];
+  keyframes: {atMs: number; qDeg: [number, number]}[];
+  steps: {q1Ms: number; q2Ms: number; xMs: number; yMs: number; sumMs: number};
+};
+
+export type Movement = "ptp" | "lin" | "circ";
+
+export type MotionComparison = {
+  joint: string;
+  showFromMs: number;
+  timesMs: number[];
+  angleDeg: Record<Movement, number[]>;
+  speedDegPerS: Record<Movement, number[]>;
+};
+
+export type PathComparison = Record<Movement, number[][]> & {motion?: MotionComparison; only?: Movement};
 
 export type Annotation = {
   text: string;
@@ -22,7 +49,7 @@ export type Annotation = {
   x: number;
   y: number;
   width?: number;
-  style?: "title" | "label" | "note";
+  style?: "title" | "label" | "note" | "formula";
 };
 
 export type Caption = {startMs: number; endMs: number; text: string};

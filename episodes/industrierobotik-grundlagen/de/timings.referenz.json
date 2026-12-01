@@ -1,0 +1,22 @@
+{
+  "intro": 20000,
+  "axes": 15000,
+  "chain": 50000,
+  "frames": 65000,
+  "tcp": 55000,
+  "workspace": 75000,
+  "limits": 45000,
+  "fk2r": 85000,
+  "fk6r": 95000,
+  "ik2r": 70000,
+  "ik6r": 12000,
+  "singularity": 45000,
+  "dh": 13000,
+  "dhchain": 45000,
+  "ptp": 55000,
+  "lin": 55000,
+  "circ": 55000,
+  "trajectory": 15000,
+  "finale": 45000,
+  "outro": 15000
+}
