@@ -4,6 +4,8 @@ Der [Sprechertext](sprechertext.md), das [Storyboard](storyboard.md), das redakt
 
 Die korrigierten Full-HD-Referenzen zur zweiten visuellen Prüfung liegen in `data/renders/industrierobotik-grundlagen/review-vq2/`. Die [Review-Dokumentation](visual-review-2.md) ordnet die Korrekturen den Findings und Issues zu und beschreibt ihre Reproduktion.
 
+Die vollständige Full-HD-Prüffassung nach FQ-01 bis FQ-04 liegt lokal unter `data/renders/industrierobotik-grundlagen/review-final/Industrierobotik-Final-Review-DE.mp4`. Die [abschließende visuelle Prüfung](final-visual-review.md) enthält den Prüfbericht, die Pfade zur separaten SRT und zu den Kontaktbögen sowie die Reproduktionsanleitung.
+
 ## Vollständige Vorschau mit Charon
 
 Die isolierte Fassung `review-barrierearm` dauert 19:30. Im lokalen Ordner `data/renders/industrierobotik-grundlagen/review-charon-2/` liegen die Vorschau, die separate deutsche SRT und die Bild- und Tonprüfungen. Die Vorschau nutzt 1280 × 720 Pixel bei 15 fps. Der niedrigere Bildtakt verkürzt den lokalen Software-Render. Der freizugebende Endexport behält die Zielvorgaben 1920 × 1080 und 30 fps. Das Lehrlayout reserviert unten 16 Prozent für optionale Untertitel des Players.
