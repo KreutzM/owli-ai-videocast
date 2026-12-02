@@ -42,7 +42,7 @@ def validate_rigid(t, tolerance=1e-9):
 def transform_vector(t, v, *, point=True):
     """Apply T to a point (w=1) or a free direction (w=0)."""
     if not isinstance(point, bool):
-        raise ValueError("point must be Boolean")
+        raise TypeError("point must be Boolean")
     validate_rigid(t)
     if len(v) != 3 or not all(math.isfinite(x) for x in v):
         raise ValueError("Expected finite 3-vector")

@@ -68,5 +68,5 @@ def test_invalid_tolerance(tolerance):
 
 @pytest.mark.parametrize("point", [2, 1, 0, None])
 def test_invalid_point_flag(point):
-    with pytest.raises(ValueError, match="Boolean"):
+    with pytest.raises(TypeError, match="Boolean"):
         transform_vector(translation([1, 0, 0]), [0, 0, 0], point=point)

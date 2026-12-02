@@ -80,14 +80,18 @@ export type Branding = {
   showEpisodeTitle?: boolean;
 };
 
+type BoardVector = [number, number, number];
+type BoardRow = [number, number, number, number];
+type BoardTransform = [BoardRow, BoardRow, BoardRow, BoardRow];
+
 export type MathBoardData = {
   steps: {
     atMs: number;
     title: string;
     detail: string;
-    rotationMotion?: {axis: "x" | "y" | "z"; endMs: number; angleRad: number; base: number[][]};
+    rotationMotion?: {label: string; axis: "x" | "y" | "z"; endMs: number; angleRad: number; base: BoardTransform};
     matrices: {label: string; rows: (number | string)[][]; headers?: string[]}[];
-    frames: {label: string; transform: number[][]}[];
-    segments: {from: number[]; to: number[]; color: string; label?: string}[];
+    frames: {label: string; transform: BoardTransform}[];
+    segments: {from: BoardVector; to: BoardVector; color: string; label?: string}[];
   }[];
 };

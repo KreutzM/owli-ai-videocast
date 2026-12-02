@@ -374,6 +374,7 @@
                       "type": "object",
                       "additionalProperties": false,
                       "required": [
+                        "label",
                         "axis",
                         "endMs",
                         "angleRad",
@@ -408,6 +409,11 @@
                               "type": "number"
                             }
                           }
+                        },
+                        "label": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80
                         }
                       }
                     }

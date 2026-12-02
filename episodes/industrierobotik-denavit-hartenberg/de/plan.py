@@ -227,7 +227,7 @@ def cad_reference(asset_dir):
             raise ValueError("CAD reference DH/URDF mismatch")
     # Same linear q1 clock in GLB and board, no matrix-element interpolation.
     board = step("A₁: Drehung um z₀", "Aktiver Faktor A₁; die TCP-Matrix folgt derselben Gelenkuhr.")
-    board.update(atMs=0, rotationMotion={"axis": "z", "endMs": 8000, "angleRad": math.pi/2, "base": tcp[0]})
+    board.update(atMs=0, rotationMotion={"label": "T Basis,TCP", "axis": "z", "endMs": 8000, "angleRad": math.pi/2, "base": tcp[0]})
     asset = (asset_dir / (identifier + ".glb")).resolve().relative_to(ROOT).as_posix()
     manifest = load_episode(HERE / "episode.json")
     manifest.update(variant="cad-referenz", durationMs=15000, scenes=[{

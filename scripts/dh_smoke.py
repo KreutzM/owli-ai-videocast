@@ -3,10 +3,13 @@ import json
 import os
 import runpy
 import subprocess
+import sys
 import tempfile
 from copy import deepcopy
+from hashlib import sha256
 from pathlib import Path
 
+from owli_pipeline.cli import prepare
 from owli_pipeline.validation import ROOT, load_episode
 
 
@@ -69,6 +72,30 @@ def main():
         negative.update(burnCaptions=True, captions=[{"startMs": 0, "endMs": 1000, "text": "Test"}])
         assert not check_pixels(render(negative, 0, "caption"))[2]
         print("DH board positive/negative render controls passed")
+
+        assets = ROOT / "data/scene-assets"
+        assets.mkdir(parents=True, exist_ok=True)
+        with tempfile.TemporaryDirectory(prefix="dh-cad-", dir=assets) as folder:
+            cad_dir = Path(folder)
+            subprocess.run([sys.executable, str(ep), "--cad-reference", "--output-dir", str(cad_dir)], check=True)
+            subprocess.run(["node", "episodes/industrierobotik-grundlagen/de/modelle.mjs"], cwd=ROOT, check=True,
+                           env={**os.environ, "ROBOTIK_OUT": str(cad_dir)})
+            source = cad_dir / "episode-cad-referenz.json"
+            cad = load_episode(source)
+            cad["variant"] = "smoke-" + sha256(str(cad_dir).encode()).hexdigest()[:12]
+            source.write_text(json.dumps(cad), encoding="utf-8")
+            staged = json.loads(prepare(source).read_text(encoding="utf-8"))
+            images = []
+            for n in (0, 120, 240):
+                pixels = render(staged, n, f"cad-{n}")
+                assert check_pixels(pixels)[0], "CAD TCP matrix missing"
+                assert check_pixels(pixels)[2], "CAD subtitle band occupied"
+                rgb = list(zip(pixels[::3], pixels[1::3], pixels[2::3]))
+                panel = [rgb[y*960+x] for y in range(125, 350) for x in range(40, 410)]
+                assert sum(r > 100 and r-g > 25 and r-b > 35 for r,g,b in panel) > 100, "CAD model missing"
+                images.append(pixels)
+            assert len(set(images)) == 3, "CAD/reference pose did not change"
+            print("CAD + TCP matrix at three times rendered")
 
 
 if __name__ == "__main__":

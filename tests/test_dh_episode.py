@@ -5,7 +5,19 @@ from itertools import pairwise
 from pathlib import Path
 
 import pytest
-from owli_pipeline.robotics import cross, dh_frames, direction, dot, eye, load_irb, mul, norm, position, sub
+from owli_pipeline.robotics import (
+    cross,
+    dh_frames,
+    direction,
+    dot,
+    eye,
+    load_irb,
+    mul,
+    norm,
+    position,
+    rotation,
+    sub,
+)
 from owli_pipeline.transforms import compose, rigid_inverse
 from owli_pipeline.validation import load_episode
 
@@ -100,3 +112,25 @@ def test_abb_directed_axes_and_tool(q):
     expected[2][3] = .12
     for actual, row in zip(offset, expected, strict=True):
         assert actual == pytest.approx(row, abs=1e-9)
+
+
+def test_cad_reference_clock(tmp_path):
+    module = runpy.run_path(str(EP / "plan.py"))
+    root = EP.parents[2]
+    manifest, plan = module["cad_reference"](root / "data/scene-assets/test-dh-cad")
+    path = tmp_path / "manifest.json"
+    path.write_text(json.dumps(manifest), encoding="utf-8")
+    assert load_episode(path) == manifest
+    step = manifest["scenes"][0]["mathBoard"]["steps"][0]
+    motion = step["rotationMotion"]
+    chain = load_irb(root / "assets/models/abb-irb2400/abb-irb2400.urdf", .12)
+    for t in (0., .5, 2., 4., 6., 8., 10., 14.):
+        q = math.pi/2 * min(1., t/8)
+        actual = mul(rotation([0, 0, 1], q), motion["base"])
+        for row, expected in zip(actual, chain.fk([q, 0, 0, 0, 0, 0]), strict=True):
+            assert row == pytest.approx(expected, abs=1e-8)
+    assert plan["motionTimes"]["dh-cad-reference"]["dh-cad-reference"] == [0., 4., 8.]
+    motion["endMs"] = 15001
+    path.write_text(json.dumps(manifest), encoding="utf-8")
+    with pytest.raises(ValueError, match="Invalid math board motion"):
+        load_episode(path)

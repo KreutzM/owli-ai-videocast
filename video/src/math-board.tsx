@@ -13,17 +13,17 @@ const tip = (t: number[][], i: number, length: number): Point =>
 const formatCell = (v: number | string) => typeof v === "number"
   ? (Math.abs(v) < .0005 ? "0" : v.toFixed(3).replace(/\.?0+$/, "")).replace(".", ",").replace("-", "−") : v;
 
-const Matrix: React.FC<{matrix: MathBoardData["steps"][number]["matrices"][number]; size: number}> = ({matrix,size}) => (
+const Matrix: React.FC<{matrix: MathBoardData["steps"][number]["matrices"][number]; size: number; width: number}> = ({matrix,size,width}) => (
   <div style={{minWidth:0, textAlign:"center", flex:1}}>
     <div style={{fontSize:32,color:"#68DCE5",marginBottom:15}}>{matrix.label}</div>
-    <div style={{display:"inline-grid",gridTemplateColumns:"repeat("+matrix.rows[0].length+", minmax(0,1fr))",
+    <div style={{display:"inline-grid",width:"100%",gridTemplateColumns:"repeat("+matrix.rows[0].length+", minmax(0,1fr))",
       position:"relative",padding:"12px 16px",gap:"12px 16px",
       fontSize:size,fontVariantNumeric:"tabular-nums",maxWidth:"100%",boxSizing:"border-box"}}>
       {!matrix.headers&&[false,true].map(right=><div key={String(right)} style={{position:"absolute",top:0,bottom:0,width:12,
         [right?"right":"left"]:0,borderTop:"3px solid #A5B7C7",borderBottom:"3px solid #A5B7C7",
         [right?"borderRight":"borderLeft"]:"3px solid #A5B7C7"}}/>)}
-      {matrix.headers?.map((v,i)=><span key={"h"+i} style={{color:"#68DCE5",borderBottom:"2px solid #31556a",fontWeight:700,fontSize:Math.min(size,28)}}>{v}</span>)}
-      {matrix.rows.flatMap((row,i)=>row.map((v,j)=><span key={i+"-"+j} style={{whiteSpace:"nowrap",fontSize:Math.min(size,Math.floor(230/Math.max(1,formatCell(v).length)))}}>{formatCell(v)}</span>))}
+      {matrix.headers?.map((v,i)=><span key={"h"+i} style={{color:"#68DCE5",borderBottom:"2px solid #31556a",fontWeight:700,fontSize:Math.min(size,28,Math.floor((width/matrix.rows[0].length-16)/Math.max(1,v.length*.68)))}}>{v}</span>)}
+      {matrix.rows.flatMap((row,i)=>row.map((v,j)=><span key={i+"-"+j} style={{whiteSpace:"nowrap",fontSize:Math.min(size,Math.floor((width/matrix.rows[0].length-16)/Math.max(1,formatCell(v).length*.68)))}}>{formatCell(v)}</span>))}
     </div>
   </div>
 );
@@ -39,7 +39,7 @@ export const MathBoard: React.FC<{board:MathBoardData; heading:string; sceneStar
   const r=motion?.axis==="x"?[[1,0,0,0],[0,c,-sin,0],[0,sin,c,0],[0,0,0,1]]
     :motion?.axis==="y"?[[c,0,sin,0],[0,1,0,0],[-sin,0,c,0],[0,0,0,1]]
     :[[c,-sin,0,0],[sin,c,0,0],[0,0,1,0],[0,0,0,1]];
-  const matrices=motion?[...step.matrices,{label:"T Basis,TCP",rows:r.map(row=>[0,1,2,3].map(j=>
+  const matrices=motion?[...step.matrices,{label:motion.label,rows:r.map(row=>[0,1,2,3].map(j=>
     row.reduce((sum,v,i)=>sum+v*motion.base[i][j],0)))}]:step.matrices;
   const geometry=step.frames.length+step.segments.length>0;
   const split=Boolean(cad)||board.steps.some(s=>s.frames.length+s.segments.length>0&&s.matrices.length>0);
@@ -102,7 +102,7 @@ export const MathBoard: React.FC<{board:MathBoardData; heading:string; sceneStar
         </g>)}
       </svg>}
       {matrices.length>0&&<div style={{display:"flex",flex:1,minWidth:0,gap:16,alignItems:"center"}}>
-        {matrices.map((matrix,i)=><Matrix matrix={matrix} size={size} key={i}/>)}
+        {matrices.map((matrix,i)=><Matrix matrix={matrix} size={size} width={((geometry||split||cad)?970:1776)/matrices.length-24} key={i}/>)}
       </div>}
     </div>
     <div style={{fontSize:32,lineHeight:1.25,borderTop:"2px solid #31556a",paddingTop:20,minHeight:80}}>{step.detail}</div>
