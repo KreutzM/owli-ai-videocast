@@ -9,7 +9,7 @@ Sechs Gelenkwinkel bestimmen die Stellung eines Industrieroboters. Aber wo befin
 Ein Punkt kann in unterschiedlichen Bezugssystemen beschrieben werden. Seine geometrische Lage ändert sich dabei nicht. Die Matrix T null eins überführt Koordinaten aus System eins in System null. Zur Rotation des Koordinatenvektors kommt die Verschiebung des Ursprungs.
 
 ## rotation
-Die Spalten von R sind die Einheitsachsen des lokalen Systems, ausgedrückt im Referenzsystem. Wir verwenden rechtshändige Koordinatensysteme und Spaltenvektoren. Bei einer Drehung um z bleibt die z-Achse unverändert. Orthogonale Spalten und Determinante plus eins kennzeichnen eine echte Rotation.
+Die Spalten von R sind die Einheitsachsen des lokalen Systems, ausgedrückt im Referenzsystem. Wir verwenden rechtshändige Koordinatensysteme und Spaltenvektoren. Bei einer Drehung um z bleibt die z-Achse unverändert. Die Spalten müssen orthonormal sein, also paarweise senkrecht stehen und jeweils die Länge eins haben. Zusammen mit der Determinante plus eins kennzeichnet das eine echte Rotation.
 
 ## homogeneous
 Mit drei Koordinaten allein können wir Rotation und Translation nicht gemeinsam als lineare Matrix-Vektor-Multiplikation schreiben. Wir ergänzen eine vierte Komponente. Die obere linke Ecke der Matrix beschreibt die Orientierung; die letzte Spalte enthält die Position des Ursprungs. Die letzte Zeile lautet null, null, null, eins.

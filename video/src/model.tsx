@@ -14,6 +14,7 @@ export const ModelScene: React.FC<{scene: Scene; heightScale: number; panelSize?
   const {width:compositionWidth, height, fps} = useVideoConfig();
   const width=panelSize?.width??compositionWidth;
   const teaching = scene.layout === "teaching";
+  const viewportTop = teaching && !panelSize ? "18%" : 0;
   const viewportHeight = panelSize?.height ?? (teaching ? modelViewportHeight(height, heightScale, Boolean(scene.pathComparison)) : Math.round(height * heightScale));
   const playback = scene.modelPlayback;
   const sceneTime = scene.mathBoard ? (frame+Math.ceil(scene.startMs*fps/1000))*1000/fps-scene.startMs : frame*1000/fps;
@@ -196,9 +197,9 @@ export const ModelScene: React.FC<{scene: Scene; heightScale: number; panelSize?
   }, [scene.asset, teaching, width, viewportHeight, fps]);
   useLayoutEffect(() => { draw.current(time); }, [time]);
   return <AbsoluteFill style={{background: "#132832", color: "#fff", fontFamily: "DejaVu Sans, sans-serif"}}>
-    <canvas ref={canvas} style={{position:"absolute", top: panelSize ? 0 : teaching ? "18%" : 0,
+    <canvas ref={canvas} style={{position:"absolute", top: viewportTop,
       width: "100%", height: panelSize ? "100%" : teaching ? (scene.pathComparison ? "43%" : "66%") : "100%"}}/>
-    <div ref={labels} style={{position:"absolute", top: teaching ? "18%" : 0,
+    <div ref={labels} style={{position:"absolute", top: viewportTop,
       width: "100%", height: viewportHeight, overflow: "hidden", pointerEvents: "none"}}/>
     {scene.pathComparison && <PathComparisonPanel paths={scene.pathComparison} timeMs={time * 1000}/>}
     {!teaching && scene.layout !== "full-bleed" && <div style={{position: "absolute", top: 44, left: 64, right: 64}}>

@@ -52,6 +52,7 @@ def on_line(point, start, axis):
 
 
 def check_case(step, expected):
+    assert step["title"] == expected
     first, second, normal = step["segments"]
     u, v = unit(sub(first["to"], first["from"])), unit(sub(second["to"], second["from"]))
     delta = sub(second["from"], first["from"])
@@ -68,11 +69,16 @@ def check_case(step, expected):
     frame = step["frames"][1]["transform"]
     assert o == pytest.approx(position(frame), abs=1e-9)
     assert v == pytest.approx(direction(frame, [0, 0, 1]), abs=1e-9)
+    x = direction(frame, [1, 0, 0])
+    assert dot(x, u) == pytest.approx(0, abs=1e-9)
+    assert dot(x, v) == pytest.approx(0, abs=1e-9)
     if distance:
-        assert unit(n) == pytest.approx(direction(frame, [1, 0, 0]), abs=1e-9)
+        assert unit(n) == pytest.approx(x, abs=1e-9)
+    elif expected == "Schneidend":
+        assert x == pytest.approx(unit(cross(u, v)), abs=1e-9)
 
 
-@pytest.mark.parametrize("i,case", enumerate(("Parallel", "Schneidend", "Windschief", "Koaxial")))
+@pytest.mark.parametrize("i,case", tuple(enumerate(("Parallel", "Schneidend", "Windschief", "Koaxial"))))
 def test_rendered_dh_cases(i, case):
     steps = runpy.run_path(str(EP / "plan.py"))["board_steps"]()["dh-cases"]
     s = steps[i]
@@ -80,6 +86,21 @@ def test_rendered_dh_cases(i, case):
     s["segments"][2]["from"][0] += .2
     with pytest.raises(AssertionError):
         check_case(s, case)
+
+
+def test_intersecting_axes_reject_wrong_title_and_normal():
+    step = runpy.run_path(str(EP / "plan.py"))["board_steps"]()["dh-cases"][1]
+    check_case(step, "Schneidend")
+
+    step["title"] = "Koaxial"
+    with pytest.raises(AssertionError):
+        check_case(step, "Schneidend")
+    step["title"] = "Schneidend"
+
+    frame = step["frames"][1]
+    frame["transform"] = mul(frame["transform"], rotation([0, 0, 1], math.pi / 2))
+    with pytest.raises(AssertionError):
+        check_case(step, "Schneidend")
 
 
 def test_axis_shift_and_rotation():

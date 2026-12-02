@@ -135,7 +135,7 @@ def board_steps():
                           [matrix("Rz", [row[:3] for row in r90[:3]])], [base, frame("R", r90)]),
                      step("Rotation um x", "Die x-Achse bleibt erhalten.",
                           [matrix("Rx", [row[:3] for row in factors[3][:3]])], [base, frame("Rx", factors[3])])],
-        "homogeneous": [step("R und p in einer Matrix", "T = [R t; 0ᵀ 1] · starre Transformation.",
+        "homogeneous": [step("R und t in einer Matrix", "T = [R t; 0ᵀ 1] · starre Transformation.",
                              [matrix("T₀,₁", t)], [base, moved]),
                         step("Einheitliche lineare Rechnung", "Die vierte Koordinate eines euklidischen Punkts ist hier 1.",
                              [matrix("T₀,₁", t), vector("P̃⁽¹⁾", [*p, 1])], [base, moved])],
