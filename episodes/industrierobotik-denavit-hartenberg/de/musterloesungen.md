@@ -31,3 +31,20 @@ q=0:              q1=90°:
 ```
 
 Die Rotationen sind Ry(π/2) bzw. Rz(π/2) Ry(π/2). Die zusätzliche Aufgabe zur gerichteten DH-Zeile: θ=0, d=0,38 m, a=0,65 m, α=0; bei umgekehrter z-Richtung α=π bei unverändertem x.
+
+## 7 · Windschiefe Gelenkachsen
+
+Schreibe P(s)=(0;0;s) und Q(r)=(0,4;0,3+r;−0,2) in Metern. Q−P muss senkrecht zu +z und +y sein. Damit sind −0,2−s=0 und 0,3+r=0. Die Fußpunkte sind P=(0;0;−0,2) m und O_i=Q=(0,4;0;−0,2) m. Ihre Verbindung zeigt in +x und hat Länge 0,4 m. Also x_i=(1;0;0) und y_i=z_i×x_i=(0;0;−1).
+
+Von x_(i−1)=+y nach x_i=+x dreht man um +z um −90°. Von z_(i−1)=+z nach z_i=+y dreht man um +x um −90°. Der erste Fußpunkt liegt in negativer z-Richtung. Die Zeile ist daher θ=−90°, d=−0,2 m, a=+0,4 m, α=−90°.
+
+Im vorherigen DH-Frame mit Achsen (+y, −x, +z) lautet die Matrix:
+
+```text
+A_i = [  0  0  1    0 ]
+      [ −1  0  0 −0,4 ]
+      [  0 −1  0 −0,2 ]
+      [  0  0  0    1 ]
+```
+
+Die Translationsspalte (0;−0,4;−0,2) entspricht im Referenzsystem (0,4;0;−0,2) m. Die drei Rotationsspalten beschreiben im Referenzsystem +x, −z und +y. Dies sind die geometrisch konstruierten Achsen des neuen Frames.

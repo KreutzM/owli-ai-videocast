@@ -9,3 +9,5 @@
 Hinweis: Winkel in der Rechnung intern in Radiant. Klassische und modifizierte DH-Konvention nicht mischen.
 
 6. Gleichgerichtete z-Achsen im Abstand 0,65 m, P=(0;0;0,38) m, O_i=(0,65;0;0,38) m, O_(i−1)=0, beide x nach +x. Bestimme die gerichteten DH-Parameter. Wiederhole mit entgegengesetzter z-Richtung bei gleicher x-Wahl.
+
+7. **Windschiefe Gelenkachsen.** Alle Punkte sind in einem rechtshändigen Referenzsystem angegeben. Die vorherige Achse z_(i−1) verläuft durch den Ursprung in Richtung (0; 0; 1); O_(i−1) liegt im Ursprung und x_(i−1) zeigt in Richtung (0; 1; 0). Die nächste Achse z_i verläuft durch B=(0,4; 0,3; −0,2) m in Richtung (0; 1; 0). Stelle beide Geraden parametrisch auf, bestimme die beiden Fußpunkte der gemeinsamen Normalen aus den Orthogonalitätsbedingungen und wähle x_i vom alten zum neuen Fußpunkt. Berechne y_i, die vier gerichteten DH-Parameter bei der angegebenen Nullstellung und A_i im vorherigen DH-Frame. Überprüfe, ob die Matrix denselben Ursprung und dieselben Richtungen liefert.
