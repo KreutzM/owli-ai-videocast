@@ -1,6 +1,7 @@
 import React from "react";
 import {AbsoluteFill, useCurrentFrame, useVideoConfig} from "remotion";
-import type {MathBoardData} from "./types";
+import type {ReactNode} from "react";
+import type {MathBoardData, TransformProductData} from "./types";
 
 type Point = number[];
 const axes = ["#E36B64", "#42B58B", "#519AE0"];
@@ -27,12 +28,21 @@ const Matrix: React.FC<{matrix: MathBoardData["steps"][number]["matrices"][numbe
   </div>
 );
 
-export const MathBoard: React.FC<{board:MathBoardData; heading:string; sceneStartMs:number}> = ({board,heading,sceneStartMs}) => {
+export const MathBoard: React.FC<{board:MathBoardData; heading:string; sceneStartMs:number; cad?:ReactNode; product?:TransformProductData}> = ({board,heading,sceneStartMs,cad,product}) => {
   const frame=useCurrentFrame(), {fps}=useVideoConfig();
   const ms=(frame+Math.ceil(sceneStartMs*fps/1000))*1000/fps-sceneStartMs;
+  const active=product?.highlights.find(beat=>beat.startMs<=ms&&ms<beat.endMs)?.factor;
   const step=board.steps.reduce((active,s)=>s.atMs<=ms?s:active,board.steps[0]);
+  const motion=step.rotationMotion;
+  const angle=motion ? motion.angleRad*Math.max(0,Math.min(1,(ms-step.atMs)/(motion.endMs-step.atMs))) : 0;
+  const c=Math.cos(angle), sin=Math.sin(angle);
+  const r=motion?.axis==="x"?[[1,0,0,0],[0,c,-sin,0],[0,sin,c,0],[0,0,0,1]]
+    :motion?.axis==="y"?[[c,0,sin,0],[0,1,0,0],[-sin,0,c,0],[0,0,0,1]]
+    :[[c,-sin,0,0],[sin,c,0,0],[0,0,1,0],[0,0,0,1]];
+  const matrices=motion?[...step.matrices,{label:"T Basis,TCP",rows:r.map(row=>[0,1,2,3].map(j=>
+    row.reduce((sum,v,i)=>sum+v*motion.base[i][j],0)))}]:step.matrices;
   const geometry=step.frames.length+step.segments.length>0;
-  const split=board.steps.some(s=>s.frames.length+s.segments.length>0&&s.matrices.length>0);
+  const split=Boolean(cad)||board.steps.some(s=>s.frames.length+s.segments.length>0&&s.matrices.length>0);
   // Fixed camera and scale for the entire scene, rather than rescaling each beat.
   const all=board.steps.flatMap(s=>[
     ...s.frames.flatMap(f=>[origin(f.transform), ...[0,1,2].map(i=>tip(f.transform,i,.23))]),
@@ -68,12 +78,13 @@ export const MathBoard: React.FC<{board:MathBoardData; heading:string; sceneStar
     if(offset)placed.push({...label,x:ax+offset[0],y:ay+offset[1],w});
     else if(label.priority<2)throw new Error("Cannot place mandatory math board label: "+label.text);
   }
-  const size=geometry?(step.matrices.length>1?30:37):(step.matrices.length>1?37:48);
+  const size=(geometry||cad)?(matrices.length>1?30:37):(matrices.length>1?37:48);
   return <AbsoluteFill style={{background:"#081A2A",color:"#F4F8FB",fontFamily:"DejaVu Sans, sans-serif",padding:"42px 72px",boxSizing:"border-box"}}>
     <div style={{fontSize:45,fontWeight:700,color:"#68DCE5"}}>{heading}</div>
-    <div style={{fontSize:37,marginTop:16,fontWeight:600}}>{step.title}</div>
+    <div style={{fontSize:37,marginTop:16,fontWeight:600}}>{step.title}{motion&&<span style={{color:"#68DCE5"}}> · {formatCell(angle*180/Math.PI)}°</span>}</div>
+    {product&&<div style={{fontSize:35,marginTop:10,display:"flex",gap:12}}><span>{product.left} =</span>{product.factors.map((factor,i)=><span key={i} style={{color:i===active?product.accent:undefined}}>{i?"· ":""}{factor}</span>)}</div>}
     <div style={{display:"flex",alignItems:"center",gap:28,flex:1,minHeight:0}}>
-      {(geometry||split)&&<svg viewBox="0 0 760 490" style={{width:split||step.matrices.length?"43%":"100%",maxHeight:"100%",flexShrink:0}}>
+      {cad?<div style={{position:"relative",width:760,height:490,flexShrink:0}}>{cad}</div>:(geometry||split)&&<svg viewBox="0 0 760 490" style={{width:split||step.matrices.length?"43%":"100%",maxHeight:"100%",flexShrink:0}}>
         {step.segments.map((l,i)=>{const a=xy(l.from),b=xy(l.to);return <g key={i}>
           {line(a,b,l.color,5,i===0&&l.label==="z vorher")}
           {l.label?.startsWith("a")&&<>{[a,b].map((p,j)=><circle key={j} cx={p[0]} cy={p[1]} r="6" fill={l.color}/>)}</>}
@@ -90,8 +101,8 @@ export const MathBoard: React.FC<{board:MathBoardData; heading:string; sceneStar
           <text x={p.x} y={p.y+6} fill={p.color} fontSize="19" textAnchor="middle">{p.text}</text>
         </g>)}
       </svg>}
-      {step.matrices.length>0&&<div style={{display:"flex",flex:1,minWidth:0,gap:16,alignItems:"center"}}>
-        {step.matrices.map((matrix,i)=><Matrix matrix={matrix} size={size} key={i}/>)}
+      {matrices.length>0&&<div style={{display:"flex",flex:1,minWidth:0,gap:16,alignItems:"center"}}>
+        {matrices.map((matrix,i)=><Matrix matrix={matrix} size={size} key={i}/>)}
       </div>}
     </div>
     <div style={{fontSize:32,lineHeight:1.25,borderTop:"2px solid #31556a",paddingTop:20,minHeight:80}}>{step.detail}</div>

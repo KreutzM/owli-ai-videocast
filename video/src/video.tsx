@@ -59,7 +59,8 @@ const SceneContent: React.FC<SceneContentProps> = ({scene, editorial, illustrati
     ? interpolate(frame, [0, Math.max(1, Math.ceil((scene.endMs - scene.startMs) * fps / 1000))], [1, 1.07], {extrapolateRight: "clamp"})
     : 1;
 
-  if (scene.mathBoard) return <MathBoard board={scene.mathBoard} heading={scene.heading} sceneStartMs={scene.startMs}/>;
+  if (scene.mathBoard) return <MathBoard board={scene.mathBoard} heading={scene.heading} sceneStartMs={scene.startMs} product={scene.transformProduct}
+    cad={scene.type==="model"?<ModelScene scene={scene} heightScale={heightScale} panelSize={{width:760,height:490}}/>:undefined}/>;
 
   if (scene.planarFK) return <AbsoluteFill style={{background: "#132832"}}><PlanarFK diagram={scene.planarFK} /></AbsoluteFill>;
 
@@ -164,7 +165,7 @@ export const PodcastVideo: React.FC<VideoManifest> = (props) => {
               <SceneContent scene={scene} editorial={props.presentation === "editorial"}
                 illustrationLabel={illustrationLabel} heightScale={heightScale} />
               {scene.annotations && <SceneAnnotations scene={scene} />}
-              {scene.transformProduct && <TransformProduct product={scene.transformProduct} sceneStartMs={scene.startMs} />}
+              {scene.transformProduct && !scene.mathBoard && <TransformProduct product={scene.transformProduct} sceneStartMs={scene.startMs} />}
             </AbsoluteFill>
           </Sequence>
         );

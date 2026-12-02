@@ -679,7 +679,30 @@ window.exportTeachingScene=async(id)=>{
   const review = Boolean(plan.visualReview);
   const w=stage(seconds,!(plan.production&&["ik2r","fk2r","dh"].includes(id)));
   let subjects, mode="single";
-  if(id==="fk2r"||id==="ik2r")planar(w,id,seconds);
+  if(plan.mathCad?.id===id){
+    const r=robot(w);
+    animateRobot(w,r,id,seconds);
+    // z_0 is the first DH joint axis. The first joint's pivot is on that line.
+    const axis=r.joints[0].axis.toArray();
+    const marker=w.rod(axis.map(x=>-.16*x),axis.map(x=>.72*x),.018,C.cyan,r.joints[0].pivot);
+    marker.userData.lessonOverlay=true;
+    w.label(r.joints[0].pivot,"z₀ / A1",axis.map(x=>.77*x),C.cyan,{required:true,fontSize:26});
+    w.frame(r.tcp,.20);
+    const convert=new T.Matrix4().makeRotationX(-Math.PI/2);
+    const poses=plan.motions[id];
+    for(let i=0;i<poses.length;i++){
+      r.joints.forEach((j,k)=>j.child.quaternion.setFromAxisAngle(j.axis,poses[i][k]));
+      r.tcp.updateWorldMatrix(true,false);
+      const expected=new T.Matrix4().set(...plan.mathCad.tcpFrames[i].flat()).premultiply(convert);
+      if(r.tcp.matrixWorld.elements.some((v,j)=>Math.abs(v-expected.elements[j])>1e-7))
+        throw Error("CAD reference TCP pose mismatch at "+i);
+    }
+    r.joints.forEach((j,k)=>j.child.quaternion.setFromAxisAngle(j.axis,poses[0][k]));
+    w.camera([.20,.85,0],3.7,false,[[0,43,3.7,.95],[1,43,3.7,.95]]);
+    const times=plan.motionTimes[id][id];
+    w.scene.userData.framing=fitFraming(w,seconds,"single",false,[{roots:[r.base],kind:"DH CAD reference",margin:.86}],times,{width:760,height:490});
+  }
+  else if(id==="fk2r"||id==="ik2r")planar(w,id,seconds);
   else if(id==="dh"){
     const diagram=dh(w,seconds);
     if(review) subjects=[{roots:[diagram],kind:"DH-Triaden und Vektoren",

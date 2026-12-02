@@ -22,3 +22,15 @@ Der kurze Test rendert zwei Sekunden. Für die gesamte stumme 75-s-Referenz ansc
 ## Weiterarbeit
 
 MASTERPLAN.md, storyboard.md und sprechertext.md freigeben. Dann hochwertige 75-s-Referenz mit tatsächlich gerenderten 3D- und Matrixsequenzen; nicht mit der diskreten Animatic verwechseln. Bestehende Robotik- und GLB-Exportinfrastruktur modular wiederverwenden, mit eigenen Ausgabepfaden und Keyframe-/Framing-Prüfungen. Nach visueller Freigabe: gesamte Szenenproduktion, Narration/WhisperX und separate SRT, isolierte Review-Variante, vollständige QA, freigegebenes Branding und vorhandener Publishing-Builder. Veröffentlichung separat autorisieren.
+
+## CAD-/Matrix-Prototyp (DH53-03)
+
+```bash
+CAD=data/scene-assets/industrierobotik-dh-cad-review
+uv run --locked python "$EP/plan.py" --cad-reference --output-dir "$CAD"
+ROBOTIK_OUT="$CAD" node episodes/industrierobotik-grundlagen/de/modelle.mjs
+uv run --locked owli prepare "$CAD/episode-cad-referenz.json"
+(cd video && node_modules/.bin/remotion render src/index.ts OwliPodcast ../data/renders/dh-cad-reference.mp4 --props=../data/manifests/industrierobotik-denavit-hartenberg-de.cad-referenz.json --codec=h264 --concurrency=2)
+```
+
+15 s, davon 8 s gemeinsame lineare A1-Bewegung (0→90°); die TCP-Matrix wird aus der analytischen Rotation der Nullpose berechnet, nicht elementweise interpoliert. Das echte CAD-Modell wird über den vorhandenen GLB-Exporter und eine separat berechnete Panel-Kamera gerendert. Drei vollständige TCP-Matrizen werden beim Export gegen den Three.js-Modellbaum geprüft. Keine Freigabe der restlichen CAD-Szenen; für diese allgemeine wortverankerte Gelenkspuren, stabile geometrische IDs, Nahansichten und vollständige DH-Achsenkonstruktion ergänzen.

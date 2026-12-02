@@ -47,7 +47,13 @@ def load_episode(path: Path) -> dict:
             if (times[0] != 0 or times[-1] >= scene["endMs"] - scene["startMs"]
                     or any(a >= b for a, b in pairwise(times))):
                 raise ValueError("Invalid math board clock: " + scene["id"])
-            for step in steps:
+            for i, step in enumerate(steps):
+                if motion := step.get("rotationMotion"):
+                    validate_rigid(motion["base"])
+                    limit = times[i+1] if i+1 < len(times) else scene["endMs"] - scene["startMs"]
+                    if (not step["atMs"] < motion["endMs"] <= limit
+                            or not math.isfinite(motion["angleRad"])):
+                        raise ValueError("Invalid math board motion: " + scene["id"])
                 for matrix in step["matrices"]:
                     if (len({len(row) for row in matrix["rows"]}) != 1
                             or ("headers" in matrix and len(matrix["headers"]) != len(matrix["rows"][0]))

@@ -369,6 +369,47 @@
                           }
                         }
                       }
+                    },
+                    "rotationMotion": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "axis",
+                        "endMs",
+                        "angleRad",
+                        "base"
+                      ],
+                      "properties": {
+                        "axis": {
+                          "enum": [
+                            "x",
+                            "y",
+                            "z"
+                          ]
+                        },
+                        "endMs": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "angleRad": {
+                          "type": "number",
+                          "minimum": -3.14,
+                          "maximum": 3.14
+                        },
+                        "base": {
+                          "type": "array",
+                          "minItems": 4,
+                          "maxItems": 4,
+                          "items": {
+                            "type": "array",
+                            "minItems": 4,
+                            "maxItems": 4,
+                            "items": {
+                              "type": "number"
+                            }
+                          }
+                        }
+                      }
                     }
                   }
                 }
@@ -609,26 +650,14 @@
             "then": {
               "properties": {
                 "type": {
-                  "const": "title"
+                  "enum": [
+                    "title",
+                    "model"
+                  ]
                 }
               },
               "not": {
                 "anyOf": [
-                  {
-                    "required": [
-                      "asset"
-                    ]
-                  },
-                  {
-                    "required": [
-                      "layout"
-                    ]
-                  },
-                  {
-                    "required": [
-                      "transformProduct"
-                    ]
-                  },
                   {
                     "required": [
                       "planarFK"
@@ -638,9 +667,66 @@
                     "required": [
                       "pathComparison"
                     ]
+                  },
+                  {
+                    "required": [
+                      "modelPlayback"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "annotations"
+                    ]
                   }
                 ]
-              }
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "title"
+                      }
+                    }
+                  },
+                  "then": {
+                    "not": {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "asset"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "layout"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "model"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "asset",
+                      "layout"
+                    ],
+                    "properties": {
+                      "layout": {
+                        "const": "teaching"
+                      }
+                    }
+                  }
+                }
+              ]
             }
           },
           {

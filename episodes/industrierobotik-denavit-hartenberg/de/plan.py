@@ -15,6 +15,7 @@ from owli_pipeline.robotics import (
     position,
     rotation,
     translation,
+    validate_keyframes,
 )
 from owli_pipeline.transforms import compose, dh_factors, dh_matrix, rigid_inverse, transform_vector
 from owli_pipeline.validation import ROOT, load_episode
@@ -212,13 +213,50 @@ def build_manifest(reference=False):
     return data
 
 
+def cad_reference(asset_dir):
+    """One real CAD/math panel proof: A1 from 0 to +90°, remaining joints fixed."""
+    identifier = "dh-cad-reference"
+    chain = load_irb(MODEL, .12)
+    times = [0., 4., 8.]
+    poses = [[angle, 0, 0, 0, 0, 0] for angle in (0., math.pi/4, math.pi/2)]
+    validate_keyframes(chain, poses, times, identifier)
+    tcp = [dh_fk(q, .12) for q in poses]
+    for q, expected in zip(poses, tcp, strict=True):
+        if max(abs(a-b) for x,y in zip(chain.fk(q), expected, strict=True)
+               for a,b in zip(x,y, strict=True)) > 1e-8:
+            raise ValueError("CAD reference DH/URDF mismatch")
+    # Same linear q1 clock in GLB and board, no matrix-element interpolation.
+    board = step("A₁: Drehung um z₀", "Aktiver Faktor A₁; die TCP-Matrix folgt derselben Gelenkuhr.")
+    board.update(atMs=0, rotationMotion={"axis": "z", "endMs": 8000, "angleRad": math.pi/2, "base": tcp[0]})
+    asset = (asset_dir / (identifier + ".glb")).resolve().relative_to(ROOT).as_posix()
+    manifest = load_episode(HERE / "episode.json")
+    manifest.update(variant="cad-referenz", durationMs=15000, scenes=[{
+        "id": identifier, "type": "model", "layout": "teaching", "asset": asset,
+        "startMs": 0, "endMs": 15000, "heading": "ABB: eine Gelenkbewegung, eine gemeinsame Uhr",
+        "mathBoard": {"steps": [board]},
+        "transformProduct": {"left": "T", "factors": ["A₁", "A₂", "A₃", "A₄", "A₅", "A₆", "Tool"],
+                             "accent": CYAN, "highlights": [{"startMs": 0, "endMs": 15000, "factor": 0}]},
+    }])
+    plan = {"scenes": [[identifier, 15]], "tcpOffset": .12, "motions": {identifier: poses},
+            "motionTimes": {identifier: {identifier: times}},
+            "trails": {identifier: [position(t) for t in tcp]},
+            "mathCad": {"id": identifier, "tcpFrames": tcp}}
+    return manifest, plan
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("--reference", action="store_true")
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--reference", action="store_true")
+    mode.add_argument("--cad-reference", action="store_true")
     parser.add_argument("--output-dir", type=Path, default=OUT)
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    data = build_manifest(args.reference)
+    if args.cad_reference:
+        data, plan = cad_reference(args.output_dir)
+        (args.output_dir / "plan.json").write_text(json.dumps(plan, allow_nan=False)+"\n", encoding="utf-8")
+    else:
+        data = build_manifest(args.reference)
     target = args.output_dir / f'episode-{data["variant"]}.json'
     target.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False)+"\n", encoding="utf-8")
     load_episode(target)
