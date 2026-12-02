@@ -1,0 +1,267 @@
+"""Generate the silent mathematical animatic or a 75 s reference from the editorial clock."""
+import argparse
+import json
+import math
+from copy import deepcopy
+from itertools import pairwise
+from pathlib import Path
+
+from owli_pipeline.robotics import (
+    IRB2400_DH,
+    dh_fk,
+    dh_frames,
+    eye,
+    load_irb,
+    position,
+    rotation,
+    translation,
+    validate_keyframes,
+)
+from owli_pipeline.transforms import compose, dh_factors, dh_matrix, rigid_inverse, transform_vector
+from owli_pipeline.validation import ROOT, load_episode
+
+HERE = Path(__file__).resolve().parent
+MODEL = ROOT / "assets/models/abb-irb2400/abb-irb2400.urdf"
+OUT = ROOT / "data/scene-assets/industrierobotik-denavit-hartenberg"
+CYAN, AMBER, ORANGE = "#68DCE5", "#D99239", "#E47B36"
+ZERO = [0., 0., 0.]
+
+
+def fmt(value):
+    if abs(value) < .0005:
+        value = 0.
+    return f"{value:.3f}".rstrip("0").rstrip(".").replace(".", ",").replace("-", "−")
+
+
+def matrix(label, rows):
+    return {"label": label, "rows": [list(row) for row in rows]}
+
+
+def vector(label, values):
+    return matrix(label, [[v] for v in values])
+
+
+def frame(label, transform):
+    return {"label": label, "transform": transform}
+
+
+def segment(a, b, color=AMBER, label=None):
+    item = {"from": list(a), "to": list(b), "color": color}
+    if label:
+        item["label"] = label
+    return item
+
+
+def chain_segments(frames):
+    points = [position(t) for t in frames]
+    return [segment(a, b, ORANGE) for a, b in pairwise(points) if a != b]
+
+
+def step(title, detail, matrices=(), frames=(), segments=()):
+    return {"title": title, "detail": detail, "matrices": list(matrices),
+            "frames": list(frames), "segments": list(segments)}
+
+
+def board_steps():
+    r90 = rotation([0, 0, 1], math.pi/2)
+    tx = translation([1, 0, 0])
+    t = compose(tx, r90)
+    p = [1., 0., 0.]
+    target = transform_vector(t, p)
+    inverse = rigid_inverse(t)
+    base = frame("0", eye())
+    moved = frame("1", t)
+    q1, q2 = math.radians(30), math.radians(60)
+    a1, a2 = dh_matrix(q1, 0, 1, 0), dh_matrix(q2, 0, .7, 0)
+    planar = compose(a1, a2)
+    planar_frames = [eye(), a1, planar]
+    pf = [frame(str(i), x) for i, x in enumerate(planar_frames)]
+    ps = chain_segments(planar_frames)
+    factors = dh_factors(math.radians(35), .38, .65, math.radians(65))
+    dh = compose(*factors)
+    chain = load_irb(MODEL, .12)
+    examples = [[0.]*6, [math.pi/2, 0, 0, 0, 0, 0], [.25, -.25, .48, .2, .65, -.3]]
+    tool = compose(rotation([0, 0, 1], math.pi), translation([0, 0, .12]))
+    table = matrix("Klassische DH",
+                   [[i, math.degrees(o), d, a, math.degrees(alpha)]
+                    for i, (o, d, a, alpha) in enumerate(IRB2400_DH, 1)])
+    table["headers"] = ["i", "Offset [°]", "d [m]", "a [m]", "α [°]"]
+    generic = [
+        ("Rz(θ)", "θ = 35° · Drehung um z des vorherigen Frames"),
+        ("Tz(d)", "d = 0,38 m · Verschiebung entlang z"),
+        ("Tx(a)", "a = 0,65 m · Verschiebung entlang der neuen x-Achse"),
+        ("Rx(α)", "α = 65° · Drehung um die neue x-Achse"),
+    ]
+    factor_steps = []
+    previous = eye()
+    for (name, detail), factor in zip(generic, factors, strict=True):
+        current = compose(previous, factor)
+        factor_steps.append(step(name, detail, [matrix(name, factor), matrix("Teilprodukt", current)],
+                                 [frame("vorher", previous), frame("nachher", current)],
+                                 [segment(position(previous), position(current))] if position(previous) != position(current) else []))
+        previous = current
+    cases = []
+    for name, a, alpha in [("Parallel", .65, 0), ("Schneidend", 0, math.pi/3),
+                           ("Windschief", .65, math.pi/3), ("Koaxial", 0, 0)]:
+        other = dh_matrix(0, .38, a, alpha)
+        foot = [0, 0, .38]
+        lines = [segment([0, 0, -.35], [0, 0, .95], "#519AE0", "z vorher"),
+                 segment(transform_vector(other, [0, 0, -.65]), transform_vector(other, [0, 0, .65]), "#519AE0", "z neu")]
+        lines.append(segment(foot, position(other), ORANGE, "a" if a else "a = 0"))
+        detail = ("a = 0; " if not a else "a ist der Abstand entlang der gemeinsamen Normalen; ")
+        detail += "Frame-Wahl nicht eindeutig." if alpha == 0 else "x steht senkrecht auf beiden Achsen."
+        cases.append(step(name, detail, [matrix("Beispiel A", other)], [base, frame("i", other)], lines))
+    abb = []
+    for q in examples:
+        if not chain.valid(q):
+            raise ValueError("Invalid ABB example")
+        actual, expected = dh_fk(q, .12), chain.fk(q)
+        residual = max(abs(a-b) for x,y in zip(actual, expected, strict=True) for a,b in zip(x,y, strict=True))
+        if residual > 1e-8:
+            raise ValueError("ABB DH/URDF mismatch")
+        fs = [eye(), *dh_frames(q), actual]
+        abb.append(step("q = (" + ", ".join(fmt(math.degrees(v)) for v in q) + ")°",
+                        "DH und URDF: max. Matrixelement-Differenz " + f"{residual:.2e}" + " (Modellvergleich)",
+                        [matrix("T Basis,TCP", actual)], [frame("0", fs[0]), frame("TCP", actual)], chain_segments(fs)))
+    symbol = [["cθ", "−sθ cα", "sθ sα", "a cθ"], ["sθ", "cθ cα", "−cθ sα", "a sθ"],
+              ["0", "sα", "cα", "d"], ["0", "0", "0", "1"]]
+    return {
+        "intro": [step("Sechs Winkel → eine Pose", "Ziel: Position und Orientierung aus der Geometrie bestimmen.",
+                       [vector("q [rad]", examples[2])], [base])],
+        "frames": [step("Derselbe Punkt in zwei Frames", "T₀,₁ überführt Koordinaten aus 1 nach 0.",
+                        [vector("P in Frame 1", p), vector("P in Frame 0", target)], [base, moved],
+                        [segment(ZERO, target, CYAN, "P⁽⁰⁾"), segment(position(t), target, AMBER, "P⁽¹⁾")])],
+        "rotation": [step("Spalten sind Einheitsachsen", "RᵀR = I und det R = +1; hier Rz(90°).",
+                          [matrix("Rz", [row[:3] for row in r90[:3]])], [base, frame("R", r90)]),
+                     step("Rotation um x", "Die x-Achse bleibt erhalten.",
+                          [matrix("Rx", [row[:3] for row in factors[3][:3]])], [base, frame("Rx", factors[3])])],
+        "homogeneous": [step("R und t in einer Matrix", "T = [R t; 0ᵀ 1] · starre Transformation.",
+                             [matrix("T₀,₁", t)], [base, moved]),
+                        step("Einheitliche lineare Rechnung", "Die vierte Koordinate eines euklidischen Punkts ist hier 1.",
+                             [matrix("T₀,₁", t), vector("P̃⁽¹⁾", [*p, 1])], [base, moved])],
+        "point-direction": [step("Punkt: w = 1", "Rotation und Translation wirken.", [vector("Eingang", [*p, 1]), vector("Ergebnis", [*target, 1])],
+                                 [base, moved], [segment(position(t), target, AMBER)]),
+                            step("Richtung: w = 0", "Translation wirkt nicht auf einen freien Richtungsvektor.",
+                                 [vector("Eingang", [*p, 0]), vector("Ergebnis", [*transform_vector(t, p, point=False), 0])],
+                                 [base, frame("Richtung", r90)], [segment(ZERO, transform_vector(t, p, point=False), AMBER)])],
+        "order": [step("Rz · Tx", "Rechter Faktor wirkt zuerst auf den Spaltenvektor.",
+                       [matrix("Rz Tx", compose(r90, tx))], [base, frame("Ergebnis", compose(r90, tx))]),
+                  step("Tx · Rz", "Gleiche Operationen, anderer Ursprung: (1,0,0) statt (0,1,0).",
+                       [matrix("Tx Rz", t)], [base, moved]),
+                  step("Nichtkommutativität", "Zwei Endlagen mit identischer Orientierung, aber verschiedener Position.",
+                       [matrix("Rz Tx", compose(r90, tx)), matrix("Tx Rz", t)],
+                       [frame("Rz Tx", compose(r90, tx)), frame("Tx Rz", t)])],
+        "inverse": [step("T₀,₂ = T₀,₁ T₁,₂", "Benachbarte Bezugssysteme müssen zusammenpassen.",
+                         [matrix("T₀,₁", t), matrix("T₁,₂", tx)], [base, moved, frame("2", compose(t, tx))]),
+                    step("T₁,₀ = T₀,₁⁻¹", "Rückweg mit Rᵀ und −Rᵀt.", [matrix("Inverse", inverse)], [base, moved],
+                         [segment(target, position(t), AMBER)]),
+                    step("Kontrolle", "T · T⁻¹ = I", [matrix("Produkt", compose(t, inverse))])],
+        "dh-frames": [step("zᵢ₋₁ ist Gelenkachse i", "xᵢ liegt auf der gemeinsamen Normalen; Oᵢ auf zᵢ.", frames=[base, frame("i", dh)]),
+                      cases[2]],
+        "dh-cases": cases,
+        "dh-factors": factor_steps,
+        "dh-matrix": [step("Aᵢ = Rz · Tz · Tx · Rx", "cθ = cos θ, sθ = sin θ; analog α.", [matrix("Klassische DH-Matrix", symbol)]),
+                      step("Drehgelenk: θ = q + Offset", "Beispiel: q = 20°, Offset = −90°, also θ = −70°. d, a, α konstant.",
+                           [matrix("R-Gelenk", dh_matrix(math.radians(-70), .38, .65, math.radians(65))) ]),
+                      step("Schubgelenk: d = q + Offset", "Beispiel: q = 0,10 m, Offset = 0,28 m, also d = 0,38 m. θ, a, α konstant.",
+                           [matrix("P-Gelenk", dh)])],
+        "planar-table": [step("Zwei parallele Drehachsen", "a₁ = 1 m, a₂ = 0,7 m; dᵢ = αᵢ = 0.",
+                              [dict(matrix("DH-Tabelle", [[1,30,0,1,0],[2,60,0,.7,0]]), headers=["i", "θ [°]", "d [m]", "a [m]", "α [°]"])], pf, ps)],
+        "planar-product": [step("A₁ und A₂", "q₂ ist relativ zu Glied 1.", [matrix("A₁", a1), matrix("A₂", a2)], pf, ps),
+                           step("Zeile 2 · Spalte 4", "0,5 · 0,35 + √3/2 · 0,7√3/2 + 0,5 = 1,2 m",
+                                [matrix("A₁: Zeile 2", [a1[1]]), vector("A₂: Spalte 4", [row[3] for row in a2])], pf, ps),
+                           step("T₀,₂ = A₁ A₂", "Kontrolle: x = 0,866 m, y = 1,200 m, Orientierung 90°.",
+                                [matrix("T₀,₂", planar)], pf, ps)],
+        "abb-table": [step("Sechs Zeilen aus dem versionierten Modell", "θᵢ = qᵢ + Offsetᵢ; Zeile 2 hat −90° Offset.", [table]),
+                      step("Tool ist ein zusätzlicher fester Faktor", "T₆,TCP = Rz(π) Tz(0,12 m).", [matrix("T₆,TCP", tool)])],
+        "abb-chain": [step("DH-Zwischenframes bei q = 0", "Frame-Ursprünge sind nicht zwingend URDF-Gelenkorte.",
+                           frames=[frame(str(i), v) for i,v in enumerate([eye(), *dh_frames(examples[0])])],
+                           segments=chain_segments([eye(), *dh_frames(examples[0])])),
+                      abb[0]],
+        "abb-check": abb,
+        "quiz": [step("Selbstkontrolle", "Ein Punkt ist in Frame 0 gegeben. Wie berechnet man seine Koordinaten in Frame 1?",
+                      [matrix("T₀,₁", t), vector("P⁽⁰⁾", [*target,1])]),
+                 step("Lösung: inverse Transformation", "T₁,₀ = T₀,₁⁻¹; die Rücktransformation ergibt (1,0,0).",
+                      [matrix("T₁,₀", inverse), vector("P⁽¹⁾", [*transform_vector(inverse,target),1])]),
+                 step("Welche DH-Zeile?", "Zwei gleichgerichtete z-Achsen, Abstand 0,65 m, Fußpunkt bei z = 0,38 m, x nach +x: θ? d? a? α?"),
+                 step("Lösung: θ = 0°, d = 0,38 m, a = 0,65 m, α = 0°", "Für diese Frame-Wahl; bei entgegengesetztem z wäre α = π.",
+                      [matrix("A", dh_matrix(0, .38, .65, 0))])],
+        "outro": [step("Geometrie → DH-Tabelle → Einzelmatrizen → TCP", "Konvention, Einheiten, Offset und Tool prüfen. Dann unabhängig gegen Geometrie oder URDF validieren.")],
+    }
+
+
+def build_manifest(reference=False):
+    data = load_episode(HERE / "episode.json")
+    boards = board_steps()
+    scenes = data["scenes"]
+    if set(boards) != {scene["id"] for scene in scenes}:
+        raise ValueError("Storyboard and boards differ")
+    if reference:
+        durations = {"point-direction": 20_000, "dh-factors": 30_000, "planar-product": 25_000}
+        scenes = [deepcopy(s) for s in scenes if s["id"] in durations]
+        cursor = 0
+        for scene in scenes:
+            scene["startMs"] = cursor
+            cursor += durations[scene["id"]]
+            scene["endMs"] = cursor
+        data.update(scenes=scenes, durationMs=cursor)
+    data["variant"] = "referenz" if reference else "animatic"
+    for scene in scenes:
+        steps = boards[scene["id"]]
+        span = scene["endMs"] - scene["startMs"]
+        scene["mathBoard"] = {"steps": [dict(s, atMs=span*i//len(steps)) for i,s in enumerate(steps)]}
+    return data
+
+
+def cad_reference(asset_dir):
+    """One real CAD/math panel proof: A1 from 0 to +90°, remaining joints fixed."""
+    identifier = "dh-cad-reference"
+    chain = load_irb(MODEL, .12)
+    times = [0., 4., 8.]
+    poses = [[angle, 0, 0, 0, 0, 0] for angle in (0., math.pi/4, math.pi/2)]
+    validate_keyframes(chain, poses, times, identifier)
+    tcp = [dh_fk(q, .12) for q in poses]
+    for q, expected in zip(poses, tcp, strict=True):
+        if max(abs(a-b) for x,y in zip(chain.fk(q), expected, strict=True)
+               for a,b in zip(x,y, strict=True)) > 1e-8:
+            raise ValueError("CAD reference DH/URDF mismatch")
+    # Same linear q1 clock in GLB and board, no matrix-element interpolation.
+    board = step("A₁: Drehung um z₀", "Aktiver Faktor A₁; die TCP-Matrix folgt derselben Gelenkuhr.")
+    board.update(atMs=0, rotationMotion={"label": "T Basis,TCP", "axis": "z", "endMs": 8000, "angleRad": math.pi/2, "base": tcp[0]})
+    asset = (asset_dir / (identifier + ".glb")).resolve().relative_to(ROOT).as_posix()
+    manifest = load_episode(HERE / "episode.json")
+    manifest.update(variant="cad-referenz", durationMs=15000, scenes=[{
+        "id": identifier, "type": "model", "layout": "teaching", "asset": asset,
+        "startMs": 0, "endMs": 15000, "heading": "ABB: eine Gelenkbewegung, eine gemeinsame Uhr",
+        "mathBoard": {"steps": [board]},
+        "transformProduct": {"left": "T", "factors": ["A₁", "A₂", "A₃", "A₄", "A₅", "A₆", "Tool"],
+                             "accent": CYAN, "highlights": [{"startMs": 0, "endMs": 15000, "factor": 0}]},
+    }])
+    plan = {"scenes": [[identifier, 15]], "tcpOffset": .12, "motions": {identifier: poses},
+            "motionTimes": {identifier: {identifier: times}},
+            "trails": {identifier: [position(t) for t in tcp]},
+            "mathCad": {"id": identifier, "tcpFrames": tcp}}
+    return manifest, plan
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    mode = parser.add_mutually_exclusive_group()
+    mode.add_argument("--reference", action="store_true")
+    mode.add_argument("--cad-reference", action="store_true")
+    parser.add_argument("--output-dir", type=Path, default=OUT)
+    args = parser.parse_args()
+    args.output_dir.mkdir(parents=True, exist_ok=True)
+    if args.cad_reference:
+        data, plan = cad_reference(args.output_dir)
+        (args.output_dir / "plan.json").write_text(json.dumps(plan, allow_nan=False)+"\n", encoding="utf-8")
+    else:
+        data = build_manifest(args.reference)
+    target = args.output_dir / f'episode-{data["variant"]}.json'
+    target.write_text(json.dumps(data, ensure_ascii=False, indent=2, allow_nan=False)+"\n", encoding="utf-8")
+    load_episode(target)
+    print(target)
+
+
+if __name__ == "__main__":
+    main()

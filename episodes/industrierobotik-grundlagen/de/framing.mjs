@@ -18,8 +18,8 @@ function meshCorners(roots) {
   return meshes;
 }
 
-export function fitFraming(w, seconds, mode, comparison, subjects, keyTimes) {
-  const boxes = modelPanels(1920, modelViewportHeight(1080, .84, comparison), mode);
+export function fitFraming(w, seconds, mode, comparison, subjects, keyTimes, size) {
+  const boxes = modelPanels(size?.width??1920, size?.height??modelViewportHeight(1080, .84, comparison), mode);
   const cameras = w.scene.children.filter(object => object.isCamera);
   const checks = subjects.map(({roots, independentShots, ...options}, i) => {
     const camera = cameras[i];

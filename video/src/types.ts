@@ -13,6 +13,7 @@ export type Scene = {
   pathComparison?: PathComparison;
   planarFK?: PlanarFKData;
   transformProduct?: TransformProductData;
+  mathBoard?: MathBoardData;
   annotations?: Annotation[];
   modelPlayback?: {startMs: number; endMs: number};
 };
@@ -77,4 +78,20 @@ export type Branding = {
   pauseBeforeOutroMs?: number;
   narration?: string;
   showEpisodeTitle?: boolean;
+};
+
+type BoardVector = [number, number, number];
+type BoardRow = [number, number, number, number];
+type BoardTransform = [BoardRow, BoardRow, BoardRow, BoardRow];
+
+export type MathBoardData = {
+  steps: {
+    atMs: number;
+    title: string;
+    detail: string;
+    rotationMotion?: {label: string; axis: "x" | "y" | "z"; endMs: number; angleRad: number; base: BoardTransform};
+    matrices: {label: string; rows: (number | string)[][]; headers?: string[]}[];
+    frames: {label: string; transform: BoardTransform}[];
+    segments: {from: BoardVector; to: BoardVector; color: string; label?: string}[];
+  }[];
 };

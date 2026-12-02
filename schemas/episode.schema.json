@@ -7,17 +7,29 @@
     "comparisonTraces": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["ptp", "lin", "circ"],
+      "required": [
+        "ptp",
+        "lin",
+        "circ"
+      ],
       "properties": {
-        "ptp": {"$ref": "#/$defs/traceSamples"},
-        "lin": {"$ref": "#/$defs/traceSamples"},
-        "circ": {"$ref": "#/$defs/traceSamples"}
+        "ptp": {
+          "$ref": "#/$defs/traceSamples"
+        },
+        "lin": {
+          "$ref": "#/$defs/traceSamples"
+        },
+        "circ": {
+          "$ref": "#/$defs/traceSamples"
+        }
       }
     },
     "traceSamples": {
       "type": "array",
       "minItems": 1,
-      "items": {"type": "number"}
+      "items": {
+        "type": "number"
+      }
     }
   },
   "required": [
@@ -201,53 +213,344 @@
               "description": "Timed technical graphics or labels. Times are relative to the scene and coordinates are percentages of the display area."
             }
           },
+          "mathBoard": {
+            "type": "object",
+            "additionalProperties": false,
+            "required": [
+              "steps"
+            ],
+            "properties": {
+              "steps": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 30,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "atMs",
+                    "title",
+                    "detail",
+                    "matrices",
+                    "frames",
+                    "segments"
+                  ],
+                  "properties": {
+                    "atMs": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "title": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "detail": {
+                      "type": "string",
+                      "minLength": 1
+                    },
+                    "matrices": {
+                      "type": "array",
+                      "minItems": 0,
+                      "maxItems": 2,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "label",
+                          "rows"
+                        ],
+                        "properties": {
+                          "label": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "rows": {
+                            "type": "array",
+                            "minItems": 1,
+                            "maxItems": 6,
+                            "items": {
+                              "type": "array",
+                              "minItems": 1,
+                              "maxItems": 5,
+                              "items": {
+                                "anyOf": [
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "string",
+                                    "maxLength": 10
+                                  }
+                                ]
+                              }
+                            }
+                          },
+                          "headers": {
+                            "type": "array",
+                            "minItems": 1,
+                            "maxItems": 5,
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 12
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "frames": {
+                      "type": "array",
+                      "minItems": 0,
+                      "maxItems": 8,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "label",
+                          "transform"
+                        ],
+                        "properties": {
+                          "label": {
+                            "type": "string",
+                            "minLength": 1
+                          },
+                          "transform": {
+                            "type": "array",
+                            "minItems": 4,
+                            "maxItems": 4,
+                            "items": {
+                              "type": "array",
+                              "minItems": 4,
+                              "maxItems": 4,
+                              "items": {
+                                "type": "number"
+                              }
+                            }
+                          }
+                        }
+                      }
+                    },
+                    "segments": {
+                      "type": "array",
+                      "minItems": 0,
+                      "maxItems": 20,
+                      "items": {
+                        "type": "object",
+                        "additionalProperties": false,
+                        "required": [
+                          "from",
+                          "to",
+                          "color"
+                        ],
+                        "properties": {
+                          "from": {
+                            "type": "array",
+                            "minItems": 3,
+                            "maxItems": 3,
+                            "items": {
+                              "type": "number"
+                            }
+                          },
+                          "to": {
+                            "type": "array",
+                            "minItems": 3,
+                            "maxItems": 3,
+                            "items": {
+                              "type": "number"
+                            }
+                          },
+                          "color": {
+                            "type": "string",
+                            "pattern": "^#[0-9a-fA-F]{6}$"
+                          },
+                          "label": {
+                            "type": "string",
+                            "minLength": 1
+                          }
+                        }
+                      }
+                    },
+                    "rotationMotion": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": [
+                        "label",
+                        "axis",
+                        "endMs",
+                        "angleRad",
+                        "base"
+                      ],
+                      "properties": {
+                        "axis": {
+                          "enum": [
+                            "x",
+                            "y",
+                            "z"
+                          ]
+                        },
+                        "endMs": {
+                          "type": "integer",
+                          "minimum": 1
+                        },
+                        "angleRad": {
+                          "type": "number",
+                          "minimum": -3.14,
+                          "maximum": 3.14
+                        },
+                        "base": {
+                          "type": "array",
+                          "minItems": 4,
+                          "maxItems": 4,
+                          "items": {
+                            "type": "array",
+                            "minItems": 4,
+                            "maxItems": 4,
+                            "items": {
+                              "type": "number"
+                            }
+                          }
+                        },
+                        "label": {
+                          "type": "string",
+                          "minLength": 1,
+                          "maxLength": 80
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          },
           "transformProduct": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["left", "factors", "accent", "highlights"],
+            "required": [
+              "left",
+              "factors",
+              "accent",
+              "highlights"
+            ],
             "properties": {
-              "left": {"type": "string", "minLength": 1},
-              "factors": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 1}},
-              "accent": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
-              "highlights": {"type": "array", "items": {
-                "type": "object", "additionalProperties": false,
-                "required": ["startMs", "endMs", "factor"],
-                "properties": {
-                  "startMs": {"type": "integer", "minimum": 0},
-                  "endMs": {"type": "integer", "minimum": 1},
-                  "factor": {"type": "integer", "minimum": 0}
+              "left": {
+                "type": "string",
+                "minLength": 1
+              },
+              "factors": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
                 }
-              }}
+              },
+              "accent": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "highlights": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "startMs",
+                    "endMs",
+                    "factor"
+                  ],
+                  "properties": {
+                    "startMs": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "endMs": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "factor": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
             }
           },
           "planarFK": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["lengths", "keyframes", "steps"],
+            "required": [
+              "lengths",
+              "keyframes",
+              "steps"
+            ],
             "properties": {
               "lengths": {
-                "type": "array", "minItems": 2, "maxItems": 2,
-                "items": {"type": "number", "exclusiveMinimum": 0}
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
               },
               "keyframes": {
-                "type": "array", "minItems": 2,
+                "type": "array",
+                "minItems": 2,
                 "items": {
-                  "type": "object", "additionalProperties": false, "required": ["atMs", "qDeg"],
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "atMs",
+                    "qDeg"
+                  ],
                   "properties": {
-                    "atMs": {"type": "integer", "minimum": 0},
-                    "qDeg": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}
+                    "atMs": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "qDeg": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "type": "number"
+                      }
+                    }
                   }
                 }
               },
               "steps": {
-                "type": "object", "additionalProperties": false,
-                "required": ["q1Ms", "q2Ms", "xMs", "yMs", "sumMs"],
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "q1Ms",
+                  "q2Ms",
+                  "xMs",
+                  "yMs",
+                  "sumMs"
+                ],
                 "properties": {
-                  "q1Ms": {"type": "integer", "minimum": 0},
-                  "q2Ms": {"type": "integer", "minimum": 0},
-                  "xMs": {"type": "integer", "minimum": 0},
-                  "yMs": {"type": "integer", "minimum": 0},
-                  "sumMs": {"type": "integer", "minimum": 0}
+                  "q1Ms": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "q2Ms": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "xMs": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "yMs": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "sumMs": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
                 }
               }
             }
@@ -300,25 +603,138 @@
               "motion": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["joint", "showFromMs", "timesMs", "angleDeg", "speedDegPerS"],
+                "required": [
+                  "joint",
+                  "showFromMs",
+                  "timesMs",
+                  "angleDeg",
+                  "speedDegPerS"
+                ],
                 "description": "Shared model-clock samples for joint angles and the speed on each following interval.",
                 "properties": {
-                  "joint": {"type": "string", "minLength": 1},
-                  "showFromMs": {"type": "integer", "minimum": 0},
+                  "joint": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "showFromMs": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
                   "timesMs": {
                     "type": "array",
                     "minItems": 2,
-                    "items": {"type": "integer", "minimum": 0}
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
                   },
-                  "angleDeg": {"$ref": "#/$defs/comparisonTraces"},
-                  "speedDegPerS": {"$ref": "#/$defs/comparisonTraces"}
+                  "angleDeg": {
+                    "$ref": "#/$defs/comparisonTraces"
+                  },
+                  "speedDegPerS": {
+                    "$ref": "#/$defs/comparisonTraces"
+                  }
                 }
               },
-              "only": {"enum": ["ptp", "lin", "circ"]}
+              "only": {
+                "enum": [
+                  "ptp",
+                  "lin",
+                  "circ"
+                ]
+              }
             }
           }
         },
         "allOf": [
+          {
+            "if": {
+              "required": [
+                "mathBoard"
+              ]
+            },
+            "then": {
+              "properties": {
+                "type": {
+                  "enum": [
+                    "title",
+                    "model"
+                  ]
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "planarFK"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "pathComparison"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "modelPlayback"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "annotations"
+                    ]
+                  }
+                ]
+              },
+              "allOf": [
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "title"
+                      }
+                    }
+                  },
+                  "then": {
+                    "not": {
+                      "anyOf": [
+                        {
+                          "required": [
+                            "asset"
+                          ]
+                        },
+                        {
+                          "required": [
+                            "layout"
+                          ]
+                        }
+                      ]
+                    }
+                  }
+                },
+                {
+                  "if": {
+                    "properties": {
+                      "type": {
+                        "const": "model"
+                      }
+                    }
+                  },
+                  "then": {
+                    "required": [
+                      "asset",
+                      "layout"
+                    ],
+                    "properties": {
+                      "layout": {
+                        "const": "teaching"
+                      }
+                    }
+                  }
+                }
+              ]
+            }
+          },
           {
             "if": {
               "properties": {

@@ -1,0 +1,140 @@
+{
+  "version": 1,
+  "id": "industrierobotik-denavit-hartenberg",
+  "language": "de",
+  "variant": "entwurf",
+  "title": "Denavit-Hartenberg verstehen – Die Mathematik der Roboterkinematik",
+  "durationMs": 1140000,
+  "audio": null,
+  "burnCaptions": false,
+  "reserveSubtitleSpace": true,
+  "presentation": "editorial",
+  "scenes": [
+    {
+      "id": "intro",
+      "type": "title",
+      "startMs": 0,
+      "endMs": 45000,
+      "heading": "Vom Gelenkwinkel zur Werkzeugpose"
+    },
+    {
+      "id": "frames",
+      "type": "title",
+      "startMs": 45000,
+      "endMs": 90000,
+      "heading": "Ein Punkt – zwei Bezugssysteme"
+    },
+    {
+      "id": "rotation",
+      "type": "title",
+      "startMs": 90000,
+      "endMs": 135000,
+      "heading": "Rotationsmatrix und Achsenspalten"
+    },
+    {
+      "id": "homogeneous",
+      "type": "title",
+      "startMs": 135000,
+      "endMs": 200000,
+      "heading": "Homogene Koordinaten"
+    },
+    {
+      "id": "point-direction",
+      "type": "title",
+      "startMs": 200000,
+      "endMs": 260000,
+      "heading": "Punkt und Richtung"
+    },
+    {
+      "id": "order",
+      "type": "title",
+      "startMs": 260000,
+      "endMs": 325000,
+      "heading": "Die Reihenfolge entscheidet"
+    },
+    {
+      "id": "inverse",
+      "type": "title",
+      "startMs": 325000,
+      "endMs": 390000,
+      "heading": "Kette und Rücktransformation"
+    },
+    {
+      "id": "dh-frames",
+      "type": "title",
+      "startMs": 390000,
+      "endMs": 460000,
+      "heading": "DH-Frames konstruieren"
+    },
+    {
+      "id": "dh-cases",
+      "type": "title",
+      "startMs": 460000,
+      "endMs": 530000,
+      "heading": "Vier Achslagen"
+    },
+    {
+      "id": "dh-factors",
+      "type": "title",
+      "startMs": 530000,
+      "endMs": 630000,
+      "heading": "Vier klassische DH-Operationen"
+    },
+    {
+      "id": "dh-matrix",
+      "type": "title",
+      "startMs": 630000,
+      "endMs": 690000,
+      "heading": "Das Produkt und R/P-Gelenke"
+    },
+    {
+      "id": "planar-table",
+      "type": "title",
+      "startMs": 690000,
+      "endMs": 755000,
+      "heading": "2R: Geometrie und DH-Tabelle"
+    },
+    {
+      "id": "planar-product",
+      "type": "title",
+      "startMs": 755000,
+      "endMs": 840000,
+      "heading": "2R: Matrixprodukt und Kontrolle"
+    },
+    {
+      "id": "abb-table",
+      "type": "title",
+      "startMs": 840000,
+      "endMs": 925000,
+      "heading": "ABB IRB 2400: DH-Parameter"
+    },
+    {
+      "id": "abb-chain",
+      "type": "title",
+      "startMs": 925000,
+      "endMs": 995000,
+      "heading": "ABB: die Transformationskette"
+    },
+    {
+      "id": "abb-check",
+      "type": "title",
+      "startMs": 995000,
+      "endMs": 1045000,
+      "heading": "ABB: numerische Validierung"
+    },
+    {
+      "id": "quiz",
+      "type": "title",
+      "startMs": 1045000,
+      "endMs": 1115000,
+      "heading": "Fehler erkennen – selbst prüfen"
+    },
+    {
+      "id": "outro",
+      "type": "title",
+      "startMs": 1115000,
+      "endMs": 1140000,
+      "heading": "Vom Gelenk zur Pose"
+    }
+  ]
+}
