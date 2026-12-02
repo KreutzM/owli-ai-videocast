@@ -96,8 +96,13 @@ export const MathBoard: React.FC<{board:MathBoardData; heading:string; sceneStar
     row.reduce((sum,v,i)=>sum+v*motion.base[i][j],0)))}]:step.matrices;
   const view = step.motionView;
   const animated = view && evaluateBoardMotion(view,step.atMs,ms);
+  const comparison = step.comparisonView;
+  const second = comparison && evaluateBoardMotion(comparison,step.atMs,ms);
+  const pairViews = view?.type==="rigid"&&animated?.type==="rigid"
+    &&comparison?.type==="rigid"&&second?.type==="rigid"
+    ? [[view,animated],[comparison,second]] as const : null;
   const viewMatrices = view?.type==="rigid" && animated?.type==="rigid" ? [
-    {label:view.matrixLabel, rows:animated.rows},
+    {label:view.matrixLabel, rows:view.rotationOnly ? animated.rows.slice(0,3).map(row=>row.slice(0,3)) : animated.rows},
     ...(view.probe && animated.output ? [
       {label:view.probe.inputLabel,rows:[...view.probe.vector,view.probe.w].map(v=>[v])},
       {label:view.probe.outputLabel,rows:[...animated.output.toArray(),view.probe.w].map(v=>[v])},
@@ -109,7 +114,7 @@ export const MathBoard: React.FC<{board:MathBoardData; heading:string; sceneStar
       +(view.primitive.kind==="rotate"?"°":" m")
     : null;
   const geometry=step.frames.length+step.segments.length>0;
-  const split=Boolean(cad)||(!dot&&board.steps.some(s=>s.frames.length+s.segments.length>0&&s.matrices.length>0));
+  const split=Boolean(cad)||Boolean(geometry&&matrices.length);
   // Fixed camera and scale for the entire scene, rather than rescaling each beat.
   const all=board.steps.flatMap(s=>[
     ...s.frames.flatMap(f=>[origin(f.transform), ...[0,1,2].map(i=>tip(f.transform,i,.23))]),
@@ -149,10 +154,18 @@ export const MathBoard: React.FC<{board:MathBoardData; heading:string; sceneStar
   const size=dot&&!geometry&&!cad?53:(geometry||cad)?(matrices.length>1?30:37):(matrices.length>1?37:48);
   return <AbsoluteFill style={{background:"#081A2A",color:"#F4F8FB",fontFamily:"DejaVu Sans, sans-serif",padding:"42px 72px",boxSizing:"border-box"}}>
     <div style={{fontSize:45,fontWeight:700,color:"#68DCE5"}}>{heading}</div>
-    <div style={{fontSize:37,marginTop:16,fontWeight:600}}>{step.title}{readout&&<span style={{color:"#D99239"}}> · {readout}</span>}{motion&&<span style={{color:"#68DCE5"}}> · {formatCell(angle*180/Math.PI)}°</span>}</div>
+    <div style={{fontSize:37,marginTop:16,fontWeight:600}}>{step.title}{readout&&!pairViews&&<span style={{color:"#D99239"}}> · {readout}</span>}{motion&&<span style={{color:"#68DCE5"}}> · {formatCell(angle*180/Math.PI)}°</span>}</div>
     {product&&<div style={{fontSize:35,marginTop:10,display:"flex",gap:12}}><span>{product.left} =</span>{product.factors.map((factor,i)=><span key={i} style={{color:i===active?product.accent:undefined,textDecoration:i===active?"underline":undefined,textUnderlineOffset:6}}>{i?"· ":""}{factor}</span>)}</div>}
     <div style={{display:"flex",alignItems:"center",gap:28,flex:1,minHeight:0}}>
-      {cad?<div style={{position:"relative",width:cadSize.width,height:cadSize.height,flexShrink:0}}>{cad}</div>:view&&animated?<MotionGeometry view={view} motion={animated} segments={step.segments} format={formatCell}/>:(geometry||split)&&<svg viewBox="0 0 760 490" style={{width:split||step.matrices.length?"43%":"100%",maxHeight:"100%",flexShrink:0}}>
+      {pairViews?.map(([visual,state],i)=>{
+        const coordinate = state.output?.toArray() ?? state.rows.slice(0,3).map(row=>row[3]);
+        return <div key={i} style={{width:"calc(50% - 14px)",textAlign:"center"}}>
+          <div style={{fontSize:35,marginBottom:12,color:"#68DCE5"}}>{visual.matrixLabel}</div>
+          <MotionGeometry view={visual} motion={state} segments={step.segments} format={formatCell} width="100%"/>
+          <div style={{fontSize:30,marginTop:12}}>{visual.probe?.outputLabel??"O"} = ({coordinate.map(formatCell).join(" · ")}) m</div>
+        </div>;
+      })}
+      {!pairViews&&(cad?<div style={{position:"relative",width:cadSize.width,height:cadSize.height,flexShrink:0}}>{cad}</div>:view&&animated?<MotionGeometry view={view} motion={animated} segments={step.segments} format={formatCell}/>:(geometry||split)&&<svg viewBox="0 0 760 490" style={{width:split||step.matrices.length?"43%":"100%",maxHeight:"100%",flexShrink:0}}>
         {step.segments.map((l,i)=>{const a=xy(l.from),b=xy(l.to);return <g key={i}>
           {line(a,b,l.color,5,i===0&&l.label==="z vorher")}
           {l.label?.startsWith("a")&&<>{[a,b].map((p,j)=><circle key={j} cx={p[0]} cy={p[1]} r="6" fill={l.color}/>)}</>}
@@ -168,19 +181,25 @@ export const MathBoard: React.FC<{board:MathBoardData; heading:string; sceneStar
           <rect x={p.x-p.w/2} y={p.y-13} width={p.w} height="26" rx="4" fill="#081A2A" stroke={p.color} strokeOpacity=".5"/>
           <text x={p.x} y={p.y+6} fill={p.color} fontSize="19" textAnchor="middle">{p.text}</text>
         </g>)}
-      </svg>}
-      {matrices.length>0&&<div style={{display:"flex",flex:1,minWidth:0,gap:16,alignItems:"center"}}>
+      </svg>)}
+      {step.notes&&<ol style={{listStyle:"none",margin:0,padding:"0 16px",flex:1,fontSize:38}}>
+        {step.notes.map(note=><li key={note} style={{padding:"20px 24px",margin:"16px 0",borderLeft:"4px solid #68DCE5",
+          background:"#102B3B",borderRadius:6}}>{note}</li>)}
+      </ol>}
+      {!pairViews&&matrices.length>0&&<div style={{display:"flex",flex:1,minWidth:0,gap:16,alignItems:"center"}}>
         {matrices.map((matrix,i)=><React.Fragment key={i}>
-          {(dot&&i===1 || view?.type==="rigid"&&view.probe&&i>0)
+          {(dot&&i===1 || view?.type==="rigid"&&view.probe&&!view.probe.fixed&&i>0)
             &&<span style={{fontSize:35,color:"#A5B7C7",flexShrink:0}}>{i===1?"×":"="}</span>}
           <Matrix matrix={matrix} size={view?43:size}
             width={view?.type==="rigid"&&view.probe ? (i===0?465:155)
               :(cad?1748-cadSize.width:view?848:geometry||split?970:1776)/matrices.length-(dot?44:24)}
-            weight={view?.type==="rigid"&&view.probe&&i===0?2.8:1}
+            weight={view?.type==="rigid"&&view.probe&&i===0?2.8:dot&&matrix.rows[0].length>1?2.5:1}
             emphasis={view?.type==="rigid" && view.probe && i>0 ? (row)=>row===3?"pair":undefined
               :view?.type==="rigid" && view.focusCell && i===0
                 ? (row,column)=>view.focusCell?.[0]===row&&view.focusCell[1]===column?"pair":undefined
-                :emphasis(i)}/>
+                :step.cellHighlights?.length ? (row,column)=>step.cellHighlights?.some(h=>
+                  h.matrix===i&&(h.row===undefined||h.row===row)&&(h.column===undefined||h.column===column))?"pair":undefined
+                  :emphasis(i)}/>
         </React.Fragment>)}
       </div>}
     </div>

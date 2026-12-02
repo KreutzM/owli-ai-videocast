@@ -20,8 +20,10 @@ export function evaluateBoardMotion(view: BoardMotionView, startMs: number, ms: 
   const moving = space==="local" ? start.clone().multiply(op) : op.multiply(start);
   const final = post ? moving.clone().multiply(matrix(post)) : moving;
   const vector = view.probe && new Vector3(...view.probe.vector);
-  const output = vector && vector.clone().applyMatrix3(rotationBlock(final))
-    .addScaledVector(new Vector3().setFromMatrixPosition(final),view.probe!.w);
+  const output = vector && (view.probe!.fixed
+    ? vector.clone().applyMatrix4(final.clone().invert())
+    : vector.clone().applyMatrix3(rotationBlock(final))
+      .addScaledVector(new Vector3().setFromMatrixPosition(final),view.probe!.w));
   const entries = final.clone().transpose().toArray();
   return {type:"rigid" as const, start, moving, final, value, phase, output,
     rows: [0,4,8,12].map(i=>entries.slice(i,i+4))};

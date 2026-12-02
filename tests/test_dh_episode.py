@@ -211,3 +211,23 @@ def test_demonstrator_rejects_invalid_motion(tmp_path, change):
     path.write_text(json.dumps(data), encoding="utf-8")
     with pytest.raises(ValueError, match="math board|determinant"):
         load_episode(path)
+
+
+def test_full_production_keeps_cad_board_and_narration_clock_together(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(EP))
+    build = runpy.run_path(str(EP / "production.py"))["build"]
+    assets = EP.parents[2] / "data/scene-assets/test-dh-production"
+    manifest, plan = build(assets, anchors={"abb-check": {"11000": 8400, "29000": 30_900}})
+    assert manifest["durationMs"] == 1_140_000
+    assert len(manifest["scenes"]) == 18
+    assert all(a["endMs"] == b["startMs"] for a, b in pairwise(manifest["scenes"]))
+    path = tmp_path / "manifest.json"
+    path.write_text(json.dumps(manifest), encoding="utf-8")
+    assert load_episode(path) == manifest
+    abb = next(s for s in manifest["scenes"] if s["id"] == "abb-check")
+    motion = abb["mathBoard"]["steps"][1]
+    times = plan["motionTimes"]["abb-check"]["abb-check"]
+    assert motion["atMs"] == 8400 == times[1]*1000
+    assert motion["rotationMotion"]["endMs"] == times[2]*1000
+    assert times[3] == pytest.approx(30.9)
+    assert len(plan["mathCadScenes"]) == 5

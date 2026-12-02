@@ -42,8 +42,10 @@ def validate_board_motion(view: dict, segments: list, start: int, limit: int, sc
         validate_rigid(primitive["base"])
         if "post" in primitive:
             validate_rigid(primitive["post"])
+        probe = view.get("probe", {})
         if (not math.isfinite(primitive["amount"])
-                or not all(math.isfinite(v) for v in view.get("probe", {}).get("vector", []))):
+                or not all(math.isfinite(v) for v in probe.get("vector", []))
+                or (probe.get("fixed") and probe["w"] != 1)):
             raise ValueError("Nonfinite math board primitive: " + scene_id)
 
 
@@ -87,6 +89,17 @@ def load_episode(path: Path) -> dict:
                     if scene["type"] != "title" or "rotationMotion" in step or "dotProduct" in step:
                         raise ValueError("Incompatible math board motion view: " + scene["id"])
                     validate_board_motion(view, step["segments"], step["atMs"], limit, scene["id"])
+                if comparison := step.get("comparisonView"):
+                    if not view or view["type"] != "rigid" or comparison["type"] != "rigid":
+                        raise ValueError("Comparison requires two rigid views: " + scene["id"])
+                    validate_board_motion(comparison, step["segments"], step["atMs"], limit, scene["id"])
+                for highlight in step.get("cellHighlights", []):
+                    matrices = step["matrices"]
+                    if highlight["matrix"] >= len(matrices):
+                        raise ValueError("Invalid highlighted matrix: " + scene["id"])
+                    rows = matrices[highlight["matrix"]]["rows"]
+                    if highlight.get("row", 0) >= len(rows) or highlight.get("column", 0) >= len(rows[0]):
+                        raise ValueError("Invalid highlighted cell: " + scene["id"])
                 if motion := step.get("rotationMotion"):
                     validate_rigid(motion["base"])
                     if (not step["atMs"] < motion["endMs"] <= limit

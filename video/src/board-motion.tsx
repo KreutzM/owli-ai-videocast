@@ -16,8 +16,8 @@ const position = (transform: Matrix4) => new Vector3().setFromMatrixPosition(tra
 const middle = (a: Point,b: Point): Point => [(a[0]+b[0])/2,(a[1]+b[1])/2];
 
 export const MotionGeometry: React.FC<{
-  view: BoardMotionView; motion: Motion; segments: Step["segments"]; format: (value: number)=>string;
-}> = ({view,motion,segments,format}) => {
+  view: BoardMotionView; motion: Motion; segments: Step["segments"]; format: (value: number)=>string; width?: number | string;
+}> = ({view,motion,segments,format,width=900}) => {
   const {right,up,center,pixelsPerUnit} = view.camera;
   const x = new Vector3(...right), y = new Vector3(...up), c = new Vector3(...center);
   const project = (point: Vector3): Point => {
@@ -69,9 +69,11 @@ export const MotionGeometry: React.FC<{
       {path([a,b],measure,6,motion.phase<1?"8 6":undefined)}
       {motion.phase>=1&&square}
       {dot(a,accent,10)}{dot(b,accent,10)}
-      {label([a[0]-34,a[1]+32],view.footLabels[0],accent)}
-      {label([b[0]+32,b[1]+29],view.footLabels[1],accent)}
-      {motion.phase>=1&&label([anchor[0],anchor[1]-39],`${view.distanceLabel} = ${format(motion.distance)} m`,measure)}
+      {normal.length()<.001
+        ? label([a[0]-55,a[1]+32],view.footLabels.join(" = "),accent)
+        : <>{label([a[0]-34,a[1]+32],view.footLabels[0],accent)}
+          {label([b[0]+32,b[1]+29],view.footLabels[1],accent)}</>}
+      {motion.phase>=1&&label([anchor[0]+26,anchor[1]-39],`${view.distanceLabel} = ${format(motion.distance)} m`,measure)}
     </>;
   }
   if (view.type==="rigid"&&motion.type==="rigid") {
@@ -84,7 +86,10 @@ export const MotionGeometry: React.FC<{
         .addScaledVector(axis((dimension+2)%3),.42*Math.sin(theta));
       return project(space==="local"?p.applyMatrix4(start):p);
     });
-    const outputPoint = output && project(output);
+    const outputPoint = output && project(view.probe?.fixed ? new Vector3(...view.probe.vector) : output);
+    const originTrack = kind==="rotate"&&space==="world"&&position(start).lengthSq()>.001
+      ? Array.from({length:25},(_,i)=>project(position(start).applyAxisAngle(axis(dimension), value*i/24)))
+      : null;
     const linkEnd = post && project(position(final));
     const probeStart = view.probe?.w===1?after:project(zero);
     const originOfArm = project(zero);
@@ -93,22 +98,23 @@ export const MotionGeometry: React.FC<{
     const tcpVertical = project(new Vector3(0,tcp.y,0));
     subject=<>
       {!post&&triad(start,true)}
+      {originTrack&&path(originTrack,accent,4,"8 6")}
       {arc&&arc.length>1&&<>{path(arc,measure,6)}{arrowHead(arc[23],arc[24],measure,17)}</>}
       {kind==="translate"&&Math.abs(value)>.005&&arrow(before,after,measure,6)}
       {post&&linkEnd&&<>
         {path([linkEnd,tcpHorizontal,originOfArm,tcpVertical,linkEnd],reference,3,"7 7")}
         {path([after,linkEnd],accent,12)}
-        {label([linkEnd[0]+44,linkEnd[1]-18],"TCP",accent)}
+        {label([linkEnd[0]+44,linkEnd[1]-18],view.postLabel??"TCP",accent)}
       </>}
       {outputPoint&&(view.probe!.w===1 ? path([probeStart,outputPoint],accent,4,"9 6") : arrow(probeStart,outputPoint,accent,7))}
       {triad(final,false)}
       {outputPoint&&<>
         {dot(outputPoint,accent,8)}
-        {label([outputPoint[0]+14,outputPoint[1]-29],view.probe!.outputLabel,accent)}
+        {label([outputPoint[0]+14,outputPoint[1]-29],(view.probe!.fixed?view.probe!.inputLabel:view.probe!.outputLabel),accent)}
       </>}
     </>;
   }
-  return <svg viewBox="0 0 900 535" style={{width:900,maxHeight:"100%",flexShrink:0}}
+  return <svg viewBox="0 0 900 535" style={{width,maxHeight:"100%",flexShrink:0}}
     fontFamily="DejaVu Sans, sans-serif">
     <rect x="2" y="2" width="896" height="531" rx="20" fill="#0B2132" stroke="#264658" strokeWidth="2"/>
     {segments.map((segment,i)=>{

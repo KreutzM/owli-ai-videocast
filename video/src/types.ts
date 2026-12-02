@@ -91,8 +91,8 @@ type BoardPrimitive = {
 };
 type RigidView = {
   type: "rigid"; endMs: number; camera: BoardCamera; primitive: BoardPrimitive;
-  valueLabel: string; matrixLabel: string; focusCell?: [number, number];
-  probe?: {vector: BoardVector; w: 0 | 1; inputLabel: string; outputLabel: string};
+  valueLabel: string; matrixLabel: string; rotationOnly?: boolean; postLabel?: string; focusCell?: [number, number];
+  probe?: {vector: BoardVector; w: 0 | 1; inputLabel: string; outputLabel: string; fixed?: boolean};
 };
 type ConstructionView = {
   type: "construction"; endMs: number; camera: BoardCamera;
@@ -109,6 +109,9 @@ export type MathBoardData = {
     detail: string;
     rotationMotion?: {label: string; axis: "x" | "y" | "z"; endMs: number; angleRad: number; base: BoardTransform};
     motionView?: BoardMotionView;
+    comparisonView?: BoardMotionView;
+    notes?: string[];
+    cellHighlights?: {matrix: number; row?: number; column?: number}[];
     dotProduct?: {row: number; column: number; termTimesMs: number[]};
     matrices: {label: string; rows: (number | string)[][]; headers?: string[]}[];
     frames: {label: string; transform: BoardTransform}[];
