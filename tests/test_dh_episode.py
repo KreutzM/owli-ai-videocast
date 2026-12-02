@@ -1,9 +1,12 @@
 import json
+import math
 import runpy
 from itertools import pairwise
 from pathlib import Path
 
 import pytest
+from owli_pipeline.robotics import cross, dh_frames, direction, dot, eye, load_irb, mul, norm, position, sub
+from owli_pipeline.transforms import compose, rigid_inverse
 from owli_pipeline.validation import load_episode
 
 EP = Path(__file__).resolve().parents[1] / "episodes/industrierobotik-denavit-hartenberg/de"
@@ -26,3 +29,74 @@ def test_dh_animatic(tmp_path, reference, duration):
     target.write_text(json.dumps(manifest), encoding="utf-8")
     with pytest.raises(ValueError, match="Invalid math board clock"):
         load_episode(target)
+
+
+def unit(v):
+    return [x/norm(v) for x in v]
+
+
+def on_line(point, start, axis):
+    return norm(cross(sub(point, start), axis)) < 1e-9
+
+
+def check_case(step, expected):
+    first, second, normal = step["segments"]
+    u, v = unit(sub(first["to"], first["from"])), unit(sub(second["to"], second["from"]))
+    delta = sub(second["from"], first["from"])
+    parallel = norm(cross(u, v)) < 1e-9
+    distance = norm(cross(delta, u)) if parallel else abs(dot(delta, unit(cross(u, v))))
+    assert parallel == (expected in ("Parallel", "Koaxial"))
+    assert distance == pytest.approx(.65 if expected in ("Parallel", "Windschief") else 0, abs=1e-9)
+    p, o = normal["from"], normal["to"]
+    assert on_line(p, first["from"], u)
+    assert on_line(o, second["from"], v)
+    n = sub(o, p)
+    assert dot(n, u) == pytest.approx(0, abs=1e-9)
+    assert dot(n, v) == pytest.approx(0, abs=1e-9)
+    frame = step["frames"][1]["transform"]
+    assert o == pytest.approx(position(frame), abs=1e-9)
+    assert v == pytest.approx(direction(frame, [0, 0, 1]), abs=1e-9)
+    if distance:
+        assert unit(n) == pytest.approx(direction(frame, [1, 0, 0]), abs=1e-9)
+
+
+@pytest.mark.parametrize("i,case", enumerate(("Parallel", "Schneidend", "Windschief", "Koaxial")))
+def test_rendered_dh_cases(i, case):
+    steps = runpy.run_path(str(EP / "plan.py"))["board_steps"]()["dh-cases"]
+    s = steps[i]
+    check_case(s, case)
+    s["segments"][2]["from"][0] += .2
+    with pytest.raises(AssertionError):
+        check_case(s, case)
+
+
+def test_axis_shift_and_rotation():
+    s = runpy.run_path(str(EP / "plan.py"))["board_steps"]()["dh-cases"][0]
+    for key in ("from", "to"):
+        s["segments"][0][key][2] += .3
+    check_case(s, "Parallel")
+    s["segments"][1]["to"][0] += .2
+    with pytest.raises(AssertionError):
+        check_case(s, "Parallel")
+
+
+@pytest.mark.parametrize("q", [[0.]*6, [math.pi/2, 0, 0, 0, 0, 0], [.25, -.25, .48, .2, .65, -.3]])
+def test_abb_directed_axes_and_tool(q):
+    model = EP.parents[2] / "assets/models/abb-irb2400/abb-irb2400.urdf"
+    chain = load_irb(model)
+    pivots, tool0 = chain.frames(q)
+    frames = [eye(), *dh_frames(q)]
+    for i, (pivot, joint) in enumerate(zip(pivots, chain.joints, strict=True)):
+        z = direction(frames[i], [0, 0, 1])
+        assert z == pytest.approx(direction(pivot, unit(joint.axis)), abs=1e-9)
+        assert on_line(position(pivot), position(frames[i]), z)
+    fixed = compose(rigid_inverse(frames[-1]), tool0)
+    expected = [[-1, 0, 0, 0], [0, -1, 0, 0], [0, 0, 1, 0], [0, 0, 0, 1]]
+    for actual, row in zip(fixed, expected, strict=True):
+        assert actual == pytest.approx(row, abs=1e-9)
+    tcp = load_irb(model, .12).fk(q)
+    offset = mul(rigid_inverse(tool0), tcp)
+    expected[0][0] = expected[1][1] = 1
+    expected[2][3] = .12
+    for actual, row in zip(offset, expected, strict=True):
+        assert actual == pytest.approx(row, abs=1e-9)

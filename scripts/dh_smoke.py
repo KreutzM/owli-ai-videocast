@@ -1,12 +1,27 @@
-"""Render actual reference board frames on the existing Remotion composition."""
+"""Render actual reference board frames and adversarial content-removal probes."""
 import json
 import os
 import runpy
 import subprocess
 import tempfile
+from copy import deepcopy
 from pathlib import Path
 
 from owli_pipeline.validation import ROOT, load_episode
+
+
+def check_pixels(pixels):
+    rgb = list(zip(pixels[::3], pixels[1::3], pixels[2::3]))
+    assert len(rgb) == 960*540
+    # The center band excludes heading, subtitle and explanatory footer.
+    geometry = [rgb[y*960+x] for y in range(125, 350) for x in range(25, 410)]
+    matrix = [rgb[y*960+x] for y in range(125, 350) for x in range(440, 925)]
+    colors = sum((r > 110 and r-g > 30 and r-b > 25) or
+                 (g > 100 and g-r > 30 and g-b > 10) or
+                 (b > 120 and b-r > 35 and b-g > 15) for r,g,b in geometry)
+    white = sum(min(p) > 160 for p in matrix)
+    dark_band = max(max(p) for p in rgb[960*457:])
+    return white > 80, colors > 40, dark_band <= 80
 
 
 def main():
@@ -14,38 +29,46 @@ def main():
     manifest = runpy.run_path(str(ep))["build_manifest"](True)
     with tempfile.TemporaryDirectory(prefix="dh-smoke-") as directory:
         work = Path(directory)
-        props = work / "props.json"
-        props.write_text(json.dumps(manifest), encoding="utf-8")
-        load_episode(props)
         browser = os.environ.get("REMOTION_BROWSER_EXECUTABLE")
-        signatures = []
-        for frame in (0, 600, 825, 1500):
-            output = work / f"board-{frame}.png"
+
+        def render(data, frame, name):
+            props = work / f"{name}.json"
+            props.write_text(json.dumps(data), encoding="utf-8")
+            load_episode(props)
+            output = work / f"{name}.png"
             subprocess.run(
                 ["node_modules/.bin/remotion", "still", "src/index.ts", "OwliPodcast",
                  str(output), f"--props={props}", f"--frame={frame}",
                  *([f"--browser-executable={browser}"] if browser else [])],
                 cwd=ROOT / "video", check=True,
             )
-            pixels = subprocess.check_output(
+            return subprocess.check_output(
                 ["ffmpeg", "-v", "error", "-i", str(output), "-vf", "scale=960:540",
                  "-frames:v", "1", "-f", "rawvideo", "-pix_fmt", "rgb24", "-"]
             )
-            assert len(pixels) == 960*540*3
-            # At 320 px width, thin mathematical glyphs disappear during resampling.
-            # Check the larger image for the actual cyan header, bright glyphs and
-            # contrast in the teaching area, not merely a nonempty image file.
-            rgb = list(zip(pixels[::3], pixels[1::3], pixels[2::3]))
-            top = rgb[:960*450]
-            white = sum(min(p) > 160 for p in top)
-            cyan = sum(g > 120 and b > 140 and g-r > 35 and b-r > 35 for r,g,b in top)
-            dark_band = max(max(p) for p in rgb[960*457:])
-            print(f"Frame {frame}: white={white}, cyan={cyan}, band max={dark_band}", flush=True)
-            assert white > 200 and cyan > 100, f"Missing math board content at frame {frame}"
-            assert dark_band <= 80, f"Content in subtitle band at frame {frame}"
+
+        signatures = []
+        for frame in (0, 600, 825, 1500):
+            pixels = render(manifest, frame, f"board-{frame}")
+            result = check_pixels(pixels)
+            print(f"Frame {frame}: matrix, geometry, subtitle={result}", flush=True)
+            assert all(result), f"Board content or subtitle band missing at {frame}"
             signatures.append(pixels)
-        assert len(set(signatures)) == len(signatures), "Distinct teaching beats must change the picture"
-        print("Four DH board stills rendered and subtitle band checked")
+        assert len(set(signatures)) == len(signatures)
+
+        for field in ("matrices", "frames"):
+            negative = deepcopy(manifest)
+            s = negative["scenes"][1]["mathBoard"]["steps"][0]
+            s[field] = []
+            if field == "frames":
+                s["segments"] = []
+            result = check_pixels(render(negative, 600, "without-"+field))
+            assert not result[0 if field == "matrices" else 1], (field, result)
+        # Burn a caption in the normally reserved area as a negative control.
+        negative = deepcopy(manifest)
+        negative.update(burnCaptions=True, captions=[{"startMs": 0, "endMs": 1000, "text": "Test"}])
+        assert not check_pixels(render(negative, 0, "caption"))[2]
+        print("DH board positive/negative render controls passed")
 
 
 if __name__ == "__main__":

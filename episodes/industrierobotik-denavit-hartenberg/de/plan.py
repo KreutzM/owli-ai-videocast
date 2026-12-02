@@ -106,8 +106,7 @@ def board_steps():
         foot = [0, 0, .38]
         lines = [segment([0, 0, -.35], [0, 0, .95], "#519AE0", "z vorher"),
                  segment(transform_vector(other, [0, 0, -.65]), transform_vector(other, [0, 0, .65]), "#519AE0", "z neu")]
-        if a:
-            lines.append(segment(foot, position(other), ORANGE, "a"))
+        lines.append(segment(foot, position(other), ORANGE, "a" if a else "a = 0"))
         detail = ("a = 0; " if not a else "a ist der Abstand entlang der gemeinsamen Normalen; ")
         detail += "Frame-Wahl nicht eindeutig." if alpha == 0 else "x steht senkrecht auf beiden Achsen."
         cases.append(step(name, detail, [matrix("Beispiel A", other)], [base, frame("i", other)], lines))

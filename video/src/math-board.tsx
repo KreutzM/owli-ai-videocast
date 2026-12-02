@@ -32,6 +32,7 @@ export const MathBoard: React.FC<{board:MathBoardData; heading:string; sceneStar
   const ms=(frame+Math.ceil(sceneStartMs*fps/1000))*1000/fps-sceneStartMs;
   const step=board.steps.reduce((active,s)=>s.atMs<=ms?s:active,board.steps[0]);
   const geometry=step.frames.length+step.segments.length>0;
+  const split=board.steps.some(s=>s.frames.length+s.segments.length>0&&s.matrices.length>0);
   // Fixed camera and scale for the entire scene, rather than rescaling each beat.
   const all=board.steps.flatMap(s=>[
     ...s.frames.flatMap(f=>[origin(f.transform), ...[0,1,2].map(i=>tip(f.transform,i,.23))]),
@@ -41,20 +42,53 @@ export const MathBoard: React.FC<{board:MathBoardData; heading:string; sceneStar
   const y0=Math.min(0,...all.map(p=>p[1])),y1=Math.max(0,...all.map(p=>p[1]));
   const scale=Math.min(400,620/Math.max(.5,x1-x0),350/Math.max(.5,y1-y0));
   const xy=(p:Point)=>{const [x,y]=project(p);return [380+(x-(x0+x1)/2)*scale,245+(y-(y0+y1)/2)*scale];};
-  const line=(a:Point,b:Point,color:string,width:number)=><line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={color} strokeWidth={width} strokeLinecap="round"/>;
+  const line=(a:Point,b:Point,color:string,width:number,dashed=false)=><line x1={a[0]} y1={a[1]} x2={b[0]} y2={b[1]} stroke={color} strokeWidth={width} strokeLinecap="round" strokeDasharray={dashed?"8 6":undefined}/>;
+  type Label = {text:string; anchor:Point; color:string; priority:number};
+  const candidates: Label[] = [
+    ...step.frames.map(f=>({text:f.label,anchor:xy(origin(f.transform)),color:"#F4F8FB",priority:0})),
+    ...step.segments.filter(l=>l.label).map(l=>({text:l.label!,anchor:xy(l.from.map((v,i)=>(v+l.to[i])/2)),color:l.color,priority:1})),
+    ...step.frames.flatMap(f=>[0,1,2].map(j=>({text:["x","y","z"][j],anchor:xy(tip(f.transform,j,.23)),color:axes[j],priority:2}))),
+  ];
+  const merged: Label[]=[];
+  for(const label of candidates){
+    const same=merged.find(l=>l.priority===label.priority&&l.color===label.color&&Math.hypot(l.anchor[0]-label.anchor[0],l.anchor[1]-label.anchor[1])<7);
+    if(same){if(!same.text.split(" / ").includes(label.text))same.text+=" / "+label.text;}
+    else merged.push({...label});
+  }
+  const placed: (Label & {x:number;y:number;w:number})[]=[];
+  for(const label of merged.sort((a,b)=>a.priority-b.priority)){
+    const w= Math.max(22,label.text.length*13+12);
+    const [ax,ay]=label.anchor;
+    const offsets:Point[]=[[0,-25],[0,30],[45,-25],[-45,-25],[45,30],[-45,30]];
+    for(let radius=60;radius<=360;radius+=30) for(let j=0;j<12;j++)
+      offsets.push([radius*Math.cos(j*Math.PI/6),radius*Math.sin(j*Math.PI/6)]);
+    const fits=(x:number,y:number)=>x-w/2>=8&&x+w/2<=752&&y>=14&&y<=476&&
+      placed.every(p=>Math.abs(p.x-x)>(p.w+w)/2+5||Math.abs(p.y-y)>28);
+    const offset=offsets.find(([dx,dy])=>fits(ax+dx,ay+dy));
+    if(offset)placed.push({...label,x:ax+offset[0],y:ay+offset[1],w});
+    else if(label.priority<2)throw new Error("Cannot place mandatory math board label: "+label.text);
+  }
   const size=geometry?(step.matrices.length>1?30:37):(step.matrices.length>1?37:48);
   return <AbsoluteFill style={{background:"#081A2A",color:"#F4F8FB",fontFamily:"DejaVu Sans, sans-serif",padding:"42px 72px",boxSizing:"border-box"}}>
     <div style={{fontSize:45,fontWeight:700,color:"#68DCE5"}}>{heading}</div>
     <div style={{fontSize:37,marginTop:16,fontWeight:600}}>{step.title}</div>
     <div style={{display:"flex",alignItems:"center",gap:28,flex:1,minHeight:0}}>
-      {geometry&&<svg viewBox="0 0 760 490" style={{width:step.matrices.length?"43%":"100%",maxHeight:"100%",flexShrink:0}}>
-        {step.segments.map((l,i)=>{const a=xy(l.from),b=xy(l.to);return <g key={i}>{line(a,b,l.color,5)}
-          {l.label&&<text x={(a[0]+b[0])/2} y={(a[1]+b[1])/2-13} fill={l.color} fontSize="22" textAnchor="middle">{l.label}</text>}</g>;})}
-        {step.frames.map((f,i)=>{const a=xy(origin(f.transform));return <g key={i}>
-          {[0,1,2].map(j=>{const b=xy(tip(f.transform,j,.23));return <g key={j}>{line(a,b,axes[j],4)}
-          <circle cx={b[0]} cy={b[1]} r="4" fill={axes[j]}/><text x={b[0]+6} y={b[1]-6} fill={axes[j]} fontSize="19">{["x","y","z"][j]}</text></g>;})}
-          <circle cx={a[0]} cy={a[1]} r="5" fill="#F4F8FB"/><text x={a[0]+9} y={a[1]+25} fill="#F4F8FB" fontSize="23">{f.label}</text>
+      {(geometry||split)&&<svg viewBox="0 0 760 490" style={{width:split||step.matrices.length?"43%":"100%",maxHeight:"100%",flexShrink:0}}>
+        {step.segments.map((l,i)=>{const a=xy(l.from),b=xy(l.to);return <g key={i}>
+          {line(a,b,l.color,5,i===0&&l.label==="z vorher")}
+          {l.label?.startsWith("a")&&<>{[a,b].map((p,j)=><circle key={j} cx={p[0]} cy={p[1]} r="6" fill={l.color}/>)}</>}
         </g>;})}
+        {step.frames.map((f,i)=>{const a=xy(origin(f.transform));return <g key={f.label}>
+          {[0,1,2].map(j=>{const b=xy(tip(f.transform,j,.23));return <g key={j}>
+          {line(a,b,axes[j],5,i===0&&step.frames.length>1)}
+          <circle cx={b[0]} cy={b[1]} r="4" fill={axes[j]}/></g>;})}
+          <circle cx={a[0]} cy={a[1]} r="5" fill="#F4F8FB"/>
+        </g>;})}
+        {placed.map((p,i)=><g key={i}>
+          <line x1={p.anchor[0]} y1={p.anchor[1]} x2={p.x} y2={p.y} stroke={p.color} strokeWidth="1.2" strokeOpacity=".7"/>
+          <rect x={p.x-p.w/2} y={p.y-13} width={p.w} height="26" rx="4" fill="#081A2A" stroke={p.color} strokeOpacity=".5"/>
+          <text x={p.x} y={p.y+6} fill={p.color} fontSize="19" textAnchor="middle">{p.text}</text>
+        </g>)}
       </svg>}
       {step.matrices.length>0&&<div style={{display:"flex",flex:1,minWidth:0,gap:16,alignItems:"center"}}>
         {step.matrices.map((matrix,i)=><Matrix matrix={matrix} size={size} key={i}/>)}
