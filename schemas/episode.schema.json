@@ -248,6 +248,21 @@
                       "type": "string",
                       "minLength": 1
                     },
+                    "dotProduct": {
+                      "type": "object",
+                      "additionalProperties": false,
+                      "required": ["row", "column", "termTimesMs"],
+                      "properties": {
+                        "row": {"type": "integer", "minimum": 0, "maximum": 5},
+                        "column": {"type": "integer", "minimum": 0, "maximum": 4},
+                        "termTimesMs": {
+                          "type": "array",
+                          "minItems": 1,
+                          "maxItems": 5,
+                          "items": {"type": "integer", "minimum": 0}
+                        }
+                      }
+                    },
                     "matrices": {
                       "type": "array",
                       "minItems": 0,

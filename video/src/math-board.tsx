@@ -1,5 +1,5 @@
 import React from "react";
-import {AbsoluteFill, useCurrentFrame, useVideoConfig} from "remotion";
+import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from "remotion";
 import type {ReactNode} from "react";
 import type {MathBoardData, TransformProductData} from "./types";
 
@@ -13,7 +13,12 @@ const tip = (t: number[][], i: number, length: number): Point =>
 const formatCell = (v: number | string) => typeof v === "number"
   ? (Math.abs(v) < .0005 ? "0" : v.toFixed(3).replace(/\.?0+$/, "")).replace(".", ",").replace("-", "−") : v;
 
-const Matrix: React.FC<{matrix: MathBoardData["steps"][number]["matrices"][number]; size: number; width: number}> = ({matrix,size,width}) => (
+type BoardStep = MathBoardData["steps"][number];
+type CellEmphasis = (row: number, column: number) => "pair" | "line" | undefined;
+
+const Matrix: React.FC<{
+  matrix: BoardStep["matrices"][number]; size: number; width: number; emphasis?: CellEmphasis;
+}> = ({matrix,size,width,emphasis}) => (
   <div style={{minWidth:0, textAlign:"center", flex:1}}>
     <div style={{fontSize:32,color:"#68DCE5",marginBottom:15}}>{matrix.label}</div>
     <div style={{display:"inline-grid",width:"100%",gridTemplateColumns:"repeat("+matrix.rows[0].length+", minmax(0,1fr))",
@@ -23,16 +28,62 @@ const Matrix: React.FC<{matrix: MathBoardData["steps"][number]["matrices"][numbe
         [right?"right":"left"]:0,borderTop:"3px solid #A5B7C7",borderBottom:"3px solid #A5B7C7",
         [right?"borderRight":"borderLeft"]:"3px solid #A5B7C7"}}/>)}
       {matrix.headers?.map((v,i)=><span key={"h"+i} style={{color:"#68DCE5",borderBottom:"2px solid #31556a",fontWeight:700,fontSize:Math.min(size,28,Math.floor((width/matrix.rows[0].length-16)/Math.max(1,v.length*.68)))}}>{v}</span>)}
-      {matrix.rows.flatMap((row,i)=>row.map((v,j)=><span key={i+"-"+j} style={{whiteSpace:"nowrap",fontSize:Math.min(size,Math.floor((width/matrix.rows[0].length-16)/Math.max(1,formatCell(v).length*.68)))}}>{formatCell(v)}</span>))}
+      {matrix.rows.flatMap((row,i)=>row.map((v,j)=>{
+        const state = emphasis?.(i,j);
+        const text = formatCell(v);
+        return <span key={i+"-"+j} style={{
+          whiteSpace:"nowrap",fontSize:Math.min(size,Math.floor((width/matrix.rows[0].length-16)/Math.max(1,text.length*.68))),
+          ...(state && {background:state==="pair"?"#174957":"#102B3B", color:state==="pair"?"#68DCE5":undefined,
+            borderRadius:5,boxShadow:state==="pair"?"inset 0 -3px #68DCE5":undefined}),
+        }}>{text}</span>;
+      }))}
     </div>
   </div>
 );
+
+const DotProduct: React.FC<{step: BoardStep; ms: number}> = ({step,ms}) => {
+  const {row,column,termTimesMs} = step.dotProduct!;
+  const [left,right] = step.matrices;
+  const terms = left.rows[row].map((value,k) => {
+    const operand = Number(right.rows[k][column]);
+    return {value:Number(value), operand, product:Number(value)*operand};
+  });
+  const result = terms.reduce((sum,term)=>sum+term.product,0);
+  const reveal = (start: number) => interpolate(ms,[start,start+450],[0,1],{
+    extrapolateLeft:"clamp",extrapolateRight:"clamp",
+  });
+  return <div style={{marginBottom:15,color:"#F4F8FB",fontSize:28}}>
+    <div style={{color:"#A5B7C7",marginBottom:8}}>
+      Zeile {row+1} × Spalte {column+1}
+    </div>
+    <div style={{display:"flex",gap:12}}>
+      {terms.map(({value,operand,product},k)=>{
+        const progress = reveal(termTimesMs[k]);
+        return <div key={k} style={{flex:1,minWidth:0,padding:"7px 10px",background:"#102B3B",
+          opacity:progress,transform:`translateY(${12*(1-progress)}px)`,borderRadius:5}}>
+          <div style={{fontSize:28}}>{formatCell(value)} · {operand<0?`(${formatCell(operand)})`:formatCell(operand)}</div>
+          <div>{k===0?"":"+"}{product<0&&k>0?`(${formatCell(product)})`:formatCell(product)}</div>
+        </div>;
+      })}
+      <div style={{display:"grid",alignItems:"center",fontWeight:700,color:"#68DCE5",
+        opacity:reveal(termTimesMs[termTimesMs.length-1]+550),fontSize:38}}>
+        {Math.abs(Number(result.toFixed(3))-result)<1e-10?"=":"≈"} {formatCell(result)}
+      </div>
+    </div>
+  </div>;
+};
 
 export const MathBoard: React.FC<{board:MathBoardData; heading:string; sceneStartMs:number; cad?:ReactNode; product?:TransformProductData}> = ({board,heading,sceneStartMs,cad,product}) => {
   const frame=useCurrentFrame(), {fps}=useVideoConfig();
   const ms=(frame+Math.ceil(sceneStartMs*fps/1000))*1000/fps-sceneStartMs;
   const active=product?.highlights.find(beat=>beat.startMs<=ms&&ms<beat.endMs)?.factor;
   const step=board.steps.reduce((active,s)=>s.atMs<=ms?s:active,board.steps[0]);
+  const dot = step.dotProduct;
+  const pair = dot?.termTimesMs.reduce((active,time,index)=>time<=ms?index:active,-1) ?? -1;
+  const emphasis = (index: number): CellEmphasis | undefined => dot && ((row,column)=>{
+    if (index===0 && row===dot.row) return column===pair ? "pair" : "line";
+    if (index===1 && column===dot.column) return row===pair ? "pair" : "line";
+  });
   const motion=step.rotationMotion;
   const angle=motion ? motion.angleRad*Math.max(0,Math.min(1,(ms-step.atMs)/(motion.endMs-step.atMs))) : 0;
   const c=Math.cos(angle), sin=Math.sin(angle);
@@ -42,7 +93,7 @@ export const MathBoard: React.FC<{board:MathBoardData; heading:string; sceneStar
   const matrices=motion?[...step.matrices,{label:motion.label,rows:r.map(row=>[0,1,2,3].map(j=>
     row.reduce((sum,v,i)=>sum+v*motion.base[i][j],0)))}]:step.matrices;
   const geometry=step.frames.length+step.segments.length>0;
-  const split=Boolean(cad)||board.steps.some(s=>s.frames.length+s.segments.length>0&&s.matrices.length>0);
+  const split=Boolean(cad)||(!dot&&board.steps.some(s=>s.frames.length+s.segments.length>0&&s.matrices.length>0));
   // Fixed camera and scale for the entire scene, rather than rescaling each beat.
   const all=board.steps.flatMap(s=>[
     ...s.frames.flatMap(f=>[origin(f.transform), ...[0,1,2].map(i=>tip(f.transform,i,.23))]),
@@ -78,7 +129,7 @@ export const MathBoard: React.FC<{board:MathBoardData; heading:string; sceneStar
     if(offset)placed.push({...label,x:ax+offset[0],y:ay+offset[1],w});
     else if(label.priority<2)throw new Error("Cannot place mandatory math board label: "+label.text);
   }
-  const size=(geometry||cad)?(matrices.length>1?30:37):(matrices.length>1?37:48);
+  const size=dot&&!geometry&&!cad?53:(geometry||cad)?(matrices.length>1?30:37):(matrices.length>1?37:48);
   return <AbsoluteFill style={{background:"#081A2A",color:"#F4F8FB",fontFamily:"DejaVu Sans, sans-serif",padding:"42px 72px",boxSizing:"border-box"}}>
     <div style={{fontSize:45,fontWeight:700,color:"#68DCE5"}}>{heading}</div>
     <div style={{fontSize:37,marginTop:16,fontWeight:600}}>{step.title}{motion&&<span style={{color:"#68DCE5"}}> · {formatCell(angle*180/Math.PI)}°</span>}</div>
@@ -102,9 +153,14 @@ export const MathBoard: React.FC<{board:MathBoardData; heading:string; sceneStar
         </g>)}
       </svg>}
       {matrices.length>0&&<div style={{display:"flex",flex:1,minWidth:0,gap:16,alignItems:"center"}}>
-        {matrices.map((matrix,i)=><Matrix matrix={matrix} size={size} width={((geometry||split||cad)?970:1776)/matrices.length-24} key={i}/>)}
+        {matrices.map((matrix,i)=><React.Fragment key={i}>
+          {dot&&i===1&&<span style={{fontSize:42,color:"#A5B7C7",flexShrink:0}}>×</span>}
+          <Matrix matrix={matrix} size={size} width={((geometry||split||cad)?970:1776)/matrices.length-(dot?44:24)}
+            emphasis={emphasis(i)}/>
+        </React.Fragment>)}
       </div>}
     </div>
+    {dot&&<DotProduct step={step} ms={ms}/>}
     <div style={{fontSize:32,lineHeight:1.25,borderTop:"2px solid #31556a",paddingTop:20,minHeight:80}}>{step.detail}</div>
   </AbsoluteFill>;
 };

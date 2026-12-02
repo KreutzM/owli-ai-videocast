@@ -213,6 +213,19 @@ def build_manifest(reference=False):
     return data
 
 
+def product_study():
+    """A 20 s motion study for one element of the planned 2R matrix product."""
+    manifest = load_episode(HERE / "episode.json")
+    scene = deepcopy(next(s for s in manifest["scenes"] if s["id"] == "planar-product"))
+    first, _, result = board_steps()["planar-product"]
+    first = dict(first, atMs=0, frames=[], segments=[],
+                 detail="Element (2, 4) · Angezeigte Operanden auf drei Nachkommastellen gerundet.",
+                 dotProduct={"row": 1, "column": 3, "termTimesMs": [3500, 6200, 8900, 11600]})
+    result = dict(result, atMs=15000)
+    scene.update(startMs=0, endMs=20000, mathBoard={"steps": [first, result]})
+    return dict(manifest, durationMs=20000, variant="produkt-studie", scenes=[scene])
+
+
 def cad_reference(asset_dir):
     """One real CAD/math panel proof: A1 from 0 to +90°, remaining joints fixed."""
     identifier = "dh-cad-reference"
@@ -249,12 +262,15 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--reference", action="store_true")
     mode.add_argument("--cad-reference", action="store_true")
+    mode.add_argument("--product-study", action="store_true")
     parser.add_argument("--output-dir", type=Path, default=OUT)
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
     if args.cad_reference:
         data, plan = cad_reference(args.output_dir)
         (args.output_dir / "plan.json").write_text(json.dumps(plan, allow_nan=False)+"\n", encoding="utf-8")
+    elif args.product_study:
+        data = product_study()
     else:
         data = build_manifest(args.reference)
     target = args.output_dir / f'episode-{data["variant"]}.json'

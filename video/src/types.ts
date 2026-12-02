@@ -90,6 +90,7 @@ export type MathBoardData = {
     title: string;
     detail: string;
     rotationMotion?: {label: string; axis: "x" | "y" | "z"; endMs: number; angleRad: number; base: BoardTransform};
+    dotProduct?: {row: number; column: number; termTimesMs: number[]};
     matrices: {label: string; rows: (number | string)[][]; headers?: string[]}[];
     frames: {label: string; transform: BoardTransform}[];
     segments: {from: BoardVector; to: BoardVector; color: string; label?: string}[];

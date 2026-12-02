@@ -155,3 +155,30 @@ def test_cad_reference_clock(tmp_path):
     path.write_text(json.dumps(manifest), encoding="utf-8")
     with pytest.raises(ValueError, match="Invalid math board motion"):
         load_episode(path)
+
+
+@pytest.mark.parametrize("change", ["row", "column", "clock", "symbolic", "shape"])
+def test_product_study_validates_operands_and_clock(tmp_path, change):
+    manifest = runpy.run_path(str(EP / "plan.py"))["product_study"]()
+    step, result = manifest["scenes"][0]["mathBoard"]["steps"]
+    dot = step["dotProduct"]
+    left, right = [matrix["rows"] for matrix in step["matrices"]]
+    terms = [v * r[dot["column"]] for v, r in zip(left[dot["row"]], right, strict=True)]
+    assert terms == pytest.approx([0.175, 0.525, 0, 0.5])
+    assert sum(terms) == pytest.approx(result["matrices"][0]["rows"][1][3])
+    target = tmp_path / "manifest.json"
+    target.write_text(json.dumps(manifest), encoding="utf-8")
+    assert load_episode(target) == manifest
+    if change == "row":
+        dot["row"] = 4
+    elif change == "column":
+        dot["column"] = 4
+    elif change == "clock":
+        dot["termTimesMs"][-1] = result["atMs"]
+    elif change == "symbolic":
+        left[1][0] = "sθ"
+    else:
+        right.pop()
+    target.write_text(json.dumps(manifest), encoding="utf-8")
+    with pytest.raises(ValueError, match="Invalid math board dot product"):
+        load_episode(target)

@@ -60,6 +60,19 @@ def load_episode(path: Path) -> dict:
                             or any(isinstance(v, (int, float)) and (not math.isfinite(v) or abs(v) > 9999)
                                    for row in matrix["rows"] for v in row)):
                         raise ValueError("Ragged math board matrix: " + scene["id"])
+                if dot := step.get("dotProduct"):
+                    operands = step["matrices"]
+                    limits = times[i+1] if i+1 < len(times) else scene["endMs"] - scene["startMs"]
+                    term_times = dot["termTimesMs"]
+                    if (len(operands) != 2 or "rotationMotion" in step
+                            or any("headers" in m or any(isinstance(v, str) for row in m["rows"] for v in row)
+                                   for m in operands)
+                            or dot["row"] >= len(operands[0]["rows"])
+                            or dot["column"] >= len(operands[1]["rows"][0])
+                            or not len(operands[0]["rows"][0]) == len(operands[1]["rows"]) == len(term_times)
+                            or not step["atMs"] <= term_times[0] <= term_times[-1] < limits
+                            or any(a >= b for a, b in pairwise(term_times))):
+                        raise ValueError("Invalid math board dot product: " + scene["id"])
                 for frame in step["frames"]:
                     validate_rigid(frame["transform"])
                 for segment in step["segments"]:
