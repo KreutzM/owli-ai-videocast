@@ -21,6 +21,8 @@ def rigid_inverse(t):
 
 
 def validate_rigid(t, tolerance=1e-9):
+    if not math.isfinite(tolerance) or tolerance < 0:
+        raise ValueError("Tolerance must be finite and nonnegative")
     if (len(t) != 4 or any(len(row) != 4 for row in t)
             or not all(math.isfinite(v) for row in t for v in row)):
         raise ValueError("Expected a finite 4x4 transformation")
@@ -39,6 +41,8 @@ def validate_rigid(t, tolerance=1e-9):
 
 def transform_vector(t, v, *, point=True):
     """Apply T to a point (w=1) or a free direction (w=0)."""
+    if not isinstance(point, bool):
+        raise ValueError("point must be Boolean")
     validate_rigid(t)
     if len(v) != 3 or not all(math.isfinite(x) for x in v):
         raise ValueError("Expected finite 3-vector")

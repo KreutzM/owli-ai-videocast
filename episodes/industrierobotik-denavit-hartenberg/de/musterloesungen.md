@@ -19,3 +19,15 @@ T02 = [ 0 -1 0 √3/2 ]
 
 Trigonometrische Kontrolle: x=cos30°+0,7 cos90°=√3/2, y=sin30°+0,7 sin90°=1,2; Orientierung 90°.
 5. Die beiden Positionen sind (1,060;0;1,455) m und (0;1,060;1,455) m. Orientierungen und vollständige Matrizen reproduzierbar mit `python-beispiel.py`; bei q1=90° wird die gesamte Nullpose links mit Rz(π/2) multipliziert. DH und URDF sind zwei Rechenbeschreibungen desselben idealisierten Modells, keine Messung.
+
+## Vollständige ABB-Sollmatrizen (gerundet)
+
+```text
+q=0:              q1=90°:
+[ 0  0  1 1,060 ] [ 0 -1  0     0 ]
+[ 0  1  0     0 ] [ 0  0  1 1,060 ]
+[-1  0  0 1,455 ] [-1  0  0 1,455 ]
+[ 0  0  0     1 ] [ 0  0  0     1 ]
+```
+
+Die Rotationen sind Ry(π/2) bzw. Rz(π/2) Ry(π/2). Die zusätzliche Aufgabe zur gerichteten DH-Zeile: θ=0, d=0,38 m, a=0,65 m, α=0; bei umgekehrter z-Richtung α=π bei unverändertem x.

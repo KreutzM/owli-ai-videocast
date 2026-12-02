@@ -7,3 +7,5 @@
 5. Versionierter ABB IRB 2400: Alle q=0, danach nur q1=90°. Berechne die vollständige TCP-Matrix mit dem festen Tool-Faktor. Vergleiche mit URDF. Warum ist dies keine Aussage über reale Robotergenauigkeit?
 
 Hinweis: Winkel in der Rechnung intern in Radiant. Klassische und modifizierte DH-Konvention nicht mischen.
+
+6. Gleichgerichtete z-Achsen im Abstand 0,65 m, P=(0;0;0,38) m, O_i=(0,65;0;0,38) m, O_(i−1)=0, beide x nach +x. Bestimme die gerichteten DH-Parameter. Wiederhole mit entgegengesetzter z-Richtung bei gleicher x-Wahl.

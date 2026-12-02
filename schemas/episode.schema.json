@@ -7,17 +7,29 @@
     "comparisonTraces": {
       "type": "object",
       "additionalProperties": false,
-      "required": ["ptp", "lin", "circ"],
+      "required": [
+        "ptp",
+        "lin",
+        "circ"
+      ],
       "properties": {
-        "ptp": {"$ref": "#/$defs/traceSamples"},
-        "lin": {"$ref": "#/$defs/traceSamples"},
-        "circ": {"$ref": "#/$defs/traceSamples"}
+        "ptp": {
+          "$ref": "#/$defs/traceSamples"
+        },
+        "lin": {
+          "$ref": "#/$defs/traceSamples"
+        },
+        "circ": {
+          "$ref": "#/$defs/traceSamples"
+        }
       }
     },
     "traceSamples": {
       "type": "array",
       "minItems": 1,
-      "items": {"type": "number"}
+      "items": {
+        "type": "number"
+      }
     }
   },
   "required": [
@@ -261,9 +273,26 @@
                               "minItems": 1,
                               "maxItems": 5,
                               "items": {
-                                "type": "string",
-                                "maxLength": 24
+                                "anyOf": [
+                                  {
+                                    "type": "number"
+                                  },
+                                  {
+                                    "type": "string",
+                                    "maxLength": 10
+                                  }
+                                ]
                               }
+                            }
+                          },
+                          "headers": {
+                            "type": "array",
+                            "minItems": 1,
+                            "maxItems": 5,
+                            "items": {
+                              "type": "string",
+                              "minLength": 1,
+                              "maxLength": 12
                             }
                           }
                         }
@@ -349,50 +378,132 @@
           "transformProduct": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["left", "factors", "accent", "highlights"],
+            "required": [
+              "left",
+              "factors",
+              "accent",
+              "highlights"
+            ],
             "properties": {
-              "left": {"type": "string", "minLength": 1},
-              "factors": {"type": "array", "minItems": 2, "items": {"type": "string", "minLength": 1}},
-              "accent": {"type": "string", "pattern": "^#[0-9a-fA-F]{6}$"},
-              "highlights": {"type": "array", "items": {
-                "type": "object", "additionalProperties": false,
-                "required": ["startMs", "endMs", "factor"],
-                "properties": {
-                  "startMs": {"type": "integer", "minimum": 0},
-                  "endMs": {"type": "integer", "minimum": 1},
-                  "factor": {"type": "integer", "minimum": 0}
+              "left": {
+                "type": "string",
+                "minLength": 1
+              },
+              "factors": {
+                "type": "array",
+                "minItems": 2,
+                "items": {
+                  "type": "string",
+                  "minLength": 1
                 }
-              }}
+              },
+              "accent": {
+                "type": "string",
+                "pattern": "^#[0-9a-fA-F]{6}$"
+              },
+              "highlights": {
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "startMs",
+                    "endMs",
+                    "factor"
+                  ],
+                  "properties": {
+                    "startMs": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "endMs": {
+                      "type": "integer",
+                      "minimum": 1
+                    },
+                    "factor": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
+                  }
+                }
+              }
             }
           },
           "planarFK": {
             "type": "object",
             "additionalProperties": false,
-            "required": ["lengths", "keyframes", "steps"],
+            "required": [
+              "lengths",
+              "keyframes",
+              "steps"
+            ],
             "properties": {
               "lengths": {
-                "type": "array", "minItems": 2, "maxItems": 2,
-                "items": {"type": "number", "exclusiveMinimum": 0}
+                "type": "array",
+                "minItems": 2,
+                "maxItems": 2,
+                "items": {
+                  "type": "number",
+                  "exclusiveMinimum": 0
+                }
               },
               "keyframes": {
-                "type": "array", "minItems": 2,
+                "type": "array",
+                "minItems": 2,
                 "items": {
-                  "type": "object", "additionalProperties": false, "required": ["atMs", "qDeg"],
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "atMs",
+                    "qDeg"
+                  ],
                   "properties": {
-                    "atMs": {"type": "integer", "minimum": 0},
-                    "qDeg": {"type": "array", "minItems": 2, "maxItems": 2, "items": {"type": "number"}}
+                    "atMs": {
+                      "type": "integer",
+                      "minimum": 0
+                    },
+                    "qDeg": {
+                      "type": "array",
+                      "minItems": 2,
+                      "maxItems": 2,
+                      "items": {
+                        "type": "number"
+                      }
+                    }
                   }
                 }
               },
               "steps": {
-                "type": "object", "additionalProperties": false,
-                "required": ["q1Ms", "q2Ms", "xMs", "yMs", "sumMs"],
+                "type": "object",
+                "additionalProperties": false,
+                "required": [
+                  "q1Ms",
+                  "q2Ms",
+                  "xMs",
+                  "yMs",
+                  "sumMs"
+                ],
                 "properties": {
-                  "q1Ms": {"type": "integer", "minimum": 0},
-                  "q2Ms": {"type": "integer", "minimum": 0},
-                  "xMs": {"type": "integer", "minimum": 0},
-                  "yMs": {"type": "integer", "minimum": 0},
-                  "sumMs": {"type": "integer", "minimum": 0}
+                  "q1Ms": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "q2Ms": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "xMs": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "yMs": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
+                  "sumMs": {
+                    "type": "integer",
+                    "minimum": 0
+                  }
                 }
               }
             }
@@ -445,26 +556,93 @@
               "motion": {
                 "type": "object",
                 "additionalProperties": false,
-                "required": ["joint", "showFromMs", "timesMs", "angleDeg", "speedDegPerS"],
+                "required": [
+                  "joint",
+                  "showFromMs",
+                  "timesMs",
+                  "angleDeg",
+                  "speedDegPerS"
+                ],
                 "description": "Shared model-clock samples for joint angles and the speed on each following interval.",
                 "properties": {
-                  "joint": {"type": "string", "minLength": 1},
-                  "showFromMs": {"type": "integer", "minimum": 0},
+                  "joint": {
+                    "type": "string",
+                    "minLength": 1
+                  },
+                  "showFromMs": {
+                    "type": "integer",
+                    "minimum": 0
+                  },
                   "timesMs": {
                     "type": "array",
                     "minItems": 2,
-                    "items": {"type": "integer", "minimum": 0}
+                    "items": {
+                      "type": "integer",
+                      "minimum": 0
+                    }
                   },
-                  "angleDeg": {"$ref": "#/$defs/comparisonTraces"},
-                  "speedDegPerS": {"$ref": "#/$defs/comparisonTraces"}
+                  "angleDeg": {
+                    "$ref": "#/$defs/comparisonTraces"
+                  },
+                  "speedDegPerS": {
+                    "$ref": "#/$defs/comparisonTraces"
+                  }
                 }
               },
-              "only": {"enum": ["ptp", "lin", "circ"]}
+              "only": {
+                "enum": [
+                  "ptp",
+                  "lin",
+                  "circ"
+                ]
+              }
             }
           }
         },
         "allOf": [
-          {"if":{"required":["mathBoard"]},"then":{"properties":{"type":{"const":"title"}},"not":{"anyOf":[{"required":["asset"]},{"required":["layout"]},{"required":["transformProduct"]},{"required":["planarFK"]},{"required":["pathComparison"]}]}}},
+          {
+            "if": {
+              "required": [
+                "mathBoard"
+              ]
+            },
+            "then": {
+              "properties": {
+                "type": {
+                  "const": "title"
+                }
+              },
+              "not": {
+                "anyOf": [
+                  {
+                    "required": [
+                      "asset"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "layout"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "transformProduct"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "planarFK"
+                    ]
+                  },
+                  {
+                    "required": [
+                      "pathComparison"
+                    ]
+                  }
+                ]
+              }
+            }
+          },
           {
             "if": {
               "properties": {

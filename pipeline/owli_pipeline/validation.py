@@ -49,7 +49,10 @@ def load_episode(path: Path) -> dict:
                 raise ValueError("Invalid math board clock: " + scene["id"])
             for step in steps:
                 for matrix in step["matrices"]:
-                    if len({len(row) for row in matrix["rows"]}) != 1:
+                    if (len({len(row) for row in matrix["rows"]}) != 1
+                            or ("headers" in matrix and len(matrix["headers"]) != len(matrix["rows"][0]))
+                            or any(isinstance(v, (int, float)) and (not math.isfinite(v) or abs(v) > 9999)
+                                   for row in matrix["rows"] for v in row)):
                         raise ValueError("Ragged math board matrix: " + scene["id"])
                 for frame in step["frames"]:
                     validate_rigid(frame["transform"])

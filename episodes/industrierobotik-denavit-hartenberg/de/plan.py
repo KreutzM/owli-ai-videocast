@@ -3,9 +3,19 @@ import argparse
 import json
 import math
 from copy import deepcopy
+from itertools import pairwise
 from pathlib import Path
 
-from owli_pipeline.robotics import IRB2400_DH, dh_fk, dh_frames, eye, load_irb, position, rotation, translation
+from owli_pipeline.robotics import (
+    IRB2400_DH,
+    dh_fk,
+    dh_frames,
+    eye,
+    load_irb,
+    position,
+    rotation,
+    translation,
+)
 from owli_pipeline.transforms import compose, dh_factors, dh_matrix, rigid_inverse, transform_vector
 from owli_pipeline.validation import ROOT, load_episode
 
@@ -23,7 +33,7 @@ def fmt(value):
 
 
 def matrix(label, rows):
-    return {"label": label, "rows": [[fmt(v) if isinstance(v, (int, float)) else str(v) for v in row] for row in rows]}
+    return {"label": label, "rows": [list(row) for row in rows]}
 
 
 def vector(label, values):
@@ -43,7 +53,7 @@ def segment(a, b, color=AMBER, label=None):
 
 def chain_segments(frames):
     points = [position(t) for t in frames]
-    return [segment(a, b, ORANGE) for a, b in zip(points, points[1:]) if a != b]
+    return [segment(a, b, ORANGE) for a, b in pairwise(points) if a != b]
 
 
 def step(title, detail, matrices=(), frames=(), segments=()):
@@ -71,9 +81,10 @@ def board_steps():
     chain = load_irb(MODEL, .12)
     examples = [[0.]*6, [math.pi/2, 0, 0, 0, 0, 0], [.25, -.25, .48, .2, .65, -.3]]
     tool = compose(rotation([0, 0, 1], math.pi), translation([0, 0, .12]))
-    table = matrix("Klassische DH · Offset [°], d/a [m], α [°]",
+    table = matrix("Klassische DH",
                    [[i, math.degrees(o), d, a, math.degrees(alpha)]
                     for i, (o, d, a, alpha) in enumerate(IRB2400_DH, 1)])
+    table["headers"] = ["i", "Offset [°]", "d [m]", "a [m]", "α [°]"]
     generic = [
         ("Rz(θ)", "θ = 35° · Drehung um z des vorherigen Frames"),
         ("Tz(d)", "d = 0,38 m · Verschiebung entlang z"),
@@ -124,7 +135,7 @@ def board_steps():
                           [matrix("Rz", [row[:3] for row in r90[:3]])], [base, frame("R", r90)]),
                      step("Rotation um x", "Die x-Achse bleibt erhalten.",
                           [matrix("Rx", [row[:3] for row in factors[3][:3]])], [base, frame("Rx", factors[3])])],
-        "homogeneous": [step("R und p in einer Matrix", "T = [R p; 0ᵀ 1] · starre Transformation.",
+        "homogeneous": [step("R und p in einer Matrix", "T = [R t; 0ᵀ 1] · starre Transformation.",
                              [matrix("T₀,₁", t)], [base, moved]),
                         step("Einheitliche lineare Rechnung", "Die vierte Koordinate eines euklidischen Punkts ist hier 1.",
                              [matrix("T₀,₁", t), vector("P̃⁽¹⁾", [*p, 1])], [base, moved])],
@@ -142,7 +153,7 @@ def board_steps():
                        [frame("Rz Tx", compose(r90, tx)), frame("Tx Rz", t)])],
         "inverse": [step("T₀,₂ = T₀,₁ T₁,₂", "Benachbarte Bezugssysteme müssen zusammenpassen.",
                          [matrix("T₀,₁", t), matrix("T₁,₂", tx)], [base, moved, frame("2", compose(t, tx))]),
-                    step("T₁,₀ = T₀,₁⁻¹", "Rückweg mit Rᵀ und −Rᵀp.", [matrix("Inverse", inverse)], [base, moved],
+                    step("T₁,₀ = T₀,₁⁻¹", "Rückweg mit Rᵀ und −Rᵀt.", [matrix("Inverse", inverse)], [base, moved],
                          [segment(target, position(t), AMBER)]),
                     step("Kontrolle", "T · T⁻¹ = I", [matrix("Produkt", compose(t, inverse))])],
         "dh-frames": [step("zᵢ₋₁ ist Gelenkachse i", "xᵢ liegt auf der gemeinsamen Normalen; Oᵢ auf zᵢ.", frames=[base, frame("i", dh)]),
@@ -150,11 +161,15 @@ def board_steps():
         "dh-cases": cases,
         "dh-factors": factor_steps,
         "dh-matrix": [step("Aᵢ = Rz · Tz · Tx · Rx", "cθ = cos θ, sθ = sin θ; analog α.", [matrix("Klassische DH-Matrix", symbol)]),
-                      step("Dreh- und Schubgelenk", "R: θ variabel. P: d variabel. a und α konstant.",
-                           [matrix("Numerisches Beispiel", dh)])],
+                      step("Drehgelenk: θ = q + Offset", "Beispiel: q = 20°, Offset = −90°, also θ = −70°. d, a, α konstant.",
+                           [matrix("R-Gelenk", dh_matrix(math.radians(-70), .38, .65, math.radians(65))) ]),
+                      step("Schubgelenk: d = q + Offset", "Beispiel: q = 0,10 m, Offset = 0,28 m, also d = 0,38 m. θ, a, α konstant.",
+                           [matrix("P-Gelenk", dh)])],
         "planar-table": [step("Zwei parallele Drehachsen", "a₁ = 1 m, a₂ = 0,7 m; dᵢ = αᵢ = 0.",
-                              [matrix("i | θ [°] | d [m] | a [m] | α [°]", [[1,30,0,1,0],[2,60,0,.7,0]])], pf, ps)],
+                              [dict(matrix("DH-Tabelle", [[1,30,0,1,0],[2,60,0,.7,0]]), headers=["i", "θ [°]", "d [m]", "a [m]", "α [°]"])], pf, ps)],
         "planar-product": [step("A₁ und A₂", "q₂ ist relativ zu Glied 1.", [matrix("A₁", a1), matrix("A₂", a2)], pf, ps),
+                           step("Zeile 2 · Spalte 4", "0,5 · 0,35 + √3/2 · 0,7√3/2 + 0,5 = 1,2 m",
+                                [matrix("A₁: Zeile 2", [a1[1]]), vector("A₂: Spalte 4", [row[3] for row in a2])], pf, ps),
                            step("T₀,₂ = A₁ A₂", "Kontrolle: x = 0,866 m, y = 1,200 m, Orientierung 90°.",
                                 [matrix("T₀,₂", planar)], pf, ps)],
         "abb-table": [step("Sechs Zeilen aus dem versionierten Modell", "θᵢ = qᵢ + Offsetᵢ; Zeile 2 hat −90° Offset.", [table]),
@@ -167,7 +182,10 @@ def board_steps():
         "quiz": [step("Selbstkontrolle", "Ein Punkt ist in Frame 0 gegeben. Wie berechnet man seine Koordinaten in Frame 1?",
                       [matrix("T₀,₁", t), vector("P⁽⁰⁾", [*target,1])]),
                  step("Lösung: inverse Transformation", "T₁,₀ = T₀,₁⁻¹; die Rücktransformation ergibt (1,0,0).",
-                      [matrix("T₁,₀", inverse), vector("P⁽¹⁾", [*transform_vector(inverse,target),1])])],
+                      [matrix("T₁,₀", inverse), vector("P⁽¹⁾", [*transform_vector(inverse,target),1])]),
+                 step("Welche DH-Zeile?", "Zwei gleichgerichtete z-Achsen, Abstand 0,65 m, Fußpunkt bei z = 0,38 m, x nach +x: θ? d? a? α?"),
+                 step("Lösung: θ = 0°, d = 0,38 m, a = 0,65 m, α = 0°", "Für diese Frame-Wahl; bei entgegengesetztem z wäre α = π.",
+                      [matrix("A", dh_matrix(0, .38, .65, 0))])],
         "outro": [step("Geometrie → DH-Tabelle → Einzelmatrizen → TCP", "Konvention, Einheiten, Offset und Tool prüfen. Dann unabhängig gegen Geometrie oder URDF validieren.")],
     }
 

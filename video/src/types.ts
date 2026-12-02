@@ -85,7 +85,7 @@ export type MathBoardData = {
     atMs: number;
     title: string;
     detail: string;
-    matrices: {label: string; rows: string[][]}[];
+    matrices: {label: string; rows: (number | string)[][]; headers?: string[]}[];
     frames: {label: string; transform: number[][]}[];
     segments: {from: number[]; to: number[]; color: string; label?: string}[];
   }[];

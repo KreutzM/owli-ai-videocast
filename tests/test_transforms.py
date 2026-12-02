@@ -58,3 +58,15 @@ def test_planar_example():
 def test_reject_invalid_rigid_transform(bad):
     with pytest.raises(ValueError):
         rigid_inverse(bad)
+
+
+@pytest.mark.parametrize("tolerance", [float("nan"), float("inf"), -1.0])
+def test_invalid_tolerance(tolerance):
+    with pytest.raises(ValueError, match="Tolerance"):
+        validate_rigid(eye(), tolerance)
+
+
+@pytest.mark.parametrize("point", [2, 1, 0, None])
+def test_invalid_point_flag(point):
+    with pytest.raises(ValueError, match="Boolean"):
+        transform_vector(translation([1, 0, 0]), [0, 0, 0], point=point)

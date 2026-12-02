@@ -1,5 +1,6 @@
 import json
 import runpy
+from itertools import pairwise
 from pathlib import Path
 
 import pytest
@@ -17,7 +18,7 @@ def test_dh_animatic(tmp_path, reference, duration):
     assert manifest["durationMs"] == duration
     assert manifest["scenes"][0]["startMs"] == 0
     assert manifest["scenes"][-1]["endMs"] == duration
-    assert all(a["endMs"] == b["startMs"] for a,b in zip(manifest["scenes"], manifest["scenes"][1:]))
+    assert all(a["endMs"] == b["startMs"] for a,b in pairwise(manifest["scenes"]))
     target = tmp_path / "manifest.json"
     target.write_text(json.dumps(manifest), encoding="utf-8")
     assert load_episode(target) == manifest
