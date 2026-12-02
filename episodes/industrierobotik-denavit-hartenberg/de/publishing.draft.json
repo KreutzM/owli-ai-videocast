@@ -1,0 +1,36 @@
+{
+  "version": 1,
+  "id": "industrierobotik-denavit-hartenberg",
+  "language": "de",
+  "variant": "entwurf",
+  "manifest": "episode.json",
+  "project": "industrierobotik",
+  "title": "Denavit-Hartenberg verstehen – Die Mathematik der Roboterkinematik",
+  "description": "Entwurf einer mathematischen Vertiefung zur Industrierobotik: homogene Transformationen, klassische Denavit-Hartenberg-Konvention, 2R-Beispiel und ABB IRB 2400. Robotermodell: ROS-Industrial, Apache 2.0. Vor Veröffentlichung Narration, Materialrechte, Branding und Quellen freigeben.",
+  "openingChapter": "Motivation",
+  "chapterSceneIds": [
+    "frames",
+    "homogeneous",
+    "order",
+    "dh-frames",
+    "dh-factors",
+    "planar-table",
+    "abb-table",
+    "quiz",
+    "outro"
+  ],
+  "playlists": [
+    "owli-videocasts-de"
+  ],
+  "hashtags": [
+    "#Robotik",
+    "#DenavitHartenberg",
+    "#Kinematik"
+  ],
+  "fundingReview": "Keine Förderzuordnung angenommen; Branding und Logo-Nutzung separat freigeben.",
+  "aiGeneratedAudio": true,
+  "aiGeneratedIllustrations": false,
+  "alteredContentReview": "required",
+  "category": "science-and-technology",
+  "audience": "general"
+}
