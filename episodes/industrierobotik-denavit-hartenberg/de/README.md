@@ -65,3 +65,72 @@ uv run --locked python "$EP/render_reference.py" "$ASSETS/episode-demonstrator.j
 ```
 
 Der Rechenabgleich verwendet Node.js 22 mit TypeScript-Strip-Types. Der Chrome-Pfad steht in `REMOTION_BROWSER_EXECUTABLE`. Für Hosts ohne Hardware-OpenGL ein neues Ausgabeziel und `--gl swangle` verwenden. Der Renderer protokolliert die verwendete Einstellung und die Prüfsummen. [Regie und aktueller Freigabestand](demonstrator.md)
+
+## 19-Minuten-Animatic und Prüfvideo
+
+Das freigegebene Skript und die 18 ursprünglichen Szenengrenzen steuern die Produktion. Für die stumme Animatic rendern Python und Remotion dieselben animierten Panels bei 720p und 6 fps. Die isolierte Charon-Prüffassung verwendet 720p und 15 fps.
+
+```bash
+EP=episodes/industrierobotik-denavit-hartenberg/de
+C=data/scene-assets/industrierobotik-dh-animatic-4
+V=data/renders/industrierobotik-denavit-hartenberg/visuelle-animatic
+uv run --locked python "$EP/production.py" --assets "$C"
+ROBOTIK_OUT="$C" node episodes/industrierobotik-grundlagen/de/modelle.mjs
+uv run --locked python "$EP/render_reference.py" "$C/episode-visuelle-animatic.json" \
+  "$V/Denavit-Hartenberg-Visual-Animatic-DE.mp4" --preview --gl angle-egl
+```
+
+Der Reproduktionsweg der vertonten Vorschau verwendet die gespeicherten WAV-Eingaben mit ihren PES-Batchmanifesten. `narration.py` bereitet die 48 Passagen aus dem freigegebenen Skript vor. Für die ursprüngliche Generierung das freigegebene Modell und die Stimme im bestehenden PES-Runner verwenden. Ein Reproduktionslauf aus den gespeicherten Eingaben braucht keinen weiteren API-Aufruf. Änderungen am Renderstand oder an gerenderten Dateien benötigen ein frisches Ausgabeziel.
+
+```bash
+EP=episodes/industrierobotik-denavit-hartenberg/de
+AUDIO=data/audio/industrierobotik-dh
+DRAW="$AUDIO/charon-mix-2"
+TAKE="$AUDIO/charon-mix-3"
+FINAL="$AUDIO/charon-mix-4"
+SAMPLES=data/scene-assets/industrierobotik-dh-review-1-v2
+OUT=data/renders/industrierobotik-denavit-hartenberg/review-1
+WHISPER_PY=../owli-ai-videocast/.venv-whisperx/bin/python
+export TORCH_HOME="$(realpath ../owli-ai-videocast/data/models/torch)"
+
+uv run --locked python "$EP/narration.py" "$AUDIO/charon-1" --assemble "$DRAW"
+uv run --locked owli align "$DRAW/Denavit-Hartenberg-Charon-DE.wav" "$DRAW/corrected.json" --language de --python "$WHISPER_PY"
+uv run --locked python "$EP/narration.py" "$DRAW" --review
+uv run --locked python "$EP/production.py" --assets "$SAMPLES" \
+  --audio "$DRAW/Denavit-Hartenberg-Charon-DE.wav" --captions "$DRAW/captions.json" --anchors "$DRAW/anchors.json"
+ROBOTIK_OUT="$SAMPLES" node episodes/industrierobotik-grundlagen/de/modelle.mjs
+uv run --locked python "$EP/render_reference.py" "$SAMPLES/episode-review-1.json" \
+  "$OUT/Denavit-Hartenberg-Review-DE.mp4" --preview --gl angle-egl
+
+uv run --locked python "$EP/pruefung/narration_patch.py" "$DRAW" "$AUDIO/charon-1/batch-korrektur" "$TAKE"
+uv run --locked owli align "$TAKE/Denavit-Hartenberg-Charon-DE.wav" "$TAKE/corrected.json" --language de --python "$WHISPER_PY"
+uv run --locked python "$EP/narration.py" "$TAKE" --review
+uv run --locked python "$EP/pruefung/place_retake.py" "$TAKE" "$DRAW/anchors.json" "$FINAL"
+uv run --locked python "$EP/narration.py" "$FINAL" --review
+uv run --locked python "$EP/pruefung/reading_captions.py" "$EP/episode.json" "$FINAL/corrected.words.json" \
+  "$OUT/Denavit-Hartenberg-Review-Freigabe-DE.srt"
+mkdir -p "$OUT/Bilddiagnose"
+(cd video && node_modules/.bin/remotion still src/index.ts OwliPodcastPreview \
+  "../$OUT/Bilddiagnose/8964-neu.png" \
+  --props=../data/manifests/industrierobotik-denavit-hartenberg-de.review-1.json \
+  --frame=8964 --image-format=png --scale=0.6666666666666666 --gl=swangle \
+  --browser-executable="$REMOTION_BROWSER_EXECUTABLE")
+uv run --locked python "$EP/pruefung/mux_review.py" "$OUT/Denavit-Hartenberg-Review-DE.mp4" \
+  "$FINAL/Denavit-Hartenberg-Charon-DE.wav" "$OUT/Denavit-Hartenberg-Review-Freigabe-DE.srt" \
+  "$OUT/Denavit-Hartenberg-Review-Freigabe-DE.mp4" --frame 8964 --replacement "$OUT/Bilddiagnose/8964-neu.png"
+"$WHISPER_PY" "$EP/pruefung/review_qa.py" "$OUT/Denavit-Hartenberg-Review-Freigabe-DE.mp4" \
+  "$SAMPLES/episode-review-1.json" "$FINAL/Denavit-Hartenberg-Charon-DE.wav" \
+  "$OUT/Denavit-Hartenberg-Review-Freigabe-DE.json"
+uv run --locked python "$EP/pruefung/verify_cad.py" "$SAMPLES"
+node video/scripts/dh-review-stills.mjs "$OUT/Details-1080p" \
+  data/manifests/industrierobotik-denavit-hartenberg-de.review-1.json
+```
+
+Der gesicherte ursprüngliche Render enthielt einen fehlerhaften Chromium-Screenshot bei Frame 8964. Die gezeigten Befehle reproduzieren das geprüfte Ersatzbild und setzen es vor dem H.264-Encoding auf denselben Zeitpunkt. Bei einem neuen fehlerfreien Bildrender können Still-Befehl, `--frame` und `--replacement` entfallen. Der Mux übernimmt dann den vorhandenen H.264-Stream bitgenau. Es gibt keine Neuverschiebung der SRT oder des Charon-WAVs. Für die A4-Lehrmaterialien rendert der über `REMOTION_BROWSER_EXECUTABLE` gewählte Browser die drei getaggten PDFs lokal.
+
+```bash
+uv run --locked python "$EP/pruefung/lehrmaterial_pdf.py" "$EP" \
+  data/renders/industrierobotik-denavit-hartenberg/lehrmaterial \
+  --browser "$REMOTION_BROWSER_EXECUTABLE"
+uv run --locked python "$EP/python-beispiel.py"
+```

@@ -1,4 +1,6 @@
-# Übungen · Entwurf
+# Übungen · Denavit-Hartenberg
+
+Rechne in der klassischen DH-Konvention mit rechtshändigen Frames und Spaltenvektoren. T_ab bildet Koordinaten von b nach a ab. Die Formelsammlung enthält die benötigten Gleichungen. Für Aufgabe 5 ist das ausführbare Python-Beispiel beim Modellvergleich hilfreich.
 
 1. T_01=Tx(1 m) Rz(90°). Bestimme die Koordinaten des lokalen Punktes (2,1,0) und der freien Richtung (2,1,0) in Frame 0. Transformiere den Punkt zurück.
 2. Vergleiche den Ursprung nach Rz(90°) Tx(1 m) und Tx(1 m) Rz(90°). Warum reicht der Vergleich der Rotationsblöcke nicht aus?

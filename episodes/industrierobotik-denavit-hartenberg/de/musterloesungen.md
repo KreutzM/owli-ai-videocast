@@ -1,4 +1,4 @@
-# Musterlösungen · Entwurf
+# Musterlösungen · Denavit-Hartenberg
 
 1. Rz(90°) (2,1,0)ᵀ=(-1,2,0)ᵀ. Addition von (1,0,0) ergibt den Punkt (0,2,0). Die Richtung bleibt (-1,2,0). Rückweg: Rᵀ[(0,2,0)ᵀ-(1,0,0)ᵀ]=(2,1,0)ᵀ.
 2. Rz Tx: Ursprung (0,1,0); Tx Rz: (1,0,0). Die Orientierungen sind gleich, aber die Positionsspalten unterscheiden sich.
@@ -30,7 +30,9 @@ q=0:              q1=90°:
 [ 0  0  0     1 ] [ 0  0  0     1 ]
 ```
 
-Die Rotationen sind Ry(π/2) bzw. Rz(π/2) Ry(π/2). Die zusätzliche Aufgabe zur gerichteten DH-Zeile: θ=0, d=0,38 m, a=0,65 m, α=0; bei umgekehrter z-Richtung α=π bei unverändertem x.
+Die Rotationen sind Ry(π/2) bzw. Rz(π/2) Ry(π/2). ## 6 · Gerichtete DH-Zeile
+
+Beide x-Achsen zeigen in dieselbe Richtung, also ist θ=0°. Vom alten Ursprung zum ersten Fußpunkt geht es 0,38 m in positiver z-Richtung. Entlang der Normalen liegen 0,65 m in positiver x-Richtung. Gleichgerichtete z-Achsen ergeben α=0°. Bei entgegengesetztem zweitem z und gleicher x-Wahl beträgt α=180°. θ, d und a behalten ihre Werte.
 
 ## 7 · Windschiefe Gelenkachsen
 

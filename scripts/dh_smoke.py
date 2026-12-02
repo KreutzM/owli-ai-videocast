@@ -18,10 +18,12 @@ def check_pixels(pixels):
     assert len(rgb) == 960*540
     # The center band excludes heading, subtitle and explanatory footer.
     geometry = [rgb[y*960+x] for y in range(125, 350) for x in range(25, 410)]
-    matrix = [rgb[y*960+x] for y in range(125, 350) for x in range(440, 925)]
-    colors = sum((r > 110 and r-g > 30 and r-b > 25) or
-                 (g > 100 and g-r > 30 and g-b > 10) or
-                 (b > 120 and b-r > 35 and b-g > 15) for r,g,b in geometry)
+    matrix = [rgb[y*960+x] for y in range(125, 350) for x in range(630, 925)]
+    # Match the axis palette. Rescaled white glyphs have blue fringes
+    # when the board expands into the former geometry column.
+    palette = ((227, 107, 100), (66, 181, 139), (81, 154, 224))
+    colors = sum(any(abs(r-red) <= 12 and abs(g-green) <= 12 and abs(b-blue) <= 12
+                     for red,green,blue in palette) for r,g,b in geometry)
     white = sum(min(p) > 160 for p in matrix)
     dark_band = max(max(p) for p in rgb[960*457:])
     return white > 80, colors > 40, dark_band <= 80

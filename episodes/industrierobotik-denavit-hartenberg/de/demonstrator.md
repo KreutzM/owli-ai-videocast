@@ -13,4 +13,4 @@ Das Lehrlayout verwendet animierte SVG-Projektionen für die exakte Geometrie un
 
 [Mathematisches Prüfprotokoll](fachpruefung.md) · [Technisches Prüfprotokoll](demonstrator-qa.md) · [Reproduktion](README.md#75-sekunden-demonstrator)
 
-Freigabe B steht aus. Die vollständige Szenenproduktion und die Narration folgen nach Abnahme des Demonstrators.
+Der Auftraggeber hat den Demonstrator zur vollständigen Szenenproduktion freigegeben. Für die Charon-Generierung über OpenRouter liegt eine ausdrückliche Freigabe aus demselben Produktionschat vor. [Abnahme der vollständigen Vorschau](produktion-review.md)

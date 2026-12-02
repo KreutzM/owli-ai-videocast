@@ -1,10 +1,10 @@
 # MASTERPLAN · Denavit-Hartenberg verstehen
 
-Epic #44 · #45–#52 · Fachfreigabe A liegt vor. Demonstrator zur Sichtabnahme B. [Draft-PR #55](https://github.com/KreutzM/owli-ai-videocast/pull/55)
+Epic #44 · #45–#52 · Fachfreigabe A und Demonstratorfreigabe B liegen vor. Vertonte Vorschau zur Abnahme C. [Draft-PR #55](https://github.com/KreutzM/owli-ai-videocast/pull/55)
 
 - [Sprechertext](sprechertext.md) mit 1.970 Wörtern und [Regie für alle 18 Szenen](storyboard.md). Die 19:00-Zeitachse bleibt gültig.
 - [Fachprüfung](fachpruefung.md), [lokale Rendernachweise](phase-a-review.md) und [Regie des 75-s-Demonstrators](demonstrator.md).
-- Phase A bearbeitet #45 und liefert Nachweise für #46, #48–#51. Der gerenderte 75-Sekunden-Demonstrator ergänzt #47. Vollständige Szenen, Narration, Alignment und Publishing nach den entsprechenden Abnahmen in #47–#52. Kein Issue durch diesen Entwurf abgeschlossen.
+- Phase A bearbeitet #45 und liefert Nachweise für #46, #48–#51. Der 75-Sekunden-Demonstrator ist für #47 freigegeben. Die vollständigen Szenen, Narration und Alignment sind für die Abnahme C in #47–#52 vorbereitet. Kein Issue durch diesen Entwurf abgeschlossen.
 
 ## Zielgruppe und Ergebnis
 BSc Ingenieur-Informatik an der THM; Teil II der Reihe, aber mit kurzer eigenständiger Wiederholung. 19:00 Hauptfilm (15–20 min); freigegebenes Branding separat. Google Charon als Vorschlag, Full HD 30 fps, separate SRT. Ziel sind selbstständige Frame-Zuordnung, Tabellenableitung und überprüfbare FK, nicht Auswendiglernen.
@@ -32,11 +32,11 @@ Spaltenvektoren, rechtshändig, Meter/Radiant intern. T_ab überführt Koordinat
 - ABB: importiere IRB2400_DH aus robotics.py; theta=q+Offset. T_6,TCP=Rz(pi) Tz(0,12 m). Nullpose, A1=90° und nichttrivialer gültiger Gelenkvektor. Vergleich vollständiger Pose mit unabhängiger URDF-Rechnung. Keine reale Messgenauigkeit oder Sicherheitsprüfung behaupten.
 
 ## Design und Freigabe
-Große mathematische Boards, Achsen x rot/y grün/z blau mit Textkennzeichnung, aktiver Faktor cyan, Maße amber, alter Frame gestrichelt. Vorher/Nachher gleichzeitig, Kamera an mathematischer Frage ausrichten. Reservierte untere 16 % für externe SRT. Inhaltlich motivierte Beats, Denkpausen; keine winzigen Matrizen. 75-s-Referenz vor Vollproduktion. Die initialen Boards sind diskrete rechnerische Zustände, keine fertige kontinuierliche 3D-Animation. Die spätere ABB-Darstellung nutzt das vorhandene CAD-Modell und die Framing-/Keyframe-Checks. Keine Änderung der freigegebenen Teil-I-Medien.
+Große mathematische Boards, Achsen x rot/y grün/z blau mit Textkennzeichnung, aktiver Faktor cyan, Maße amber, alter Frame gestrichelt. Vorher/Nachher gleichzeitig, Kamera an mathematischer Frage ausrichten. Reservierte untere 16 % für externe SRT. Inhaltlich motivierte Beats, Denkpausen; keine winzigen Matrizen. 75-s-Referenz vor Vollproduktion. Die produzierte Vorschau animiert analytische Frames und Matrizen, zeigt Rechenschritte auf Basis des gemeinsamen Lehrdatensatzes und nutzt das vorhandene ABB-CAD-Modell mit Framing- und Keyframe-Prüfung. Die gleiche Szenenuhr verbindet die Visualisierung mit den WhisperX-Wortankern. Keine Änderung der freigegebenen Teil-I-Medien.
 
 ## Quellen
 - Lynch/Park, Modern Robotics (2017), Kapitel 3–4: https://modernrobotics.northwestern.edu/chapters/chapter3/
 - Denavit/Hartenberg (1955), Journal of Applied Mechanics 22, 215–221: https://doi.org/10.1115/1.4011045
 - Versioniertes ROS-Industrial-Modell: assets/models/abb-irb2400/README.md (Apache 2.0).
 
-Fachtext, Timing und Storyboard aus Phase A wurden am 2. Dezember 2026 im Produktionschat freigegeben. Demonstrator, vollständige Vorschau und Endexport folgen mit eigener Freigabe. Branding/Förderzuordnung und Publikation separat bestätigen. Keine bezahlten Dienste ohne Zustimmung.
+Fachtext, Timing und Storyboard aus Phase A wurden am 2. Dezember 2026 im Produktionschat freigegeben. Der Demonstrator (B) und die Generierung mit Google Charon sind freigegeben. Die vollständige vertonte Prüffassung liegt für die Sicht-, Hör- und Fachabnahme (C) vor. Der Endexport folgt nach C und hat eine eigene Abnahme (D). Branding, Förderzuordnung und Publikation werden separat bestätigt. [Produktionsprüfung](produktion-review.md)
