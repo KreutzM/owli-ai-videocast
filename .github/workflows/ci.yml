@@ -55,6 +55,10 @@ jobs:
         env:
           REMOTION_BROWSER_EXECUTABLE: /usr/bin/google-chrome
 
+      - run: uv run --locked python scripts/dh_smoke.py
+        env:
+          REMOTION_BROWSER_EXECUTABLE: /usr/bin/google-chrome
+
   robotics-smoke:
     name: Verify ABB GLB and 3D rendering
     runs-on: ubuntu-24.04
