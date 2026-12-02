@@ -1,11 +1,36 @@
-# Wissenschaftliche Prüfliste · Entwurf
+# Fachprüfung · Phase A
 
-- [ ] Fachfreigabe der endgültigen Narration und Frames.
-- [ ] Abgleich aller symbolischen und numerischen Beispiele mit dem Rechenkern.
-- [ ] Achsgeraden und gemeinsame Normale bei vier Achslagen geometrisch prüfen; nicht eindeutige Frame-Wahlen dokumentieren.
-- [ ] ABB-DH-Zwischenframes gegen echte Gelenkachsen prüfen; vollständige DH/URDF-TCP-Matrix bei identischer Basis und Tool vergleichen.
-- [ ] Bewegte Robotermodelle gegen tatsächliche GLB-Zeiten und Gelenkgrenzen prüfen.
-- [ ] Sichtprüfung bei 1080p und 720p, notwendige Labels, Untertitelzone, vollständige Narrations-/Bildsynchronität.
-- [ ] Provenienz, Prüfsummen, Rechte, Förderzuordnung und Freigabe der Publikation.
+Basis ist der gemergte PR #53 bei `6a406718280b1c248d4e325ce72086ebf53718ff`. Geprüft wurden die numerische Grundlage, der neue Sprechertext und seine geplanten Bildanker. Die Fachfreigabe durch den Auftraggeber ist ausstehend.
 
-Der neue Rechenkern enthält eine geschlossene klassische DH-Matrix, unabhängige Faktormultiplikation, Prüfung von SE(3), Inverse und Punkt/Richtungsabbildung. Tests in tests/test_transforms.py. Bestehende Tests der ABB-Kette bleiben erhalten. Automatisierte Checks sind keine visuelle oder fachliche Freigabe.
+## Wissenschaftliche Nachrechnung
+
+| Abschnitt | Tatsächlich abgeglichenes Ergebnis |
+| --- | --- |
+| Bezugssysteme und Rotation | Spaltenvektoren, rechtshändige Triaden, Orthonormalität und det R=+1. Rz(90°) bildet +x auf +y und +y auf −x ab. Bei passiver Rechnung bleibt p ortsfest. |
+| Homogene Abbildung | T₀,₁=Tx(1 m) Rz(90°). Punkt (1;0;0;1)ᵀ → (1;1;0;1)ᵀ. Freie Richtung (1;0;0;0)ᵀ → (0;1;0;0)ᵀ. Rückweg mit Rᵀ und −Rᵀt. Rz·Tx und Tx·Rz haben verschiedene Ursprungslagen. |
+| Klassische DH-Frames | Vier Baseline-Fälle mit Normalenfußpunkten und gerichteten Achsen, einschließlich Negativprüfungen. Für das gesprochene windschiefe Beispiel die Zeile (0°, 0,38 m, 0,65 m, +60°) aus Pᵢ und Oᵢ, der Normalenrichtung und der gerichteten Achsdrehung kontrolliert. Für gegenläufige parallele Achsen ergibt sich α=π bei unveränderter Normalenrichtung. |
+| Geschlossene DH-Matrix | Faktorprodukt Rz(θ)·Tz(d)·Tx(a)·Rx(α) mit geschlossener Matrix geprüft. Teilprodukte beschreiben lokalen Frame-Aufbau durch Rechtsmultiplikation. R-Gelenk verwendet Winkeloffset, P-Gelenk Wegoffset. |
+| 2R | A₁A₂ gegen direkte trigonometrische Projektion und explizite Sollmatrix. TCP=(√3/2;1,2;0) m, Orientierung +90° um z. Element (2,4) ergibt aus den ungerundeten Operanden 0,175+0,525+0+0,500=1,200 m. |
+| ABB | Vollständige DH- und URDF-TCP-Matrizen aller drei Posen stimmen bis 4,90 · 10⁻¹² in der größten absoluten Elementdifferenz überein. Das ist ein gemischter Vergleich von Rotationsanteilen und Positionen in Metern. Nullpose (1,060;0;1,455) m, A1=90° (0;1,060;1,455) m, dritte Pose (0,790983;0,227409;1,101812) m. |
+| ABB-Zwischenzustände | 25 Winkel einschließlich Zwischenpunkten auf der A1-Spur gegen die URDF-Kette gerechnet. Im GLB-Export drei vollständige Three.js-TCP-Matrizen abgeglichen. Der CAD-Plan prüft Gelenk- und Geschwindigkeitsgrenzen für Keyframes 0/4/8 s. Ein zweiter Export ergab denselben GLB. |
+| ABB-Zeilen und Werkzeug | Alle sechs gerichteten Gelenkachsen im Bestandstest geprüft; Regie für Zeile 1 und 2 aus den Modellachsen und Nullrichtungen entwickelt. T₆,tool0=Rz(π) und T_tool0,TCP=Tz(0,12 m) sind getrennt gegen die URDF geprüft. Der TCP-Offset gehört zum Lehrwerkzeug. |
+| Lehrmaterial | `python-beispiel.py` lief lokal. Neue windschiefe Aufgabe unabhängig über zwei kartesische Triaden und über das DH-Faktorprodukt nachgerechnet. θ=−90°, d=−0,2 m, a=+0,4 m, α=−90°. |
+
+Die Modellvergleiche stützen die Vorwärtskinematik des versionierten Lehrmodells. Sie liefern keine Aussage über reale Robotergenauigkeit, Dynamik oder Sicherheit. Die 25 Zwischenproben und der GLB-Export beziehen sich auf die einachsige Referenzbewegung. Die übrigen vollständig animierten Spuren kommen nach der Demonstratorabnahme zur Prüfung.
+
+## Redaktion und Timing
+
+Sprechertext, Storyboard und Baseline-Manifest stimmen in allen 18 Szenengrenzen überein. Geprüft wurden die wörtlichen Anker, ihre Reihenfolge und ihre Zuordnung zur jeweiligen Szene. Der Text enthält 1.970 gesprochene Wörter nach Leerzeichenzählung. Bei einem Planwert von 140 Wörtern pro Minute ergibt das rund 14:04 min Sprecherzeit und 4:56 min für Sprechpausen, stumme Rechenschritte, Bewegungen und Lesepausen. Die Reserve reicht je Szene von etwa 4 bis 35 s. Beim Quiz sind zweimal acht Sekunden explizite Denkzeit vorgesehen. Vor dem 2R-Ergebnis sind sechs Sekunden vorgesehen. Zahlen, Formeln und Pausen werden beim tatsächlichen Charon-Timing nachgemessen.
+
+## Referenzen
+
+- Lynch und Park, *Modern Robotics*, §§ 3.2.1 und 3.3.1. [Rotationsmatrizen](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-2-1-rotation-matrices-part-1-of-2/) · [Homogene Transformationsmatrizen](https://modernrobotics.northwestern.edu/nu-gm-book-resource/3-3-1-homogeneous-transformation-matrices/)
+- Spong, Vidyasagar und Hutchinson, *Forward Kinematics*, klassische DH-Faktorisierung und geometrische Frame-Wahl. [Lehrbuchauszug](https://www.cs.columbia.edu/~allen/F19/NOTES/forwardspong.pdf)
+- ABB IRB 2400, versionierter ROS-Industrial-Modellstand und Lizenz. [Modellquelle](../../../assets/models/abb-irb2400/README.md)
+
+## Offene Prüfungen
+
+- [ ] Menschliche Freigabe des Fachtextes, Timings und Storyboards (A).
+- [ ] Demonstrator mit bewegter Normalenkonstruktion, DH-Teilprodukten und 2R/CAD-Kopplung. Sichtprüfung in 1080p und 720p sowie tatsächliche Zwischenframes (B).
+- [ ] Vollständige Bewegungs- und Synchronitätsprüfung auf tatsächlicher Narrations- und GLB-Zeitachse. Separate SRT, Untertitelfläche und Vorschau (C).
+- [ ] Vollständiges Encode-, Provenienz- und Barrierefreiheitsprotokoll des Hauptfilms (D). Förderzuordnung, Logonutzung und Veröffentlichung gesondert klären.

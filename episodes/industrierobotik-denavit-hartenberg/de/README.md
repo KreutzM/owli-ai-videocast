@@ -1,6 +1,6 @@
 # Denavit-Hartenberg verstehen · Produktion
 
-Epic #44, Arbeitspakete #45–#52. Der Hauptfilm ist für 19:00 geplant. Der versionierte Entwurf ist nicht freigegeben. Keine neue Modellkopie und keine kostenpflichtige API.
+Epic #44, Arbeitspakete #45–#52. Der Hauptfilm ist für 19:00 geplant. Der [Fachentwurf](MASTERPLAN.md) liegt zur Freigabe A vor. [Prüfprotokoll und Medienpfade](phase-a-review.md) dokumentieren Baseline und Bewegungsstudie.
 
 ## Lokal: rechnerische Animatic und Referenz
 
@@ -34,3 +34,18 @@ uv run --locked owli prepare "$CAD/episode-cad-referenz.json"
 ```
 
 15 s, davon 8 s gemeinsame lineare A1-Bewegung (0→90°); die TCP-Matrix wird aus der analytischen Rotation der Nullpose berechnet, nicht elementweise interpoliert. Das echte CAD-Modell wird über den vorhandenen GLB-Exporter und eine separat berechnete Panel-Kamera gerendert. Drei vollständige TCP-Matrizen werden beim Export gegen den Three.js-Modellbaum geprüft. Keine Freigabe der restlichen CAD-Szenen; für diese allgemeine wortverankerte Gelenkspuren, stabile geometrische IDs, Nahansichten und vollständige DH-Achsenkonstruktion ergänzen.
+
+## 2R-Bewegungsstudie mit Provenienz
+
+Vom Repository-Stamm. `REMOTION_BROWSER_EXECUTABLE` auf den Pfad der lokalen Chrome- oder Chromium-Installation setzen.
+
+```bash
+EP=episodes/industrierobotik-denavit-hartenberg/de
+ASSETS=data/scene-assets/industrierobotik-dh-studie
+OUT=data/renders/industrierobotik-denavit-hartenberg/matrixstudie-repro
+uv run --locked python "$EP/plan.py" --product-study --output-dir "$ASSETS"
+uv run --locked owli validate "$ASSETS/episode-produkt-studie.json"
+uv run --locked python "$EP/render_product_study.py" "$ASSETS/episode-produkt-studie.json" "$OUT/2R-Produkt-Bewegungsstudie.mp4"
+```
+
+Die Studie rendert den numerischen Zeile-mal-Spalte-Schritt auf einer eigenen 20-s-Zeitachse. Der Bestandsschutz vergleicht Eingaben, Git-Stand, Renderparameter und Ausgabe-Hash. Bei einer Abweichung ein neues Ausgabeziel wählen. [Regie des vollständigen Demonstrators](demonstrator.md)

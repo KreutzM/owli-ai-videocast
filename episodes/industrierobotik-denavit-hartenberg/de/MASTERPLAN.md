@@ -1,6 +1,10 @@
 # MASTERPLAN · Denavit-Hartenberg verstehen
 
-Epic #44 · #45–#52 · Entwurf, keine Fach- oder Medienfreigabe.
+Epic #44 · #45–#52 · Phase A zur Fachfreigabe. [Draft-PR #55](https://github.com/KreutzM/owli-ai-videocast/pull/55)
+
+- [Sprechertext](sprechertext.md) mit 1.970 Wörtern und [Regie für alle 18 Szenen](storyboard.md). Die 19:00-Zeitachse bleibt gültig.
+- [Fachprüfung](fachpruefung.md), [lokale Rendernachweise](phase-a-review.md) und [Regie des 75-s-Demonstrators](demonstrator.md).
+- Phase A bearbeitet #45 und liefert Nachweise für #46, #48–#51. Die animierte Matrixstudie bereitet #47 vor. Vollständige Szenen, Narration, Alignment und Publishing nach den entsprechenden Abnahmen in #47–#52. Kein Issue durch diesen Entwurf abgeschlossen.
 
 ## Zielgruppe und Ergebnis
 BSc Ingenieur-Informatik an der THM; Teil II der Reihe, aber mit kurzer eigenständiger Wiederholung. 19:00 Hauptfilm (15–20 min); freigegebenes Branding separat. Google Charon als Vorschlag, Full HD 30 fps, separate SRT. Ziel sind selbstständige Frame-Zuordnung, Tabellenableitung und überprüfbare FK, nicht Auswendiglernen.
@@ -19,7 +23,7 @@ BSc Ingenieur-Informatik an der THM; Teil II der Reihe, aber mit kurzer eigenst�
 | 18:35–19:00 | Zusammenfassung | Vom Gelenk zur Pose |
 
 ## Verbindliche Konvention
-Spaltenvektoren, rechtshändig, Meter/Radiant intern. T_ab überführt Koordinaten aus b nach a. Eine Frame-Konstruktion durch Rechtsmultiplikation relativer Transformationen ist von der Wirkung eines fertigen Produktes auf einen Spaltenvektor (rechter Faktor zuerst) zu unterscheiden. R-Spalten sind Achsen von b in a. Klassisch: z_(i−1) Gelenkachse i, x_i gemeinsame Normale; O_i auf z_i. Bei parallelen/koaxialen Achsen ist die Frame-Wahl nicht eindeutig, bei schneidenden Achsen a_i=0. x_i nach rechtshändiger Konvention wählen und Vorzeichen konsistent halten. Letzten Frame und Werkzeug separat festlegen. Drehgelenk theta variabel, Schubgelenk d variabel. Keine Vermischung mit modifizierter DH.
+Spaltenvektoren, rechtshändig, Meter/Radiant intern. T_ab überführt Koordinaten aus b nach a. Eine Frame-Konstruktion durch Rechtsmultiplikation relativer Transformationen ist von der Wirkung eines fertigen Produktes auf einen Spaltenvektor (rechter Faktor zuerst) zu unterscheiden. R-Spalten sind Achsen von b in a. Klassisch: z_(i−1) Gelenkachse i, x_i gemeinsame Normale; O_i auf z_i. Bei parallelen/koaxialen Achsen ist die Frame-Wahl nicht eindeutig, bei schneidenden Achsen a_i=0. Bei getrennten Achsen x_i vom alten zum neuen Fußpunkt wählen, sofern diese Orientierung zur dokumentierten Tabelle passt. Bei Schnitt x_i senkrecht zu beiden z-Achsen wählen. y_i=z_i×x_i; Vorzeichen jeweils auf die gewählten Achsen beziehen. Letzten Frame und Werkzeug separat festlegen. Drehgelenk theta variabel, Schubgelenk d variabel. Keine Vermischung mit modifizierter DH.
 
 ## Beispiele und Daten
 - T_01 = Tx(1) Rz(90°), Punkt (1,0,0) → (1,1,0), Richtung → (0,1,0). Rz Tx vs. Tx Rz, Inverse.
