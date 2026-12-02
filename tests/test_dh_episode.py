@@ -182,3 +182,32 @@ def test_product_study_validates_operands_and_clock(tmp_path, change):
     target.write_text(json.dumps(manifest), encoding="utf-8")
     with pytest.raises(ValueError, match="Invalid math board dot product"):
         load_episode(target)
+
+
+@pytest.mark.parametrize("change", ["camera", "foot", "clock", "base"])
+def test_demonstrator_rejects_invalid_motion(tmp_path, change):
+    module = runpy.run_path(str(EP / "plan.py"))
+    root = EP.parents[2]
+    data, plan = module["build_demonstrator"](root / "data/scene-assets/test-dh-demo")
+    assert data == module["build_demonstrator"](root / "data/scene-assets/test-dh-demo")[0]
+    assert data["durationMs"] == 75_000
+    assert [(s["startMs"], s["endMs"]) for s in data["scenes"]] == [
+        (0, 15_000), (15_000, 35_000), (35_000, 55_000), (55_000, 75_000),
+    ]
+    assert plan["mathCad"]["panel"] == data["scenes"][-1]["mathBoard"]["cadPanel"]
+    path = tmp_path / "demo.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    assert load_episode(path) == data
+    probe = data["scenes"][0]["mathBoard"]["steps"][0]["motionView"]
+    if change == "camera":
+        probe["camera"]["right"] = probe["camera"]["up"]
+    elif change == "foot":
+        construction = data["scenes"][1]["mathBoard"]["steps"][0]["motionView"]
+        construction["to"][1][1] += .2
+    elif change == "clock":
+        probe["endMs"] = 4500
+    else:
+        probe["primitive"]["base"][0][0] = -1
+    path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ValueError, match="math board|determinant"):
+        load_episode(path)

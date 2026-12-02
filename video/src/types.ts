@@ -84,12 +84,31 @@ type BoardVector = [number, number, number];
 type BoardRow = [number, number, number, number];
 type BoardTransform = [BoardRow, BoardRow, BoardRow, BoardRow];
 
+type BoardCamera = {right: BoardVector; up: BoardVector; center: BoardVector; pixelsPerUnit: number};
+type BoardPrimitive = {
+  kind: "rotate" | "translate"; axis: 0 | 1 | 2; amount: number;
+  space: "local" | "world"; base: BoardTransform; post?: BoardTransform;
+};
+type RigidView = {
+  type: "rigid"; endMs: number; camera: BoardCamera; primitive: BoardPrimitive;
+  valueLabel: string; matrixLabel: string; focusCell?: [number, number];
+  probe?: {vector: BoardVector; w: 0 | 1; inputLabel: string; outputLabel: string};
+};
+type ConstructionView = {
+  type: "construction"; endMs: number; camera: BoardCamera;
+  from: [BoardVector, BoardVector]; to: [BoardVector, BoardVector];
+  footLabels: [string, string]; distanceLabel: string;
+};
+export type BoardMotionView = RigidView | ConstructionView;
+
 export type MathBoardData = {
+  cadPanel?: {width: number; height: number};
   steps: {
     atMs: number;
     title: string;
     detail: string;
     rotationMotion?: {label: string; axis: "x" | "y" | "z"; endMs: number; angleRad: number; base: BoardTransform};
+    motionView?: BoardMotionView;
     dotProduct?: {row: number; column: number; termTimesMs: number[]};
     matrices: {label: string; rows: (number | string)[][]; headers?: string[]}[];
     frames: {label: string; transform: BoardTransform}[];

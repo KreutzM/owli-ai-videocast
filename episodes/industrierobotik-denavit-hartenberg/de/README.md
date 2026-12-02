@@ -45,7 +45,7 @@ ASSETS=data/scene-assets/industrierobotik-dh-studie
 OUT=data/renders/industrierobotik-denavit-hartenberg/matrixstudie-repro
 uv run --locked python "$EP/plan.py" --product-study --output-dir "$ASSETS"
 uv run --locked owli validate "$ASSETS/episode-produkt-studie.json"
-uv run --locked python "$EP/render_product_study.py" "$ASSETS/episode-produkt-studie.json" "$OUT/2R-Produkt-Bewegungsstudie.mp4"
+uv run --locked python "$EP/render_reference.py" "$ASSETS/episode-produkt-studie.json" "$OUT/2R-Produkt-Bewegungsstudie.mp4"
 ```
 
 Die Studie rendert den numerischen Zeile-mal-Spalte-Schritt auf einer eigenen 20-s-Zeitachse. Der Bestandsschutz vergleicht Eingaben, Git-Stand, Renderparameter und Ausgabe-Hash. Bei einer Abweichung ein neues Ausgabeziel wählen. [Regie des vollständigen Demonstrators](demonstrator.md)

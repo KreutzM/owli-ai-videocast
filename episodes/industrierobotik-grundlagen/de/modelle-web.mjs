@@ -698,9 +698,9 @@ window.exportTeachingScene=async(id)=>{
         throw Error("CAD reference TCP pose mismatch at "+i);
     }
     r.joints.forEach((j,k)=>j.child.quaternion.setFromAxisAngle(j.axis,poses[0][k]));
-    w.camera([.20,.85,0],3.7,false,[[0,43,3.7,.95],[1,43,3.7,.95]]);
+    w.camera([.20,.85,0],3.7,false,plan.mathCad.camera??[[0,43,3.7,.95],[1,43,3.7,.95]]);
     const times=plan.motionTimes[id][id];
-    w.scene.userData.framing=fitFraming(w,seconds,"single",false,[{roots:[r.base],kind:"DH CAD reference",margin:.86}],times,{width:760,height:490});
+    w.scene.userData.framing=fitFraming(w,seconds,"single",false,[{roots:[r.base],kind:"DH CAD reference",margin:.86}],times,plan.mathCad.panel??{width:760,height:490});
   }
   else if(id==="fk2r"||id==="ik2r")planar(w,id,seconds);
   else if(id==="dh"){

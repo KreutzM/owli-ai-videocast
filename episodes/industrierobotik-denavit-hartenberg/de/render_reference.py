@@ -1,4 +1,4 @@
-"""Render the isolated, silent matrix study with the existing provenance contract."""
+"""Render an isolated DH visual reference with the existing provenance contract."""
 
 import argparse
 import os
@@ -14,12 +14,17 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("manifest", type=Path)
     parser.add_argument("output", type=Path)
+    parser.add_argument("--gl", choices=["swangle", "angle-egl"], default="swangle")
+    parser.add_argument("--frames", help="Optional Remotion frame interval for a short reference")
     args = parser.parse_args()
     source = args.manifest.resolve()
     data = load_episode(source)
-    if data["variant"] != "produkt-studie" or data.get("audio") or any(s.get("asset") for s in data["scenes"]):
-        parser.error("Expected the silent product study without external media")
+    if (data["id"] != "industrierobotik-denavit-hartenberg"
+            or data.get("variant") not in {"produkt-studie", "demonstrator"}
+            or data.get("audio") or data.get("branding") or data.get("captions") or data.get("alignmentSha256")):
+        parser.error("Expected a silent DH reference manifest")
     props = prepare(source)
+    staged = load_episode(props)
     video = ROOT / "video"
     browser = os.environ.get("REMOTION_BROWSER_EXECUTABLE")
     if not browser:
@@ -34,11 +39,20 @@ def main():
         "height": 1080,
         "fps": 30,
     }
-    flags = ["--gl=swangle", "--codec=h264", "--crf=18", "--x264-preset=fast", "--concurrency=2", "--log=warn"]
+    flags = [f"--gl={args.gl}", "--codec=h264", "--crf=18", "--x264-preset=fast", "--concurrency=2", "--log=warn"]
     paths = [source, props, ROOT / "schemas/episode.schema.json", ROOT / "uv.lock",
              video / "tsconfig.json", *video.glob("package*.json"), *video.glob("remotion.config.*"),
              *ROOT.glob("pipeline/owli_pipeline/*.py"), *Path(__file__).parent.glob("*.py"),
              *(path for path in (video / "src").rglob("*") if path.is_file())]
+
+    if args.frames:
+        flags.append(f"--frames={args.frames}")
+    paths.extend(video / "public" / scene["asset"] for scene in staged["scenes"] if scene.get("asset"))
+    if data["variant"] == "demonstrator":
+        paths.extend([source.with_name("plan.json"),
+                      *(ROOT / "assets/models/abb-irb2400").rglob("*"),
+                      *ROOT.glob("episodes/industrierobotik-grundlagen/de/*.mjs")])
+        paths = [path for path in paths if not path.is_dir()]
 
     def snapshot():
         return render_inputs(ROOT, paths, settings)

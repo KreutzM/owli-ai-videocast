@@ -9,10 +9,42 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
+from .robotics import cross, norm, sub
+from .robotics import dot as scalar_product
 from .transforms import validate_rigid
 
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA_PATH = ROOT / "schemas" / "episode.schema.json"
+
+
+def validate_board_motion(view: dict, segments: list, start: int, limit: int, scene_id: str) -> None:
+    camera = view["camera"]
+    right, up = camera["right"], camera["up"]
+    if (not start < view["endMs"] <= limit
+            or not all(math.isfinite(v) for v in (*right, *up, *camera["center"], camera["pixelsPerUnit"]))
+            or abs(scalar_product(right, right) - 1) > 1e-8
+            or abs(scalar_product(up, up) - 1) > 1e-8
+            or abs(scalar_product(right, up)) > 1e-8):
+        raise ValueError("Invalid math board motion view: " + scene_id)
+    if view["type"] == "construction":
+        if len(segments) != 2 or not all(math.isfinite(v) for p in (*view["from"], *view["to"]) for v in p):
+            raise ValueError("Invalid math board construction: " + scene_id)
+        normal = sub(view["to"][1], view["to"][0])
+        for line, a, b in zip(segments, view["from"], view["to"], strict=True):
+            direction = sub(line["to"], line["from"])
+            length = norm(direction)
+            if (not math.isfinite(length) or length < 1e-8
+                    or any(norm(cross(sub(p, line["from"]), direction)) > 1e-8 * length for p in (a, b))
+                    or abs(scalar_product(normal, direction)) > 1e-8 * length):
+                raise ValueError("Invalid math board construction geometry: " + scene_id)
+    else:
+        primitive = view["primitive"]
+        validate_rigid(primitive["base"])
+        if "post" in primitive:
+            validate_rigid(primitive["post"])
+        if (not math.isfinite(primitive["amount"])
+                or not all(math.isfinite(v) for v in view.get("probe", {}).get("vector", []))):
+            raise ValueError("Nonfinite math board primitive: " + scene_id)
 
 
 def load_episode(path: Path) -> dict:
@@ -42,15 +74,21 @@ def load_episode(path: Path) -> dict:
             if annotation.get("width", 0) + annotation["x"] > 100:
                 raise ValueError("Annotation exceeds scene width: " + scene["id"])
         if board := scene.get("mathBoard"):
+            if "cadPanel" in board and scene["type"] != "model":
+                raise ValueError("Math board CAD panel requires a model: " + scene["id"])
             steps = board["steps"]
             times = [step["atMs"] for step in steps]
             if (times[0] != 0 or times[-1] >= scene["endMs"] - scene["startMs"]
                     or any(a >= b for a, b in pairwise(times))):
                 raise ValueError("Invalid math board clock: " + scene["id"])
             for i, step in enumerate(steps):
+                limit = times[i+1] if i+1 < len(times) else scene["endMs"] - scene["startMs"]
+                if view := step.get("motionView"):
+                    if scene["type"] != "title" or "rotationMotion" in step or "dotProduct" in step:
+                        raise ValueError("Incompatible math board motion view: " + scene["id"])
+                    validate_board_motion(view, step["segments"], step["atMs"], limit, scene["id"])
                 if motion := step.get("rotationMotion"):
                     validate_rigid(motion["base"])
-                    limit = times[i+1] if i+1 < len(times) else scene["endMs"] - scene["startMs"]
                     if (not step["atMs"] < motion["endMs"] <= limit
                             or not math.isfinite(motion["angleRad"])):
                         raise ValueError("Invalid math board motion: " + scene["id"])
@@ -62,7 +100,6 @@ def load_episode(path: Path) -> dict:
                         raise ValueError("Ragged math board matrix: " + scene["id"])
                 if dot := step.get("dotProduct"):
                     operands = step["matrices"]
-                    limits = times[i+1] if i+1 < len(times) else scene["endMs"] - scene["startMs"]
                     term_times = dot["termTimesMs"]
                     if (len(operands) != 2 or "rotationMotion" in step
                             or any("headers" in m or any(isinstance(v, str) for row in m["rows"] for v in row)
@@ -70,7 +107,7 @@ def load_episode(path: Path) -> dict:
                             or dot["row"] >= len(operands[0]["rows"])
                             or dot["column"] >= len(operands[1]["rows"][0])
                             or not len(operands[0]["rows"][0]) == len(operands[1]["rows"]) == len(term_times)
-                            or not step["atMs"] <= term_times[0] <= term_times[-1] < limits
+                            or not step["atMs"] <= term_times[0] <= term_times[-1] < limit
                             or any(a >= b for a, b in pairwise(term_times))):
                         raise ValueError("Invalid math board dot product: " + scene["id"])
                 for frame in step["frames"]:
