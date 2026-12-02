@@ -9,6 +9,8 @@ from pathlib import Path
 
 from jsonschema import Draft202012Validator
 
+from .transforms import validate_rigid
+
 ROOT = Path(__file__).resolve().parents[2]
 SCHEMA_PATH = ROOT / "schemas" / "episode.schema.json"
 
@@ -39,6 +41,21 @@ def load_episode(path: Path) -> dict:
                 raise ValueError("Invalid annotation timing: " + scene["id"])
             if annotation.get("width", 0) + annotation["x"] > 100:
                 raise ValueError("Annotation exceeds scene width: " + scene["id"])
+        if board := scene.get("mathBoard"):
+            steps = board["steps"]
+            times = [step["atMs"] for step in steps]
+            if (times[0] != 0 or times[-1] >= scene["endMs"] - scene["startMs"]
+                    or any(a >= b for a, b in pairwise(times))):
+                raise ValueError("Invalid math board clock: " + scene["id"])
+            for step in steps:
+                for matrix in step["matrices"]:
+                    if len({len(row) for row in matrix["rows"]}) != 1:
+                        raise ValueError("Ragged math board matrix: " + scene["id"])
+                for frame in step["frames"]:
+                    validate_rigid(frame["transform"])
+                for segment in step["segments"]:
+                    if not all(math.isfinite(x) for x in (*segment["from"], *segment["to"])):
+                        raise ValueError("Nonfinite math board segment: " + scene["id"])
         if product := scene.get("transformProduct"):
             end = 0
             for beat in product["highlights"]:

@@ -4,6 +4,7 @@ import {
   AbsoluteFill, Img, Sequence, interpolate,
   staticFile, useCurrentFrame, useVideoConfig
 } from "remotion";
+import {MathBoard} from "./math-board";
 import {TransformProduct} from "./transform-product";
 import {PlanarFK} from "./planar-fk";
 import {ModelScene} from "./model";
@@ -57,6 +58,8 @@ const SceneContent: React.FC<SceneContentProps> = ({scene, editorial, illustrati
   const scale = scene.motion === "slow-zoom"
     ? interpolate(frame, [0, Math.max(1, Math.ceil((scene.endMs - scene.startMs) * fps / 1000))], [1, 1.07], {extrapolateRight: "clamp"})
     : 1;
+
+  if (scene.mathBoard) return <MathBoard board={scene.mathBoard} heading={scene.heading} sceneStartMs={scene.startMs}/>;
 
   if (scene.planarFK) return <AbsoluteFill style={{background: "#132832"}}><PlanarFK diagram={scene.planarFK} /></AbsoluteFill>;
 
