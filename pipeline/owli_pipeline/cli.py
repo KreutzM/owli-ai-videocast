@@ -11,6 +11,7 @@ import sys
 from pathlib import Path
 
 from .alignment import align, audio_duration, group_captions, words_from_segments
+from .preview import DEFAULT_VAAPI_DEVICE, transcode_preview
 from .publishing import prepare_publication
 from .subtitles import write_srt
 from .validation import ROOT, load_episode, resolve_asset
@@ -129,12 +130,20 @@ def main() -> None:
     publish_cmd.add_argument("--subtitles", type=Path)
     publish_cmd.add_argument("--thumbnail", type=Path)
     publish_cmd.add_argument("--output", type=Path, required=True)
+    preview_cmd = commands.add_parser("preview-vaapi", help="Transcode a local H.264 preview on the GPU")
+    preview_cmd.add_argument("video", type=Path)
+    preview_cmd.add_argument("--output", type=Path, required=True)
+    preview_cmd.add_argument("--device", type=Path, default=DEFAULT_VAAPI_DEVICE)
+    preview_cmd.add_argument("--bitrate-kbps", type=int, default=3000)
     arguments = parser.parse_args()
 
     try:
         if arguments.command == "publish-prepare":
             print(prepare_publication(arguments.metadata, arguments.video, arguments.subtitles,
                                       arguments.thumbnail, arguments.output))
+        elif arguments.command == "preview-vaapi":
+            print(transcode_preview(arguments.video, arguments.output, device=arguments.device,
+                                    bitrate_kbps=arguments.bitrate_kbps))
         elif arguments.command == "duration":
             print(audio_duration(arguments.audio))
         elif arguments.command == "align":
