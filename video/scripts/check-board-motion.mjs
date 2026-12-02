@@ -2,6 +2,8 @@ import assert from "node:assert/strict";
 import {readFileSync} from "node:fs";
 import {evaluateBoardMotion} from "../src/board-motion-math.ts";
 
+import {Quaternion} from "three";
+
 const manifest = JSON.parse(readFileSync(process.argv[2], "utf8"));
 assert.equal(manifest.variant, "demonstrator");
 const dot = (a,b) => a.reduce((s,v,i)=>s+v*b[i],0);
@@ -57,3 +59,42 @@ for (const scene of [probe,dh,arm]) {
   }
 }
 console.log(`${count} numerische Render-Zwischenproben gegen unabhängige Formeln bestanden.`);
+
+// The first six exported rotations are the six URDF joints in chain order.
+const cad=manifest.scenes.at(-1);
+const binary=readFileSync(cad.asset);
+const jsonSize=binary.readUInt32LE(12);
+const doc=JSON.parse(binary.toString("utf8",20,20+jsonSize));
+const dataOffset=28+jsonSize;
+const access=(index,width)=>{
+  const accessor=doc.accessors[index];
+  const view=doc.bufferViews[accessor.bufferView];
+  assert.equal(accessor.componentType,5126);
+  assert.ok(!view.byteStride);
+  const offset=dataOffset+(view.byteOffset??0)+(accessor.byteOffset??0);
+  return Array.from({length:accessor.count},(_,i)=>
+    Array.from({length:width},(_,j)=>binary.readFloatLE(offset+(i*width+j)*4)));
+};
+const animation=doc.animations[0];
+const clock=cad.mathBoard.steps[0].rotationMotion;
+const tolerance=2e-7;
+for (const [j,channel] of animation.channels.slice(0,6).entries()) {
+  assert.equal(channel.target.path,"rotation");
+  const sampler=animation.samplers[channel.sampler];
+  const keys=access(sampler.input,1).flat();
+  const values=access(sampler.output,4).map(q=>new Quaternion(...q).normalize());
+  assert.deepEqual(keys.slice(0,-1),[0,4,8]);
+  assert.ok(keys.at(-1) > (cad.endMs-cad.startMs)/1000);
+  for (let k=1;k<values.length;k++) {
+    assert.ok(values[k-1].angleTo(values[k])/(keys[k]-keys[k-1]) <= Math.PI/16+tolerance);
+  }
+  for (let i=0;i<600;i++){
+    const t=i/30;
+    const k=keys.findIndex(key=>key>t)-1;
+    const q=values[k].clone().slerp(values[k+1],(t-keys[k])/(keys[k+1]-keys[k]));
+    const expected=j===0?clock.angleRad*Math.min(1,t*1000/clock.endMs):0;
+    assert.ok(Math.abs(2*Math.atan2(q.z,q.w)-expected)<tolerance);
+    assert.ok(Math.hypot(q.x,q.y)<tolerance);
+  }
+}
+console.log("ABB: 600 Zeitpunkte je GLB-Gelenkspur mit der Matrixuhr abgeglichen.");

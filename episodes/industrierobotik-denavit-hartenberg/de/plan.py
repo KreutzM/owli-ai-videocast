@@ -346,7 +346,7 @@ def build_demonstrator(asset_dir):
     product["dotProduct"]["termTimesMs"] = [1750, 3600, 5450, 7300]
     post = translation([PLANAR_LENGTHS[1], 0, 0])
     arm_base = boards["planar-product"][0]["matrices"][0]["rows"]
-    tcp = rigid_view(16600, {"right": [1,0,0], "up": [0,1,0], "center": [.68,.64,0], "pixelsPerUnit": 315},
+    tcp = rigid_view(16600, {"right": [1,0,0], "up": [0,1,0], "center": [.68,.74,0], "pixelsPerUnit": 285},
                      "q₂", "T₀,₂", "rotate", 2, PLANAR_ANGLES[1], arm_base, post=post)
     tcp["focusCell"] = [product["dotProduct"]["row"], product["dotProduct"]["column"]]
     arm = dict(step("Trigonometrische Gegenprobe", "q₁ = 30°    ·    x = L₁ cos q₁ + L₂ cos(q₁+q₂)    ·    y = L₁ sin q₁ + L₂ sin(q₁+q₂)",

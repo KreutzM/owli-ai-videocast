@@ -49,3 +49,19 @@ uv run --locked python "$EP/render_reference.py" "$ASSETS/episode-produkt-studie
 ```
 
 Die Studie rendert den numerischen Zeile-mal-Spalte-Schritt auf einer eigenen 20-s-Zeitachse. Der Bestandsschutz vergleicht Eingaben, Git-Stand, Renderparameter und Ausgabe-Hash. Bei einer Abweichung ein neues Ausgabeziel wählen. [Regie des vollständigen Demonstrators](demonstrator.md)
+
+## 75-Sekunden-Demonstrator
+
+```bash
+EP=episodes/industrierobotik-denavit-hartenberg/de
+ASSETS=data/scene-assets/industrierobotik-dh-demonstrator-v2
+OUT=data/renders/industrierobotik-denavit-hartenberg/demonstrator-2
+uv run --locked python "$EP/plan.py" --demonstrator --output-dir "$ASSETS"
+ROBOTIK_OUT="$ASSETS" node episodes/industrierobotik-grundlagen/de/modelle.mjs
+uv run --locked owli validate "$ASSETS/episode-demonstrator.json"
+node --experimental-strip-types video/scripts/check-board-motion.mjs "$ASSETS/episode-demonstrator.json"
+uv run --locked python "$EP/render_reference.py" "$ASSETS/episode-demonstrator.json" \
+  "$OUT/Denavit-Hartenberg-Demonstrator-DE.mp4" --gl angle-egl
+```
+
+Der Rechenabgleich verwendet Node.js 22 mit TypeScript-Strip-Types. Der Chrome-Pfad steht in `REMOTION_BROWSER_EXECUTABLE`. Für Hosts ohne Hardware-OpenGL ein neues Ausgabeziel und `--gl swangle` verwenden. Der Renderer protokolliert die verwendete Einstellung und die Prüfsummen. [Regie und aktueller Freigabestand](demonstrator.md)

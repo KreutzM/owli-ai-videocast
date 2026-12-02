@@ -1,6 +1,6 @@
 # Fachprüfung · Phase A
 
-Basis ist der gemergte PR #53 bei `6a406718280b1c248d4e325ce72086ebf53718ff`. Geprüft wurden die numerische Grundlage, der neue Sprechertext und seine geplanten Bildanker. Die Fachfreigabe durch den Auftraggeber ist ausstehend.
+Basis ist der gemergte PR #53 bei `6a406718280b1c248d4e325ce72086ebf53718ff`. Geprüft wurden die numerische Grundlage, der neue Sprechertext und seine geplanten Bildanker. Der Auftraggeber hat Sprechertext, Timing und Storyboard am 2. Dezember 2026 freigegeben.
 
 ## Wissenschaftliche Nachrechnung
 
@@ -30,7 +30,16 @@ Sprechertext, Storyboard und Baseline-Manifest stimmen in allen 18 Szenengrenzen
 
 ## Offene Prüfungen
 
-- [ ] Menschliche Freigabe des Fachtextes, Timings und Storyboards (A).
+- [x] Menschliche Freigabe des Fachtextes, Timings und Storyboards (A).
 - [ ] Demonstrator mit bewegter Normalenkonstruktion, DH-Teilprodukten und 2R/CAD-Kopplung. Sichtprüfung in 1080p und 720p sowie tatsächliche Zwischenframes (B).
 - [ ] Vollständige Bewegungs- und Synchronitätsprüfung auf tatsächlicher Narrations- und GLB-Zeitachse. Separate SRT, Untertitelfläche und Vorschau (C).
 - [ ] Vollständiges Encode-, Provenienz- und Barrierefreiheitsprotokoll des Hauptfilms (D). Förderzuordnung, Logonutzung und Veröffentlichung gesondert klären.
+
+## Mathematische Prüfung des Demonstrators
+
+- Der JavaScript-Abgleich ruft dieselbe Auswertung wie die Remotion-Komponente auf. 225 Zustände wurden anhand unabhängiger Formeln geprüft. Darunter sind 25 Zustände je Elementarbewegung oder Fußpunktkonstruktion, jeweils einschließlich Anfang und Ende.
+- Für Punkt und Richtung wurden der gesamte Rotationsblock, die homogene Zeile und beide Ergebnisvektoren geprüft. Nach der Translation lautet das Ergebnis für den Punkt (1;1;0;1)ᵀ und für die freie Richtung (0;1;0;0)ᵀ.
+- Die bewegten Kandidaten bleiben auf ihren windschiefen Achsgeraden. Das Schema- und Semantikmodell verwirft falsch versetzte Fußpunkte, degenerierte Achsen und eine Normale, die am Ziel schräg auf einer Achse steht. Die Zieldistanz beträgt 0,65 m.
+- Die vier analytischen Zwischenprodukte wurden gegen die klassische DH-Matrix mit θ=35°, d=0,38 m, a=0,65 m und α=65° geprüft. Jeweils nur der aktive Parameter ändert sich. Der Rx-Schritt lässt die Translationsspalte und die Richtung von xᵢ unverändert.
+- Die 2R-Dynamik wurde gegen die unabhängige trigonometrische Projektion für festes q₁=30° geprüft. Die Zielzelle y=1,2 m stimmt mit dem Skalarprodukt überein. Alle angezeigten Rundungen erfolgen nach der Rechnung.
+- Am exportierten GLB wurden die sechs Gelenkspuren bei allen 600 ABB-Bildzeiten gegen die Matrixuhr geprüft. A1 bewegt sich in acht Sekunden von 0° auf 90°. Die maximale Geschwindigkeit beträgt 11,25°/s, die URDF erlaubt rund 150°/s. A2 bis A6 bleiben auf null. Der Prüfer liest die Float32-Zeiten und Quaternionen aus dem GLB. Die drei vollständigen TCP-Posen werden zusätzlich beim Export gegen die Three.js-Modellhierarchie geprüft. Der Demonstrator spricht damit über die Modellkinematik.

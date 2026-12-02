@@ -688,6 +688,7 @@ window.exportTeachingScene=async(id)=>{
     marker.userData.lessonOverlay=true;
     w.label(r.joints[0].pivot,"z₀ / A1",axis.map(x=>.77*x),C.cyan,{required:true,fontSize:26});
     w.frame(r.tcp,.20);
+    if(plan.mathCad.panel)w.label(r.tcp,"TCP",[0,0,.24],C.cyan,{required:true,fontSize:24});
     const convert=new T.Matrix4().makeRotationX(-Math.PI/2);
     const poses=plan.motions[id];
     for(let i=0;i<poses.length;i++){

@@ -1,10 +1,10 @@
 # MASTERPLAN · Denavit-Hartenberg verstehen
 
-Epic #44 · #45–#52 · Phase A zur Fachfreigabe. [Draft-PR #55](https://github.com/KreutzM/owli-ai-videocast/pull/55)
+Epic #44 · #45–#52 · Fachfreigabe A liegt vor. Demonstrator zur Sichtabnahme B. [Draft-PR #55](https://github.com/KreutzM/owli-ai-videocast/pull/55)
 
 - [Sprechertext](sprechertext.md) mit 1.970 Wörtern und [Regie für alle 18 Szenen](storyboard.md). Die 19:00-Zeitachse bleibt gültig.
 - [Fachprüfung](fachpruefung.md), [lokale Rendernachweise](phase-a-review.md) und [Regie des 75-s-Demonstrators](demonstrator.md).
-- Phase A bearbeitet #45 und liefert Nachweise für #46, #48–#51. Die animierte Matrixstudie bereitet #47 vor. Vollständige Szenen, Narration, Alignment und Publishing nach den entsprechenden Abnahmen in #47–#52. Kein Issue durch diesen Entwurf abgeschlossen.
+- Phase A bearbeitet #45 und liefert Nachweise für #46, #48–#51. Der gerenderte 75-Sekunden-Demonstrator ergänzt #47. Vollständige Szenen, Narration, Alignment und Publishing nach den entsprechenden Abnahmen in #47–#52. Kein Issue durch diesen Entwurf abgeschlossen.
 
 ## Zielgruppe und Ergebnis
 BSc Ingenieur-Informatik an der THM; Teil II der Reihe, aber mit kurzer eigenständiger Wiederholung. 19:00 Hauptfilm (15–20 min); freigegebenes Branding separat. Google Charon als Vorschlag, Full HD 30 fps, separate SRT. Ziel sind selbstständige Frame-Zuordnung, Tabellenableitung und überprüfbare FK, nicht Auswendiglernen.
@@ -39,4 +39,4 @@ Große mathematische Boards, Achsen x rot/y grün/z blau mit Textkennzeichnung, 
 - Denavit/Hartenberg (1955), Journal of Applied Mechanics 22, 215–221: https://doi.org/10.1115/1.4011045
 - Versioniertes ROS-Industrial-Modell: assets/models/abb-irb2400/README.md (Apache 2.0).
 
-Fachtext/Storyboard, tatsächliche Referenzclips, vollständige Vorschau und Endexport separat freigeben. Branding/Förderzuordnung und Publikation separat bestätigen. Keine bezahlten Dienste ohne Zustimmung.
+Fachtext, Timing und Storyboard aus Phase A wurden am 2. Dezember 2026 im Produktionschat freigegeben. Demonstrator, vollständige Vorschau und Endexport folgen mit eigener Freigabe. Branding/Förderzuordnung und Publikation separat bestätigen. Keine bezahlten Dienste ohne Zustimmung.
