@@ -17,16 +17,18 @@ def main():
     parser.add_argument("--gl", choices=["swangle", "angle-egl"], default="swangle")
     parser.add_argument("--frames", help="Optional Remotion frame interval for a short reference")
     parser.add_argument("--preview", action="store_true", help="Render 1280×720 at 15 fps")
+    parser.add_argument("--evidence", action="append", type=Path, default=[],
+                        help="Additional approved input file to include in the fingerprint")
     args = parser.parse_args()
     source = args.manifest.resolve()
     data = load_episode(source)
     if (data["id"] != "industrierobotik-denavit-hartenberg"
-            or data.get("variant") not in {"produkt-studie", "demonstrator", "visuelle-animatic", "review-1"}
+            or data.get("variant") not in {"produkt-studie", "demonstrator", "visuelle-animatic", "review-1", "review-final"}
             or data.get("branding") or data.get("burnCaptions") is not False):
         parser.error("Expected an isolated DH review manifest")
-    if data["variant"] == "review-1":
+    if data["variant"] in {"review-1", "review-final"}:
         if not data.get("audio") or not data.get("captions"):
-            parser.error("Review-1 requires aligned audio and separate captions")
+            parser.error("An audio review requires aligned audio and separate captions")
     elif data.get("audio") or data.get("captions") or data.get("alignmentSha256"):
         parser.error("Expected an unvoiced visual reference")
     props = prepare(source)
@@ -52,6 +54,7 @@ def main():
              *ROOT.glob("pipeline/owli_pipeline/*.py"), *Path(__file__).parent.glob("*.py"),
              *(path for path in (video / "src").rglob("*") if path.is_file())]
 
+    paths.extend(path.resolve() for path in args.evidence)
     if args.preview:
         flags.extend(["--scale=0.6666666666666666", "--image-format=jpeg"])
     if fps == 6:

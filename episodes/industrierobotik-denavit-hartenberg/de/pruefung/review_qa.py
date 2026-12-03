@@ -1,8 +1,9 @@
-"""Verify the actual 720p DH review and generate film contact sheets."""
+"""Verify the narrated DH review and extract actual frames for visual review."""
 
 import argparse
 import itertools
 import json
+import re
 import subprocess
 from collections import Counter
 from pathlib import Path
@@ -46,7 +47,18 @@ def alignment(movie, master, timeline):
             raise ValueError(f"Audio mismatch in {item['scene']}: {score}, {lag-radius} samples")
         windows.append({"scene": item["scene"], "time": start/8000, "offsetSamples8k": lag-radius,
                         "normalizedCorrelation": score})
-    return windows
+    samples = min(len(decoded), len(expected))
+    signal = expected[:samples].astype(np.float64)
+    audio = decoded[:samples].astype(np.float64)
+    correlation = float(np.dot(signal, audio) / np.sqrt(np.dot(signal, signal) * np.dot(audio, audio)))
+    difference = signal - audio
+    if correlation < .99:
+        raise ValueError(f"Unexpected whole-film audio correlation: {correlation:.6f}")
+    return windows, {
+        "sampleRateHz": 8000, "comparedSamples": samples, "encodedSamples": len(decoded),
+        "masterSamples": len(expected), "correlation": correlation,
+        "rmsDifference": float(np.sqrt(np.mean(difference**2))),
+    }
 
 
 def sheet(movie, frame_numbers, width, cols, target):
@@ -81,14 +93,34 @@ def isolated_frame_detail(movie, count):
     return {"frame": frame, "score": score}
 
 
+def parse_srt(path):
+    def milliseconds(stamp):
+        hours, minutes, seconds, millis = (int(field) for field in re.split("[:,]", stamp))
+        return ((hours*60 + minutes)*60 + seconds)*1000 + millis
+
+    cues = []
+    for index, block in enumerate(path.read_text(encoding="utf-8").strip().split("\n\n"), 1):
+        number, timing, text = block.split("\n", 2)
+        assert number == str(index)
+        start, end = timing.split(" --> ")
+        cues.append({"startMs": milliseconds(start), "endMs": milliseconds(end), "text": text})
+    return cues
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("movie", type=Path)
     parser.add_argument("manifest", type=Path)
     parser.add_argument("master", type=Path)
     parser.add_argument("captions", type=Path)
+    parser.add_argument("--full-hd", action="store_true", help="Require 1920×1080 at 30 fps")
+    parser.add_argument("--subtitle", type=Path, help="Compare the actual SRT with the caption JSON")
     args = parser.parse_args()
     work = args.movie.parent
+    width, height, fps = (1920, 1080, 30) if args.full_hd else (1280, 720, 15)
+    duration = 1140
+    count = duration * fps
+    safe_top = 908 if args.full_hd else 606
     info = json.loads(checked("ffprobe","-v","error","-show_streams","-show_format",
                               "-of","json",str(args.movie)))
     streams = info["streams"]
@@ -96,40 +128,47 @@ def main():
             [("video","h264"),("audio","aac")]):
         raise ValueError("Unexpected stream layout")
     v = next(s for s in streams if s["codec_type"]=="video")
-    assert (v["width"],v["height"],v["avg_frame_rate"],v["nb_frames"])==(1280,720,"15/1","17100")
-    assert float(v["duration"])==1140 and all(abs(float(s["start_time"]))<=.001 for s in streams)
+    assert (v["width"],v["height"],v["avg_frame_rate"],v["nb_frames"])== (width, height, f"{fps}/1", str(count))
+    assert all(abs(float(s["duration"]) - duration) <= .001 for s in streams)
+    assert all(abs(float(s["start_time"])) <= .001 for s in streams)
     subprocess.run(["ffmpeg","-v","error","-xerror","-threads","2","-i",str(args.movie),"-f","null","-"],check=True)
     (work/"ffprobe.json").write_text(json.dumps(info,indent=2)+"\n")
     strips = checked("ffmpeg", "-v","error","-threads","2","-i",str(args.movie),
-                     "-filter_threads","1","-vf","crop=1280:114:0:606,scale=120:10,format=rgb24","-f","rawvideo","-")
-    if len(strips) != 17100*120*10*3:
+                     "-filter_threads","1","-vf",f"crop={width}:{height-safe_top}:0:{safe_top},scale=120:10,format=rgb24","-f","rawvideo","-")
+    if len(strips) != count*120*10*3:
         raise ValueError("Wrong number of subtitle-area samples")
     band_peak = max(strips)
     if band_peak > 68:
-        areas = np.frombuffer(strips, dtype=np.uint8).reshape((17100, 120*10*3))
+        areas = np.frombuffer(strips, dtype=np.uint8).reshape((count, 120*10*3))
         frame = int(np.argmax(areas.max(axis=1)))
         raise ValueError(f"Unexpected detail in the subtitle area at frame {frame}: RGB {band_peak}")
-    picture_spike = isolated_frame_detail(args.movie, 17100)
+    picture_spike = isolated_frame_detail(args.movie, count)
     manifest = json.loads(args.manifest.read_text())
     timeline = json.loads((args.master.parent/"timeline.json").read_text())
-    windows = alignment(args.movie,args.master,timeline)
+    windows, audio_result = alignment(args.movie, args.master, timeline)
     cues = json.loads(args.captions.read_text())
-    assert all(0<=c["startMs"]<c["endMs"]<=1140000 for c in cues)
+    assert all(0 <= c["startMs"] < c["endMs"] <= duration*1000 for c in cues)
+    if args.subtitle:
+        parsed = parse_srt(args.subtitle)
+        assert parsed == [{k: c[k] for k in ("startMs", "endMs", "text")} for c in cues]
+
     assert all(a["endMs"]<=b["startMs"] for a,b in itertools.pairwise(cues))
     assert all(len(c["text"].splitlines())<=2 for c in cues)
     assert max(len(l) for c in cues for l in c["text"].splitlines())<=42
     words = json.loads((args.master.parent/"corrected.words.json").read_text())
     assert " ".join(w["text"] for w in words)==" ".join(" ".join(c["text"].split()) for c in cues)
     scenes = manifest["scenes"]
-    centers = [((s["startMs"]+s["endMs"])*15)//2000 for s in scenes]
+    centers = [((s["startMs"] + s["endMs"]) * fps) // 2000 for s in scenes]
     sheet(args.movie,centers,384,4,work/"Kontaktbogen-18-Szenen.jpg")
-    grid = list(range(0,17100,180))
+    grid = list(range(0, count, 12 * fps))
     for k,i in enumerate(range(0,len(grid),24),1):
         sheet(args.movie,grid[i:i+24],320,6,work/f"Raster-{k}.jpg")
-    cuts = [(s["startMs"]*15)//1000 for s in scenes[1:]]
+    cuts = [(s["startMs"]*fps+999)//1000 for s in scenes[1:]]
     around = [f for n in cuts for f in (n-1,n)]
     sheet(args.movie,around,320,6,work/"Kontaktbogen-17-Schnitte.jpg")
-    result = {"frameCount":17100,"durationSeconds":1140,"fullDecode":True,"darkBandMaxRgb":band_peak,
+    result = {"resolution": [width, height], "fps": fps, "frameCount": count, "durationSeconds": duration,
+              "fullDecode": True, "darkBandMaxRgb": band_peak,
+              "audioAgainstMaster": audio_result,
               "highestIsolatedFrameScore":picture_spike,
               "subtitleCues":len(cues),"exactCaptionWords":len(words),"syncWindows":windows,
               "rasterSeconds":12,"rasterFrames":len(grid),"cutFrames":len(around)}

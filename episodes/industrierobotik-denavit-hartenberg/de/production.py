@@ -107,7 +107,7 @@ def frame_and_rotation(boards):
         moving(24, 33, "Die Beschreibung ändert sich", "p bleibt im Raum. Der lokale Ursprung bewegt sich entlang der Basis-x-Achse.",
                "translate", 0, -.55, T01, space="world", label="Δtₓ", matrix_label="T₀,₁",
                probe=probe(P0, "p⁽⁰⁾", "p⁽¹⁾", fixed=True)),
-        moving(34, 41, "Zurück zur Beispielpose", "Die fest markierte Position p besitzt wieder die Koordinaten (1;0;0) in Frame 1.",
+        moving(34, 41, "Zurück zur Beispielpose", "p bleibt fest. Ziel in Frame 1 ist wieder (1; 0; 0).",
                "translate", 0, .55, compose(translation([-.55, 0, 0]), T01), space="world", label="Δtₓ",
                matrix_label="T₀,₁", probe=probe(P0, "p⁽⁰⁾", "p⁽¹⁾", fixed=True)),
     ]
@@ -209,6 +209,12 @@ def transforms_and_order(boards):
 def dh_sections(boards):
     demo, factors = dh_demo_steps(boards)
     example = demo[0]
+    example.update(title="Die gemeinsame Normale konstruieren",
+                   detail="Variation der Verbindung zwischen den Gelenkachsen.")
+    example["motionView"].update(
+        solutionDetail="Gemeinsame Normale · kürzeste Verbindung",
+        camera=projection([1, -.8, 1.3], [.33, 0, .37], 335),
+    )
     dh = {
         "dh-frames": [
             card(0, "Zwei gerichtete Gelenkachsen", "zᵢ₋₁ beschreibt Gelenk i, zᵢ das nächste Gelenk.",
@@ -251,12 +257,19 @@ def dh_sections(boards):
                "rotate", 2, math.pi / 3, coax["frames"][1]["transform"],
                camera=projection([2, -3, 5], [0, .06, .44], 500), matrix_label="Gewählte Pose"),
     ]
+    factor_details = (
+        "Der Ursprung bleibt fest. x dreht sich in Richtung der gemeinsamen Normalen.",
+        "Der Ursprung verschiebt sich in Richtung Pᵢ. Die Orientierung bleibt gleich.",
+        "Der Ursprung verschiebt sich entlang der gemeinsamen Normalen in Richtung Oᵢ.",
+        "Die neue z-Achse schwenkt um xᵢ. Oᵢ und xᵢ bleiben fest.",
+    )
     times = (0, 18, 34, 53)
     dh["dh-factors"] = []
     factors["highlights"] = []
     for i, (src, start, end) in enumerate(zip(demo[1:], times, (*times[1:], 79), strict=True)):
         data = timed(src, start)
-        data["motionView"]["endMs"] = (start + 9) * 1000
+        data["detail"] = factor_details[i]
+        data["motionView"].update(endMs=(start + 9) * 1000, showTarget=True)
         dh["dh-factors"].append(data)
         factors["highlights"].append({"startMs": start*1000, "endMs": end*1000, "factor": i})
     dh["dh-factors"].append(card(79, "Aᵢ beschreibt Frame i im vorherigen Frame",
@@ -271,15 +284,17 @@ def dh_sections(boards):
              symbolic, highlight=[emphasize(column=1), emphasize(column=2)]),
         card(15, "Weg und Projektionen · letzte Spalte", "a cos θ, a sin θ und d bestimmen den Ursprung.",
              symbolic, highlight=[emphasize(column=3)]),
-        moving(23, 33, "Drehgelenk · θ = q + Offset", "q steigt von 0° auf 20°. Mit Offset −90° wird daraus θ = −70°.",
+        moving(23, 33, "Drehgelenk · θ = q + Offset", "Zum aktuellen Gelenkwinkel kommt der feste Offset von −90° hinzu.",
                "rotate", 2, math.radians(20), dh_matrix(-math.pi/2, d, a, alpha), space="world",
                camera=projection([3, -2, 7], [.12, -.45, .35], 430), label="q"),
-        moving(38, 46, "Schubgelenk · d = q + Offset", "Positiver Schub entlang z · 0,28 m Wegoffset + 0,10 m Gelenkweg.",
+        moving(38, 46, "Schubgelenk · d = q + Offset", "Zum aktuellen Gelenkweg kommt der feste Offset von 0,28 m hinzu.",
                "translate", 2, .10, dh_matrix(theta, .28, a, alpha), space="world",
                camera=projection([3, -4, 1], [.5, .25, .34], 440), label="q"),
         card(50, "Einheiten und Variablen", "R: θ variabel. P: d variabel. Die übrigen Parameter der jeweiligen Zeile bleiben fest.",
              symbolic),
     ]
+    for i in (3, 4):
+        dh["dh-matrix"][i]["motionView"]["showTarget"] = True
     return dh, factors
 
 
@@ -292,11 +307,11 @@ def planar_sections(boards):
     table = boards["planar-table"][0]["matrices"][0]
     symbol = [["c₁₂", "−s₁₂", 0, "L₁c₁+L₂c₁₂"], ["s₁₂", "c₁₂", 0, "L₁s₁+L₂s₁₂"], [0, 0, 1, 0], [0, 0, 0, 1]]
     arm = [
-        moving(0, 12, "Positives z zeigt aus der Ebene", "Erstes Drehgelenk · q₁ = 30° · L₁ = 1 m.",
+        moving(0, 12, "Positives z zeigt aus der Ebene", "Erstes Drehgelenk · konstante Gliedlänge L₁ = 1 m.",
                "rotate", 2, q1, eye(), camera=TOP, post=translation([l1, 0, 0]), label="q₁", matrix_label="T₀,₁"),
         card(15, "Parallele z-Achsen und zwei Gliedlängen", "Beide Versätze d und beide Verdrehungen α sind null.",
              [table], final["frames"], final["segments"], highlight=[emphasize(row=0)]),
-        moving(23, 39, "Zweiter Winkel relativ zum ersten Glied", "q₂ = 60°, q₁ + q₂ = 90° in der Basis.",
+        moving(23, 39, "Zweiter Winkel relativ zum ersten Glied", "q₁ bleibt fest. Die Winkelsumme beschreibt die Orientierung in der Basis.",
                "rotate", 2, q2, base, camera=TOP, post=translation([l2, 0, 0]), label="q₂", segments=lines,
                matrix_label="T₀,₂"),
         card(43, "DH-Zeile 2", "Der Werkzeugframe am letzten Glied verwendet dieselbe positive z-Richtung.",
@@ -318,7 +333,9 @@ def planar_sections(boards):
                "rotate", 2, q2, base, camera=TOP, post=translation([l2, 0, 0]), label="q₂",
                matrix_label="T₀,₂", segments=lines, focus=[1, 3]),
     ]
-    arm[0]["motionView"]["postLabel"] = "Gelenk 2"
+    arm[0]["motionView"].update(postLabel="Gelenk 2", showTarget=True, postCallout="left")
+    for item in (arm[2], product[-1]):
+        item["motionView"].update(showTarget=True, planarAngleLabel="q₁ + q₂", postCallout="left")
     return {"planar-table": arm, "planar-product": product}
 
 
@@ -462,7 +479,7 @@ def retime(scene, clock, motion, overlays):
         overlay["start"], overlay["end"] = (move(round(overlay[k]*1000))/1000 for k in ("start", "end"))
 
 
-def build(assets, *, audio=None, captions=None, anchors=None):
+def build(assets, *, audio=None, captions=None, anchors=None, variant=None):
     boards = board_steps()
     chain = load_irb(MODEL, TOOL_OFFSET)
     dh, dh_factors = dh_sections(boards)
@@ -470,7 +487,7 @@ def build(assets, *, audio=None, captions=None, anchors=None):
     all_steps = {**frame_and_rotation(boards), **transforms_and_order(boards), **dh,
                  **planar_sections(boards), **cad, "quiz": quiz(boards)}
     data = load_episode(HERE / "episode.json")
-    data["variant"] = "review-1" if audio else "visuelle-animatic"
+    data["variant"] = variant or ("review-1" if audio else "visuelle-animatic")
     if audio:
         data["audio"] = audio.resolve().relative_to(ROOT).as_posix()
         data["captions"] = json.loads(captions.read_text(encoding="utf-8"))
@@ -520,11 +537,14 @@ def main():
     parser.add_argument("--audio", type=Path)
     parser.add_argument("--captions", type=Path)
     parser.add_argument("--anchors", type=Path)
+    parser.add_argument("--variant", choices=["review-1", "review-final"])
     args = parser.parse_args()
+    if args.variant and not args.audio:
+        parser.error("A named review variant requires approved audio")
     if args.audio and (not args.captions or not args.anchors):
         parser.error("Narration requires reviewed captions and word anchors")
     clock = json.loads(args.anchors.read_text(encoding="utf-8")) if args.anchors else None
-    data, plan = build(args.assets, audio=args.audio, captions=args.captions, anchors=clock)
+    data, plan = build(args.assets, audio=args.audio, captions=args.captions, anchors=clock, variant=args.variant)
     args.assets.mkdir(parents=True, exist_ok=True)
     for name,value in (("plan.json", plan), (f"episode-{data['variant']}.json", data)):
         path = args.assets / name

@@ -98,6 +98,11 @@ def main():
                 images.append(pixels)
             assert len(set(images)) == 3, "CAD/reference pose did not change"
             print("CAD + TCP matrix at three times rendered")
+            final_motion = cad_dir / "final-motion"
+            subprocess.run([sys.executable, str(ep.with_name("production.py")), "--assets", str(final_motion)],
+                           check=True)
+            subprocess.run(["node", "--experimental-strip-types", "video/scripts/check-dh-final-motion.mjs",
+                            str(final_motion / "episode-visuelle-animatic.json")], cwd=ROOT, check=True)
 
 
 if __name__ == "__main__":

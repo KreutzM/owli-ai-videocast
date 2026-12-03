@@ -127,6 +127,9 @@
               "maxLength": 42
             },
             "rotationOnly": {"type": "boolean"},
+            "showTarget": {"type": "boolean"},
+            "planarAngleLabel": {"type": "string", "minLength": 1, "maxLength": 18},
+            "postCallout": {"enum": ["left", "right"]},
             "postLabel": {"type": "string", "minLength": 1, "maxLength": 18},
             "focusCell": {
               "type": "array",
@@ -207,6 +210,7 @@
                 "$ref": "#/$defs/boardVector"
               }
             },
+            "solutionDetail": {"type": "string", "minLength": 1, "maxLength": 120},
             "footLabels": {
               "type": "array",
               "minItems": 2,

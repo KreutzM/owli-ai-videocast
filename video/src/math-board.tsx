@@ -2,7 +2,7 @@ import React from "react";
 import {AbsoluteFill, interpolate, useCurrentFrame, useVideoConfig} from "remotion";
 import type {ReactNode} from "react";
 import {MotionGeometry} from "./board-motion";
-import {evaluateBoardMotion} from "./board-motion-math";
+import {evaluateBoardMotion, normalState} from "./board-motion-math";
 import type {MathBoardData, TransformProductData} from "./types";
 
 type Point = number[];
@@ -109,10 +109,20 @@ export const MathBoard: React.FC<{board:MathBoardData; heading:string; sceneStar
     ] : []),
   ] : [];
   const matrices = viewMatrices.length ? viewMatrices : initialMatrices;
-  const readout = view?.type==="rigid" && animated?.type==="rigid"
-    ? view.valueLabel+" = "+formatCell(view.primitive.kind==="rotate"?animated.value*180/Math.PI:animated.value)
-      +(view.primitive.kind==="rotate"?"°":" m")
+  const valueUnit = view?.type === "rigid" && view.primitive.kind === "translate" ? " m" : "°";
+  const displayValue = (value: number) => formatCell(valueUnit === "°" ? value * 180 / Math.PI : value) + valueUnit;
+  const approaching = view?.type === "rigid" && animated?.type === "rigid" && animated.phase < 1
+    && displayValue(animated.value) === displayValue(view.primitive.amount);
+  const relation = approaching ? " ≈ " : " = ";
+  const readout = view?.type === "rigid" && animated?.type === "rigid"
+    ? (view.showTarget ? "Aktuell " : "") + view.valueLabel + relation + displayValue(animated.value)
+      + (view.planarAngleLabel ? "   ·   " + view.planarAngleLabel + relation + displayValue(animated.planarAngle) : "")
     : null;
+  const target = view?.type === "rigid" && view.showTarget
+    ? "Ziel · " + view.valueLabel + " = " + displayValue(view.primitive.amount)
+    : null;
+  const solution = view?.type === "construction" && animated?.type === "construction"
+    && animated.phase >= 1 && normalState(animated.feet, step.segments).orthogonal ? view.solutionDetail : undefined;
   const geometry=step.frames.length+step.segments.length>0;
   const split=Boolean(cad)||Boolean(geometry&&matrices.length);
   // Fixed camera and scale for the entire scene, rather than rescaling each beat.
@@ -162,7 +172,7 @@ export const MathBoard: React.FC<{board:MathBoardData; heading:string; sceneStar
         return <div key={i} style={{width:"calc(50% - 14px)",textAlign:"center"}}>
           <div style={{fontSize:35,marginBottom:12,color:"#68DCE5"}}>{visual.matrixLabel}</div>
           <MotionGeometry view={visual} motion={state} segments={step.segments} format={formatCell} width="100%"/>
-          <div style={{fontSize:30,marginTop:12}}>{visual.probe?.outputLabel??"O"} = ({coordinate.map(formatCell).join(" · ")}) m</div>
+          <div style={{fontSize:30,marginTop:12}}>{visual.probe?.outputLabel??"O"} = ({coordinate.map(formatCell).join("; ")}) m</div>
         </div>;
       })}
       {!pairViews&&(cad?<div style={{position:"relative",width:cadSize.width,height:cadSize.height,flexShrink:0}}>{cad}</div>:view&&animated?<MotionGeometry view={view} motion={animated} segments={step.segments} format={formatCell}/>:(geometry||split)&&<svg viewBox="0 0 760 490" style={{width:split||step.matrices.length?"43%":"100%",maxHeight:"100%",flexShrink:0}}>
@@ -204,6 +214,10 @@ export const MathBoard: React.FC<{board:MathBoardData; heading:string; sceneStar
       </div>}
     </div>
     {dot&&<DotProduct step={step} ms={ms}/>}
-    <div style={{fontSize:32,lineHeight:1.25,borderTop:"2px solid #31556a",paddingTop:20,minHeight:80}}>{step.detail}</div>
+    <div style={{fontSize:32,lineHeight:1.25,borderTop:"2px solid #31556a",paddingTop:20,minHeight:80}}>
+      {solution ?? step.detail}
+      {solution && <span style={{color:"#68DCE5",marginLeft:26}}>n · zᵢ₋₁ = 0   und   n · zᵢ = 0</span>}
+      {target && <span style={{color:"#A5B7C7",marginLeft:26}}>{target}</span>}
+    </div>
   </AbsoluteFill>;
 };

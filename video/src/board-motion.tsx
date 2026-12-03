@@ -1,11 +1,11 @@
 import React from "react";
 import {Matrix4, Vector3} from "three";
-import {evaluateBoardMotion} from "./board-motion-math";
+import {boardProjection, normalState, postLabelBox} from "./board-motion-math";
+import type {BoardPoint as Point, evaluateBoardMotion} from "./board-motion-math";
 import type {BoardMotionView, MathBoardData} from "./types";
 
 type Step = MathBoardData["steps"][number];
 type Vector = [number, number, number];
-type Point = [number, number];
 const axes = ["#E36B64", "#42B58B", "#519AE0"];
 const names = ["x","y","z"];
 const accent = "#68DCE5", measure = "#D99239", reference = "#8195A5";
@@ -18,12 +18,7 @@ const middle = (a: Point,b: Point): Point => [(a[0]+b[0])/2,(a[1]+b[1])/2];
 export const MotionGeometry: React.FC<{
   view: BoardMotionView; motion: Motion; segments: Step["segments"]; format: (value: number)=>string; width?: number | string;
 }> = ({view,motion,segments,format,width=900}) => {
-  const {right,up,center,pixelsPerUnit} = view.camera;
-  const x = new Vector3(...right), y = new Vector3(...up), c = new Vector3(...center);
-  const project = (point: Vector3): Point => {
-    const delta = point.clone().sub(c);
-    return [450+delta.dot(x)*pixelsPerUnit,267-delta.dot(y)*pixelsPerUnit];
-  };
+  const project = boardProjection(view.camera);
   const path = (points: Point[], color: string, width: number, dash?: string) =>
     <polyline points={points.map(p=>p.join(",")).join(" ")} fill="none" stroke={color}
       strokeWidth={width} strokeDasharray={dash} strokeLinecap="round" strokeLinejoin="round"/>;
@@ -57,19 +52,19 @@ export const MotionGeometry: React.FC<{
   if (view.type==="construction"&&motion.type==="construction") {
     const [a,b]=motion.feet.map(project);
     const anchor=middle(a,b);
-    const normal = motion.feet[1].clone().sub(motion.feet[0]);
-    const square = normal.length() > .001 && segments.map((segment,i)=>{
+    const {normal, distance, axes: jointAxes, orthogonal} = normalState(motion.feet, segments);
+    const square = motion.phase >= 1 && orthogonal && jointAxes.map((direction, i) => {
       const foot = motion.feet[i];
-      const side = normal.clone().normalize().multiplyScalar(i===0?.085:-.085);
-      const along = new Vector3(...segment.to).sub(new Vector3(...segment.from)).normalize().multiplyScalar(.085);
-      const points = [foot.clone().add(along),foot.clone().add(along).add(side),foot.clone().add(side)];
-      return <g key={segment.label}>{path(points.map(project),"#F4F8FB",2.5)}</g>;
+      const side = normal.clone().normalize().multiplyScalar(i === 0 ? .12 : -.12);
+      const along = direction.clone().multiplyScalar(.12);
+      const points = [foot.clone().add(along), foot.clone().add(along).add(side), foot.clone().add(side)];
+      return <g key={i}>{path(points.map(project),"#F4F8FB",4)}</g>;
     });
     subject=<>
       {path([a,b],measure,6,motion.phase<1?"8 6":undefined)}
-      {motion.phase>=1&&square}
+      {square}
       {dot(a,accent,10)}{dot(b,accent,10)}
-      {normal.length()<.001
+      {distance < 1e-8
         ? label([a[0]-55,a[1]+32],view.footLabels.join(" = "),accent)
         : <>{label([a[0]-34,a[1]+32],view.footLabels[0],accent)}
           {label([b[0]+32,b[1]+29],view.footLabels[1],accent)}</>}
@@ -92,11 +87,18 @@ export const MotionGeometry: React.FC<{
       : null;
     const linkEnd = post && project(position(final));
     const probeStart = view.probe?.w===1?after:project(zero);
+    const callout = view.postCallout && postLabelBox(view.postCallout);
+    const calloutEdge: Point | null = callout && linkEnd
+      ? [view.postCallout === "left" ? callout.x + callout.width : callout.x, callout.y + callout.height / 2]
+      : null;
     const originOfArm = project(zero);
     const tcp = position(final);
     const tcpHorizontal = project(new Vector3(tcp.x,0,0));
     const tcpVertical = project(new Vector3(0,tcp.y,0));
     subject=<>
+      {calloutEdge && linkEnd && path([
+        calloutEdge, [linkEnd[0] + (view.postCallout === "left" ? -32 : 32), linkEnd[1] + 42], linkEnd,
+      ], accent, 2, "6 7")}
       {!post&&triad(start,true)}
       {originTrack&&path(originTrack,accent,4,"8 6")}
       {arc&&arc.length>1&&<>{path(arc,measure,6)}{arrowHead(arc[23],arc[24],measure,17)}</>}
@@ -104,10 +106,17 @@ export const MotionGeometry: React.FC<{
       {post&&linkEnd&&<>
         {path([linkEnd,tcpHorizontal,originOfArm,tcpVertical,linkEnd],reference,3,"7 7")}
         {path([after,linkEnd],accent,12)}
-        {label([linkEnd[0]+44,linkEnd[1]-18],view.postLabel??"TCP",accent)}
+        {!callout && label([linkEnd[0]+44,linkEnd[1]-18],view.postLabel??"TCP",accent)}
       </>}
       {outputPoint&&(view.probe!.w===1 ? path([probeStart,outputPoint],accent,4,"9 6") : arrow(probeStart,outputPoint,accent,7))}
       {triad(final,false)}
+      {callout && linkEnd && <>
+        <rect {...callout} rx="8" fill="#081A2A" stroke={accent} strokeWidth="1.5"/>
+        <text x={callout.x + callout.width / 2} y={callout.y + callout.height / 2}
+          textAnchor="middle" dominantBaseline="central" fill={accent} fontSize="27" fontWeight="700"
+          textLength={(view.postLabel ?? "TCP").length > 11 ? 178 : undefined}
+          lengthAdjust="spacingAndGlyphs">{view.postLabel ?? "TCP"}</text>
+      </>}
       {outputPoint&&<>
         {dot(outputPoint,accent,8)}
         {label([outputPoint[0]+14,outputPoint[1]-29],(view.probe!.fixed?view.probe!.inputLabel:view.probe!.outputLabel),accent)}

@@ -42,6 +42,13 @@ def validate_board_motion(view: dict, segments: list, start: int, limit: int, sc
         validate_rigid(primitive["base"])
         if "post" in primitive:
             validate_rigid(primitive["post"])
+        if "postCallout" in view and "post" not in primitive:
+            raise ValueError("Board link callout requires a post-transform: " + scene_id)
+        if "planarAngleLabel" in view:
+            transforms = (primitive["base"], primitive.get("post", primitive["base"]))
+            if (primitive["kind"] != "rotate" or primitive["axis"] != 2
+                    or any(max(abs(t[2][0]), abs(t[2][1]), abs(t[2][2] - 1)) > 1e-8 for t in transforms)):
+                raise ValueError("Board planar angle requires rotation about +z: " + scene_id)
         probe = view.get("probe", {})
         if (not math.isfinite(primitive["amount"])
                 or not all(math.isfinite(v) for v in probe.get("vector", []))

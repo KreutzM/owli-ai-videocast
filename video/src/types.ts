@@ -91,13 +91,14 @@ type BoardPrimitive = {
 };
 type RigidView = {
   type: "rigid"; endMs: number; camera: BoardCamera; primitive: BoardPrimitive;
-  valueLabel: string; matrixLabel: string; rotationOnly?: boolean; postLabel?: string; focusCell?: [number, number];
+  valueLabel: string; matrixLabel: string; rotationOnly?: boolean; postLabel?: string;
+  showTarget?: boolean; planarAngleLabel?: string; postCallout?: "left" | "right"; focusCell?: [number, number];
   probe?: {vector: BoardVector; w: 0 | 1; inputLabel: string; outputLabel: string; fixed?: boolean};
 };
 type ConstructionView = {
   type: "construction"; endMs: number; camera: BoardCamera;
   from: [BoardVector, BoardVector]; to: [BoardVector, BoardVector];
-  footLabels: [string, string]; distanceLabel: string;
+  footLabels: [string, string]; distanceLabel: string; solutionDetail?: string;
 };
 export type BoardMotionView = RigidView | ConstructionView;
 

@@ -231,3 +231,36 @@ def test_full_production_keeps_cad_board_and_narration_clock_together(tmp_path, 
     assert motion["rotationMotion"]["endMs"] == times[2]*1000
     assert times[3] == pytest.approx(30.9)
     assert len(plan["mathCadScenes"]) == 5
+
+
+@pytest.mark.parametrize("scene_id, step_index, target, total", [
+    ("planar-table", 0, 30, None),
+    ("planar-table", 2, 60, "q₁ + q₂"),
+    ("planar-product", 4, 60, "q₁ + q₂"),
+])
+def test_final_motion_uses_data_driven_current_and_target(monkeypatch, scene_id, step_index, target, total):
+    monkeypatch.syspath_prepend(str(EP))
+    build = runpy.run_path(str(EP / "production.py"))["build"]
+    manifest, _ = build(EP.parents[2] / "data/scene-assets/test-dh-final")
+    scene = next(s for s in manifest["scenes"] if s["id"] == scene_id)
+    step = scene["mathBoard"]["steps"][step_index]
+    view = step["motionView"]
+    assert view["showTarget"]
+    assert math.degrees(view["primitive"]["amount"]) == pytest.approx(target)
+    assert view.get("planarAngleLabel") == total
+    assert view["postCallout"] == "left"
+    assert f"= {target}°" not in step["detail"]
+
+
+def test_dynamic_normal_caption_distinguishes_candidate_and_solution(monkeypatch):
+    monkeypatch.syspath_prepend(str(EP))
+    build = runpy.run_path(str(EP / "production.py"))["build"]
+    manifest, _ = build(EP.parents[2] / "data/scene-assets/test-dh-final")
+    scene = next(s for s in manifest["scenes"] if s["id"] == "dh-frames")
+    construction = scene["mathBoard"]["steps"][1]
+    assert "Variation" in construction["detail"]
+    assert "kürzeste" in construction["motionView"]["solutionDetail"]
+    cases = next(s for s in manifest["scenes"] if s["id"] == "dh-cases")
+    coaxial = cases["mathBoard"]["steps"][4]["motionView"]
+    assert coaxial["to"][0] == coaxial["to"][1]
+    assert "solutionDetail" not in coaxial

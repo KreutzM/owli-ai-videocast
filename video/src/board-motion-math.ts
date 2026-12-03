@@ -1,7 +1,33 @@
 import {Matrix3, Matrix4, Vector3} from "three";
-import type {BoardMotionView} from "./types";
+import type {BoardMotionView, MathBoardData} from "./types";
 
 const axis = (i: number) => new Vector3().setComponent(i,1);
+type Segment = MathBoardData["steps"][number]["segments"][number];
+export type BoardPoint = [number, number];
+
+export function boardProjection(camera: BoardMotionView["camera"]) {
+  const {right, up, center, pixelsPerUnit} = camera;
+  const x = new Vector3(...right), y = new Vector3(...up), c = new Vector3(...center);
+  return (point: Vector3): BoardPoint => {
+    const delta = point.clone().sub(c);
+    return [450 + delta.dot(x) * pixelsPerUnit, 267 - delta.dot(y) * pixelsPerUnit];
+  };
+}
+
+export function postLabelBox(side: "left" | "right") {
+  return {x: side === "left" ? 22 : 675, y: 145, width: 203, height: 46};
+}
+
+export function normalState(feet: Vector3[], segments: Segment[]) {
+  const normal = feet[1].clone().sub(feet[0]);
+  const distance = normal.length();
+  const axes = segments.map(segment =>
+    new Vector3(...segment.to).sub(new Vector3(...segment.from)).normalize());
+  const dot = axes.map(direction => normal.dot(direction));
+  const orthogonal = distance > 1e-8 && axes.length === 2 && dot.every(value => Math.abs(value) <= 1e-8);
+  return {normal, distance, axes, orthogonal};
+}
+
 const matrix = (rows: number[][]) => new Matrix4().fromArray(rows.flat()).transpose();
 
 export function evaluateBoardMotion(view: BoardMotionView, startMs: number, ms: number) {
@@ -26,7 +52,8 @@ export function evaluateBoardMotion(view: BoardMotionView, startMs: number, ms: 
       .addScaledVector(new Vector3().setFromMatrixPosition(final),view.probe!.w));
   const entries = final.clone().transpose().toArray();
   return {type:"rigid" as const, start, moving, final, value, phase, output,
-    rows: [0,4,8,12].map(i=>entries.slice(i,i+4))};
+    rows: [0,4,8,12].map(i=>entries.slice(i,i+4)),
+    planarAngle: Math.atan2(entries[4], entries[0])};
 }
 
 function rotationBlock(mat: Matrix4) {
