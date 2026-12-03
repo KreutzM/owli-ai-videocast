@@ -51,17 +51,6 @@ def join_branding(
     if any(stream != streams[0] for stream in streams):
         raise ValueError(f"Incompatible video streams: {streams}")
 
-    delay = f"[1:a]adelay={intro_ms}:all=1"
-    tail = f"apad,atrim=duration={total_ms}ms[a]"
-    audio_inputs = ["-i", str(master)]
-    graph = f"{delay},{tail}"
-    if narration is not None:
-        audio_inputs.extend(("-i", str(narration)))
-        graph = (
-            f"{delay}[main];"
-            f"[2:a]aresample=24000,adelay={outro_ms}:all=1[fund];"
-            f"[main][fund]amix=inputs=2:duration=longest:normalize=0,{tail}"
-        )
     with TemporaryDirectory(prefix="owli-ffconcat-") as directory:
         concat = Path(directory) / "segments.ffconcat"
         # Files are named with fixed identifiers in a private directory. The explicit frame durations
@@ -72,7 +61,35 @@ def join_branding(
             link.symlink_to(path.resolve())
             lines.extend((f"file {link.name}", f"duration {frames / FPS:.9f}"))
         concat.write_text("\n".join(lines) + "\n", encoding="utf-8")
-        ffmpeg("-filter_complex_threads", "1", "-f", "concat", "-safe", "1", "-i", str(concat),
-               *audio_inputs, "-filter_complex", graph, "-map", "0:v:0",
-               "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k",
-               "-movflags", "+faststart", str(target))
+        _mux_branding_audio(target, ["-f", "concat", "-safe", "1", "-i", str(concat)], master,
+                            intro_ms=intro_ms, outro_ms=outro_ms, narration=narration, total_ms=total_ms)
+
+
+def remux_branding_audio(
+    target: Path, picture: Path, master: Path, *,
+    intro_ms: int, outro_ms: int, narration: Path, total_ms: int, outro_gain_db: float,
+) -> None:
+    """Copy the whole existing video track and rebuild audio from the original masters."""
+    _mux_branding_audio(target, ["-i", str(picture)], master, intro_ms=intro_ms,
+                        outro_ms=outro_ms, narration=narration, total_ms=total_ms, outro_gain_db=outro_gain_db)
+
+
+def _mux_branding_audio(
+    target: Path, picture_input: list[str], master: Path, *,
+    intro_ms: int, outro_ms: int, narration: Path | None, total_ms: int, outro_gain_db: float = 0,
+) -> None:
+    delay = f"[1:a]adelay={intro_ms}:all=1"
+    tail = f"apad,atrim=duration={total_ms}ms[a]"
+    audio_inputs = ["-i", str(master)]
+    graph = f"{delay},{tail}"
+    if narration is not None:
+        gain = f",volume={outro_gain_db:g}dB" if outro_gain_db else ""
+        audio_inputs.extend(("-i", str(narration)))
+        graph = (
+            f"{delay}[main];"
+            f"[2:a]aresample=24000{gain},adelay={outro_ms}:all=1[fund];"
+            f"[main][fund]amix=inputs=2:duration=longest:normalize=0,{tail}"
+        )
+    ffmpeg("-filter_complex_threads", "1", *picture_input, *audio_inputs, "-filter_complex", graph,
+           "-map", "0:v:0", "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k",
+           "-movflags", "+faststart", str(target))

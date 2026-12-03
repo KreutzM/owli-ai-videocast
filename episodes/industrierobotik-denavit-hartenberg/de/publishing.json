@@ -35,15 +35,15 @@
   "audience": "general",
   "media": {
     "video": {
-      "path": "data/renders/industrierobotik-denavit-hartenberg/publishing-projektbranding/Denavit-Hartenberg-Publishing-DE.mp4",
-      "sha256": "d04b5cfab89dcbab995508f7f6cbfe5770b613cbe7847d904cd7fb1d0b79a505"
+      "path": "data/renders/industrierobotik-denavit-hartenberg/publishing-final/Denavit-Hartenberg-Publishing-DE.mp4",
+      "sha256": "3e0cddf327371fe647805ce7b9ee860a304e2355f612e83963a7564f1a2cdc09"
     },
     "subtitles": {
-      "path": "data/renders/industrierobotik-denavit-hartenberg/publishing-projektbranding/Denavit-Hartenberg-Publishing-DE.srt",
-      "sha256": "5fac874afffc506e70caa847791f4f1504e67ce0e1e77867bef7d6cbf0835bc3"
+      "path": "data/renders/industrierobotik-denavit-hartenberg/publishing-final/Denavit-Hartenberg-Publishing-DE.srt",
+      "sha256": "363ce5f7fef4756325e1707e1a686f3e3d690009d3a6574aa793d937ca34ea0b"
     },
     "thumbnail": {
-      "path": "data/renders/industrierobotik-denavit-hartenberg/publishing-projektbranding/thumbnail.jpg",
+      "path": "data/renders/industrierobotik-denavit-hartenberg/publishing-final/thumbnail.jpg",
       "sha256": "fa17cc8828697da7d2ad719c042fa4a5f29f2ad75f34d20ff3a476017e98db98"
     }
   },

@@ -13,41 +13,43 @@ Der Auftraggeber hat für Teil II ausdrücklich die Dark-Mode-Rahmung der Grundl
 
 ## Dateien
 
-- `data/renders/industrierobotik-denavit-hartenberg/publishing-projektbranding/` enthält `Denavit-Hartenberg-Publishing-DE.mp4`, die gleichnamige SRT, `thumbnail.jpg`, das Prüfprotokoll, Provenienz und `SHA256SUMS`.
-- `Denavit-Hartenberg-Branding-Pruefclip.mp4` mit eigener separater SRT zeigt 00:00–00:12 und 18:58–19:45. Im Prüfclip beginnt die Fördertafel bei 00:21.
-- `data/publishing/industrierobotik-denavit-hartenberg-de-projektbranding/` enthält Video, SRT, Thumbnail, Kapitel, Beschreibung, HTML-Transkript, YouTube-Entwurfsmetadaten, Freigabecheckliste und Prüfsummen.
-- Der vorherige neutrale Entwurf behält seine eigenen Medienordner und die Metadaten in `publishing-neutral.json`. Seine Reproduktion verwendet `publishing-master.py --manifest "$ep/publishing-episode.json"` und `publishing-qa.py --metadata "$ep/publishing-neutral.json"`.
+- `data/renders/industrierobotik-denavit-hartenberg/publishing-final/` enthält die finale MP4, die separate SRT, das Serien-Thumbnail, Provenienz, Prüfsummen und den aktualisierten 59-s-Branding-Prüfclip.
+- `data/publishing/industrierobotik-denavit-hartenberg-de-final/` enthält Video, SRT, Thumbnail, Kapitel, Beschreibung, HTML-Transkript, YouTube-Entwurfsmetadaten, Freigabecheckliste, Medienprovenienz, das Freigabe- und Prüfprotokoll sowie Prüfsummen.
+- Die Referenz vor PUB-01 und PUB-02 liegt in `data/renders/industrierobotik-denavit-hartenberg/publishing-projektbranding/`. Ihre finale Bildspur ist die Stream-Copy-Quelle. Der neutrale Entwurf behält seine eigenen Medienordner und die Metadaten in `publishing-neutral.json`.
 - Die wissenschaftlichen Begleitmaterialien bleiben als Markdown, Python und getrennte PDFs verfügbar. Die PDFs liegen unter `data/renders/industrierobotik-denavit-hartenberg/lehrmaterial-final/`.
 
-## Reproduktion
+## Reproduktion des letzten Publishing-Schritts
 
-Vom Repository-Stamm. Das Skript rendert mit Remotion lediglich die Branding-Tafeln und das Serien-Thumbnail. Die Tafelgeometrie stammt aus dem vorhandenen Dark-Mode-Rezept der Dissertation, wie bei der Grundlagenfolge. FFmpeg übernimmt die kodierten Bilder des Hauptfilms und mischt die AAC-Spur direkt aus den beiden vorhandenen WAV-Dateien.
+Vom Repository-Stamm. `publishing-finish.py` prüft die Ausgangsdateien gegen SHA-256, übernimmt die H.264-Spuren der Publishing-MP4 und des Prüfclips per Stream-Copy und bildet aus den vorhandenen WAV-Dateien die AAC-Spur mit −3 dB ausschließlich auf der Förderansage. Es bricht sechs Förder-Cues redaktionell um und bindet jede abgeleitete Datei an die Eingaben. Das Thumbnail stammt bytegleich aus der vorherigen Fassung.
 
 ```bash
 ep=episodes/industrierobotik-denavit-hartenberg/de
 base=data/renders/industrierobotik-denavit-hartenberg
-out="$base/publishing-projektbranding-reproduktion"
-package=data/publishing/industrierobotik-denavit-hartenberg-de-projektbranding-reproduktion
-export REMOTION_BROWSER_EXECUTABLE=/usr/local/bin/chromium
+out="$base/publishing-final-reproduktion"
+package=data/publishing/industrierobotik-denavit-hartenberg-de-final-reproduktion
 
 (cd "$base/master" && sha256sum -c SHA256SUMS)
+(cd "$base/publishing-projektbranding" && sha256sum -c SHA256SUMS)
 uv run --locked owli validate "$ep/publishing-projektbranding-episode.json"
-uv run --locked python "$ep/publishing-master.py" --out "$out"
+uv run --locked python "$ep/publishing-finish.py" --out "$out"
 uv run --locked owli publish-prepare "$ep/publishing.json" \
   --video "$out/Denavit-Hartenberg-Publishing-DE.mp4" \
   --subtitles "$out/Denavit-Hartenberg-Publishing-DE.srt" \
   --thumbnail "$out/thumbnail.jpg" --output "$package"
-uv run --locked python "$ep/publishing-qa.py" --out "$out" --package "$package"
+uv run --locked python "$ep/publishing-qa.py" --out "$out" --package "$package" --final-adjustments
 (cd "$package" && sha256sum -c checksums.sha256)
 (cd "$out" && sha256sum -c SHA256SUMS)
 ```
 
-Der Builder prüft die drei Media-SHA-256-Werte. Bei geänderten Werkzeug- oder Design-Eingaben zunächst die neue Fassung prüfen und deren Prüfsummen zuordnen. Der Branding-Abnahme folgt eine gesonderte Entscheidung zur Veröffentlichung.
+Der Builder prüft die drei Media-SHA-256-Werte. Bei tatsächlich geänderten Werkzeug- oder Design-Eingaben zunächst die neue Fassung prüfen und deren Prüfsummen zuordnen. Der redaktionellen Schlussfreigabe folgt eine gesonderte Entscheidung zur Veröffentlichung.
 
-## Medienprüfung
+## Technische Schlussprüfung
 
-- Die MP4 dekodiert vollständig. Sie hat 35.550 Bilder bei 1.920 × 1.080 und 30 fps. Die H.264- und die AAC-Spur dauern je exakt 19:45. Alle 34.200 kodierten Lehrbilder und die 18 dekodierten Szenenstichproben stimmen mit dem freigegebenen Hauptfilm überein. Die Hauptfilm-Zeitstempel sind exakt um 5.000 ms verschoben. FFmpeg wiederholt an 144 Schlüsselbildern Parameterdaten. Nach Entfernung nur dieser SPS-/PPS-Daten stimmen alle Lehrfilmpakete bytegenau überein.
-- In elf Stichproben der Charon-Lehrnarration und vier Stichproben der bestehenden Förderansage wurde ein Versatz von 0 ms gemessen. Die niedrigste Korrelation beträgt 0,999566. Vorspann, Pause und die letzten fünf Sekunden der Fördertafel sind in der dekodierten Spur digital stumm.
-- Alle 201 Hauptfilm-Cues sind um exakt 5.000 ms verschoben. Sechs Förder-Cues ergänzen sie am Abspann-Offset 19:07. Die Paket-SRT übernimmt die 207 Cues mit identischem Text und Timing. Das Förderkapitel beginnt bei 19:07.
-- Das SVG der Fördertafel ist bytegleich mit der Vorlage der Grundlagenfolge. Logo-Proportionen, Text und Übergänge wurden an den gerenderten Bildern und am 59-sekündigen Branding-Prüfclip geprüft. Die beiden Tonübergänge und der Beginn der Förderansage sind auch im Clip synchron.
-- Der unabhängige Nachbau reproduzierte MP4, SRT und Thumbnail bytegleich. Die Medien- und Paketprüfsummen wurden rückgeprüft. Die MP4 hat die SHA-256 `d04b5cfab89dcbab995508f7f6cbfe5770b613cbe7847d904cd7fb1d0b79a505`. Manifestvalidierung, 87 lokale Python-Tests, Ruff und TypeScript waren erfolgreich.
+Die unabhängige Prüfung der vorherigen Publishing-Fassung empfahl die Freigabe mit 9/10 und benannte die beiden Korrekturen PUB-01 und PUB-02. Die Endfassung enthält nur diese Anpassungen.
+
+- **PUB-01 · Förderansage:** Der Gain der vorhandenen Förder-WAV ist um 3 dB abgesenkt. Die gemessene Lautheit im 26-s-Fenster ab 19:07 fällt von −17,78 auf −20,74 LUFS. Der True Peak der Ansage fällt von +0,11 auf −2,86 dBTP. Die letzten 20 s des Lehrfilms bleiben bei −22,15 LUFS. Der Lautheitssprung zum Förderabspann sinkt von 4,37 auf 1,41 LU. Der True Peak der gesamten Fassung beträgt −1,48 dBTP. Bis zum Ende des Hauptfilms sind 26.837 AAC-Pakete und die dekodierten PCM-Samples exakt identisch.
+- **PUB-02 · Förder-Cues:** Alle sechs Förderuntertitel haben zwei sprachlich umbrochene Zeilen mit höchstens 42 Zeichen. Wortlaut und Zeitmarken aller 207 Untertitel entsprechen der Referenz. Die 201 Lehr-Cues sind identisch. Die Paket-SRT übernimmt die redaktionellen Zeilenumbrüche bytegleich.
+- **Bild und Synchronität:** Alle 35.550 Videopakete der Publishing-Fassung und alle 1.770 Videopakete des Prüfclips stimmen mit der Referenz überein, einschließlich Bilddaten und Zeitstempeln. Vollständige Dekodierung beider Dateien bestanden. Elf Tonfenster der Lehrnarration, vier der Förderansage und drei im Prüfclip ergeben jeweils 0 ms Versatz. Vorspann, zweisekündige Pause und die letzten fünf Sekunden der Fördertafel sind digital stumm.
+- **Reproduktion und Paket:** Ein unabhängiger Nachbau reproduzierte MP4, SRT, Prüfclip, dessen SRT und Thumbnail bytegleich. Die Medien- und Paketprüfsummen wurden rückgeprüft. Die finale MP4 hat die SHA-256 `3e0cddf327371fe647805ce7b9ee860a304e2355f612e83963a7564f1a2cdc09`. Manifestvalidierung, 87 lokale Python-Tests, Ruff und TypeScript waren erfolgreich.
+
+**Empfehlung:** Diese Publishing-Fassung zur redaktionellen Schlussfreigabe vorlegen.

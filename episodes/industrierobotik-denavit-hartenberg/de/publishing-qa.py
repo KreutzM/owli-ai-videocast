@@ -3,6 +3,7 @@
 import argparse
 import json
 import runpy
+import shutil
 import subprocess
 import sys
 from array import array
@@ -28,7 +29,7 @@ def probe(path: Path, *options: str) -> dict:
 
 def packets(path: Path) -> list:
     return probe(path, "-select_streams", "v:0", "-show_packets", "-show_data_hash", "sha256",
-                 "-show_entries", "packet=pts,data_hash")["packets"]
+                 "-show_entries", "packet=pts,dts,duration,flags,data_hash")["packets"]
 
 
 def picture_payloads(path: Path) -> list[str]:
@@ -159,16 +160,128 @@ def proof_clip(out: Path, duration: int, end_start: int) -> None:
                     lambda target: write_srt(excerpts, target))
 
 
+def final_level(path: Path, start: int, length: int) -> dict:
+    run = subprocess.run([
+        "ffmpeg", "-hide_banner", "-nostats", "-threads", "1", "-ss", str(start), "-i", str(path),
+        "-map", "0:a:0", "-af", f"atrim=duration={length},loudnorm=print_format=json",
+        "-f", "null", "-",
+    ], check=True, text=True, capture_output=True)
+    stats = json.loads(run.stderr[run.stderr.rfind("{"):])
+    return {"lufs": float(stats["input_i"]), "truePeakDbtp": float(stats["input_tp"])}
+
+
+def teaching_audio(path: Path, stop: int) -> tuple[list[dict], str]:
+    stream, = probe(path, "-select_streams", "a:0", "-show_entries", "stream=time_base")["streams"]
+    packets = probe(path, "-select_streams", "a:0", "-show_packets", "-show_data_hash", "sha256",
+                    "-show_entries", "packet=pts,duration,data_hash")["packets"]
+    boundary = stop / Fraction(stream["time_base"])
+    before_stop = [packet for packet in packets if packet["pts"] < boundary]
+    digest = subprocess.check_output([
+        "ffmpeg", "-v", "error", "-i", str(path), "-t", str(stop), "-map", "0:a:0",
+        "-c:a", "pcm_s16le", "-f", "hash", "-hash", "sha256", "-",
+    ], text=True).strip()
+    return before_stop, digest
+
+
+def verify_finish(out: Path, package: Path, metadata_path: Path, result: dict) -> dict:
+    finish = runpy.run_path(str(EP / "publishing-finish.py"))
+    baseline, stem, proof = (finish[key] for key in ("BASELINE", "STEM", "PROOF"))
+    prior, current = baseline / f"{stem}.mp4", out / f"{stem}.mp4"
+    source_proof, current_proof = baseline / f"{proof}.mp4", out / f"{proof}.mp4"
+    check(packets(prior) == packets(current), "PUB-01: publishing picture packets or timecodes changed")
+    check(len(packets(current_proof)) == 1770 and packets(source_proof) == packets(current_proof),
+          "PUB-01: the branding preview picture changed")
+    info = probe(current_proof, "-show_streams")
+    check(len(info["streams"]) == 2 and all(Fraction(stream["duration"]) == 59 for stream in info["streams"]),
+          "Incorrect branding preview duration")
+    subprocess.run(["ffmpeg", "-v", "error", "-xerror", "-threads", "2", "-i", str(current_proof),
+                    "-f", "null", "-"], check=True)
+    body, outro, total = (result[k] for k in ("mainEndSeconds", "outroStartSeconds", "durationSeconds"))
+    previous_audio, previous_digest = teaching_audio(prior, body)
+    final_audio, final_digest = teaching_audio(current, body)
+    check(previous_audio == final_audio and previous_digest == final_digest, "PUB-01: teaching narration changed")
+
+    speech_prior, speech_current = (final_level(movie, body - 20, 20) for movie in (prior, current))
+    before, after = (final_level(movie, outro, 26) for movie in (prior, current))
+    overall = final_level(current, 0, total)
+    delta = round(after["lufs"] - before["lufs"], 2)
+    check(speech_prior == speech_current and abs(delta - finish["OUTRO_GAIN_DB"]) <= .15,
+          f"PUB-01: unexpected level change: {delta} LU")
+    check(overall["truePeakDbtp"] < 0 and after["truePeakDbtp"] < 0, "PUB-01: a true peak reaches full scale")
+    match_audio = runpy.run_path(str(REFERENCE / "review_reference.py"))["clip_audio_match"]
+    narration = ROOT / load_publication(metadata_path)[1]["branding"]["narration"]
+    preview_delays = {
+        "mainStart": match_audio(AUDIO, current_proof, 0, 4, 5),
+        "mainEnd": match_audio(AUDIO, current_proof, 1133, 1137, 12),
+        "fundingStart": match_audio(narration, current_proof, 0, 4, 21),
+    }
+    delays = [*result["audioMatches"].values(), *result["fundingAudioMatches"].values(), *preview_delays.values()]
+    check(all(value["lagMs"] == 0 for value in delays), "A measured audio window is out of sync")
+
+    original_cues, cues = (read_subtitles(movie.with_suffix(".srt"), total) for movie in (prior, current))
+    check(original_cues[:201] == cues[:201] and len(cues) == 207, "PUB-02: teaching subtitles changed")
+    def position(cue):
+        return cue["startMs"], cue["endMs"], cue["text"].split()
+
+    check(list(map(position, original_cues)) == list(map(position, cues)), "PUB-02: timing or wording changed")
+    line_lengths = [list(map(len, cue["text"].splitlines())) for cue in cues[201:]]
+    check(all(1 <= len(lines) <= 2 and max(lines) <= 42 for lines in line_lengths), "PUB-02: line limits exceeded")
+    check(sha256(package / "subtitles.srt") == sha256(current.with_suffix(".srt")),
+          "PUB-02: the builder changed the reviewed line breaks")
+    return {
+        "streamCopiedVideoFrames": result["frames"], "streamCopiedProofFrames": 1770,
+        "unchangedTeachingAacPackets": len(final_audio), "unchangedTeachingPcmHash": final_digest,
+        "mainNarrationEnd": speech_current, "fundingBefore": before, "fundingAfter": after,
+        "fundingLoudnessDeltaLu": delta, "overall": overall, "proofAudioMatches": preview_delays,
+        "fundingSubtitleLineLengths": line_lengths,
+    }
+
+
+def package_final_documents(out: Path, package: Path, result: dict) -> None:
+    finish = result["finalAdjustments"]
+    before, after = (finish[key] for key in ("fundingBefore", "fundingAfter"))
+    report = out / "Freigabeprotokoll.md"
+    report.write_text(
+        "# Freigabeprotokoll · Industrierobotik II\n\n"
+        "Die unabhängige Prüfung der vorherigen Publishing-Fassung empfahl die Freigabe mit 9/10. "
+        "Die beiden dabei genannten Korrekturen sind technisch geprüft.\n\n"
+        f"- **PUB-01** · Förderansage um 3 dB abgesenkt. Gemessene Lautheit {before['lufs']:.2f} → "
+        f"{after['lufs']:.2f} LUFS. True Peak des gesamten Videos {finish['overall']['truePeakDbtp']:.2f} dBTP. "
+        "Die Lehrnarration ist paket- und samplegleich.\n"
+        "- **PUB-02** · Sechs Förder-Cues mit maximal zwei Zeilen à 42 Zeichen. "
+        "Wortlaut und Zeitmarken aller 207 Cues sind erhalten.\n"
+        f"- **Medien** · {result['frames']} unveränderte Videopakete und vollständige Dekodierung. "
+        "Hauptfilm, Förderansage und Prüfclip sind in den gemessenen Tonfenstern synchron.\n\n"
+        "**Empfehlung:** Diese Publishing-Fassung zur redaktionellen Schlussfreigabe vorlegen.\n", encoding="utf-8")
+    for package_name, source in (
+        ("video.mp4.provenance.json", provenance_path(out / "Denavit-Hartenberg-Publishing-DE.mp4")),
+        ("subtitles.srt.provenance.json", provenance_path(out / "Denavit-Hartenberg-Publishing-DE.srt")),
+        ("thumbnail.jpg.provenance.json", provenance_path(out / "thumbnail.jpg")),
+        (report.name, report), ("Pruefprotokoll.json", out / "Pruefprotokoll.json"),
+    ):
+        shutil.copyfile(source, package / package_name)
+    checksums = package / "checksums.sha256"
+    files = sorted(path for path in package.iterdir() if path.is_file() and path != checksums)
+    checksums.write_text("".join(f"{sha256(path)}  {path.name}\n" for path in files))
+    subprocess.run(["sha256sum", "--quiet", "-c", checksums.name], cwd=package, check=True)
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--package", type=Path, required=True)
     parser.add_argument("--metadata", type=Path, default=EP / "publishing.json")
+    parser.add_argument("--final-adjustments", action="store_true", help="Verify existing stream-copied media")
     args = parser.parse_args()
     out = args.out.resolve()
     result = check_master(out, args.package, args.metadata)
-    proof_clip(out, result["durationSeconds"], result["mainEndSeconds"] - 7)
+    if args.final_adjustments:
+        result["finalAdjustments"] = verify_finish(out, args.package, args.metadata, result)
+    else:
+        proof_clip(out, result["durationSeconds"], result["mainEndSeconds"] - 7)
     (out / "Pruefprotokoll.json").write_text(json.dumps(result, indent=2) + "\n")
+    if args.final_adjustments:
+        package_final_documents(out, args.package, result)
     files = sorted(p for p in out.iterdir() if p.is_file() and p.name != "SHA256SUMS")
     (out / "SHA256SUMS").write_text("".join(f"{sha256(p)}  {p.name}\n" for p in files))
     subprocess.run(["sha256sum", "--quiet", "-c", "SHA256SUMS"], cwd=out, check=True)
