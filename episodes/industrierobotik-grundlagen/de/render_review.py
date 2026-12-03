@@ -20,6 +20,9 @@ class ReviewRenderer:
     def __init__(self, variant: str):
         if not re.fullmatch(r"[a-z0-9-]+", variant):
             raise ValueError(f"Invalid review variant: {variant}")
+        renderer = os.environ.get("OWLI_RENDER_GL") or "swangle"
+        if renderer not in {"angle-egl", "swangle"}:
+            raise ValueError("OWLI_RENDER_GL must be angle-egl or swangle")
         self.variant = variant
         self.props = ROOT / f"data/manifests/{SLUG}.{variant}.json"
         self.subtitle = ROOT / f"data/captions/{SLUG}.{variant}.srt"
@@ -28,7 +31,7 @@ class ReviewRenderer:
         self.video = ROOT / "video"
         self.assets = {self.video / "public" / scene["asset"] for scene in self.manifest["scenes"] if scene.get("asset")}
         self.audio = self.video / "public" / self.manifest["audio"]
-        self.settings = {"composition": "OwliPodcast", "width": 1920, "height": 1080, "fps": 30, "gl": "swangle",
+        self.settings = {"composition": "OwliPodcast", "width": 1920, "height": 1080, "fps": 30, "gl": renderer,
                          "node": self.version("node", "--version"), "ffmpeg": self.version("ffmpeg", "-version"),
                          "browser": self.version(self.browser, "--version") if self.browser else "Remotion default"}
         self.settings["browserExecutable"] = str(Path(self.browser).resolve()) if self.browser else None
@@ -41,6 +44,7 @@ class ReviewRenderer:
         # Read the bytes from the working tree and the staged media, including dirty and untracked render sources.
         paths = {self.props, self.subtitle, self.audio, *self.assets,
                  *self.video.glob("package*.json"), self.video / "tsconfig.json",
+                 self.video / "remotion.config.ts",
                  ROOT / "schemas/episode.schema.json",
                  ROOT / "assets/models/abb-irb2400/abb-irb2400.urdf"}
         paths.update(path for path in (self.video / "src").rglob("*") if path.is_file())
@@ -62,7 +66,7 @@ class ReviewRenderer:
 
         def produce(output):
             command = ["node_modules/.bin/remotion", kind, "src/index.ts", self.settings["composition"],
-                       str(output), f"--props={self.props}", "--gl=swangle", "--log=warn", *arguments]
+                       str(output), f"--props={self.props}", f"--gl={self.settings['gl']}", "--log=warn", *arguments]
             if self.browser:
                 command.append(f"--browser-executable={self.browser}")
             if timing:

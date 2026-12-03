@@ -72,6 +72,8 @@ npx --no-install remotion render src/index.ts OwliPodcast ../data/renders/vorsch
 Bildqualität, Untertitel und Ton in der Vorschau prüfen. Nach Freigabe des finalen Exports im Verzeichnis video mit `npm run render -- --props=../data/manifests/example-de.json` vollständig rendern.
 
 
+Für lokale Three.js-Szenen auf dem AMD-Server lässt sich ANGLE-EGL über `OWLI_RENDER_GL` wählen. Der [GPU-Workflow](GPU_RENDERING.md) beschreibt Gerätezugriff, Render-Provenienz und den separaten VA-API-Vorschau-Transcode.
+
 ## Technischer Test ohne Podcast
 
 Im Repository-Stamm `uv run --locked python scripts/render_smoke.py` ausführen. Der Test erzeugt einen 1,5-sekündigen Testton mit Stille, rendert 45 Bilder und prüft im MP4 Bildgröße, Bildrate, Codecs sowie Beginn und Ende von Ton und Untertitel. Für ein vorhandenes Chromium den Pfad in REMOTION_BROWSER_EXECUTABLE setzen.
