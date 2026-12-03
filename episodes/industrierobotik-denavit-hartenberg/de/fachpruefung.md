@@ -33,7 +33,7 @@ Sprechertext, Storyboard und Baseline-Manifest stimmen in allen 18 Szenengrenzen
 - [x] Menschliche Freigabe des Fachtextes, Timings und Storyboards (A).
 - [x] Freigegebener Demonstrator mit bewegter Normalenkonstruktion, DH-Teilprodukten und 2R/CAD-Kopplung. Sichtprüfung in 1080p und 720p sowie tatsächliche Zwischenframes (B).
 - [x] Freigabe C der vollständigen Vorschau mit drei gezielten Restkorrekturen und Auftrag zum Full-HD-Export. [Visuelle Endprüfung](final-visual-review.md)
-- [ ] Menschliche Schlussabnahme der Full-HD-Datei, der Stimme und der separaten SRT (D). Förderzuordnung, Logonutzung und Veröffentlichung gesondert klären.
+- [x] Schlussabnahme D der geprüften Full-HD-MP4 mit Google Charon und separater SRT erteilt. [Freigabe und Master](final-visual-review.md#freigegebener-hauptfilm)
 
 ## Mathematische Prüfung des Demonstrators
 

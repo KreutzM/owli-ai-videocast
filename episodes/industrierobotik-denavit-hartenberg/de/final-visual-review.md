@@ -2,7 +2,7 @@
 
 ## Freigabestand
 
-Die unabhängige Prüfung der 19-Minuten-Vorschau bewertete sie mit 8,5/10. Die darauf erteilte Freigabe C umfasst das didaktische Konzept, die drei Korrekturen und den Full-HD-Export. Die neue Datei durchläuft die gesonderte Schlussabnahme D einschließlich Hörprüfung und separater Untertitel. [Prüfung der 720p-Ausgangsfassung](produktion-review.md)
+Die unabhängige Prüfung der 19-Minuten-Vorschau bewertete sie mit 8,5/10. Die darauf erteilte Freigabe C umfasst das didaktische Konzept, die drei Korrekturen und den Full-HD-Export. Der Auftraggeber hat die zuvor verlinkte Full-HD-MP4 und ihre separate SRT am 3. Dezember 2026 mit „freigabe“ zur Schlussabnahme D bestätigt. [Prüfung der 720p-Ausgangsfassung](produktion-review.md)
 
 Die vorgelegte Vorschau, die bereits freigegebenen Referenzen, der Sprechertext, die 18 Szenengrenzen und die 48 Charon-Passagen bleiben erhalten. Die technischen Ausgangsprüfungen bestätigen den WAV-Master und die korrigierte Wortzeitachse; die 201 SRT-Segmente werden bytegleich übernommen. Die Bildbeats behalten die Bildzeitachse der abgenommenen Vorschau. Die fünf ABB-GLBs und ihr Produktionsplan wurden neu erzeugt und stimmen bytegenau mit der Vorschau überein.
 
@@ -33,7 +33,7 @@ Formelsammlung, Übungsblatt, Musterlösungen und ausführbares Python-Beispiel 
 | #49 | Vier Achslagen, Normalenfußpunkte und klassische Faktorisierung geprüft. |
 | #50 | Analytische 2R-Gegenprobe, fünf identische ABB-GLBs und Tool-/TCP-Abgleich dokumentiert. |
 | #51 | Vollständige Lehrmaterialien und Varianten der Selbstkontrolle geprüft und als PDF gesetzt. |
-| #52 | Charon, WhisperX und 201 SRT-Segmente liegen vor. Schlussabnahme, Branding und Publishing bilden eigene Freigabeschritte. |
+| #52 | Charon, WhisperX und 201 SRT-Segmente liegen vor. Schlussabnahme D erteilt. Branding und Publishing folgen separat. |
 
 ## Medienproduktion
 
@@ -67,4 +67,6 @@ Alle folgenden Pfade beziehen sich auf `data/renders/industrierobotik-denavit-ha
 
 Die Renderprovenienz verbindet Manifest, Renderquellen, Modell, WAV, SRT und Wortzeitachse mit dem Bildrender. Die Mux-Provenienz bindet dessen H.264-Nutzdaten und den WAV-Master an die endgültige MP4. [Reproduktionsanleitung](README.md#full-hd-hauptfilm-zur-freigabe-d)
 
-**Abnahmeempfehlung:** Die Full-HD-Fassung ist visuell und technisch zur abschließenden Freigabe D geeignet. Für die Schlussabnahme gehören die menschliche Hörprüfung der Charon-Aussprache und die Sichtung der separaten SRT dazu.
+## Freigegebener Hauptfilm
+
+Die geprüfte MP4 und SRT wurden nach Freigabe D bytegleich in `data/renders/industrierobotik-denavit-hartenberg/master/` als `Denavit-Hartenberg-Master-DE.mp4` und `Denavit-Hartenberg-Master-DE.srt` abgelegt. Das lokale `Master-Freigabe.json` bindet beide Dateien an ihre Review-Quellen, den Render-Commit und deren SHA-256. Die Übernahme bestätigt keine Logonutzungsrechte oder Förderzuordnung.
