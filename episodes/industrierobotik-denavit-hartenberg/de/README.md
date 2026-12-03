@@ -193,4 +193,4 @@ Die [visuelle Endprüfung](final-visual-review.md) dokumentiert, welche Bilder, 
 
 Freigabe D ist dokumentiert. Die bytegleiche Übernahme der abgenommenen MP4 und SRT liegt lokal in `data/renders/industrierobotik-denavit-hartenberg/master/`. [Master-Freigabe](final-visual-review.md#freigegebener-hauptfilm)
 
-Der lokale Entwurf im Owli-AI-Seriendesign, die Reproduktion aus dem freigegebenen Hauptfilm und die Medienprüfung sind im [Publishing-Protokoll](publishing.md) dokumentiert.
+Die lokale Publishing-Fassung mit dem IncluLearn.ai-/THM-Branding der Grundlagenfolge, die Reproduktion aus dem freigegebenen Hauptfilm und die Medienprüfung sind im [Publishing-Protokoll](publishing.md) dokumentiert.

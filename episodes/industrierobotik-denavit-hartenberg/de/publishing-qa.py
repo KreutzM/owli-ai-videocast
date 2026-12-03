@@ -1,4 +1,4 @@
-"""Verify the neutral DH framing, then extract the local branding review clip."""
+"""Verify the DH publishing cut, then extract the local branding review clip."""
 
 import argparse
 import json
@@ -10,10 +10,10 @@ from fractions import Fraction
 from pathlib import Path
 
 from owli_pipeline.postbranding import ffmpeg
-from owli_pipeline.publishing import FPS, _timing, chapters, read_subtitles
+from owli_pipeline.publishing import FPS, _timing, chapters, load_publication, read_subtitles
 from owli_pipeline.render_provenance import provenance_path, render_artifact, render_inputs, sha256
 from owli_pipeline.subtitles import write_srt
-from owli_pipeline.validation import ROOT, load_episode
+from owli_pipeline.validation import ROOT
 
 EP = Path(__file__).resolve().parent
 SOURCES = runpy.run_path(str(EP / "publishing-master.py"))
@@ -62,16 +62,18 @@ def peak(video: Path, start: float, length: float) -> int:
     return max(map(abs, samples))
 
 
-def check_master(out: Path, package: Path) -> dict:
+def check_master(out: Path, package: Path, metadata_path: Path) -> dict:
     live = out / "Denavit-Hartenberg-Publishing-DE.mp4"
     source_srt = MASTER.with_suffix(".srt")
     release_srt = live.with_suffix(".srt")
     for path, digest in SOURCES["EXPECTED"].items():
         check(sha256(path) == digest, f"Approved source changed: {path.name}")
-    ep = load_episode(EP / "publishing-episode.json")
+    metadata, ep, _ = load_publication(metadata_path)
     intro, body, outro, total = _timing(ep)
     duration = Fraction(total, FPS)
     offset = Fraction(intro, FPS)
+    outro_time = Fraction(outro, FPS)
+    narration = ep["branding"].get("narration")
     info = probe(live, "-show_streams", "-show_format")
     video, audio = info["streams"]
     check((video["codec_name"], audio["codec_name"]) == ("h264", "aac"), "Unexpected tracks")
@@ -94,12 +96,12 @@ def check_master(out: Path, package: Path) -> dict:
         check(digest == frame_hash(live, at + intro), f"Decoded scene frame differs: {scene['id']}")
         frame_checks[scene["id"]] = digest
     cues = read_subtitles(source_srt, ep["durationMs"] / 1000)
-    expected = [(cue["startMs"] + int(offset * 1000), cue["endMs"] + int(offset * 1000), cue["text"].split())
-                for cue in cues]
+    funding_cues = SOURCES["funding_cues"]() if narration else []
+    expected = [(cue["startMs"] + int(when * 1000), cue["endMs"] + int(when * 1000), cue["text"].split())
+                for captions, when in ((cues, offset), (funding_cues, outro_time)) for cue in captions]
     for path in (release_srt, package / "subtitles.srt"):
         actual = [(cue["startMs"], cue["endMs"], cue["text"].split()) for cue in read_subtitles(path, float(duration))]
         check(actual == expected, f"Cue text or offset differs: {path}")
-    metadata = json.loads((EP / "publishing.json").read_text())
     check((package / "chapters.txt").read_text().strip() == chapters(ep, metadata), "Chapter file differs")
     for path in (live, release_srt, out / "thumbnail.jpg"):
         record = json.loads(provenance_path(path).read_text())
@@ -112,21 +114,29 @@ def check_master(out: Path, package: Path) -> dict:
     match_audio = runpy.run_path(str(REFERENCE / "review_reference.py"))["clip_audio_match"]
     audio_examples = {second: match_audio(AUDIO, live, second, second + 4, second + float(offset))
                       for second in (0, 48, 138, 269, 402, 532, 705, 793, 848, 999, 1128)}
-    peaks = {"intro": peak(live, 0, float(offset)), "pause": peak(live, body/FPS, (outro-body)/FPS),
-             "outro": peak(live, outro/FPS, (total-outro)/FPS)}
+    peaks = {"intro": peak(live, 0, float(offset)), "pause": peak(live, body/FPS, (outro-body)/FPS)}
+    funding_examples = {}
+    if narration:
+        funding_examples = {second: match_audio(ROOT / narration, live, second, second + 4, second + float(outro_time))
+                            for second in (0, 6, 12, 19)}
+        peaks["outroTail"] = peak(live, float(duration) - 5, 5)
+    else:
+        peaks["outro"] = peak(live, float(outro_time), (total-outro)/FPS)
     check(max(peaks.values()) <= 2, f"Unexpected signal in silent parts: {peaks}")
     subprocess.run(["ffmpeg", "-v", "error", "-xerror", "-threads", "2", "-i", str(live),
                     "-f", "null", "-"], check=True)
     (out / "ffprobe.json").write_text(json.dumps(info, indent=2) + "\n")
     return {"fullDecode": True, "durationSeconds": int(duration), "frames": total, "mainPackets": len(original),
             "mainOffsetMs": int(offset*1000), "packetsWithRepeatedHeaders": changed_headers, "sceneFrameMd5": frame_checks, "audioMatches": audio_examples,
-            "silencePeak16Bit": peaks, "subtitleCount": len(cues), "subtitleWords": sum(len(x[2]) for x in expected)}
+            "fundingAudioMatches": funding_examples, "silencePeak16Bit": peaks,
+            "mainEndSeconds": body // FPS, "outroStartSeconds": int(outro_time),
+            "subtitleCount": len(expected), "mainSubtitleCount": len(cues), "fundingSubtitleCount": len(funding_cues),
+            "subtitleWords": sum(len(x[2]) for x in expected)}
 
 
-def proof_clip(out: Path, duration: int) -> None:
+def proof_clip(out: Path, duration: int, end_start: int) -> None:
     src = out / "Denavit-Hartenberg-Publishing-DE.mp4"
     dest = out / "Denavit-Hartenberg-Branding-Pruefclip.mp4"
-    end_start = duration - 17
     clip_duration = 12 + duration - end_start
     inputs = render_inputs(ROOT, [src, src.with_suffix(".srt"), Path(__file__).resolve()],
                            {"intervalsSeconds": [[0, 12], [end_start, duration]]})
@@ -153,10 +163,11 @@ def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
     parser.add_argument("--package", type=Path, required=True)
+    parser.add_argument("--metadata", type=Path, default=EP / "publishing.json")
     args = parser.parse_args()
     out = args.out.resolve()
-    result = check_master(out, args.package)
-    proof_clip(out, result["durationSeconds"])
+    result = check_master(out, args.package, args.metadata)
+    proof_clip(out, result["durationSeconds"], result["mainEndSeconds"] - 7)
     (out / "Pruefprotokoll.json").write_text(json.dumps(result, indent=2) + "\n")
     files = sorted(p for p in out.iterdir() if p.is_file() and p.name != "SHA256SUMS")
     (out / "SHA256SUMS").write_text("".join(f"{sha256(p)}  {p.name}\n" for p in files))

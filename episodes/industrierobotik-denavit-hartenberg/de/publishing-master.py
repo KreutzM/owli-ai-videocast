@@ -2,11 +2,14 @@
 
 import argparse
 import base64
+import html
 import json
 import os
+import runpy
 import subprocess
 from pathlib import Path
 from tempfile import TemporaryDirectory
+from zipfile import ZipFile
 
 from owli_pipeline.cli import prepare
 from owli_pipeline.postbranding import encode_card, ffmpeg, join_branding
@@ -19,7 +22,12 @@ EP = Path(__file__).resolve().parent
 RENDERS = ROOT / "data/renders/industrierobotik-denavit-hartenberg"
 MASTER = RENDERS / "master/Denavit-Hartenberg-Master-DE.mp4"
 AUDIO = ROOT / "data/audio/industrierobotik-dh/charon-mix-4/Denavit-Hartenberg-Charon-DE.wav"
-MANIFEST = EP / "publishing-episode.json"
+MANIFEST = EP / "publishing-projektbranding-episode.json"
+CARD_REFERENCE = ROOT / "episodes/kreutzer-dissertation/de/varianten/inclulearn-dark/tafeln.py"
+LOGO_ARCHIVE = ROOT / "assets/branding/IncluLearn_ai_LogoSet_Light_Dark_V7_komplett.zip"
+THM_LOGO = ROOT / "assets/branding/thm-logo.png"
+EU_FLAG = ROOT / "assets/branding/Efre/eu-cofunded-de-horizontal-negative.png"
+FUNDING = ROOT / "episodes/04-projekt-vorstellung-inclulearn-ai/de/publishing.json"
 FRAME = 675
 CROP = "504:570:258:184"
 THUMBNAIL = {
@@ -44,34 +52,63 @@ def still(composition: str, props: Path, target: Path, browser: str, *flags: str
     )
 
 
+def funding_cues() -> list[dict]:
+    return json.loads(FUNDING.read_text(encoding="utf-8"))["fundingCaptions"]
+
+
+def stage_card(payload: bytes, dest: Path) -> None:
+    dest.parent.mkdir(parents=True, exist_ok=True)
+    try:
+        with dest.open("xb") as stream:
+            stream.write(payload)
+    except FileExistsError:
+        if dest.read_bytes() != payload:
+            raise
+
+
+def stage_cards(episode: dict) -> list[Path]:
+    cards = episode["branding"]
+    intro, outro = (ROOT / cards[key] for key in ("intro", "outro"))
+    if cards.get("narration"):
+        reference = runpy.run_path(str(CARD_REFERENCE))
+        generate = reference["make_project_cards"]
+        with TemporaryDirectory(prefix="dh-branding-cards-") as work, ZipFile(LOGO_ARCHIVE) as logos:
+            generate.__globals__.update(PROJECT_OUT=Path(work), ASSETS=ROOT / "assets")
+            generate(reference["data_url"]("image/svg+xml", logos.read(reference["LOGO"])))
+            primary, subtitle = episode["title"].split(" – ", 1)
+            artwork = (Path(work) / "vorspann.svg").read_text(encoding="utf-8")
+            artwork = (artwork.replace("Millimeter war gestern", html.escape(primary))
+                       .replace("Kameratechnik für präzisere Industrieroboter", html.escape(subtitle))
+                       .replace("Owli-AI Videocast</text>", "Owli-AI Videocast · BSc Ingenieur-Informatik</text>"))
+            stage_card(artwork.encode("utf-8"), intro)
+            stage_card((Path(work) / "nachspann.svg").read_bytes(), outro)
+        return [intro, outro, CARD_REFERENCE, LOGO_ARCHIVE, THM_LOGO, EU_FLAG, ROOT / cards["narration"], FUNDING]
+    neutral = [EP / f"publishing-{name}.svg" for name in ("vorspann", "nachspann")]
+    for source, dest in zip(neutral, (intro, outro), strict=True):
+        stage_card(source.read_bytes(), dest)
+    return [intro, outro, *neutral]
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--out", type=Path, required=True)
+    parser.add_argument("--manifest", type=Path, default=MANIFEST)
     args = parser.parse_args()
     for path, digest in EXPECTED.items():
         if sha256(path) != digest:
             raise ValueError(f"Different content at approved source {path}")
     browser = os.environ.get("REMOTION_BROWSER_EXECUTABLE", "/usr/local/bin/chromium")
-    episode = load_episode(MANIFEST)
+    manifest = args.manifest.resolve()
+    episode = load_episode(manifest)
     intro, body, outro, total = _timing(episode)
     intro_ms, outro_ms, total_ms = (round(n * 1000 / FPS) for n in (intro, outro, total))
     out = args.out.resolve()
     out.mkdir(parents=True, exist_ok=False)
     cards = episode["branding"]
-    card_sources = []
-    for key, name in (("intro", "vorspann"), ("outro", "nachspann")):
-        source, staged = EP / f"publishing-{name}.svg", ROOT / cards[key]
-        payload = source.read_bytes()
-        staged.parent.mkdir(parents=True, exist_ok=True)
-        try:
-            with staged.open("xb") as stream:
-                stream.write(payload)
-        except FileExistsError:
-            if staged.read_bytes() != payload:
-                raise
-        card_sources.extend((source, staged))
-    props = prepare(MANIFEST)
-    sources = [*EXPECTED, MANIFEST, EP / "publishing-master.py", MASTER.parent / "Master-Freigabe.json",
+    card_sources = stage_cards(episode)
+    narration = ROOT / cards["narration"] if cards.get("narration") else None
+    props = prepare(manifest)
+    sources = [*EXPECTED, manifest, EP / "publishing-master.py", MASTER.parent / "Master-Freigabe.json",
                ROOT / "video/package-lock.json", ROOT / "pipeline/owli_pipeline/postbranding.py",
                *(path for path in (ROOT / "video/src").rglob("*") if path.is_file()),
                *card_sources]
@@ -101,11 +138,15 @@ def main() -> None:
     media_sources = [*sources, opening, closing, pause]
     render_artifact(video, render_inputs(ROOT, media_sources, settings), {"kind": "stream-copy"},
                     lambda target: join_branding(target, segments, AUDIO, intro_ms=intro_ms,
-                                                 outro_ms=outro_ms, narration=None, total_ms=total_ms),
+                                                 outro_ms=outro_ms, narration=narration, total_ms=total_ms),
                     confirm_inputs=lambda: render_inputs(ROOT, media_sources, settings))
     cues = read_subtitles(MASTER.with_suffix(".srt"), episode["durationMs"] / 1000)
     shifted = [{**cue, "startMs": cue["startMs"] + intro_ms, "endMs": cue["endMs"] + intro_ms} for cue in cues]
-    render_artifact(video.with_suffix(".srt"), inputs, {"kind": "captions", "offsetMs": intro_ms},
+    if narration is not None:
+        shifted.extend({**cue, "startMs": cue["startMs"] + outro_ms, "endMs": cue["endMs"] + outro_ms}
+                       for cue in funding_cues())
+    render_artifact(video.with_suffix(".srt"), inputs,
+                    {"kind": "captions", "offsetMs": intro_ms, "outroMs": outro_ms},
                     lambda path: write_srt(shifted, path))
 
     def thumbnail(path: Path) -> None:

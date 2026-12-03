@@ -2,11 +2,11 @@
   "version": 1,
   "id": "industrierobotik-denavit-hartenberg",
   "language": "de",
-  "variant": "publishing-neutral",
-  "manifest": "publishing-episode.json",
+  "variant": "publishing-projektbranding",
+  "manifest": "publishing-projektbranding-episode.json",
   "project": "industrierobotik",
   "title": "Denavit-Hartenberg verstehen – Die Mathematik der Roboterkinematik",
-  "description": "Wie kommt man von der Geometrie eines Roboters zur Pose seiner Werkzeugspitze? Die zweite Folge der Owli-AI-Reihe Industrierobotik richtet sich an Studierende im BSc Ingenieur-Informatik an der Technischen Hochschule Mittelhessen. Sie erklärt Bezugssysteme, homogene Transformationen und die klassische Denavit-Hartenberg-Konvention. Ein vollständig durchgerechneter 2R-Arm und der ABB IRB 2400 zeigen, wie aus einzelnen Matrizen die TCP-Pose entsteht. Die beiden ABB-Modellrechnungen vergleichen dieselbe Kinematik bei gleicher Basis und gleichem Werkzeug.\n\nDie deutsche Narration wurde mit Google Charon synthetisch erzeugt. Untertitel stehen separat zur Verfügung. Begleitmaterialien sind eine Formelsammlung, Übungen, Musterlösungen und ein ausführbares Python-Beispiel.\n\nABB IRB 2400 · ROS-Industrial / ABB · Apache 2.0. https://github.com/ros-industrial/abb/tree/d14aa23e51ed6e57066b027c2422c6ea14c6c745/abb_irb2400_support\n\nFachquellen. Kevin M. Lynch und Frank C. Park, Modern Robotics (2017), https://modernrobotics.northwestern.edu/\nJacques Denavit und Richard S. Hartenberg, A Kinematic Notation for Lower-Pair Mechanisms Based on Matrices (1955), https://doi.org/10.1115/1.4011045.",
+  "description": "Wie kommt man von der Geometrie eines Roboters zur Pose seiner Werkzeugspitze? Die zweite Folge der Owli-AI-Reihe Industrierobotik richtet sich an Studierende im BSc Ingenieur-Informatik an der Technischen Hochschule Mittelhessen. Sie erklärt Bezugssysteme, homogene Transformationen und die klassische Denavit-Hartenberg-Konvention. Ein vollständig durchgerechneter 2R-Arm und der ABB IRB 2400 zeigen, wie aus einzelnen Matrizen die TCP-Pose entsteht. Die beiden ABB-Modellrechnungen vergleichen dieselbe Kinematik bei gleicher Basis und gleichem Werkzeug.\n\nDie deutsche Narration wurde mit Google Charon synthetisch erzeugt. Untertitel stehen separat zur Verfügung. Begleitmaterialien sind eine Formelsammlung, Übungen, Musterlösungen und ein ausführbares Python-Beispiel.\n\nABB IRB 2400 · ROS-Industrial / ABB · Apache 2.0. https://github.com/ros-industrial/abb/tree/d14aa23e51ed6e57066b027c2422c6ea14c6c745/abb_irb2400_support\n\nFachquellen. Kevin M. Lynch und Frank C. Park, Modern Robotics (2017), https://modernrobotics.northwestern.edu/\nJacques Denavit und Richard S. Hartenberg, A Kinematic Notation for Lower-Pair Mechanisms Based on Matrices (1955), https://doi.org/10.1115/1.4011045.\n\nDer Abspann informiert über die Förderung des Projekts IncluLearn.ai durch EFRE und das Land Hessen sowie die Kofinanzierung durch die Europäische Union. Er nennt das Institut für Technik und Informatik (ITI) und das Zentrum für blinde und sehbehinderte Studierende (BliZ) an der THM sowie die Carl-Strehl-Schule-Marburg (blista) als assoziierten Praxispartner.",
   "openingChapter": "Vorspann und Motivation",
   "chapterSceneIds": [
     "frames",
@@ -27,7 +27,7 @@
     "#DenavitHartenberg",
     "#Kinematik"
   ],
-  "fundingReview": "Neutrale Owli-AI-Fassung. Etwaige institutionelle Logos und projektspezifische Förderangaben brauchen eine eigene Freigabe für diese Episode.",
+  "fundingReview": "IncluLearn.ai-Projektbranding mit THM-Logo und deutscher Förderansage für Teil II vom Auftraggeber bestätigt. Der Förderhinweis bezieht sich auf das Projekt IncluLearn.ai.",
   "aiGeneratedAudio": true,
   "aiGeneratedIllustrations": false,
   "alteredContentReview": "required",
@@ -35,16 +35,17 @@
   "audience": "general",
   "media": {
     "video": {
-      "path": "data/renders/industrierobotik-denavit-hartenberg/publishing/Denavit-Hartenberg-Publishing-DE.mp4",
-      "sha256": "888afc515c7128f8ae91b54797ba5c55aeedc873fe857968904248278edfc19c"
+      "path": "data/renders/industrierobotik-denavit-hartenberg/publishing-projektbranding/Denavit-Hartenberg-Publishing-DE.mp4",
+      "sha256": "d04b5cfab89dcbab995508f7f6cbfe5770b613cbe7847d904cd7fb1d0b79a505"
     },
     "subtitles": {
-      "path": "data/renders/industrierobotik-denavit-hartenberg/publishing/Denavit-Hartenberg-Publishing-DE.srt",
-      "sha256": "29c247e98e0178facdba4eb4786830125a4e70b69df705bbcad1be4310eb0373"
+      "path": "data/renders/industrierobotik-denavit-hartenberg/publishing-projektbranding/Denavit-Hartenberg-Publishing-DE.srt",
+      "sha256": "5fac874afffc506e70caa847791f4f1504e67ce0e1e77867bef7d6cbf0835bc3"
     },
     "thumbnail": {
-      "path": "data/renders/industrierobotik-denavit-hartenberg/publishing/thumbnail.jpg",
+      "path": "data/renders/industrierobotik-denavit-hartenberg/publishing-projektbranding/thumbnail.jpg",
       "sha256": "fa17cc8828697da7d2ad719c042fa4a5f29f2ad75f34d20ff3a476017e98db98"
     }
-  }
+  },
+  "outroChapter": "Projekt IncluLearn.ai und Förderung"
 }
