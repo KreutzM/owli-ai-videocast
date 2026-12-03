@@ -4,7 +4,7 @@ Epic #44 · #45–#52 · Fachfreigabe A und Demonstratorfreigabe B liegen vor. V
 
 - [Sprechertext](sprechertext.md) mit 1.970 Wörtern und [Regie für alle 18 Szenen](storyboard.md). Die 19:00-Zeitachse bleibt gültig.
 - [Fachprüfung](fachpruefung.md), [lokale Rendernachweise](phase-a-review.md) und [Regie des 75-s-Demonstrators](demonstrator.md).
-- Phase A bearbeitet #45 und liefert Nachweise für #46, #48–#51. Der 75-Sekunden-Demonstrator ist für #47 freigegeben. Die vollständigen Szenen, Narration und Alignment sind für die Abnahme C in #47–#52 vorbereitet. Kein Issue durch diesen Entwurf abgeschlossen.
+- Phase A bearbeitet #45 und liefert Nachweise für #46, #48–#51. Der 75-Sekunden-Demonstrator ist für #47 freigegeben. Die vollständige Vorschau hat Freigabe C erhalten. Die drei Restkorrekturen und die dokumentierte Full-HD-Abnahme betreffen #47–#52. Kein Issue durch diesen Entwurf abgeschlossen.
 
 ## Zielgruppe und Ergebnis
 BSc Ingenieur-Informatik an der THM; Teil II der Reihe, aber mit kurzer eigenständiger Wiederholung. 19:00 Hauptfilm (15–20 min); freigegebenes Branding separat. Google Charon als Vorschlag, Full HD 30 fps, separate SRT. Ziel sind selbstständige Frame-Zuordnung, Tabellenableitung und überprüfbare FK, nicht Auswendiglernen.
@@ -39,4 +39,4 @@ Große mathematische Boards, Achsen x rot/y grün/z blau mit Textkennzeichnung, 
 - Denavit/Hartenberg (1955), Journal of Applied Mechanics 22, 215–221: https://doi.org/10.1115/1.4011045
 - Versioniertes ROS-Industrial-Modell: assets/models/abb-irb2400/README.md (Apache 2.0).
 
-Fachtext, Timing und Storyboard aus Phase A wurden am 2. Dezember 2026 im Produktionschat freigegeben. Der Demonstrator (B) und die Generierung mit Google Charon sind freigegeben. Die vollständige vertonte Prüffassung liegt für die Sicht-, Hör- und Fachabnahme (C) vor. Der Endexport folgt nach C und hat eine eigene Abnahme (D). Branding, Förderzuordnung und Publikation werden separat bestätigt. [Produktionsprüfung](produktion-review.md)
+Fachtext, Timing und Storyboard aus Phase A wurden am 2. Dezember 2026 im Produktionschat freigegeben. Der Demonstrator (B) und die Generierung mit Google Charon sind freigegeben. Die vollständige vertonte Vorschau (C) ist mit drei gezielten Nacharbeiten freigegeben. Der darauf folgende Full-HD-Hauptfilm hat eine eigene Sicht-, Hör- und Untertitelabnahme (D). Branding, Förderzuordnung und Publikation werden separat bestätigt. [Produktionsprüfung](produktion-review.md) · [Visuelle Endprüfung](final-visual-review.md)

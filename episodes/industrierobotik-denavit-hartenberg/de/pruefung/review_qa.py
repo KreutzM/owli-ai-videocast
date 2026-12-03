@@ -6,6 +6,7 @@ import json
 import re
 import subprocess
 from collections import Counter
+from fractions import Fraction
 from pathlib import Path
 
 import numpy as np
@@ -72,6 +73,39 @@ def sheet(movie, frame_numbers, width, cols, target):
                     "-vf",filters,"-frames:v","1","-q:v","2","-update","1",str(target)],check=True)
 
 
+
+def math_details(movie, scenes, fps, output):
+    output.mkdir(exist_ok=False)
+    catalogue = []
+    for scene in scenes:
+        steps = scene["mathBoard"]["steps"]
+        duration = scene["endMs"] - scene["startMs"]
+        for index, step in enumerate(steps):
+            end = steps[index + 1]["atMs"] if index + 1 < len(steps) else duration
+            middle = (step["atMs"] + end) / 2
+            states = [("Lesestand", middle)]
+            motion = step.get("motionView") or step.get("rotationMotion")
+            if motion:
+                stop = motion["endMs"]
+                states.append(("Zwischenzustand", step["atMs"] + .37*(stop - step["atMs"])))
+                if stop + 100 < end:
+                    states.append(("Endzustand", stop + 100))
+            for state, ms in states:
+                frame = round((scene["startMs"] + ms)*fps / 1000)
+                catalogue.append({"frame": frame, "scene": scene["id"], "title": step["title"], "state": state})
+    catalogue = sorted({sample["frame"]: sample for sample in catalogue}.values(), key=lambda sample: sample["frame"])
+    select = "+".join(f"eq(n,{sample['frame']})" for sample in catalogue)
+    subprocess.run(["ffmpeg", "-v", "error", "-n", "-threads", "2", "-i", str(movie),
+                    "-filter_threads", "1", "-vf", f"select='{select}'", "-fps_mode", "passthrough",
+                    "-frames:v", str(len(catalogue)), str(output / "%03d.png")], check=True)
+    for i, sample in enumerate(catalogue, 1):
+        png = f"{i:03d}.png"
+        assert (output / png).is_file()
+        sample["file"] = png
+    (output / "Katalog.json").write_text(json.dumps(catalogue, ensure_ascii=False, indent=2) + "\n")
+    return len(catalogue)
+
+
 def isolated_frame_detail(movie, count):
     """Find one-frame interruptions while discounting persistent scene cuts."""
     raw = checked("ffmpeg", "-v", "error", "-threads", "2", "-i", str(movie),
@@ -131,6 +165,12 @@ def main():
     assert (v["width"],v["height"],v["avg_frame_rate"],v["nb_frames"])== (width, height, f"{fps}/1", str(count))
     assert all(abs(float(s["duration"]) - duration) <= .001 for s in streams)
     assert all(abs(float(s["start_time"])) <= .001 for s in streams)
+    pts = checked("ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
+                  "packet=pts", "-of", "csv=p=0", str(args.movie), text=True)
+    timestamps = sorted(int(line) for line in pts.splitlines())
+    period = Fraction(v["time_base"]) * fps
+    if len(timestamps) != count or any(t * period != i for i, t in enumerate(timestamps)):
+        raise ValueError("The complete video packet clock is not uniform")
     subprocess.run(["ffmpeg","-v","error","-xerror","-threads","2","-i",str(args.movie),"-f","null","-"],check=True)
     (work/"ffprobe.json").write_text(json.dumps(info,indent=2)+"\n")
     strips = checked("ffmpeg", "-v","error","-threads","2","-i",str(args.movie),
@@ -166,12 +206,13 @@ def main():
     cuts = [(s["startMs"]*fps+999)//1000 for s in scenes[1:]]
     around = [f for n in cuts for f in (n-1,n)]
     sheet(args.movie,around,320,6,work/"Kontaktbogen-17-Schnitte.jpg")
+    detail_count = math_details(args.movie, scenes, fps, work/"Details-1080p") if args.full_hd else 0
     result = {"resolution": [width, height], "fps": fps, "frameCount": count, "durationSeconds": duration,
-              "fullDecode": True, "darkBandMaxRgb": band_peak,
+              "fullDecode": True, "uniformVideoPacketClock": True, "darkBandMaxRgb": band_peak,
               "audioAgainstMaster": audio_result,
               "highestIsolatedFrameScore":picture_spike,
               "subtitleCues":len(cues),"exactCaptionWords":len(words),"syncWindows":windows,
-              "rasterSeconds":12,"rasterFrames":len(grid),"cutFrames":len(around)}
+              "rasterSeconds":12,"rasterFrames":len(grid),"cutFrames":len(around),"fullHdMathDetails":detail_count}
     (work/"Pruefprotokoll.json").write_text(json.dumps(result,ensure_ascii=False,indent=2)+"\n")
     print(json.dumps(result,ensure_ascii=False))
 

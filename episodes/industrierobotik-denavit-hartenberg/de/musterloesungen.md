@@ -30,7 +30,9 @@ q=0:              q1=90°:
 [ 0  0  0     1 ] [ 0  0  0     1 ]
 ```
 
-Die Rotationen sind Ry(π/2) bzw. Rz(π/2) Ry(π/2). ## 6 · Gerichtete DH-Zeile
+Die Rotationen sind Ry(π/2) bzw. Rz(π/2) Ry(π/2).
+
+## 6 · Gerichtete DH-Zeile
 
 Beide x-Achsen zeigen in dieselbe Richtung, also ist θ=0°. Vom alten Ursprung zum ersten Fußpunkt geht es 0,38 m in positiver z-Richtung. Entlang der Normalen liegen 0,65 m in positiver x-Richtung. Gleichgerichtete z-Achsen ergeben α=0°. Bei entgegengesetztem zweitem z und gleicher x-Wahl beträgt α=180°. θ, d und a behalten ihre Werte.
 

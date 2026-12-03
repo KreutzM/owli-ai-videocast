@@ -134,3 +134,57 @@ uv run --locked python "$EP/pruefung/lehrmaterial_pdf.py" "$EP" \
   --browser "$REMOTION_BROWSER_EXECUTABLE"
 uv run --locked python "$EP/python-beispiel.py"
 ```
+
+## Full-HD-Hauptfilm zur Freigabe D
+
+Der reproduzierbare Render verwendet den vorhandenen Master `charon-mix-4`, die korrigierte WhisperX-Wortzeitachse und dieselbe Bildregie wie die abgenommene 720p-Vorschau. Die aus deren SRT übernommenen 201 Segmente werden separat ausgeliefert. Für Wiederholungen mit einem anderen Git-Stand frische Ausgabe- und Asset-Verzeichnisse wählen.
+
+```bash
+EP=episodes/industrierobotik-denavit-hartenberg/de
+ROOT_RENDERS=data/renders/industrierobotik-denavit-hartenberg
+BASE="$ROOT_RENDERS/review-1/Denavit-Hartenberg-Review-Freigabe-DE"
+OUT="$ROOT_RENDERS/review-final"
+ASSETS=data/scene-assets/industrierobotik-dh-review-final-v2
+AUDIO=data/audio/industrierobotik-dh
+MASTER="$AUDIO/charon-mix-4"
+WHISPER_PY=../owli-ai-videocast/.venv-whisperx/bin/python
+PICTURE="$OUT/Denavit-Hartenberg-Full-HD-Bildrender"
+TARGET="$OUT/Denavit-Hartenberg-Final-Review-DE"
+export REMOTION_BROWSER_EXECUTABLE=/usr/local/bin/chromium
+
+uv run --locked python "$EP/production.py" --assets "$ASSETS" --variant review-final \
+  --audio "$MASTER/Denavit-Hartenberg-Charon-DE.wav" --captions "$BASE.json" \
+  --anchors "$AUDIO/charon-mix-2/anchors.json"
+ROBOTIK_OUT="$ASSETS" node episodes/industrierobotik-grundlagen/de/modelle.mjs
+MANIFEST="$ASSETS/episode-review-final.json"
+uv run --locked owli validate "$MANIFEST"
+node --experimental-strip-types video/scripts/check-dh-final-motion.mjs "$MANIFEST"
+uv run --locked python "$EP/pruefung/verify_cad.py" "$ASSETS"
+
+mkdir -p "$OUT"
+cp --update=none "$BASE.srt" "$TARGET.srt"
+cmp "$BASE.srt" "$TARGET.srt"
+/usr/bin/time -v -o "$OUT/Renderressourcen.txt" uv run --locked python "$EP/render_reference.py" \
+  "$MANIFEST" "$PICTURE.mp4" --gl angle-egl --evidence "$TARGET.srt" --evidence "$BASE.json" \
+  --evidence "$AUDIO/charon-mix-2/anchors.json" --evidence "$MASTER/corrected.words.json"
+uv run --locked python "$EP/pruefung/mux_review.py" "$PICTURE.mp4" \
+  "$MASTER/Denavit-Hartenberg-Charon-DE.wav" "$TARGET.srt" "$TARGET.mp4"
+OMP_NUM_THREADS=2 OPENBLAS_NUM_THREADS=2 "$WHISPER_PY" "$EP/pruefung/review_qa.py" \
+  "$TARGET.mp4" "$MANIFEST" "$MASTER/Denavit-Hartenberg-Charon-DE.wav" "$BASE.json" \
+  --full-hd --subtitle "$TARGET.srt" > "$OUT/QA-Auswertung.txt"
+```
+
+Die Korrekturclips für DH-FQ-01 bis DH-FQ-03 wurden aus derselben Komposition separat gerendert. Ihre Intervalle in 30-fps-Frames lauten `12570–12659`, `13005–13094`, `20970–21059`, `21645–21734`, `21165–21254` und `21960–22049`. Ein Beispiel für die Neuprüfung des Vorher-Nachher-Bogens steht unten.
+
+```bash
+CLIPS="$OUT/Restkorrekturen"
+for sample in Normalen-Konstruktion:12570-12659 Normalen-Loesung:13005-13094 \
+  Winkel-q1:20970-21059 Winkel-q2:21645-21734 Ziel-q1:21165-21254 Ziel-q2:21960-22049
+do
+  uv run --locked python "$EP/render_reference.py" "$MANIFEST" "$CLIPS/${sample%:*}.mp4" \
+    --gl angle-egl --frames "${sample#*:}"
+done
+uv run --locked python "$EP/pruefung/fq_evidence.py" "$BASE.mp4" "$CLIPS"
+```
+
+Die [visuelle Endprüfung](final-visual-review.md) dokumentiert, welche Bilder, Tonfenster, Quellen und Ausgabedateien dem Abnahmestand zugrunde liegen.
