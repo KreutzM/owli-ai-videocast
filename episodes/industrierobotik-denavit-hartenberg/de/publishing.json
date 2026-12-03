@@ -1,0 +1,50 @@
+{
+  "version": 1,
+  "id": "industrierobotik-denavit-hartenberg",
+  "language": "de",
+  "variant": "publishing-neutral",
+  "manifest": "publishing-episode.json",
+  "project": "industrierobotik",
+  "title": "Denavit-Hartenberg verstehen – Die Mathematik der Roboterkinematik",
+  "description": "Wie kommt man von der Geometrie eines Roboters zur Pose seiner Werkzeugspitze? Die zweite Folge der Owli-AI-Reihe Industrierobotik richtet sich an Studierende im BSc Ingenieur-Informatik an der Technischen Hochschule Mittelhessen. Sie erklärt Bezugssysteme, homogene Transformationen und die klassische Denavit-Hartenberg-Konvention. Ein vollständig durchgerechneter 2R-Arm und der ABB IRB 2400 zeigen, wie aus einzelnen Matrizen die TCP-Pose entsteht. Die beiden ABB-Modellrechnungen vergleichen dieselbe Kinematik bei gleicher Basis und gleichem Werkzeug.\n\nDie deutsche Narration wurde mit Google Charon synthetisch erzeugt. Untertitel stehen separat zur Verfügung. Begleitmaterialien sind eine Formelsammlung, Übungen, Musterlösungen und ein ausführbares Python-Beispiel.\n\nABB IRB 2400 · ROS-Industrial / ABB · Apache 2.0. https://github.com/ros-industrial/abb/tree/d14aa23e51ed6e57066b027c2422c6ea14c6c745/abb_irb2400_support\n\nFachquellen. Kevin M. Lynch und Frank C. Park, Modern Robotics (2017), https://modernrobotics.northwestern.edu/\nJacques Denavit und Richard S. Hartenberg, A Kinematic Notation for Lower-Pair Mechanisms Based on Matrices (1955), https://doi.org/10.1115/1.4011045.",
+  "openingChapter": "Vorspann und Motivation",
+  "chapterSceneIds": [
+    "frames",
+    "homogeneous",
+    "order",
+    "dh-frames",
+    "dh-factors",
+    "planar-table",
+    "abb-table",
+    "quiz",
+    "outro"
+  ],
+  "playlists": [
+    "Ingenieur-Informatik – Robotik"
+  ],
+  "hashtags": [
+    "#Robotik",
+    "#DenavitHartenberg",
+    "#Kinematik"
+  ],
+  "fundingReview": "Neutrale Owli-AI-Fassung. Etwaige institutionelle Logos und projektspezifische Förderangaben brauchen eine eigene Freigabe für diese Episode.",
+  "aiGeneratedAudio": true,
+  "aiGeneratedIllustrations": false,
+  "alteredContentReview": "required",
+  "category": "science-and-technology",
+  "audience": "general",
+  "media": {
+    "video": {
+      "path": "data/renders/industrierobotik-denavit-hartenberg/publishing/Denavit-Hartenberg-Publishing-DE.mp4",
+      "sha256": "888afc515c7128f8ae91b54797ba5c55aeedc873fe857968904248278edfc19c"
+    },
+    "subtitles": {
+      "path": "data/renders/industrierobotik-denavit-hartenberg/publishing/Denavit-Hartenberg-Publishing-DE.srt",
+      "sha256": "29c247e98e0178facdba4eb4786830125a4e70b69df705bbcad1be4310eb0373"
+    },
+    "thumbnail": {
+      "path": "data/renders/industrierobotik-denavit-hartenberg/publishing/thumbnail.jpg",
+      "sha256": "fa17cc8828697da7d2ad719c042fa4a5f29f2ad75f34d20ff3a476017e98db98"
+    }
+  }
+}

@@ -36,7 +36,7 @@ def encode_card(still: Path, target: Path, frames: int) -> None:
 
 def join_branding(
     target: Path, videos: list[tuple[Path, int]], master: Path, *,
-    intro_ms: int, outro_ms: int, narration: Path, total_ms: int,
+    intro_ms: int, outro_ms: int, narration: Path | None, total_ms: int,
 ) -> None:
     """Copy the four verified picture streams and encode one continuous AAC track."""
     streams = []
@@ -51,11 +51,17 @@ def join_branding(
     if any(stream != streams[0] for stream in streams):
         raise ValueError(f"Incompatible video streams: {streams}")
 
-    graph = (
-        f"[1:a]adelay={intro_ms}:all=1[main];"
-        f"[2:a]aresample=24000,adelay={outro_ms}:all=1[fund];"
-        f"[main][fund]amix=inputs=2:duration=longest:normalize=0,apad,atrim=duration={total_ms}ms[a]"
-    )
+    delay = f"[1:a]adelay={intro_ms}:all=1"
+    tail = f"apad,atrim=duration={total_ms}ms[a]"
+    audio_inputs = ["-i", str(master)]
+    graph = f"{delay},{tail}"
+    if narration is not None:
+        audio_inputs.extend(("-i", str(narration)))
+        graph = (
+            f"{delay}[main];"
+            f"[2:a]aresample=24000,adelay={outro_ms}:all=1[fund];"
+            f"[main][fund]amix=inputs=2:duration=longest:normalize=0,{tail}"
+        )
     with TemporaryDirectory(prefix="owli-ffconcat-") as directory:
         concat = Path(directory) / "segments.ffconcat"
         # Files are named with fixed identifiers in a private directory. The explicit frame durations
@@ -67,6 +73,6 @@ def join_branding(
             lines.extend((f"file {link.name}", f"duration {frames / FPS:.9f}"))
         concat.write_text("\n".join(lines) + "\n", encoding="utf-8")
         ffmpeg("-filter_complex_threads", "1", "-f", "concat", "-safe", "1", "-i", str(concat),
-               "-i", str(master), "-i", str(narration), "-filter_complex", graph, "-map", "0:v:0",
+               *audio_inputs, "-filter_complex", graph, "-map", "0:v:0",
                "-map", "[a]", "-c:v", "copy", "-c:a", "aac", "-b:a", "128k",
                "-movflags", "+faststart", str(target))
