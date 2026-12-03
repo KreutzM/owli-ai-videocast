@@ -290,14 +290,16 @@ def prepare_publication(
     with tempfile.TemporaryDirectory(prefix=".publishing-", dir=output.parent) as temp:
         stage = Path(temp) / "package"
         stage.mkdir()
-        if thumbnail is None:
+        if thumbnail is None and "thumbnail" not in metadata.get("media", {}):
             staged_thumb = stage / "thumbnail.jpg"
             render_thumbnail(metadata, stage.parent / staged_thumb.name)
             shutil.move(stage.parent / staged_thumb.name, staged_thumb)
         else:
-            thumbnail, _ = _input(metadata, "thumbnail", thumbnail, {".png", ".jpg", ".jpeg"})
+            thumbnail, thumbnail_hash = _input(metadata, "thumbnail", thumbnail, {".png", ".jpg", ".jpeg"})
             staged_thumb = stage / ("thumbnail" + thumbnail.suffix.lower())
             shutil.copy2(thumbnail, staged_thumb)
+            if _digest(staged_thumb) != thumbnail_hash:
+                raise ValueError("Source thumbnail changed during packaging")
         _check_thumbnail(staged_thumb)
         shutil.copy2(video, stage / "video.mp4")
         if _digest(stage / "video.mp4") != video_hash or _digest(subtitles) != srt_hash:

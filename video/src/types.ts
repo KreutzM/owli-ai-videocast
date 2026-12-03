@@ -84,12 +84,36 @@ type BoardVector = [number, number, number];
 type BoardRow = [number, number, number, number];
 type BoardTransform = [BoardRow, BoardRow, BoardRow, BoardRow];
 
+type BoardCamera = {right: BoardVector; up: BoardVector; center: BoardVector; pixelsPerUnit: number};
+type BoardPrimitive = {
+  kind: "rotate" | "translate"; axis: 0 | 1 | 2; amount: number;
+  space: "local" | "world"; base: BoardTransform; post?: BoardTransform;
+};
+type RigidView = {
+  type: "rigid"; endMs: number; camera: BoardCamera; primitive: BoardPrimitive;
+  valueLabel: string; matrixLabel: string; rotationOnly?: boolean; postLabel?: string;
+  showTarget?: boolean; planarAngleLabel?: string; postCallout?: "left" | "right"; focusCell?: [number, number];
+  probe?: {vector: BoardVector; w: 0 | 1; inputLabel: string; outputLabel: string; fixed?: boolean};
+};
+type ConstructionView = {
+  type: "construction"; endMs: number; camera: BoardCamera;
+  from: [BoardVector, BoardVector]; to: [BoardVector, BoardVector];
+  footLabels: [string, string]; distanceLabel: string; solutionDetail?: string;
+};
+export type BoardMotionView = RigidView | ConstructionView;
+
 export type MathBoardData = {
+  cadPanel?: {width: number; height: number};
   steps: {
     atMs: number;
     title: string;
     detail: string;
     rotationMotion?: {label: string; axis: "x" | "y" | "z"; endMs: number; angleRad: number; base: BoardTransform};
+    motionView?: BoardMotionView;
+    comparisonView?: BoardMotionView;
+    notes?: string[];
+    cellHighlights?: {matrix: number; row?: number; column?: number}[];
+    dotProduct?: {row: number; column: number; termTimesMs: number[]};
     matrices: {label: string; rows: (number | string)[][]; headers?: string[]}[];
     frames: {label: string; transform: BoardTransform}[];
     segments: {from: BoardVector; to: BoardVector; color: string; label?: string}[];

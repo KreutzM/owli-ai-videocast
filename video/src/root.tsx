@@ -18,6 +18,18 @@ export const Root: React.FC = () => (
         durationInFrames: episodeTiming(props, 30).total
       })}
     />
+    <Composition
+      id="OwliPodcastPreview"
+      component={Episode}
+      width={1920}
+      height={1080}
+      fps={15}
+      durationInFrames={225}
+      defaultProps={demo}
+      calculateMetadata={({props}) => ({
+        durationInFrames: episodeTiming(props, 15).total
+      })}
+    />
     <Still
       id="OwliThumbnail"
       component={Thumbnail}

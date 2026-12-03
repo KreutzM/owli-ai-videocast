@@ -155,3 +155,112 @@ def test_cad_reference_clock(tmp_path):
     path.write_text(json.dumps(manifest), encoding="utf-8")
     with pytest.raises(ValueError, match="Invalid math board motion"):
         load_episode(path)
+
+
+@pytest.mark.parametrize("change", ["row", "column", "clock", "symbolic", "shape"])
+def test_product_study_validates_operands_and_clock(tmp_path, change):
+    manifest = runpy.run_path(str(EP / "plan.py"))["product_study"]()
+    step, result = manifest["scenes"][0]["mathBoard"]["steps"]
+    dot = step["dotProduct"]
+    left, right = [matrix["rows"] for matrix in step["matrices"]]
+    terms = [v * r[dot["column"]] for v, r in zip(left[dot["row"]], right, strict=True)]
+    assert terms == pytest.approx([0.175, 0.525, 0, 0.5])
+    assert sum(terms) == pytest.approx(result["matrices"][0]["rows"][1][3])
+    target = tmp_path / "manifest.json"
+    target.write_text(json.dumps(manifest), encoding="utf-8")
+    assert load_episode(target) == manifest
+    if change == "row":
+        dot["row"] = 4
+    elif change == "column":
+        dot["column"] = 4
+    elif change == "clock":
+        dot["termTimesMs"][-1] = result["atMs"]
+    elif change == "symbolic":
+        left[1][0] = "sθ"
+    else:
+        right.pop()
+    target.write_text(json.dumps(manifest), encoding="utf-8")
+    with pytest.raises(ValueError, match="Invalid math board dot product"):
+        load_episode(target)
+
+
+@pytest.mark.parametrize("change", ["camera", "foot", "clock", "base"])
+def test_demonstrator_rejects_invalid_motion(tmp_path, change):
+    module = runpy.run_path(str(EP / "plan.py"))
+    root = EP.parents[2]
+    data, plan = module["build_demonstrator"](root / "data/scene-assets/test-dh-demo")
+    assert data == module["build_demonstrator"](root / "data/scene-assets/test-dh-demo")[0]
+    assert data["durationMs"] == 75_000
+    assert [(s["startMs"], s["endMs"]) for s in data["scenes"]] == [
+        (0, 15_000), (15_000, 35_000), (35_000, 55_000), (55_000, 75_000),
+    ]
+    assert plan["mathCad"]["panel"] == data["scenes"][-1]["mathBoard"]["cadPanel"]
+    path = tmp_path / "demo.json"
+    path.write_text(json.dumps(data), encoding="utf-8")
+    assert load_episode(path) == data
+    probe = data["scenes"][0]["mathBoard"]["steps"][0]["motionView"]
+    if change == "camera":
+        probe["camera"]["right"] = probe["camera"]["up"]
+    elif change == "foot":
+        construction = data["scenes"][1]["mathBoard"]["steps"][0]["motionView"]
+        construction["to"][1][1] += .2
+    elif change == "clock":
+        probe["endMs"] = 4500
+    else:
+        probe["primitive"]["base"][0][0] = -1
+    path.write_text(json.dumps(data), encoding="utf-8")
+    with pytest.raises(ValueError, match="math board|determinant"):
+        load_episode(path)
+
+
+def test_full_production_keeps_cad_board_and_narration_clock_together(tmp_path, monkeypatch):
+    monkeypatch.syspath_prepend(str(EP))
+    build = runpy.run_path(str(EP / "production.py"))["build"]
+    assets = EP.parents[2] / "data/scene-assets/test-dh-production"
+    manifest, plan = build(assets, anchors={"abb-check": {"11000": 8400, "29000": 30_900}})
+    assert manifest["durationMs"] == 1_140_000
+    assert len(manifest["scenes"]) == 18
+    assert all(a["endMs"] == b["startMs"] for a, b in pairwise(manifest["scenes"]))
+    path = tmp_path / "manifest.json"
+    path.write_text(json.dumps(manifest), encoding="utf-8")
+    assert load_episode(path) == manifest
+    abb = next(s for s in manifest["scenes"] if s["id"] == "abb-check")
+    motion = abb["mathBoard"]["steps"][1]
+    times = plan["motionTimes"]["abb-check"]["abb-check"]
+    assert motion["atMs"] == 8400 == times[1]*1000
+    assert motion["rotationMotion"]["endMs"] == times[2]*1000
+    assert times[3] == pytest.approx(30.9)
+    assert len(plan["mathCadScenes"]) == 5
+
+
+@pytest.mark.parametrize("scene_id, step_index, target, total", [
+    ("planar-table", 0, 30, None),
+    ("planar-table", 2, 60, "q₁ + q₂"),
+    ("planar-product", 4, 60, "q₁ + q₂"),
+])
+def test_final_motion_uses_data_driven_current_and_target(monkeypatch, scene_id, step_index, target, total):
+    monkeypatch.syspath_prepend(str(EP))
+    build = runpy.run_path(str(EP / "production.py"))["build"]
+    manifest, _ = build(EP.parents[2] / "data/scene-assets/test-dh-final")
+    scene = next(s for s in manifest["scenes"] if s["id"] == scene_id)
+    step = scene["mathBoard"]["steps"][step_index]
+    view = step["motionView"]
+    assert view["showTarget"]
+    assert math.degrees(view["primitive"]["amount"]) == pytest.approx(target)
+    assert view.get("planarAngleLabel") == total
+    assert view["postCallout"] == "left"
+    assert f"= {target}°" not in step["detail"]
+
+
+def test_dynamic_normal_caption_distinguishes_candidate_and_solution(monkeypatch):
+    monkeypatch.syspath_prepend(str(EP))
+    build = runpy.run_path(str(EP / "production.py"))["build"]
+    manifest, _ = build(EP.parents[2] / "data/scene-assets/test-dh-final")
+    scene = next(s for s in manifest["scenes"] if s["id"] == "dh-frames")
+    construction = scene["mathBoard"]["steps"][1]
+    assert "Variation" in construction["detail"]
+    assert "kürzeste" in construction["motionView"]["solutionDetail"]
+    cases = next(s for s in manifest["scenes"] if s["id"] == "dh-cases")
+    coaxial = cases["mathBoard"]["steps"][4]["motionView"]
+    assert coaxial["to"][0] == coaxial["to"][1]
+    assert "solutionDetail" not in coaxial

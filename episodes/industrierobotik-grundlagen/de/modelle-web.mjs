@@ -155,7 +155,7 @@ function robot(w, toolMarker=true) {
   return {base,tcp,joints,pivots,links};
 }
 
-function animateRobot(w,r,id,seconds,comparison=false) {
+function animateRobot(w,r,id,seconds,comparison=false,kinematicsOnly=false) {
   const poses=plan.motions[id]??plan.motions.chain;
   const sceneId=comparison?"trajectory":id;
   const times=plan.motionTimes?.[sceneId]?.[id]?.map(Math.fround);
@@ -192,6 +192,7 @@ function animateRobot(w,r,id,seconds,comparison=false) {
       throw Error("Renderer/Python TCP disagreement: "+id+" sample "+sample);
   }
   r.joints.forEach((j,i)=>j.child.quaternion.setFromAxisAngle(j.axis,poses[0][i]));
+  if(kinematicsOnly)return;
   if(id==="axes"||id==="singularity"){
     r.joints.forEach((j,i)=>{
       if(plan.production&&id==="singularity"&&i!==3&&i!==5)return;
@@ -674,33 +675,58 @@ function dh(w,seconds){
 const wristMeshes = r => ["link_4", "link_5", "link_6", "tool0"]
   .flatMap(name => r.links.get(name).children.filter(child => child.isMesh));
 
+function cadTeachingOverlays(w, overlays, convert) {
+  for (const overlay of overlays) {
+    const group=w.group(w.scene);
+    for (const line of overlay.lines??[]) {
+      const color=Number.parseInt(line.color.slice(1),16);
+      const points=[line.from,line.to].map(world);
+      const marker=w.rod(...points,.012,color,group);
+      if(marker)marker.userData.lessonOverlay=true;
+      if(line.label)w.label(group,line.label,points[1],color,{required:true,fontSize:23,screenOffset:[0,-22]});
+    }
+    for (const frame of overlay.frames??[]) {
+      const anchor=w.group(group);
+      anchor.applyMatrix4(new T.Matrix4().set(...frame.transform.flat()).premultiply(convert));
+      w.frame(anchor,frame.length??.17);
+      w.label(anchor,frame.label,[.04,0,.03],C.white,{required:true,fontSize:22,screenOffset:[0,-30]});
+    }
+    w.stepVisible(group,overlay.start,overlay.end);
+  }
+}
+
 window.exportTeachingScene=async(id)=>{
   const [,seconds]=plan.scenes.find(s=>s[0]===id);
   const review = Boolean(plan.visualReview);
   const w=stage(seconds,!(plan.production&&["ik2r","fk2r","dh"].includes(id)));
   let subjects, mode="single";
-  if(plan.mathCad?.id===id){
+  const mathCad=plan.mathCadScenes?.[id]??(plan.mathCad?.id===id?plan.mathCad:null);
+  if(mathCad){
     const r=robot(w);
-    animateRobot(w,r,id,seconds);
-    // z_0 is the first DH joint axis. The first joint's pivot is on that line.
-    const axis=r.joints[0].axis.toArray();
-    const marker=w.rod(axis.map(x=>-.16*x),axis.map(x=>.72*x),.018,C.cyan,r.joints[0].pivot);
-    marker.userData.lessonOverlay=true;
-    w.label(r.joints[0].pivot,"z₀ / A1",axis.map(x=>.77*x),C.cyan,{required:true,fontSize:26});
+    animateRobot(w,r,id,seconds,false,true);
+    if (mathCad.axisLabel !== false) {
+      // z_0 is the first DH joint axis. The first joint's pivot is on that line.
+      const axis=r.joints[0].axis.toArray();
+      const marker=w.rod(axis.map(x=>-.16*x),axis.map(x=>.72*x),.018,C.cyan,r.joints[0].pivot);
+      marker.userData.lessonOverlay=true;
+      w.label(r.joints[0].pivot,"z₀ / A1",axis.map(x=>.77*x),C.cyan,{required:true,fontSize:26});
+    }
     w.frame(r.tcp,.20);
+    if(mathCad.panel)w.label(r.tcp,"TCP",[0,0,.24],C.cyan,{required:true,fontSize:24});
     const convert=new T.Matrix4().makeRotationX(-Math.PI/2);
     const poses=plan.motions[id];
     for(let i=0;i<poses.length;i++){
       r.joints.forEach((j,k)=>j.child.quaternion.setFromAxisAngle(j.axis,poses[i][k]));
       r.tcp.updateWorldMatrix(true,false);
-      const expected=new T.Matrix4().set(...plan.mathCad.tcpFrames[i].flat()).premultiply(convert);
+      const expected=new T.Matrix4().set(...mathCad.tcpFrames[i].flat()).premultiply(convert);
       if(r.tcp.matrixWorld.elements.some((v,j)=>Math.abs(v-expected.elements[j])>1e-7))
         throw Error("CAD reference TCP pose mismatch at "+i);
     }
     r.joints.forEach((j,k)=>j.child.quaternion.setFromAxisAngle(j.axis,poses[0][k]));
-    w.camera([.20,.85,0],3.7,false,[[0,43,3.7,.95],[1,43,3.7,.95]]);
+    w.camera([.20,.85,0],3.7,false,mathCad.camera??[[0,43,3.7,.95],[1,43,3.7,.95]]);
+    cadTeachingOverlays(w,mathCad.overlays??[],convert);
     const times=plan.motionTimes[id][id];
-    w.scene.userData.framing=fitFraming(w,seconds,"single",false,[{roots:[r.base],kind:"DH CAD reference",margin:.86}],times,{width:760,height:490});
+    w.scene.userData.framing=fitFraming(w,seconds,"single",false,[{roots:[r.base],kind:"DH CAD reference",margin:.86}],times,mathCad.panel??{width:760,height:490});
   }
   else if(id==="fk2r"||id==="ik2r")planar(w,id,seconds);
   else if(id==="dh"){

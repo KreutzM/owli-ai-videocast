@@ -8,10 +8,12 @@ from pathlib import Path
 
 from owli_pipeline.robotics import (
     IRB2400_DH,
+    cross,
     dh_fk,
     dh_frames,
     eye,
     load_irb,
+    norm,
     position,
     rotation,
     translation,
@@ -25,6 +27,9 @@ MODEL = ROOT / "assets/models/abb-irb2400/abb-irb2400.urdf"
 OUT = ROOT / "data/scene-assets/industrierobotik-denavit-hartenberg"
 CYAN, AMBER, ORANGE = "#68DCE5", "#D99239", "#E47B36"
 ZERO = [0., 0., 0.]
+DH_EXAMPLE = (math.radians(35), .38, .65, math.radians(65))
+PLANAR_ANGLES = (math.radians(30), math.radians(60))
+PLANAR_LENGTHS = (1., .7)
 
 
 def fmt(value):
@@ -71,13 +76,12 @@ def board_steps():
     inverse = rigid_inverse(t)
     base = frame("0", eye())
     moved = frame("1", t)
-    q1, q2 = math.radians(30), math.radians(60)
-    a1, a2 = dh_matrix(q1, 0, 1, 0), dh_matrix(q2, 0, .7, 0)
+    a1, a2 = (dh_matrix(q, 0, length, 0) for q, length in zip(PLANAR_ANGLES, PLANAR_LENGTHS, strict=True))
     planar = compose(a1, a2)
     planar_frames = [eye(), a1, planar]
     pf = [frame(str(i), x) for i, x in enumerate(planar_frames)]
     ps = chain_segments(planar_frames)
-    factors = dh_factors(math.radians(35), .38, .65, math.radians(65))
+    factors = dh_factors(*DH_EXAMPLE)
     dh = compose(*factors)
     chain = load_irb(MODEL, .12)
     examples = [[0.]*6, [math.pi/2, 0, 0, 0, 0, 0], [.25, -.25, .48, .2, .65, -.3]]
@@ -213,7 +217,20 @@ def build_manifest(reference=False):
     return data
 
 
-def cad_reference(asset_dir):
+def product_study():
+    """A 20 s motion study for one element of the planned 2R matrix product."""
+    manifest = load_episode(HERE / "episode.json")
+    scene = deepcopy(next(s for s in manifest["scenes"] if s["id"] == "planar-product"))
+    first, _, result = board_steps()["planar-product"]
+    first = dict(first, atMs=0, frames=[], segments=[],
+                 detail="Element (2, 4) · Angezeigte Operanden auf drei Nachkommastellen gerundet.",
+                 dotProduct={"row": 1, "column": 3, "termTimesMs": [3500, 6200, 8900, 11600]})
+    result = dict(result, atMs=15000)
+    scene.update(startMs=0, endMs=20000, mathBoard={"steps": [first, result]})
+    return dict(manifest, durationMs=20000, variant="produkt-studie", scenes=[scene])
+
+
+def cad_reference(asset_dir, *, seconds=15, panel=None):
     """One real CAD/math panel proof: A1 from 0 to +90°, remaining joints fixed."""
     identifier = "dh-cad-reference"
     chain = load_irb(MODEL, .12)
@@ -230,17 +247,132 @@ def cad_reference(asset_dir):
     board.update(atMs=0, rotationMotion={"label": "T Basis,TCP", "axis": "z", "endMs": 8000, "angleRad": math.pi/2, "base": tcp[0]})
     asset = (asset_dir / (identifier + ".glb")).resolve().relative_to(ROOT).as_posix()
     manifest = load_episode(HERE / "episode.json")
-    manifest.update(variant="cad-referenz", durationMs=15000, scenes=[{
+    end_ms = seconds * 1000
+    board_props = {"steps": [board]}
+    if panel:
+        board_props["cadPanel"] = panel
+    manifest.update(variant="cad-referenz", durationMs=end_ms, scenes=[{
         "id": identifier, "type": "model", "layout": "teaching", "asset": asset,
-        "startMs": 0, "endMs": 15000, "heading": "ABB: eine Gelenkbewegung, eine gemeinsame Uhr",
-        "mathBoard": {"steps": [board]},
+        "startMs": 0, "endMs": end_ms, "heading": "ABB IRB 2400 · Vorwärtskinematik",
+        "mathBoard": board_props,
         "transformProduct": {"left": "T", "factors": ["A₁", "A₂", "A₃", "A₄", "A₅", "A₆", "Tool"],
-                             "accent": CYAN, "highlights": [{"startMs": 0, "endMs": 15000, "factor": 0}]},
+                             "accent": CYAN, "highlights": [{"startMs": 0, "endMs": end_ms, "factor": 0}]},
     }])
-    plan = {"scenes": [[identifier, 15]], "tcpOffset": .12, "motions": {identifier: poses},
+    plan = {"scenes": [[identifier, seconds]], "tcpOffset": .12, "motions": {identifier: poses},
             "motionTimes": {identifier: {identifier: times}},
             "trails": {identifier: [position(t) for t in tcp]},
             "mathCad": {"id": identifier, "tcpFrames": tcp}}
+    if panel:
+        plan["mathCad"]["panel"] = panel
+        plan["mathCad"]["camera"] = [[0, 40, 3.7, .93], [.4, 51, 3.7, .88], [1, 68, 3.7, .98]]
+    return manifest, plan
+
+
+def projection(view, center, scale):
+    def unit(v):
+        return [x / norm(v) for x in v]
+
+    right = unit(cross([0, 0, 1], view))
+    return {"right": right, "up": unit(cross(view, right)), "center": center, "pixelsPerUnit": scale}
+
+
+def rigid_view(end_ms, camera, label, matrix_label, kind, axis, amount, base, *, space="local", post=None):
+    primitive = {"kind": kind, "axis": axis, "amount": amount, "base": base, "space": space}
+    if post is not None:
+        primitive["post"] = post
+    return {"type": "rigid", "endMs": end_ms, "camera": camera, "valueLabel": label,
+                "matrixLabel": matrix_label, "primitive": primitive}
+
+
+def probe_steps():
+    camera = projection([2, -3, 5], [.85, .45, .05], 300)
+    rz = rotation([0, 0, 1], math.pi / 2)
+    point = rigid_view(3200, camera, "θ", "T", "rotate", 2, math.pi / 2, eye())
+    shift = rigid_view(7900, camera, "tₓ", "T", "translate", 0, 1, rz, space="world")
+    direction = rigid_view(13_300, camera, "tₓ", "T", "translate", 0, 1, rz, space="world")
+    for view, w, label in ((point, 1, "p"), (shift, 1, "p"), (direction, 0, "v")):
+        view["probe"] = {"vector": [1, 0, 0], "w": w, "inputLabel": label+"̃", "outputLabel": label+"′"}
+    return [
+        dict(step("Punkt · w = 1", "Die Drehung ändert die Komponenten des ausgewerteten Punkts."),
+             atMs=0, motionView=point),
+        dict(step("Punkt · w = 1", "T = Tₓ(tₓ) · Rz(90°)    ·    p′ = R p + t"), atMs=4400, motionView=shift),
+        dict(step("Freie Richtung · w = 0", "Dieselbe Translation · Der Richtungspfeil v′ = R v bleibt unverändert."),
+             atMs=9900, motionView=direction),
+    ]
+
+
+def dh_demo_steps(boards):
+    wind = deepcopy(boards["dh-cases"][2])
+    p, o = (wind["segments"][2][key] for key in ("from", "to"))
+    start = [wind["segments"][0]["from"], wind["segments"][1]["to"]]
+    wind.update(atMs=0, title="Die gemeinsame Normale",
+                detail="Kürzeste Verbindung zweier windschiefer Gelenkachsen · a = 0,65 m.",
+                frames=[], segments=wind["segments"][:2])
+    wind["matrices"][0]["label"] = "Zielmatrix · θ = 0°, α = 60°"
+    wind["segments"][0]["label"] = "zᵢ₋₁"
+    wind["segments"][1]["label"] = "zᵢ"
+    wind["motionView"] = {
+        "type": "construction", "endMs": 3100, "from": start, "to": [p, o],
+        "camera": projection([2, -1.4, .45], [.33, .0, .35], 290),
+        "footLabels": ["Pᵢ", "Oᵢ"], "distanceLabel": "a",
+    }
+    theta, d, a, alpha = DH_EXAMPLE
+    shots = [
+        (4700, 7000, 8500, "rotate", 2, theta, "θ", [3,-1.4,6], [.03,.12,.02], 660,
+         "Um zᵢ₋₁ drehen", "Ursprung bleibt fest · x richtet sich auf die gemeinsame Normale aus."),
+        (8500, 10800, 12300, "translate", 2, d, "d", [5,-1.7,1.3], [0,.08,.34], 635,
+         "Entlang zᵢ₋₁ verschieben", "Der Ursprung erreicht Pᵢ · Die Orientierung bleibt gleich."),
+        (12300, 14600, 16100, "translate", 0, a, "a", [1,-4,2.1], [.28,.19,.46], 640,
+         "Entlang des neuen xᵢ verschieben", "Der Ursprung erreicht Oᵢ · a wird entlang der Normalen abgetragen."),
+        (16100, 18400, 20000, "rotate", 0, alpha, "α", [5,2.1,1.6], [.59,.39,.42], 680,
+         "Um das neue xᵢ drehen", "Die neue z-Achse schwenkt um xᵢ · Oᵢ und xᵢ bleiben fest."),
+    ]
+    base = eye()
+    highlights = []
+    steps = [wind]
+    for index, (at, stop, until, kind, axis, value, label, view, center, scale, title, detail) in enumerate(shots):
+        motion = rigid_view(stop, projection(view, center, scale), label, "Teilprodukt", kind, axis, value, base)
+        steps.append(dict(step(title, detail), atMs=at, motionView=motion))
+        highlights.append({"startMs": at, "endMs": until, "factor": index})
+        base = boards["dh-factors"][index]["frames"][-1]["transform"]
+    params = {"left": "Aᵢ", "factors": ["Rz(θ)", "Tz(d)", "Tx(a)", "Rx(α)"], "accent": CYAN, "highlights": highlights}
+    return steps, params
+
+
+def build_demonstrator(asset_dir):
+    boards = board_steps()
+    dh_steps, product_highlights = dh_demo_steps(boards)
+    product = product_study()["scenes"][0]["mathBoard"]["steps"][0]
+    product["dotProduct"]["termTimesMs"] = [1750, 3600, 5450, 7300]
+    post = translation([PLANAR_LENGTHS[1], 0, 0])
+    arm_base = boards["planar-product"][0]["matrices"][0]["rows"]
+    tcp = rigid_view(16600, {"right": [1,0,0], "up": [0,1,0], "center": [.68,.74,0], "pixelsPerUnit": 285},
+                     "q₂", "T₀,₂", "rotate", 2, PLANAR_ANGLES[1], arm_base, post=post)
+    tcp["focusCell"] = [product["dotProduct"]["row"], product["dotProduct"]["column"]]
+    arm = dict(step("Trigonometrische Gegenprobe", "q₁ = 30°    ·    x = L₁ cos q₁ + L₂ cos(q₁+q₂)    ·    y = L₁ sin q₁ + L₂ sin(q₁+q₂)",
+                    segments=[segment(ZERO, position(arm_base), ORANGE)]), atMs=11000, motionView=tcp)
+    manifest, plan = cad_reference(asset_dir, seconds=20, panel={"width": 900, "height": 570})
+    rob = manifest["scenes"][0]
+    rob.update(startMs=55000, endMs=75000, heading="ABB IRB 2400 · Sechs Faktoren und Werkzeug")
+    rob["mathBoard"]["steps"][0].update(title="Gelenkwinkel q₁", detail="Die TCP-Matrix folgt derselben Gelenkzeit wie das CAD-Modell.")
+    q = plan["motions"][rob["id"]][-1]
+    expected = load_irb(MODEL, plan["tcpOffset"]).fk(q)
+    dh_tcp = plan["mathCad"]["tcpFrames"][-1]
+    rob["mathBoard"]["steps"].append(dict(
+        step("A1 hält bei +90°", "Vollständiger TCP-Abgleich bei identischer Basis und identischem Werkzeug.",
+             matrices=[matrix("Klassische DH", dh_tcp), matrix("URDF", expected)]), atMs=12_000,
+    ))
+    rob["transformProduct"].update(factors=["A₁","A₂","A₃","A₄","A₅","A₆","T₆,tool0","Ttool0,TCP"])
+    scenes = [
+        ("probe", 0, 15_000, "Punkt und Richtung", probe_steps()),
+        ("classical-dh", 15_000, 35_000, "Klassische Denavit-Hartenberg-Konvention", dh_steps),
+        ("planar-product", 35_000, 55_000, "2R · Vom Matrixprodukt zur Werkzeugpose", [product, arm]),
+    ]
+    manifest.update(variant="demonstrator", durationMs=75_000, scenes=[
+        {"id": name, "type": "title", "startMs": start, "endMs": end, "heading": title, "mathBoard": {"steps": steps}}
+        for name, start, end, title, steps in scenes
+    ] + [rob])
+    manifest["scenes"][1]["transformProduct"] = product_highlights
     return manifest, plan
 
 
@@ -249,12 +381,17 @@ def main():
     mode = parser.add_mutually_exclusive_group()
     mode.add_argument("--reference", action="store_true")
     mode.add_argument("--cad-reference", action="store_true")
+    mode.add_argument("--product-study", action="store_true")
+    mode.add_argument("--demonstrator", action="store_true")
     parser.add_argument("--output-dir", type=Path, default=OUT)
     args = parser.parse_args()
     args.output_dir.mkdir(parents=True, exist_ok=True)
-    if args.cad_reference:
-        data, plan = cad_reference(args.output_dir)
+    if args.cad_reference or args.demonstrator:
+        generator = build_demonstrator if args.demonstrator else cad_reference
+        data, plan = generator(args.output_dir)
         (args.output_dir / "plan.json").write_text(json.dumps(plan, allow_nan=False)+"\n", encoding="utf-8")
+    elif args.product_study:
+        data = product_study()
     else:
         data = build_manifest(args.reference)
     target = args.output_dir / f'episode-{data["variant"]}.json'

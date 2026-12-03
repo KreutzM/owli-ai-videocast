@@ -1,0 +1,11 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-label="Denavit-Hartenberg verstehen">
+  <rect width="1920" height="1080" fill="#081a2a"/>
+  <g font-family="DejaVu Sans, sans-serif">
+    <text x="112" y="221" font-size="40" font-weight="700" fill="#5ce0bb">Owli-AI Videocast</text>
+    <text x="108" y="463" font-size="108" font-weight="700" fill="#f4f8fb">Denavit-Hartenberg</text>
+    <text x="108" y="597" font-size="108" font-weight="700" fill="#f4f8fb">verstehen</text>
+    <text x="112" y="707" font-size="48" fill="#b4cada">Die Mathematik der Roboterkinematik</text>
+    <path d="M112 818H1808" stroke="#31556a" stroke-width="2"/>
+    <text x="112" y="919" font-size="34" fill="#b4cada">Industrierobotik II · BSc Ingenieur-Informatik</text>
+  </g>
+</svg>

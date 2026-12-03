@@ -60,7 +60,7 @@ const SceneContent: React.FC<SceneContentProps> = ({scene, editorial, illustrati
     : 1;
 
   if (scene.mathBoard) return <MathBoard board={scene.mathBoard} heading={scene.heading} sceneStartMs={scene.startMs} product={scene.transformProduct}
-    cad={scene.type==="model"?<ModelScene scene={scene} heightScale={heightScale} panelSize={{width:760,height:490}}/>:undefined}/>;
+    cad={scene.type==="model"?<ModelScene scene={scene} heightScale={heightScale} panelSize={scene.mathBoard.cadPanel??{width:760,height:490}}/>:undefined}/>;
 
   if (scene.planarFK) return <AbsoluteFill style={{background: "#132832"}}><PlanarFK diagram={scene.planarFK} /></AbsoluteFill>;
 

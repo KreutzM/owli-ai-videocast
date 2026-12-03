@@ -83,7 +83,7 @@ try {
   if (requested && !plan.scenes.some(s => s[0] === requested)) throw Error("Unknown scene: " + requested);
   for (const [id] of plan.scenes) {
     if (requested && id !== requested) continue;
-    if (id === "outro") continue;
+    if (id === "outro" && !plan.mathCadScenes?.outro) continue;
     outputs[id] = await evaluate("window.exportTeachingScene(" + JSON.stringify(id) + ")");
   }
   await mkdir(out,{recursive:true});

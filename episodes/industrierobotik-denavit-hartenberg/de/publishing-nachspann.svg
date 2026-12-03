@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1920" height="1080" viewBox="0 0 1920 1080" role="img" aria-label="Material und Quellen">
+  <rect width="1920" height="1080" fill="#081a2a"/>
+  <g font-family="DejaVu Sans, sans-serif">
+    <text x="112" y="217" font-size="40" font-weight="700" fill="#5ce0bb">Owli-AI Videocast</text>
+    <text x="108" y="433" font-size="96" font-weight="700" fill="#f4f8fb">Material und Quellen</text>
+    <text x="112" y="554" font-size="39" fill="#f4f8fb">Formelsammlung · Übungen · Musterlösungen · Python-Beispiel</text>
+    <text x="112" y="627" font-size="36" fill="#b4cada">ABB IRB 2400 · ROS-Industrial / ABB · Apache 2.0</text>
+    <text x="112" y="693" font-size="36" fill="#b4cada">Synthetische Narration · Google Charon</text>
+    <path d="M112 818H1808" stroke="#31556a" stroke-width="2"/>
+    <text x="112" y="919" font-size="34" fill="#b4cada">Industrierobotik II · Denavit-Hartenberg verstehen</text>
+  </g>
+</svg>
